@@ -9,3 +9,4 @@ target/
 __pycache__/
 *.pyc
 research/study-sources
+harnesses/*/*/web/dist/

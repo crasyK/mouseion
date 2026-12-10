@@ -58,3 +58,6 @@ published here as the upstream publishes them, under its licence. MiMo Code's us
 
 Third-party files vendored inside entries keep their own notices: `little-coder/1.20.0/skills/` (Apache-2.0, with
 its LICENSE and NOTICE), `continue-cli/1.5.47/LICENSE-continue.txt`.
+
+Native harnesses (no original): `harnesses/chess-legal-first/` was written for Fausth (its spec §2 example up to
+0.7.7) and is MIT like Mouseion's own code (`LICENSE`); it carries no upstream licence.

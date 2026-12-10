@@ -67,7 +67,9 @@ python3 tools/verify.py --public        # this repo's entries only
 ```
 
 Tests: `.venv/bin/python -m unittest discover -s lib/py/tests`, `node --import tsx --test lib/ts/test/*.test.ts`,
-`(cd lib/rs && cargo test)`, `python3 -I proxy/test_recorder.py`.
+`(cd lib/rs && cargo test)`, `python3 -I proxy/test_recorder.py`. The native chess harness has its own (no
+recordings): `.venv/bin/python -m unittest discover -s harnesses/chess-legal-first/0.7.7/tests` (needs
+`python-chess` in the venv) and `pnpm chess:test`.
 
 ## Entries
 
@@ -121,6 +123,15 @@ licence (`LICENSES.md`).
 | [swe-agent](harnesses/swe-agent/3ea751c/) | 3ea751c | SWE-agent | coding | Python | MIT | 11 |
 | [trae-agent](harnesses/trae-agent/e839e55/) | e839e55 | Trae Agent (ByteDance) | coding | Python | MIT | 11 |
 | [vanna](harnesses/vanna/2.0.2/) | 2.0.2 | Vanna | data / SQL | Python | MIT | 12 |
+
+### Native harnesses
+
+Not rebuilds: harnesses written on Fausth itself, kept here as working examples. They have no original to record,
+so `tools/verify.py` doesn't cover them; their own tests do.
+
+| Entry | Version | What | Runner | Licence |
+|---|---|---|---|---|
+| [chess-legal-first](harnesses/chess-legal-first/0.7.7/) | 0.7.7 | one chess move behind two `pre_tool` gates (observe, then the legal moves); Fausth spec §2's example up to 0.7.7, with its python-chess tools and its browser host (chess.js twin) | Python, browser (TypeScript) | MIT |
 
 ## Private collections
 

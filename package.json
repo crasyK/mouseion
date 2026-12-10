@@ -10,14 +10,19 @@
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "pi": "node --import tsx harnesses/pi/1.5.2/run.ts"
+    "pi": "node --import tsx harnesses/pi/1.5.2/run.ts",
+    "chess:test": "node --import tsx --test harnesses/chess-legal-first/0.7.7/web/chess-tools.test.ts",
+    "chess:build": "node harnesses/chess-legal-first/0.7.7/web/build.mjs",
+    "chess:check": "node harnesses/chess-legal-first/0.7.7/web/check.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "esbuild": "0.25.12",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   },
   "dependencies": {
+    "chess.js": "^1.4.0",
     "jsonrepair": "3.13.1"
   }
 }

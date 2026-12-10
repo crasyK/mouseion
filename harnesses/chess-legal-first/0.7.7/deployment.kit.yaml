@@ -1,0 +1,15 @@
+# Deployment for harness.yaml (Fausth spec §13) as it ran on KIT's KI-Toolbox gateway: an OpenAI-compatible
+# endpoint, provider name `kit`, GLM at low reasoning effort. The endpoint, the model and the key come from the
+# environment, never from this file: run.py fills in ${NAME} (or ${NAME:-default}) before the host reads it, and
+# the key stays in the variable that api_key_env names.
+model:
+  base_url: ${CHESS_BASE_URL}
+  api_key_env: CHESS_API_KEY
+  model: ${CHESS_MODEL:-kit.glm-5.3-flash}
+  provider: ${CHESS_PROVIDER:-kit}
+  extra: { reasoning_effort: low }
+state: {}                       # e.g. { fen: "<FEN>" } to start from another position (or run.py --fen)
+bindings:                       # chess_tools.py in this folder (see run.py for how it is found)
+  board_observe: { script: "chess_tools:board_observe" }
+  board_legal_moves: { script: "chess_tools:board_legal_moves" }
+  board_move: { script: "chess_tools:board_move" }
