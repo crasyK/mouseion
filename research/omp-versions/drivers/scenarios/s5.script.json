@@ -1,0 +1,155 @@
+[
+ {
+  "label": "title",
+  "match": "You name coding-agent sessions",
+  "repeat": true,
+  "reply": {
+   "content": "<title>Stub title</title>",
+   "usage": {
+    "prompt_tokens": 500,
+    "completion_tokens": 5,
+    "total_tokens": 505
+   }
+  }
+ },
+ {
+  "label": "handoff",
+  "match": "Write a handoff document",
+  "repeat": true,
+  "reply": {
+   "reasoning": "r",
+   "content": "## Goal\nSpeculative stub summary.",
+   "usage": {
+    "prompt_tokens": 42000,
+    "completion_tokens": 20,
+    "total_tokens": 42020
+   }
+  }
+ },
+ {
+  "label": "m1",
+  "reply": {
+   "reasoning": "one",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_s1",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo one\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 42000,
+    "completion_tokens": 40,
+    "total_tokens": 42040
+   }
+  }
+ },
+ {
+  "label": "m2",
+  "reply": {
+   "reasoning": "two",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_s2",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo two\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 44000,
+    "completion_tokens": 40,
+    "total_tokens": 44040
+   }
+  }
+ },
+ {
+  "label": "m3",
+  "reply": {
+   "reasoning": "three",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_s3",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo three\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 50000,
+    "completion_tokens": 40,
+    "total_tokens": 50040
+   }
+  }
+ },
+ {
+  "label": "m4",
+  "reply": {
+   "reasoning": "four",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_s4",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo four\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 52000,
+    "completion_tokens": 40,
+    "total_tokens": 52040
+   }
+  }
+ },
+ {
+  "label": "m5",
+  "reply": {
+   "reasoning": "five",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_s5",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo five\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 53000,
+    "completion_tokens": 40,
+    "total_tokens": 53040
+   }
+  }
+ },
+ {
+  "label": "m6",
+  "reply": {
+   "reasoning": "six",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_s6",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo six\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 20000,
+    "completion_tokens": 40,
+    "total_tokens": 20040
+   }
+  }
+ },
+ {
+  "label": "m7",
+  "reply": {
+   "reasoning": "done",
+   "content": "Done.",
+   "usage": {
+    "prompt_tokens": 20100,
+    "completion_tokens": 5,
+    "total_tokens": 20105
+   }
+  }
+ }
+]

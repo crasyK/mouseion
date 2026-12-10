@@ -1,0 +1,119 @@
+{
+ "entry": "vanna/2.0.2",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/vanna/2.0.2/run.py",
+  "replay"
+ ],
+ "note": "vanna/2.0.2 recording run 1 (specialized round 2, batch 2, decision 35; recorded 2026-12-10 on the gaming PC through the OpenRouter proxy, z-ai/glm-5.3-flash): Vanna's quickstart agent with OpenAILlmService on BIRD dev SQLite databases, a smoke and 11 trials (10 questions, one two-question memory task); each recording's port log is <recording>.world.jsonl beside it; expectations are the first replay's verdicts (README: The run).",
+ "recordings": [
+  {
+   "recording": "openrouter/smoke__u28lkHs",
+   "args": [
+    "--world",
+    "recordings/openrouter/smoke__u28lkHs.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/superhero-simple__V7q5BCn",
+   "args": [
+    "--world",
+    "recordings/openrouter/superhero-simple__V7q5BCn.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/superhero-moderate__PUc9Udl",
+   "args": [
+    "--world",
+    "recordings/openrouter/superhero-moderate__PUc9Udl.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/student_club-simple__YpDj0hQ",
+   "args": [
+    "--world",
+    "recordings/openrouter/student_club-simple__YpDj0hQ.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/student_club-moderate__RTvZuLR",
+   "args": [
+    "--world",
+    "recordings/openrouter/student_club-moderate__RTvZuLR.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/toxicology-simple__33JGvBu",
+   "args": [
+    "--world",
+    "recordings/openrouter/toxicology-simple__33JGvBu.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/toxicology-moderate__ycA4QLj",
+   "args": [
+    "--world",
+    "recordings/openrouter/toxicology-moderate__ycA4QLj.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/california_schools-simple__8uN0uHJ",
+   "args": [
+    "--world",
+    "recordings/openrouter/california_schools-simple__8uN0uHJ.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/california_schools-moderate__52p2YwB",
+   "args": [
+    "--world",
+    "recordings/openrouter/california_schools-moderate__52p2YwB.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/formula_1-simple__v5IIBUR",
+   "args": [
+    "--world",
+    "recordings/openrouter/formula_1-simple__v5IIBUR.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/formula_1-moderate__g8ly0hF",
+   "args": [
+    "--world",
+    "recordings/openrouter/formula_1-moderate__g8ly0hF.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/memory__lvYpJ1r",
+   "args": [
+    "--world",
+    "recordings/openrouter/memory__lvYpJ1r.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "note": "The real trials' setup: a base URL omp doesn't take for local (127.0.0.2; a trial's is the recorder's Tailscale address), so earlier replies' reasoning is not sent back (compat replayReasoningContent off). Reasoning with text and calls, reasoning in `reasoning` instead of `reasoning_content`, a reasoning-only stop (its retry), a final answer.",
+ "host": "127.0.0.2",
+ "task": "Write hello to out.txt",
+ "files": {"notes.txt": "some notes\n"},
+ "replies": [
+  {"reasoning": ["I should look ", "around first."], "content": ["Let me look."],
+   "calls": [{"id": "call_b1", "name": "bash", "args": ["{\"command\": ", "\"echo hi && ls\"}"]},
+             {"id": "call_r1", "name": "read", "args": "{\"path\": \"notes.txt\"}"}]},
+  {"deltas": [{"reasoning": "Now write, the other field."},
+              {"tool_calls": [{"index": 0, "id": "call_w1", "type": "function", "function": {"name": "write", "arguments": "{\"path\": \"out.txt\", \"content\": \"hello\\n\"}"}}]}],
+   "finish": "tool_calls"},
+  {"reasoning": ["thinking only"], "content": []},
+  {"reasoning": ["Done."], "content": ["Wrote hello ", "to out.txt."]}
+ ]
+}

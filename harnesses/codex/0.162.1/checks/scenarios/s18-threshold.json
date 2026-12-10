@@ -1,0 +1,40 @@
+{
+ "name": "s18-threshold",
+ "task": "Stay just below, then cross.",
+ "replies": [
+  {
+   "content": "Below.",
+   "calls": [
+    {
+     "id": "call_b1",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"echo 1\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 244700,
+    "completion_tokens": 50
+   }
+  },
+  {
+   "content": "Across.",
+   "calls": [
+    {
+     "id": "call_b2",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"echo 2\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 244730,
+    "completion_tokens": 50
+   }
+  },
+  {
+   "content": "Summary text."
+  },
+  {
+   "content": "Finished."
+  }
+ ]
+}

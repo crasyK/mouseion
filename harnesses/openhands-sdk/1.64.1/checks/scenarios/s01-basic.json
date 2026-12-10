@@ -1,0 +1,118 @@
+{
+ "name": "s01-basic",
+ "task": "Write a regex that matches dates in /app/log.txt. Save it to /app/regex.txt.\n",
+ "files": {
+  "hello.py": "def greet(name):\n    return f\"Hello, {name}!\"\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Look around first.",
+   "content": "Let me look.",
+   "calls": [
+    {
+     "id": "call_01",
+     "name": "terminal",
+     "arguments": "{\"command\": \"pwd && ls -la\", \"summary\": \"List workspace\", \"security_risk\": \"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "View the file.",
+   "content": null,
+   "calls": [
+    {
+     "id": "call_02",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"path\":\"{APP}/hello.py\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Two at once.",
+   "content": "",
+   "calls": [
+    {
+     "id": "call_03",
+     "name": "terminal",
+     "arguments": "{\"command\":\"ls /nonexistent_dir_xyz\",\"security_risk\":\"LOW\"}"
+    },
+    {
+     "id": "call_04",
+     "name": "task_tracker",
+     "arguments": "{\"command\":\"plan\",\"task_list\":[{\"title\":\"Write regex\",\"status\":\"in_progress\"},{\"title\":\"Check it\",\"notes\":\"caf\\u00e9 ü\"}]}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Alias.",
+   "calls": [
+    {
+     "id": "call_05",
+     "name": "bash",
+     "arguments": "{\"command\":\"echo hi\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Broken JSON.",
+   "calls": [
+    {
+     "id": "call_06",
+     "name": "terminal",
+     "arguments": "{\"command\": \"echo x\" \"security_risk\": \"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Missing field.",
+   "calls": [
+    {
+     "id": "call_07",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Create.",
+   "calls": [
+    {
+     "id": "call_08",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"create\",\"path\":\"{APP}/regex.txt\",\"file_text\":\"\\\\d{4}-\\\\d{2}-\\\\d{2}\\n\",\"security_risk\":\"MEDIUM\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Long output.",
+   "calls": [
+    {
+     "id": "call_09",
+     "name": "terminal",
+     "arguments": "{\"command\":\"seq 1 40000\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Edit.",
+   "calls": [
+    {
+     "id": "call_10",
+     "name": "str_replace_editor",
+     "arguments": "{\"path\":\"{APP}/hello.py\",\"old_str\":\"Hello\",\"new_str\":\"Hi\",\"security_risk\":\"MEDIUM\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "content": "All done.",
+   "calls": [
+    {
+     "id": "call_11",
+     "name": "finish",
+     "arguments": "{\"message\":\"Saved the regex.\",\"summary\":\"Finish\"}"
+    }
+   ]
+  }
+ ]
+}

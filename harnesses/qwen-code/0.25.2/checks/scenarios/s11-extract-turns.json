@@ -1,0 +1,135 @@
+{
+ "note": "The extraction agent reads, writes and edits memory, then keeps calling tools: it stops after 5 turns.",
+ "task": "Note that the build uses make.\n",
+ "settings": {
+  "model": {
+   "generationConfig": {
+    "samplingParams": {
+     "reasoning_effort": "high"
+    }
+   }
+  },
+  "privacy": {
+   "usageStatisticsEnabled": false
+  }
+ },
+ "files": {
+  "Makefile": "all:\n\techo ok\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Check.",
+   "text": "",
+   "calls": [
+    {
+     "id": "call_s11m",
+     "name": "read_file",
+     "args": "{\"file_path\":\"__APP__/Makefile\",\"limit\":1}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16000,
+    "total_tokens": 16020
+   }
+  },
+  {
+   "text": "The build uses make.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16100,
+    "total_tokens": 16120
+   }
+  }
+ ],
+ "extraction": [
+  {
+   "reasoning": "Read index.",
+   "calls": [
+    {
+     "id": "call_x1",
+     "name": "read_file",
+     "args": "{\"file_path\": \"__HOME__/.qwen/memories/MEMORY.md\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6000,
+    "total_tokens": 6020
+   }
+  },
+  {
+   "reasoning": "Write.",
+   "calls": [
+    {
+     "id": "call_x2",
+     "name": "write_file",
+     "args": "{\"file_path\": \"__HOME__/.qwen/memories/project/build.md\", \"content\": \"---\\nname: build\\ndescription: uses make\\n---\\nThe build uses make.\\n\"}"
+    },
+    {
+     "id": "call_x3",
+     "name": "edit",
+     "args": "{\"file_path\": \"__HOME__/.qwen/memories/MEMORY.md\", \"old_string\": \"\", \"new_string\": \"- [Build](project/build.md) \\u2014 uses make\\n\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6200,
+    "total_tokens": 6220
+   }
+  },
+  {
+   "reasoning": "Again.",
+   "calls": [
+    {
+     "id": "call_x4",
+     "name": "glob",
+     "args": "{\"pattern\": \"*\", \"path\": \"__HOME__/.qwen/memories\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6400,
+    "total_tokens": 6420
+   }
+  },
+  {
+   "reasoning": "Again 2.",
+   "calls": [
+    {
+     "id": "call_x5",
+     "name": "grep_search",
+     "args": "{\"pattern\": \"make\", \"path\": \"__HOME__/.qwen/memories\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6600,
+    "total_tokens": 6620
+   }
+  },
+  {
+   "reasoning": "Again 3.",
+   "calls": [
+    {
+     "id": "call_x6",
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*\", \"path\": \"__HOME__/.qwen/memories\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6800,
+    "total_tokens": 6820
+   }
+  },
+  {
+   "text": "Should not be asked.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 7000,
+    "total_tokens": 7020
+   }
+  }
+ ]
+}

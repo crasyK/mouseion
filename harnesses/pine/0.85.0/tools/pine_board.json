@@ -1,0 +1,76 @@
+{
+  "description": "Boards: the tasks of a job that several work on (you and your sub-agents, or several agents). One takes a task at a time. pine_list says which boards there are (boards). Give \"action\" and the arguments of that action (? marks an optional one). Two actions are two calls, which can go in one answer:\n- board_read(board?, id?): a board's tasks with who has each and what came of it; with id, one task in full\n- board_post(text, type, board?, on?, after?, scope?): post a task (type \"task\": work somebody takes; \"after\": tasks it waits for, whose results it is shown) or a note (type \"note\": something to know); without \"board\", this conversation's board\n- board_claim(id?, board?): take a task so that nobody else does: by id, or the oldest that is ready\n- board_done(id, result?, outcome?): what became of a task: done with the result, failed with why, blocked with your question, open to give it back\n- board_answer(id, text, all?): answer a blocked task's question: it goes back to work with your answer\n- board_remove(board?, id?): remove a board when the work on it is finished, or with id one task or note; a board others use only with your owner's yes",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "board_read",
+          "board_post",
+          "board_claim",
+          "board_done",
+          "board_answer",
+          "board_remove"
+        ]
+      },
+      "board": {
+        "type": "string",
+        "description": "a board's name; leave out for this conversation's"
+      },
+      "id": {
+        "type": "number",
+        "description": "board_remove: one task or note, to remove only that"
+      },
+      "text": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "task",
+          "note"
+        ]
+      },
+      "on": {
+        "type": "number",
+        "description": "for a note: the task it is about"
+      },
+      "after": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "local",
+          "agent",
+          "global"
+        ],
+        "description": "needed for a new board with a name, whom it is for: local (this conversation only), agent (all your conversations), global (all agents)"
+      },
+      "result": {
+        "type": "string",
+        "description": "the result, why it failed, or the question"
+      },
+      "outcome": {
+        "type": "string",
+        "enum": [
+          "done",
+          "failed",
+          "blocked",
+          "open"
+        ]
+      },
+      "all": {
+        "type": "boolean",
+        "description": "true: for every task that has or will have the same question"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

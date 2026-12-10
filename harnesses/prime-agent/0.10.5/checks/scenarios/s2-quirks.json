@@ -1,0 +1,88 @@
+{
+ "name": "s2-quirks",
+ "task": "Try several things.",
+ "replies": [
+  {
+   "reasoning": "Try several calls.",
+   "content": "Checking.",
+   "calls": [
+    {
+     "id": "call_q1",
+     "name": "nosuchtool",
+     "arguments": "{\"x\": 1}"
+    },
+    {
+     "id": "call_q2",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print(1)\""
+    },
+    {
+     "id": "call_q3",
+     "name": "python_repl",
+     "arguments": "{\"code\": 5}"
+    },
+    {
+     "id": "call_q4",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"1/0\"}"
+    },
+    {
+     "id": "call_q5",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('x'*60000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "More.",
+   "calls": [
+    {
+     "id": "call_q6",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"import time; time.sleep(2); print('slept')\", \"timeout\": 1}"
+    },
+    {
+     "id": "call_q7",
+     "name": "python_repl",
+     "arguments": "{}"
+    },
+    {
+     "id": "call_q8",
+     "name": "python_repl",
+     "arguments": "[1, 2]"
+    },
+    {
+     "id": "call_q9",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('é \\\\q')\", \"timeout\": \"30\"}"
+    },
+    {
+     "id": "call_q10",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print(2)\", \"timeout\": 2.5}"
+    },
+    {
+     "id": "call_q11",
+     "name": "python_repl",
+     "arguments": ""
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9400,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "done",
+   "content": "Finished.",
+   "usage": {
+    "prompt_tokens": 9600,
+    "completion_tokens": 10
+   }
+  }
+ ]
+}

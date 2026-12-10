@@ -1,0 +1,47 @@
+{
+ "name": "s3-empty",
+ "task": "Do nothing useful.",
+ "files": {
+  "notes.txt": "hello world\nsecond line\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Hmm, nothing to say.",
+   "finish": "stop"
+  },
+  {
+   "calls": [
+    {
+     "id": "call_n1",
+     "name": "bash",
+     "arguments": ""
+    },
+    {
+     "id": "call_n2",
+     "name": "bash",
+     "arguments": "[1]"
+    },
+    {
+     "id": "call_n3",
+     "name": "BASH",
+     "arguments": "{\"command\": \"cat notes.txt\", \"restart\": false}"
+    },
+    {
+     "id": "call_n4",
+     "name": "Task_Done",
+     "arguments": "{}"
+    }
+   ]
+  },
+  {
+   "content": "All done.",
+   "calls": [
+    {
+     "id": "call_n5",
+     "name": "task_done",
+     "arguments": "{}"
+    }
+   ]
+  }
+ ]
+}

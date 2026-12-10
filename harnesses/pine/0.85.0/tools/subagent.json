@@ -1,0 +1,77 @@
+{
+  "description": "Start sub-agents: copies of you that run independent sub-tasks in parallel, as many as the job has pieces. When a task says \"sub-agents\", also \"create new sub-agents\", this is the tool: you start them yourself, nothing is created. Each has an empty context and returns only the answer, so each task must be self-contained. Split a job only after you know the pieces: list the folders or files yourself first, then give one task per piece, each naming one piece by path. Never one task for the whole job, and never \"the first folder\". For research or checks that would fill your context. With \"model\" the copies run on another model than yours, for work it does better (models lists them). With \"worktree\" (true, \"<name>\", or a list of names) each runs in a separate checkout (for parallel edits or different git states like PR reviews; works with pool/check); changed worktrees stay open with no auto-commit so you can re-enter, merge, or remove them with remove_worktree. With \"pool\": all the tasks in one call, every piece of the job and never one first to try it out, worked through a few at a time. \"note\": what all of them need, said once and in full (read it first); each task is then one line that names its piece. A value the job needs that nobody gave you (a rate, a date, which of two readings) is your owner's: ask them with question, and never tell the copies to leave it out or to assume one. \"stages\" instead of \"tasks\" when pieces build on others: a list of lists, a stage starts when the one before is done and is shown what came of it. \"verify\": one check of the finished whole at the end, by a copy that did none of it: for a result that has to be right. \"check\": when every piece is to be checked by a second copy (your owner asks for that, or the pieces are written under rules), say here what to check: what fails is done again and checked again by itself, in this same call, so you do not hand out checks and fixes in rounds of your own. It doubles the copies, so not for pieces that only read and report. It comes back early when a copy asks or fails: board_answer, then call again without tasks. Tasks you were given on a board: their numbers in \"ids\", never their text in \"tasks\", so that the copies settle those very tasks. With \"wait\": false the call returns at once and their answers come later as one message: go on with other work meanwhile, and do not do their tasks yourself. Your owner may have set that you always wait, or never: the answer says which it was.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "tasks": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "One complete task per sub-agent, naming the files by path and what to report."
+      },
+      "stages": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": "Instead of \"tasks\", for pieces that build on others."
+      },
+      "ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Tasks that are on a board already, by their numbers (board_read shows them)."
+      },
+      "pool": {
+        "type": "boolean",
+        "description": "Give all the tasks in this one call, however many."
+      },
+      "check": {
+        "type": "string",
+        "description": "A second sub-agent checks each task's result and says PASS or FAIL."
+      },
+      "verify": {
+        "type": "string",
+        "description": "One last check of the finished whole, by a sub-agent that did none of it."
+      },
+      "note": {
+        "type": "string",
+        "description": "What every one of these sub-agents needs, said once and in full, so that none has to…"
+      },
+      "model": {
+        "type": "string",
+        "description": "Another model for these sub-tasks, as provider/model."
+      },
+      "thinking": {
+        "type": "string",
+        "description": "Reasoning level for them, one of off, minimal, low, medium, high, xhigh, max."
+      },
+      "worktree": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Separate checkouts and branches of your folder's git repository, for parallel tasks that…"
+      },
+      "wait": {
+        "type": "boolean",
+        "description": "Set false to go on at once and get the answers later as one message (default true)"
+      }
+    }
+  }
+}

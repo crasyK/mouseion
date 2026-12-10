@@ -1,0 +1,30 @@
+{
+ "name": "s05-errors",
+ "task": "Say ok.",
+ "replies": [
+  {
+   "reply": {
+    "status": 500,
+    "error": "boom"
+   }
+  },
+  {
+   "reply": {
+    "status": 429,
+    "error": "slow down",
+    "retry_after": "0"
+   }
+  },
+  {
+   "reply": {
+    "status": 400,
+    "error": "bad request"
+   }
+  },
+  {
+   "reply": {
+    "content": "ok after errors"
+   }
+  }
+ ]
+}

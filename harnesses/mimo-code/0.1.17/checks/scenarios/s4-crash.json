@@ -1,0 +1,40 @@
+{
+ "task": "Not an object arguments. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, so nothing depends on the length.",
+ "title": [
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-title1",
+     "name": "StructuredOutput",
+     "arguments": "{\"title\": \"Crash\"}"
+    }
+   ]
+  }
+ ],
+ "replies": [
+  {
+   "reasoning": "Fine first.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-x1",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo one\", \"description\": \"one\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Not an object.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-x2",
+     "name": "bash",
+     "arguments": "[1, 2]"
+    }
+   ]
+  },
+  {
+   "content": "never sent"
+  }
+ ],
+ "name": "s4-crash"
+}

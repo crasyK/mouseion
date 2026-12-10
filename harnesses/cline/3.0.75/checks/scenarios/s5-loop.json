@@ -1,0 +1,78 @@
+{
+ "note": "The loop guard: five identical calls in a row stop the run (the soft notice at three never reaches the model).",
+ "task": "Print the working directory.",
+ "replies": [
+  {
+   "reasoning": [
+    "pwd 1."
+   ],
+   "calls": [
+    {
+     "id": "call_p1",
+     "name": "run_commands",
+     "args": "{\"commands\": [\"pwd\"]}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "pwd 2."
+   ],
+   "calls": [
+    {
+     "id": "call_p2",
+     "name": "run_commands",
+     "args": "{\"commands\": [\"pwd\"]}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "pwd 3."
+   ],
+   "calls": [
+    {
+     "id": "call_p3",
+     "name": "run_commands",
+     "args": "{\"commands\": [\"pwd\"]}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "pwd 4."
+   ],
+   "calls": [
+    {
+     "id": "call_p4",
+     "name": "run_commands",
+     "args": "{\"commands\": [\"pwd\"]}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "pwd 5."
+   ],
+   "calls": [
+    {
+     "id": "call_p5",
+     "name": "run_commands",
+     "args": "{\"commands\": [\"pwd\"]}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Never sent."
+   ],
+   "calls": [
+    {
+     "id": "call_z1",
+     "name": "submit_and_exit",
+     "args": "{\"summary\": \"never reached here\", \"verified\": false}"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "task": "Fix the repository.",
+  "files": {"README.md": "# demo\n", "src/main.py": "print('hi')\n"},
+  "git": true,
+  "replies": [
+    {"content": ["Looking."], "calls": [{"id": "chatcmpl-tool-g000000000000001", "name": "exec", "args": "{\"command\": \"git log --oneline | wc -l\"}"}]},
+    {"content": ["The repository has one commit."]}
+  ]
+}

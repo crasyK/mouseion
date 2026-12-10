@@ -1,0 +1,82 @@
+{
+ "entry": "codex/0.162.1",
+ "runner": [
+  "cargo",
+  "run",
+  "--release",
+  "-q",
+  "--manifest-path",
+  "harnesses/codex/0.162.1/Cargo.toml",
+  "--",
+  "replay"
+ ],
+ "note": "codex/0.162.1 recording run 1 (2026-11-26/27 night): smoke fix-git__eeLn6eE, then the 10 tasks.",
+ "recordings": [
+  {
+   "recording": "fix-git__eeLn6eE",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "cobol-modernization__zngGzpy",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "constraints-scheduling__da4rJAX",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "fix-git__vh5SxnQ",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "log-summary-date-ranges__dpArwqE",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "nginx-request-logging__kzddNP9",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openssl-selfsigned-cert__AgNcdQd",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "overfull-hbox__y7LnGy2",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "polyglot-c-py__bs8zXL3",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "regex-log__fV2H2zE",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "sqlite-db-truncate__gmnPocj",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

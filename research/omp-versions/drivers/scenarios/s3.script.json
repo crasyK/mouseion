@@ -1,0 +1,11 @@
+[
+ {"label":"title","match":"You name coding-agent sessions","repeat":true,"reply":{"content":"<title>Stub title</title>","usage":{"prompt_tokens":500,"completion_tokens":5,"total_tokens":505}}},
+ {"label":"m1","reply":{"reasoning":"Run it.","content":"","tool_calls":[
+   {"id":"call_c1","name":"bash","arguments":"{\"command\": \"echo compact-me\"}"}],
+   "usage":{"prompt_tokens":58000,"completion_tokens":40,"total_tokens":58040}}},
+ {"label":"x2","reply":{"reasoning":"r","content":"## Goal\nStub summary two.","usage":{"prompt_tokens":9000,"completion_tokens":20,"total_tokens":9020}}},
+ {"label":"x3","reply":{"reasoning":"r","content":"## Goal\nStub summary three.","usage":{"prompt_tokens":9000,"completion_tokens":20,"total_tokens":9020}}},
+ {"label":"x4","reply":{"reasoning":"r","content":"Done four.","usage":{"prompt_tokens":9000,"completion_tokens":20,"total_tokens":9020}}},
+ {"label":"x5","reply":{"reasoning":"r","content":"Done five.","usage":{"prompt_tokens":9000,"completion_tokens":20,"total_tokens":9020}}},
+ {"label":"x6","reply":{"reasoning":"r","content":"Done six.","usage":{"prompt_tokens":9000,"completion_tokens":20,"total_tokens":9020}}}
+]

@@ -1,0 +1,52 @@
+{
+  "name": "04-throttle",
+  "about": "The default throttle (10 s) of a subscription: the first file at once, the two that come in the pause together when it ends (one batch message).",
+  "dirs": [
+    "inbox"
+  ],
+  "pine": {
+    "sources": {
+      "inbox": {
+        "type": "folder",
+        "dir": "{{WORK}}/inbox",
+        "description": "documents dropped for filing"
+      }
+    }
+  },
+  "agent": {
+    "subscribe": [
+      {
+        "source": "inbox",
+        "note": "Say in one line what arrived.",
+        "session": "filing"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "sleep": 3000
+    },
+    {
+      "file": "inbox/a.txt",
+      "text": "Note A: call the plumber.\n"
+    },
+    {
+      "sleep": 3000
+    },
+    {
+      "file": "inbox/b.txt",
+      "text": "Note B: the plumber called back.\n"
+    },
+    {
+      "sleep": 3000
+    },
+    {
+      "file": "inbox/c.txt",
+      "text": "Note C: repair on Monday.\n"
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

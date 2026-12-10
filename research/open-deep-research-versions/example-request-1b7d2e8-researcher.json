@@ -1,0 +1,58 @@
+{
+ "messages": [
+  {
+   "content": "You are a research assistant conducting research on the user's input topic. For context, today's date is Wed Dec 9, 2026.\n\n<Task>\nYour job is to use tools to ga …(system-prompt file)",
+   "role": "system"
+  },
+  {
+   "content": "Topic A: Schools that held a three-day support event from Thursday to Saturday in 2002. Find the institution's name, the dates, and the sources that confirm each criterion; describe what each source says in detail so the supervisor can judge it.",
+   "role": "user"
+  },
+  {
+   "content": null,
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "type": "function",
+     "id": "call_a_s1",
+     "function": {
+      "name": "search",
+      "arguments": "{\"query\": \"three-day festival 2002 school\"}"
+     }
+    },
+    {
+     "type": "function",
+     "id": "call_a_s2",
+     "function": {
+      "name": "search",
+      "arguments": "{\"query\": \"école plants Thursday\"}"
+     }
+    }
+   ]
+  },
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"docid\": \"101\",\n  \"score\": 12.5,\n  \"snippet\": \"---\\ntitle: Example school\\n---\\nThe Example school held a three-day festival in 2002.\"\n}"
+    }
+   ],
+   "role": "tool",
+   "tool_call_id": "call_a_s1"
+  },
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"docid\": \"202\",\n  \"score\": 9.25,\n  \"snippet\": \"Plants were sampled by biology students in 2022 — l'école « Exemple » 🌿.\"\n}"
+    }
+   ],
+   "role": "tool",
+   "tool_call_id": "call_a_s2"
+  }
+ ],
+ "model": "kit.glm-5.3-flash",
+ "max_completion_tokens": 10000,
+ "stream": false,
+ "tools": "…(tools file)"
+}

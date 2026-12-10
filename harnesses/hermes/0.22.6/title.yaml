@@ -1,0 +1,42 @@
+# Hermes Agent 0.22.6's title agent (agent/title_generator.py, `_TITLE_PROMPT_TEMPLATE` with the language rule that
+# follows the user), Copyright (c) 2025 Nous Research, MIT license. Included by harness.yaml's `title` hook; the
+# environment launches it (spec 0.6 §13.1, Appendix A.7).
+#
+# Its only user message is the opening message, control wrappers stripped, then cut to 1000 characters (made by the
+# binding, run.py). No tools: the request is tool-free, as Hermes's is. The deployment sends it not streamed, with
+# `reasoning_effort: "none"` and the JSON-schema `response_format` session_title, and no max_tokens (Hermes passes
+# 512, which its auxiliary client drops for a custom endpoint) (wire.py `title_body`).
+#
+# What Hermes does with the answer: takes "title" from the JSON (or a prose fallback), cleans it, rejects one of more
+# than a few words, and stores it as the session title. That is the environment's: the `stop` hook hands the reply to
+# `save_title`, which answers allow.
+spec: harness/0.7.7
+name: hermes-agent-0.22.6-title
+prompt: |-
+  You name chat sessions. Given the user's opening message, write a title that lets them find this conversation again in a list.
+
+  Rules:
+  - 3 to 7 words, sentence case (capitalize only the first word and proper nouns).
+  - Name what the user wants DONE, not that they asked a question.
+  - Keep technical terms, filenames, numbers, and error codes exact.
+  - Drop filler words: the, this, my, a, an.
+  - No trailing punctuation, no quotes, no tool names, no 'Title:' prefix.
+  - Never answer the message. Name it.
+  - Always produce something, even for a bare greeting.
+  - Write the title in the same language as the user's message.
+  Good: {"title": "Fix login button on mobile"}
+  Good: {"title": "Postgres connection pool exhaustion"}
+  Good: {"title": "Friendly greeting"}
+  Too vague: {"title": "Code changes"}
+  Too long: {"title": "Investigate and fix the issue where the login button does not respond on mobile devices"}
+
+  Reply with JSON only: {"title": "..."}
+handlers:
+  save_title:
+    description: Reads the title from the reply and stores it for the environment; answers allow.
+hooks:
+  - id: save
+    on: stop
+    run: save_title
+    on_failure: skip
+limits: { max_steps: 1, max_tool_calls: 0, max_continues: 1 }

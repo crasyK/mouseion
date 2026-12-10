@@ -1,0 +1,148 @@
+family,mechanism,harnesses,entries
+arguments,AR-own-wording,23,cline code-puppy codex continue-cli dsh fx gemini-cli goose hermes kilo kimi-code mimo-code minimax-code mistral-vibe omp openclaw opencode openhands-sdk pi prime-agent qwen-code swe-agent trae-agent
+arguments,AR-json-repair,12,cline code-puppy dsh goose hermes kimi-code mimo-code minimax-code omp openhands-sdk prime-agent qwen-code
+arguments,AR-type-coercion,11,cline code-puppy goose hermes mimo-code omp openclaw opencode openhands-sdk pi prime-agent
+arguments,AR-lenient-check,10,code-puppy codex continue-cli fx goose hermes mini-swe-agent minimax-code swe-agent trae-agent
+arguments,AR-drop-malformed,9,cline codex fx goose kilo mimo-code mistral-vibe omp pi
+arguments,AR-name-repair,6,goose hermes kilo openclaw openhands-sdk trae-agent
+arguments,AR-aliases,4,cline openclaw opencode openhands-sdk
+arguments,AR-dedupe-calls,1,hermes
+arguments,AR-input-normalize,1,code-puppy
+arguments,AR-structure-repair,1,fx
+arguments,AR-text-calls,1,qwen-code
+arguments,AR-unknown-tool-suggest,1,gemini-cli
+compaction-cut,CC-keep-head,7,cline code-puppy codex goose hermes kimi-code mistral-vibe
+compaction-cut,CC-keep-recent-tokens,7,aider code-puppy hermes kilo openclaw pi prime-agent
+compaction-cut,CC-keep-recent-messages,4,cline dsh gemini-cli omp
+compaction-cut,CC-at-user-or-turn,3,opencode pi prime-agent
+compaction-cut,CC-call-result-intact,3,dsh mistral-vibe qwen-code
+compaction-cut,CC-user-messages,2,codex fx
+compaction-method,CM-summary-side-request,13,aider cline code-puppy gemini-cli goose hermes kilo mistral-vibe openclaw opencode pi prime-agent qwen-code
+compaction-method,CM-summary-check,10,codex dsh gemini-cli goose kimi-code minimax-code mistral-vibe openclaw opencode prime-agent
+compaction-method,CM-summary-in-thread,10,codex continue-cli dsh goose kimi-code minimax-code mistral-vibe omp opencode qwen-code
+compaction-method,CM-restore-after,6,dsh goose hermes kimi-code minimax-code qwen-code
+compaction-method,CM-prune-old-results,5,dsh gemini-cli hermes kilo minimax-code
+compaction-method,CM-incremental-summary,3,openclaw opencode pi
+compaction-method,CM-checkpoint-rebuild,1,mimo-code
+compaction-method,CM-file-lists,1,pi
+compaction-method,CM-memory-flush,1,openclaw
+compaction-method,CM-rule-summary,1,cline
+compaction-method,CM-speculative,1,omp
+compaction-method,CM-transient-prune,1,continue-cli
+compaction-trigger,CT-tokens,19,cline code-puppy codex continue-cli dsh fx gemini-cli goose hermes kilo kimi-code mimo-code minimax-code mistral-vibe omp openclaw opencode pi qwen-code
+compaction-trigger,CT-overflow,12,cline dsh fx goose hermes kimi-code mistral-vibe openclaw opencode pi prime-agent qwen-code
+compaction-trigger,CT-turn-boundary,3,aider pi prime-agent
+compaction-trigger,CT-length-cutoff,2,cline pi
+compaction-trigger,CT-idle,1,qwen-code
+compaction-trigger,CT-model-requested,1,prime-agent
+end-rule,ER-format-error-streak,10,code-puppy dsh fx mimo-code mini-swe-agent minimax-code omp openclaw swe-agent trae-agent
+end-rule,ER-endpoint-error,8,aider cline codex continue-cli dsh fx gemini-cli goose
+end-rule,ER-step-limit,6,gemini-cli goose kilo openhands-sdk qwen-code trae-agent
+end-rule,ER-completion-tool,5,cline continue-cli gemini-cli openhands-sdk trae-agent
+end-rule,ER-length-cutoff,5,aider dsh fx hermes mistral-vibe
+end-rule,ER-context-overflow,2,openhands-sdk swe-agent
+end-rule,ER-marker-in-output,2,mini-swe-agent swe-agent
+end-rule,ER-broken-stream,1,minimax-code
+end-rule,ER-continue-cap,1,aider
+end-rule,ER-cost-limit,1,swe-agent
+end-rule,ER-policy-block,1,continue-cli
+end-rule,ER-review-before-end,1,swe-agent
+end-rule,ER-timeout-streak,1,swe-agent
+end-rule,ER-total-time,1,swe-agent
+other,OT-reasoning-policy,23,aider cline code-puppy codex continue-cli dsh fx gemini-cli goose hermes kilo kimi-code mimo-code mini-swe-agent mistral-vibe omp openclaw opencode pi prime-agent qwen-code swe-agent trae-agent
+other,OT-dynamic-max-tokens,6,minimax-code omp openclaw opencode pi qwen-code
+other,OT-deferred-tools,4,mimo-code minimax-code openclaw qwen-code
+other,OT-file-mention,4,aider cline gemini-cli hermes
+other,OT-cache-marks,3,kimi-code openhands-sdk swe-agent
+other,OT-code-mode,3,mistral-vibe opencode prime-agent
+other,OT-parallel-tools,2,goose trae-agent
+other,OT-aborted-outputs,1,codex
+other,OT-adaptive-fence,1,aider
+other,OT-command-policy,1,continue-cli
+other,OT-dynamic-toolset,1,continue-cli
+other,OT-edit-feedback,1,aider
+other,OT-reply-text-filter,1,code-puppy
+other,OT-tool-narrowing,1,omp
+other,OT-unanswered-call-prune,1,hermes
+prompt-assembly,PA-env-block,23,cline codex continue-cli dsh fx gemini-cli goose hermes kilo kimi-code mimo-code mini-swe-agent minimax-code mistral-vibe omp openclaw opencode openhands-sdk pi prime-agent qwen-code swe-agent trae-agent
+prompt-assembly,PA-date,16,cline codex continue-cli fx gemini-cli goose hermes kilo kimi-code minimax-code omp openclaw opencode openhands-sdk prime-agent qwen-code
+prompt-assembly,PA-project-files,16,cline code-puppy codex continue-cli dsh goose hermes kilo kimi-code mimo-code mistral-vibe omp openclaw opencode pi prime-agent
+prompt-assembly,PA-skills,11,codex continue-cli gemini-cli kilo mimo-code minimax-code openclaw openhands-sdk pi prime-agent qwen-code
+prompt-assembly,PA-git,10,continue-cli fx gemini-cli hermes kilo mimo-code minimax-code mistral-vibe opencode qwen-code
+prompt-assembly,PA-model-identity,7,dsh hermes kilo minimax-code omp openclaw opencode
+prompt-assembly,PA-task-template,6,mimo-code mini-swe-agent minimax-code openclaw swe-agent trae-agent
+prompt-assembly,PA-memory,5,gemini-cli hermes mimo-code prime-agent qwen-code
+prompt-assembly,PA-tool-catalog,5,minimax-code openclaw opencode pi qwen-code
+prompt-assembly,PA-dir-listing,3,gemini-cli kimi-code qwen-code
+prompt-assembly,PA-sandbox-permissions,3,codex fx kimi-code
+prompt-assembly,PA-fewshot,1,aider
+prompt-assembly,PA-file-contents,1,aider
+prompt-assembly,PA-locale-language,1,aider
+prompt-assembly,PA-model-variants,1,opencode
+prompt-assembly,PA-repo-map,1,aider
+prompt-assembly,PA-rerender,1,aider
+prompt-assembly,PA-task-flatten,1,code-puppy
+prompt-assembly,PA-todo-state,1,goose
+prompt-assembly,PA-url-fetch,1,aider
+prompt-assembly,PA-workspace-variant,1,hermes
+reminder,RM-background-notice,8,dsh fx kimi-code minimax-code mistral-vibe omp opencode prime-agent
+reminder,RM-no-tool-nudge,6,continue-cli omp openclaw openhands-sdk qwen-code trae-agent
+reminder,RM-date-env-change,5,codex dsh fx kimi-code opencode
+reminder,RM-scoped-instructions,4,fx goose kimi-code opencode
+reminder,RM-plan-mode,3,kilo kimi-code mimo-code
+reminder,RM-step-budget,2,gemini-cli goose
+reminder,RM-todo-stale,2,minimax-code omp
+reminder,RM-completion,1,cline
+reminder,RM-file-changed,1,dsh
+reminder,RM-goal,1,hermes
+reminder,RM-leftover-processes,1,omp
+reminder,RM-periodic,1,aider
+reminder,RM-uncommitted-changes,1,mimo-code
+repeat-guard,RG-failed-streak-end,7,cline code-puppy fx hermes mistral-vibe openclaw openhands-sdk
+repeat-guard,RG-same-call-nudge,7,dsh fx gemini-cli mimo-code minimax-code omp openclaw
+repeat-guard,RG-same-call-end,5,cline fx gemini-cli openclaw qwen-code
+repeat-guard,RG-text-repeat-nudge,3,gemini-cli mimo-code omp
+repeat-guard,RG-failed-streak-nudge,2,minimax-code openhands-sdk
+repeat-guard,RG-no-progress,2,minimax-code qwen-code
+repeat-guard,RG-alternating,1,openhands-sdk
+repeat-guard,RG-llm-loop-check,1,gemini-cli
+repeat-guard,RG-monologue,1,openhands-sdk
+repeat-guard,RG-same-call-result,1,openhands-sdk
+repeat-guard,RG-text-repeat-end,1,qwen-code
+reply-retry,RR-empty-reply,13,aider cline code-puppy dsh fx gemini-cli goose hermes kimi-code minimax-code omp openclaw qwen-code
+reply-retry,RR-length-cutoff-continue,7,cline hermes minimax-code mistral-vibe omp opencode qwen-code
+reply-retry,RR-format-reask,3,aider mini-swe-agent swe-agent
+reply-retry,RR-interrupted,3,omp openclaw opencode
+reply-retry,RR-malformed-call,3,gemini-cli hermes openclaw
+reply-retry,RR-blocked-command,1,swe-agent
+reply-retry,RR-content-filter,1,codex
+reply-retry,RR-dropped-call,1,hermes
+reply-retry,RR-length-cutoff-raise,1,qwen-code
+reply-retry,RR-syntax-check,1,swe-agent
+side-request,SR-subagent,15,code-puppy dsh fx gemini-cli hermes kilo kimi-code mimo-code minimax-code mistral-vibe omp openclaw opencode prime-agent qwen-code
+side-request,SR-title,6,dsh hermes kilo mimo-code omp opencode
+side-request,SR-probe,3,goose hermes minimax-code
+side-request,SR-fetch-summary,2,gemini-cli qwen-code
+side-request,SR-checkpoint,1,mimo-code
+side-request,SR-commit-message,1,aider
+side-request,SR-embeddings,1,openclaw
+side-request,SR-final-answer,1,openclaw
+side-request,SR-memory-extraction,1,qwen-code
+side-request,SR-memory-recall,1,qwen-code
+side-request,SR-refine-review,1,prime-agent
+side-request,SR-step-summary,1,trae-agent
+side-request,SR-web-search,1,gemini-cli
+tool-output,TO-save-to-file,9,code-puppy fx gemini-cli goose mimo-code mistral-vibe omp opencode pi
+tool-output,TO-exit-code-meta,8,cline codex dsh fx kimi-code mini-swe-agent opencode pi
+tool-output,TO-empty-placeholder,5,dsh openclaw opencode pi swe-agent
+tool-output,TO-truncate-chars,5,kimi-code mistral-vibe opencode pi swe-agent
+tool-output,TO-head-tail,3,cline mini-swe-agent openhands-sdk
+tool-output,TO-truncate-lines,3,continue-cli opencode pi
+tool-output,TO-keep-tail,2,opencode pi
+tool-output,TO-prune-old,2,cline omp
+tool-output,TO-auto-background,1,dsh
+tool-output,TO-shared-budget,1,continue-cli
+tool-output,TO-truncate-tokens,1,mimo-code
+transport-retry,TR-status-backoff,23,aider cline code-puppy codex continue-cli dsh fx gemini-cli goose hermes kilo kimi-code mimo-code mini-swe-agent minimax-code mistral-vibe omp openclaw opencode openhands-sdk qwen-code swe-agent trae-agent
+transport-retry,TR-broken-stream,11,cline codex continue-cli dsh fx goose hermes minimax-code mistral-vibe omp opencode
+transport-retry,TR-fallback-model,1,opencode

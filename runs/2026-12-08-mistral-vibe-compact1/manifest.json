@@ -1,0 +1,76 @@
+{
+  "entry": "mistral-vibe/3.1.5",
+  "runner": [
+    ".venv/bin/python",
+    "harnesses/mistral-vibe/3.1.5/run.py",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08): config.toml `[[models]]` `auto_compact_threshold = 50000` (shipped: none, so min(256k, W−60k) = 202,144); recorded 2026-12-08 night. Count: Vibe's corrected estimate, ported (compaction.py `Tracker`).",
+  "based_on": "2026-11-27-mistral-vibe-rec1",
+  "batch": 1,
+  "night": 1,
+  "replay_args": [
+    "--auto-compact-threshold",
+    "50000"
+  ],
+  "copy_needs": "a `--auto-compact-threshold` flag (run.py has only `--window`; `Tracker` already takes it)",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse"
+  ],
+  "requests_estimate": 220,
+  "recordings": [
+    {
+      "recording": "fix-git__toxvkXJ",
+      "args": [
+        "--auto-compact-threshold",
+        "50000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 0,
+      "trigger": "none due, none fired",
+      "count_source": "C"
+    },
+    {
+      "recording": "cobol-modernization__kZ7REaT",
+      "args": [
+        "--auto-compact-threshold",
+        "50000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 1,
+      "trigger": "same request, 1/1",
+      "count_source": "C"
+    },
+    {
+      "recording": "make-mips-interpreter__mM8iNH3",
+      "args": [
+        "--auto-compact-threshold",
+        "50000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 3,
+      "trigger": "same request, 3/3",
+      "count_source": "C"
+    },
+    {
+      "recording": "path-tracing-reverse__uKSTcxQ",
+      "args": [
+        "--auto-compact-threshold",
+        "50000"
+      ],
+      "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED",
+      "compactions": 11,
+      "trigger": "same request, 11/11; the 11th read from the recording (a tool result in the context is recorded only reduced; the port's count without it 49,978)",
+      "count_source": "C",
+      "why": "the recording ends inside the 11th compaction (its standalone summary request has no answer: Harbor's time limit)"
+    }
+  ]
+}

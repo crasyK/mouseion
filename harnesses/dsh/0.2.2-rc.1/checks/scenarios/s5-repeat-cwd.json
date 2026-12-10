@@ -1,0 +1,110 @@
+{
+ "note": "Repeat-tool reminders: the same call 3 times in a row (gentle), then twice more (the 5th, detailed); 3 identical schema failures and 3 unknown-tool calls in one reply; the working_directory tool changes the runtime context.",
+ "task": "Look at the files again and again.",
+ "files": {
+  "sub/a.txt": "a\n"
+ },
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_r1",
+     "name": "bash",
+     "args": "{\"description\": \"Check\", \"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_r2",
+     "name": "bash",
+     "args": "{\"description\": \"Check\", \"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Third."
+   ],
+   "calls": [
+    {
+     "id": "call_r3",
+     "name": "bash",
+     "args": "{\"description\": \"Check\", \"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_r4",
+     "name": "bash",
+     "args": "{\"description\": \"Check\", \"command\": \"ls\"}"
+    },
+    {
+     "id": "call_r5",
+     "name": "bash",
+     "args": "{\"description\": \"Check\", \"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_v0",
+     "name": "read",
+     "args": "{\"limit\": 5}"
+    },
+    {
+     "id": "call_v1",
+     "name": "read",
+     "args": "{\"limit\": 5}"
+    },
+    {
+     "id": "call_v2",
+     "name": "read",
+     "args": "{\"limit\": 5}"
+    },
+    {
+     "id": "call_u0",
+     "name": "no_such_tool",
+     "args": "{}"
+    },
+    {
+     "id": "call_u1",
+     "name": "no_such_tool",
+     "args": "{}"
+    },
+    {
+     "id": "call_u2",
+     "name": "no_such_tool",
+     "args": "{}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_cd",
+     "name": "working_directory",
+     "args": "{\"cd\": \"sub\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_ls2",
+     "name": "bash",
+     "args": "{\"command\": \"ls\", \"description\": \"List sub\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Done."
+   ]
+  }
+ ]
+}

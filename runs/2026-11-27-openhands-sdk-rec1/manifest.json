@@ -1,0 +1,77 @@
+{
+ "entry": "openhands-sdk/1.64.1",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/openhands-sdk/1.64.1/run.py",
+  "replay"
+ ],
+ "note": "openhands-sdk/1.64.1 recording run 1 (overnight 2026-11-26/27): smoke, then the 10 tasks; written by the chain when every recording replayed token-identical.",
+ "recordings": [
+  {
+   "recording": "fix-git__2LSa2tv",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "cobol-modernization__5rnaHhv",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "constraints-scheduling__GsFpmAv",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "fix-git__TK7k3kJ",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "log-summary-date-ranges__rSru83u",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "nginx-request-logging__Ju5JMQh",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+   "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+  },
+  {
+   "recording": "openssl-selfsigned-cert__NCnjRdm",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "overfull-hbox__cVLNo5x",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+   "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+  },
+  {
+   "recording": "polyglot-c-py__d5KAoAo",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "regex-log__9i8Dv3N",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "sqlite-db-truncate__qg9Loim",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

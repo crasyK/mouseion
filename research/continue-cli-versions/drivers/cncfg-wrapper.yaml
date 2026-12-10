@@ -1,0 +1,14 @@
+name: Mouseion KIT
+version: 1.0.0
+schema: v1
+models:
+  - name: kit.glm-5.3-flash
+    provider: openai
+    model: kit.glm-5.3-flash
+    apiBase: http://127.0.0.1:__PORT__/v1
+    apiKey: ${{ secrets.MOUSEION_PROXY_KEY }}
+    roles:
+      - chat
+    requestOptions:
+      extraBodyProperties:
+        reasoning_effort: high

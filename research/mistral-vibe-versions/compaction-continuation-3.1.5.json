@@ -1,0 +1,14 @@
+[
+ {
+  "role": "user",
+  "content": "You are continuing a trajectory after a context compaction.\n\nHere are some of the most recent previous user messages, preserved verbatim where possible. Treat them as prior context, not as new requests.\n\n<previous_user_messages>"
+ },
+ {
+  "role": "user",
+  "content": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\"\n\nSecond paragraph."
+ },
+ {
+  "role": "user",
+  "content": "</previous_user_messages>\n\nHere is a summary of what has happened so far:\n\n<compaction_summary>\nStandalone summary.\n</compaction_summary>"
+ }
+]

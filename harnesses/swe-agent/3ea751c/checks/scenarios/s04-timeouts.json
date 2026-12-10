@@ -1,0 +1,83 @@
+{
+ "name": "s04-timeouts",
+ "task": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\" ${HOME} $${X}\n\nSecond paragraph.",
+ "replies": [
+  {
+   "content": "wait",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-dd01",
+     "name": "bash",
+     "arguments": "{\"command\": \"sleep 100\"}"
+    }
+   ]
+  },
+  {
+   "content": "ok",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-dd02",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo ok\"}"
+    }
+   ]
+  },
+  {
+   "content": "wait",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-dd03",
+     "name": "bash",
+     "arguments": "{\"command\": \"sleep 101\"}"
+    }
+   ]
+  },
+  {
+   "content": "wait",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-dd04",
+     "name": "bash",
+     "arguments": "{\"command\": \"sleep 102\"}"
+    }
+   ]
+  },
+  {
+   "content": "wait",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-dd05",
+     "name": "bash",
+     "arguments": "{\"command\": \"sleep 103\"}"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "cmd": "sleep 100",
+   "timeout": true
+  },
+  {
+   "cmd": "echo ok",
+   "stdout": "ok\n"
+  },
+  {
+   "cmd": "sleep 101",
+   "timeout": true
+  },
+  {
+   "cmd": "sleep 102",
+   "timeout": true
+  },
+  {
+   "cmd": "sleep 103",
+   "timeout": true
+  }
+ ]
+}

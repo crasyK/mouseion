@@ -1,0 +1,402 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "read",
+      "description": "Use `read` for static web; browser only if needed.\n\nPut line ranges in `path`, never a separate range/offset/limit parameter:\n- `{\"path\":\"notes.txt:450-455\"}` reads lines 450-455; `{\"path\":\"notes.txt:-5\"}` reads the last 5.\n- Include the selector on every ranged call; repeating a bare path does not advance through the file.\n\nPath suffixes:\n- :50 line 50; :50- from line 50 on; :50-200 inclusive; :50+150 counts lines; :-60 last 60.\n- Commas join ranges (:5-16,960-973) or individual lines (:19,59).\n- A single non-raw range also shows 1 line before and 3 after (:50-80 shows 49-83).\n- Non-raw reads (comma lists too) may add the open/close line of a cut block; only :raw stays exact.\n- :raw verbatim without anchors/prefixes (skips folding and the display-width limit); combine :2-4:raw or :raw:2-4 for exactly those lines.\n\nSources:\n- Bare code: declarations only; re-read ONLY footer-named omissions, NEVER guess `..`/`…`.\n- Selected file: `[foo.ts#1A2B]` snapshot+lines. Copy `[FILENAME#TAG]` for anchored edits; NEVER invent tag.\n- Directory: complete root; child listings cap at 12 (`… N more`), read child; page via :N-M/:-N.\n- URLs: reader text/markdown, :raw original HTML; bare host:port needs trailing slash.\n- PDF/DOCX/PPTX/XLSX/EPUB: extracted text; notebooks: editable cells; images: decoded inline.\n- Also, with selectors in help://read/sources (read it before first use):\n  - SQLite, archives (ZIP, TAR, 7z, RAR and more), JSON/JSONL by jq filter, executable metadata, video, SVG as image, merge conflicts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Local path, internal URI, or URL; selectors inline."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "bash",
+      "description": "Persistent bash 5.3.\nEach call starts in the session cwd with `set -e` off; use `cwd`, not `cd`; `pty` = interactive.\nInternal URIs work as paths for builtins/coreutils, redirects, globs.\nIn-process builtins, ahead of PATH: ast-grep, awk, b2sum, base32, base64, basename, cat, chmod, cksum, cmp, column, combine, comm, cp, cut, date, dd, df, diff, direnv, dirname, du, entr, env, errno, fd, file, find, flock, fold, fswatch, grep, head, hostname, id, ifne, isutf8, jq, ln, ls, lsof, md5, md5sum, mkdir, mktemp, mv, nl, nohup, nproc, od, open, paste, perl, pgrep, pidwait, pkill, printenv, ps, readlink, realpath, rg, rm, rmdir, rsync, say, sd, sed, seq, sg, sha1sum, sha224sum, sha256sum, sha384sum, sha512sum, shasum, sleep, sort, sponge, stat, strings, tac, tail, tar, tee, time, timeout, top, touch, tr, truncate, ts, uname, uniq, uptime, urlmap, watchexec, wc, which, whoami, xargs, xdg-open, yes.\n`async` defers finite results but keeps the deadline (default 300s); `timeout: 0` for watchers and long jobs.\n`notify` (regex; implies `async`) sends each matching output line as a follow-up while the job runs, ahead of its result. Match only lines you'd act on: too many matches switch it off.\nDon't trunc output by habit, result will be summarized and saved as an artifact.\nLong-lived services:\n- unique name; ready requires name; no async/timeout; pty defaults true.\n- ready needs log regex or port (both if given); host defaults localhost, ready.timeout 30s.\n- `notify` (regex) sends each matching output line as a follow-up while the service runs.\n- Shell command `o2ctl services add <name> <pid|%job>` keeps an already-running process (`cmd &`, `nohup cmd &`) as a service, without restarting it; `o2ctl services ls`; `o2ctl services stop <name>`.\nNon-`pty` calls still running after 60s (or 1s before `timeout`, if sooner) usually move to background job `bg_N` and keep running to `timeout`.\nNo backgrounding when the client terminal runs the command or the job cap is reached.\nThe result arrives automatically as a follow-up message. NEVER poll.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "timeout": {
+            "type": "number",
+            "description": "timeout in seconds; 0 disables the command deadline; nonzero values are clamped to 1-3600"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "pty": {
+            "type": "boolean"
+          },
+          "async": {
+            "type": "boolean"
+          },
+          "notify": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^(?:\\s*|[A-Za-z0-9][A-Za-z0-9._-]{0,47})$",
+            "description": "starts a long-lived supervised service under this name; omit for finite commands, async jobs included. 1-48 of [A-Za-z0-9._-]"
+          },
+          "ready": {
+            "type": "object",
+            "properties": {
+              "log": {
+                "type": "string",
+                "description": "regex an output line matches once the service is ready"
+              },
+              "port": {
+                "type": "number",
+                "description": "TCP port the service accepts connections on once ready"
+              },
+              "host": {
+                "type": "string",
+                "description": "host for the port probe; default localhost (127.0.0.1 and ::1)"
+              },
+              "timeout": {
+                "type": "number",
+                "description": "seconds to wait for readiness; default 30"
+              }
+            },
+            "description": "service readiness; needs log or port",
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "edit",
+      "description": "Hashline patches existing files; new files: `write`. Each file: `[PATH#TAG]`, `TAG` required 4-hex snapshot from latest `read`/`search`. Numbers: original `LINE:TEXT`, never hunk-shifted.\n\n<ops>\n`PUT N.=M:` replace inclusive N–M with `+` body (`N.=N` for one line); `PUT N*:` replace block N.\n`PUT <N:`/`PUT >N:` insert before/after N (`<1` head, `>$` tail). `PUT >N*:` insert after block N at sibling depth; inside, use `PUT >M:` at closer.\n`CUT N.=M`/`CUT N*` delete and capture, optionally as `@name`.\n`PUT <N @name`/`PUT >N @name` paste at gap (omit name for anonymous CUT); `PUT N.=M @name`/`PUT N* @name` paste over range/block (name REQUIRED). Register pastes have NO body; named registers persist across calls.\n`REM` delete file; `MV DEST` rename after prior edits (quote spaced paths).\n</ops>\n\n<rules>\n- `:` ops only: body rows `+TEXT` verbatim incl. indent; lone `+` blank. Literal `- item`/`+ item` → `+- item`/`++ item`. NEVER `-`/bare context. Body length independent of range; delete with CUT, not empty PUT.\n- Touch displayed changed lines only; `…`, `..`, collapsed `N-M:` and out-of-window lines UNSEEN. Re-read first. Tight ranges: split nonadjacent changes; NEVER include keepers or start/end mid-expression/block. Pure addition uses gap PUT.\n- `*` requires multi-line opener, NEVER closer/last/inner statement; use range/gap for one statement. Anchor first decorator/attribute/doc-comment to include it; standalone comments need explicit range.\n- Markdown heading blocks run through deeper headings until next same/higher; after section `PUT >N*:`, end body with blank line.\n- NEVER restyle unrelated code. After EVERY edit tag/numbers change: use edit response or fresh `read`; stale tag/surprise → STOP, re-read.\n</rules>\n\n<example>\n```\n[greet.py#A1B2]\nPUT 1*:\n+@cache\n+def greet(name):\n+    print(name)\n[PLAN.md#3C4D]\nPUT >2:\n+- task\n```\nCross-file move: `CUT 1* @fn` in source, then `PUT <1 @fn` in destination section.\n</example>",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "eval",
+      "description": "One cell per call; top-level state persists, including across compaction. Subagents have separate kernels.\nA cell without `timeout` stops after 30s; pass a larger `timeout` for slow subprocesses, network calls or large scans.\nPython: plain Python subprocess, not IPython (no `get_ipython()`, `obj?`, or %matplotlib).\nMagics like %pip, %load, %time and `!cmd` are rewritten to Python.\nTop-level `await` works; `asyncio.run(…)` fails.\nJS: Bun (Bun.file, Bun.write, Bun.$); top-level `await`/`return` work.\nOn error, retry only the failed step; earlier steps may have taken effect.\nPrinting an image or figure attaches it.\n\n<prelude>\nPython helpers take kwargs; JS helpers take the same parameters (camelCase) as positional args or ONE trailing options object.\n`await` marks async helpers; the rest are sync.\n```\nprint(value, ...)  log(message)  phase(title)  env(key?, value?)\nread(path, offset?, limit?)  write(path, content)  output(*ids, format?, query?, offset?, limit?); JS: await read(…)  await write(…)  await output(…)\nwait(handles, timeout?=None, raise_errors?=True); JS: await wait(…) — agent/completion barrier, ordered results; raise_errors=False retains failures\nawait tool.<name>(args) — session tool; `args` is its parameter object\nsh(command, cwd?, timeout?); JS: await sh(…) or await sh`cmd ${arg}` — embedded bash engine, runs to completion (never backgrounded)\n  returns stdout+stderr; non-zero exit raises ShellError (.exit_code/.exitCode, .output)\n  JS interpolations are shell-quoted; starts in the session cwd unless cwd is given\n```\nSession tool names: read, bash, edit, eval, glob, grep, task, wait, todo, web_search, write, ast_edit, debug, lsp.\n</prelude>\n\n<namespaces>\nMore globals; `read` the linked docs before first use:\n- `judge`, `judge_batch`, `completion`: classification, bulk judgment, model calls → help://eval/judge\n- `%load`, `%pip`, `%bun add`, `budget`: setup, installs, utilities → help://eval/helpers\n- `agent`, `workpool`: background subagents, DAG waves → help://eval/agents\n- `archive`: Read-only local history: recent projects, past sessions with recaps, full-text session search, prompt history, and tool-call activity (calls, regex over transcripts, counts, raw records). → help://eval/archive\n- `commit`: Selective commits in a shared worktree: commit only the changes you and your subagents made while other agents and the user keep editing. → help://eval/commit\n- `dsm`: Open, inspect, edit, and script binary analysis databases. → help://eval/dsm\nNo `read` needed before first use; the guide follows the first call's result (full reference linked):\n- `browser`: Drive real browser tabs; start with `const tab = await browser.open({ name, url })`. → `help://eval/browser`\n</namespaces>\n\n<critical>\nNEVER repeat successful setup. Kernel-loss notice means reload setup.\n</critical>\n\n<examples>\n# Load a script with spaces without echoing its source\n<example>\neval(language=\"py\", code=\"%load \\\"scripts/my setup.py\\\"\")\n</example>\n</examples>",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "enum": [
+              "py",
+              "js"
+            ],
+            "type": "string",
+            "description": "\"py\": Python; \"js\": Bun"
+          },
+          "code": {
+            "type": "string",
+            "description": "Code or standalone % command."
+          },
+          "title": {
+            "type": "string",
+            "description": "Short transcript label."
+          },
+          "timeout": {
+            "type": "number",
+            "description": "Cell deadline in seconds (default 30); nonzero values clamp to 1–3600; 0 disables it."
+          },
+          "reset": {
+            "type": "boolean",
+            "description": "Wipe only this kernel."
+          }
+        },
+        "required": [
+          "language",
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "glob",
+      "description": "Glob files/dirs: `;`-separated paths or internal URLs (local://*.md, omp://**/*.md); default workspace root.\n`gitignore` and `hidden` default true; ignored dotfiles need `gitignore: false`. Newest-first by directory; dirs end `/`.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "gitignore": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "grep",
+      "description": "Regex: Rust, then PCRE2. `path`: `;`-separated file/dir/glob/URL; default `.`. Default case-sensitive, gitignore respected; `skip` paginates files.\nFile-only selector: `src/foo.ts:50-100`. Literal `\\n`/`\\\\n` enables cross-line.\nBare glob `*.ts` matches any depth; `dir/*.ts` only `dir`'s direct children (`dir/**/*.ts` recurses). A `!glob` entry excludes matching files and folders below the searched paths (`src;!**/*.test.ts`).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "case": {
+            "type": "boolean"
+          },
+          "gitignore": {
+            "type": "boolean"
+          },
+          "skip": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "task",
+      "description": "Spawn `tasks[]` concurrently; IDs return immediately.\n\nResults auto-deliver; NEVER poll. Completely blocked? Call `wait` until it returns the first settled job you started.\n`completed`: subagent yielded successfully; claimed artifacts unverified.\n\n# Inputs\n- `agent`: most specific, inside each `tasks[]` item, NEVER at the top level.\n  - Omit only for the default (`task`); NEVER name it.\n  - Read-only research MUST use `scout` only when files unknown.\n  - Prefer one agent to investigate + edit.\n- `context`: shared (`# Goal`, `# Contract` interfaces); NEVER repeat per task.\n- `task`: self-contained (`# Target` files/non-goals, `# Change` steps/APIs, `# Acceptance` observable result).\n  - Children start blank; parent IRC steers immediately; large payloads via local://<path>, NEVER inline.\n- `name`: CamelCase ≤32, auto-generated if omitted; address agent by name.\n- `solutionSpace`: how open-ended the child's problem is: fix or design given, or which causes or designs remain open.\n  - Volume of work does not widen it; NEVER mention sibling agents or coordination.\n  - Examples: `one fix: rename, names given`; `one fix: slice end in paginate`; `single-flight cache load; races easy to miss`;\n    `several retry API shapes; error classes to choose`; `deadlock cause open, no repro`\n\nShared edits need one integration owner; give each task its files.\nEvery task MUST skip build/lint/tests/formatters mid-flight; run once afterward.\n\n# Available Agents\n- `scout` (read-only, no edits): Fast scout for exploratory codebase research, rapid code analysis, and broad pattern searches; returns compressed context for handoff.\n- `reviewer`: Code review specialist for quality/security analysis\n- `security-reviewer`: Read-only security specialist for evidence-backed repository vulnerability discovery\n- `task`: General-purpose subagent with full capabilities for delegated multi-step tasks\n- `sonic`: Low-reasoning agent for strictly mechanical updates or data collection only",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "string"
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                },
+                "solutionSpace": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "agent": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "task",
+                "solutionSpace"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "context",
+          "tasks"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "wait",
+      "description": "Wait only when blocked with nothing else to do.\nBlocks on background jobs/services you started, or on the answer to a question you sent this run.\nNothing you started running and no answer owed? Returns at once; so does a wait on an agent that is idle with nothing to wake it, or that is waiting on you.\n- MUST wait only on your own jobs/services, or rarely the answer to a question that blocks you.\n- NEVER wait for another agent's progress or for messages nobody owes you.\n- Agent you wait on is waiting on you? Answer it first.\n- Result in, other jobs still running? SHOULD act on it before waiting again.\n- A wait returned with nothing new and nothing else is left? Call `wait` right away with no other tool call: it then blocks up to 4m, longer for a reply.\nResults and messages auto-deliver. NEVER poll while work remains.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "todo",
+      "description": "`todo` NEVER takes a turn of its own: emit it in the same response as your next real tool call (parallel tool calls), `init` beside the first read or action, `done`/`start` beside the next action or check. A response whose only call is `todo` wastes a full model round trip.\nTasks identified by verbatim content, NEVER generated IDs (task-1). Unique, stable task/phase names; lost text: view, NEVER guess.\n`append` requires `items`; omitted `phase` uses the in-progress task's phase, else the first pending task's phase, else the last phase, else a new `Tasks` phase. Supply `phase` to target another phase; an empty name is invalid.\nBefore work, init for 3+ steps, requested task sets, or new instructions. MUST list EVERY user item separately (phased/numbered/bulleted/N); NEVER omit or remember leftovers.\nAfter successful mutation: no active means earliest pending starts (phase order); multiple active means only earliest stays. Done out of order may rewind pointer but NEVER reopen completed. Mark done immediately; follow phase order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "enum": [
+              "init",
+              "start",
+              "done",
+              "rm",
+              "drop",
+              "append",
+              "view"
+            ],
+            "type": "string"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "phase": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "phase",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            "description": "phases for init"
+          },
+          "task": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "description": "verbatim task content; array targets several (not start)"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "tasks for flat init or append"
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "web_search",
+      "description": "Known URLs/programmatic data → `read`.\nQuery: site: or -site:, after: or before: YYYY-MM-DD, inurl:, intitle:, filetype:, \"phrase\", -term, OR.\nHacker News stories/comments → site:news.ycombinator.com.\nPrefer primary sources; MUST link citations.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "recency": {
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "max_tokens": {
+            "type": "number"
+          },
+          "temperature": {
+            "type": "number"
+          },
+          "num_search_results": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "write",
+      "description": "SHOULD `edit` existing files; `write` for required new files or whole-file replacement. NEVER create docs or emojis unless requested.\nArchive members and SQLite rows are writable too: help://read/sources.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

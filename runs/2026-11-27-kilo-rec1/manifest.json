@@ -1,0 +1,79 @@
+{
+  "entry": "kilo/7.8.32",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/kilo/7.8.32/run.ts",
+    "replay"
+  ],
+  "note": "Kilo CLI run of 2026-12-01/02 night (+ its fix-git smoke fix-git__WfieK5f); Kilo's history follows its store order, which the PC's wall clock decides: the replay reads clock steps from Kilo's requests and reports them (NOTES.md gap 16); no title (telemetry off)",
+  "recordings": [
+    {
+      "recording": "cobol-modernization__8LzCtZj",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "constraints-scheduling__mmVyGtc",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "fix-git__WfieK5f",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "fix-git__ssBUfTX",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "log-summary-date-ranges__mjnWJbe",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "nginx-request-logging__rjFZGvz",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "openssl-selfsigned-cert__tCuCgKT",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "overfull-hbox__NXRYQiK",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "polyglot-c-py__w4CVs9w",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "regex-log__rz4eeLK",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "sqlite-db-truncate__M3hv3dM",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    }
+  ]
+}

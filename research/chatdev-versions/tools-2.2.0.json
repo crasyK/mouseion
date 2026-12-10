@@ -1,0 +1,367 @@
+[
+ {
+  "type": "function",
+  "name": "init_python_env",
+  "description": "Run uv lock and uv venv inside the workspace.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "python_version": {
+     "type": "string",
+     "default": null
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "name": "install_python_packages",
+  "description": "Install Python packages inside the workspace using uv add.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "packages": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "upgrade": {
+     "type": "boolean",
+     "default": false
+    }
+   },
+   "required": [
+    "packages"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "uv_run",
+  "description": "Execute uv run for a module or script inside the workspace root.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "module": {
+     "type": "string",
+     "default": null
+    },
+    "script": {
+     "type": "string",
+     "default": null
+    },
+    "args": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": null
+    },
+    "env": {
+     "type": "object",
+     "default": null
+    },
+    "timeout_seconds": {
+     "type": "string",
+     "default": null
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "name": "apply_text_edits",
+  "description": "Apply ordered line edits with newline and encoding preservation.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Workspace-relative file to edit"
+    },
+    "start_line": {
+     "type": "integer",
+     "description": "1-based line where the replacement should begin"
+    },
+    "end_line": {
+     "type": "integer",
+     "description": "Last line (>= start_line-1) to replace; defaults to start_line",
+     "default": null
+    },
+    "replacement": {
+     "type": "string",
+     "description": "Text that should replace the selected line range",
+     "default": ""
+    },
+    "encoding": {
+     "type": "string",
+     "description": "Text encoding or 'auto'",
+     "default": "auto"
+    },
+    "newline": {
+     "type": "string",
+     "description": "Newline style: 'preserve', 'lf', 'crlf', or 'cr'",
+     "default": "preserve"
+    },
+    "ensure_trailing_newline": {
+     "type": "boolean",
+     "description": "Force presence/absence of trailing newline; default preserves original",
+     "default": null
+    }
+   },
+   "required": [
+    "path",
+    "start_line"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "create_folder",
+  "description": "Create a directory tree under the workspace.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Workspace-relative folder path"
+    },
+    "parents": {
+     "type": "boolean",
+     "description": "Create missing parent directories",
+     "default": true
+    },
+    "exist_ok": {
+     "type": "boolean",
+     "description": "Do not raise if folder already exists",
+     "default": true
+    }
+   },
+   "required": [
+    "path"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "describe_available_files",
+  "description": "List accessible files from the attachment store and the current code_workspace.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "recursive": {
+     "type": "boolean",
+     "default": true
+    },
+    "limit": {
+     "type": "integer",
+     "default": 200
+    },
+    "include_hidden": {
+     "type": "boolean",
+     "default": false
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "name": "delete_path",
+  "description": "Delete a workspace file or directory.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Workspace-relative file or folder path"
+    },
+    "recursive": {
+     "type": "boolean",
+     "description": "Allow deleting non-empty directories recursively",
+     "default": false
+    },
+    "missing_ok": {
+     "type": "boolean",
+     "description": "Suppress error if path is missing",
+     "default": false
+    }
+   },
+   "required": [
+    "path"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "read_file_segment",
+  "description": "Read a line range plus metadata from a workspace file.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Workspace-relative text file path"
+    },
+    "start_line": {
+     "type": "integer",
+     "description": "1-based line to begin the snippet",
+     "default": 1
+    },
+    "line_count": {
+     "type": "integer",
+     "description": "Number of lines to include starting from start_line",
+     "default": 40
+    },
+    "inline_line_numbers": {
+     "type": "boolean",
+     "description": "If true, prefix each snippet line with its line number inside the snippet",
+     "default": false
+    },
+    "encoding": {
+     "type": "string",
+     "description": "Explicit encoding or 'auto'",
+     "default": "auto"
+    },
+    "include_line_offsets": {
+     "type": "boolean",
+     "description": "Include 1-based line metadata for the returned snippet",
+     "default": false
+    }
+   },
+   "required": [
+    "path"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "search_in_files",
+  "description": "Search workspace files and return structured matches.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "pattern": {
+     "type": "string",
+     "description": "Plain text or regex pattern"
+    },
+    "globs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Restrict search to these glob patterns",
+     "default": null
+    },
+    "exclude_globs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Glob patterns to exclude",
+     "default": null
+    },
+    "use_regex": {
+     "type": "boolean",
+     "description": "Treat pattern as regex",
+     "default": true
+    },
+    "case_sensitive": {
+     "type": "boolean",
+     "description": "Match case when True",
+     "default": false
+    },
+    "max_results": {
+     "type": "integer",
+     "description": "Stop after this many matches",
+     "default": 200
+    },
+    "before_context": {
+     "type": "integer",
+     "description": "Lines to include before match",
+     "default": 2
+    },
+    "after_context": {
+     "type": "integer",
+     "description": "Lines to include after match",
+     "default": 2
+    },
+    "include_hidden": {
+     "type": "boolean",
+     "description": "Search hidden files/folders",
+     "default": false
+    }
+   },
+   "required": [
+    "pattern"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "save_file",
+  "description": "Persist data to a workspace file while optionally registering it as an attachment.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "content": {
+     "type": "string"
+    },
+    "encoding": {
+     "type": "string",
+     "default": "utf-8"
+    },
+    "mode": {
+     "enum": [
+      "overwrite",
+      "append"
+     ],
+     "type": "string",
+     "default": "overwrite"
+    }
+   },
+   "required": [
+    "path",
+    "content"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "list_directory",
+  "description": "List contents of a workspace-relative directory.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Workspace-relative directory path",
+     "default": "."
+    },
+    "recursive": {
+     "type": "boolean",
+     "description": "Traverse subdirectories",
+     "default": false
+    },
+    "max_depth": {
+     "type": "integer",
+     "description": "Maximum depth when recursive=True",
+     "default": 3
+    },
+    "include_hidden": {
+     "type": "boolean",
+     "description": "Include entries starting with '.'",
+     "default": false
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Maximum entries to return",
+     "default": 500
+    }
+   }
+  }
+ }
+]

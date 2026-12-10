@@ -1,0 +1,12 @@
+{
+ "note": "Retries: HTTP 500, 429, an empty reply, a stream without finish_reason, a reasoning-only stop; then a reply cut at length with a call (dropped, the turn ends).",
+ "task": "Count the files.",
+ "replies": [
+  {"status": 500, "body": "{\"error\":{\"message\":\"Internal error\",\"type\":\"server_error\"}}"},
+  {"status": 429, "body": "{\"error\":{\"message\":\"Rate limit reached\",\"type\":\"rate_limit\"}}"},
+  {"content": [], "finish": "stop"},
+  {"content": ["partial "], "finish": null},
+  {"reasoning": ["Count them."], "calls": [{"id": "call_c1", "name": "bash", "args": "{\"description\": \"Count\", \"command\": \"ls | wc -l\"}"}]},
+  {"reasoning": ["Again."], "content": ["Let me check once more."], "calls": [{"id": "call_c2", "name": "bash", "args": "{\"description\": \"Count\", \"command\": \"ls | wc"}], "finish": "length"}
+ ]
+}

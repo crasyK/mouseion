@@ -1,0 +1,59 @@
+{
+ "task": "Stream quirks — ü.",
+ "variant": "high",
+ "files": {
+  "a.txt": "x\n"
+ },
+ "titles": [
+  {
+   "status": 400,
+   "errorBody": "{\"error\":{\"message\":\"Invalid model name passed in model=gpt-6-luna\",\"type\":\"None\",\"param\":\"None\",\"code\":\"400\"}}"
+  },
+  {
+   "text": "Stream quirks"
+  }
+ ],
+ "replies": [
+  {
+   "status": 500
+  },
+  {
+   "sse": [
+    "{\"id\":\"c1\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"m\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}",
+    "{\"id\":\"c1\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"m\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning\":\"Think \"}}]}",
+    "{\"id\":\"c1\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"m\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning\":\"more.\"}}]}",
+    "{\"id\":\"c1\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"m\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Plan\"}}]}",
+    "{\"id\":\"c1\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"m\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\":\",\"tool_calls\":[{\"id\":\"chatcmpl-tool-9000000000000001\",\"function\":{\"arguments\":\"\",\"name\":\"read\"},\"type\":\"function\",\"index\":0}]}}]}",
+    "{\"id\":\"c1\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"m\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"path\\\": \\\"a.txt\\\"}\"},\"type\":\"function\",\"index\":0}]}}]}",
+    "{\"id\":\"c1\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"m\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"chatcmpl-tool-9000000000000002\",\"function\":{\"arguments\":\"{\\\"pattern\\\":\\\"*.txt\\\",\\\"limit\\\":1e1}\",\"name\":\"glob\"},\"type\":\"function\",\"index\":1}]}}]}",
+    "{\"id\":\"c1\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"m\",\"choices\":[{\"stop_reason\":154829,\"finish_reason\":\"tool_calls\",\"index\":0,\"delta\":{}}]}",
+    "{\"id\":\"c1\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"m\",\"choices\":[],\"usage\":{\"completion_tokens\":9,\"prompt_tokens\":99,\"total_tokens\":108,\"completion_tokens_details\":{\"reasoning_tokens\":3},\"prompt_tokens_details\":{\"cached_tokens\":64,\"created_cache_tokens\":0}}}",
+    "[DONE]"
+   ]
+  },
+  {
+   "text": "   ",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-9000000000000003",
+     "name": "write",
+     "args": "{\"content\": \"\\u00e9\\ud83d\\ude42 \\\"q\\\" \\\\ /\", \"path\": \"b.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Only thinking, no text.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-9000000000000004",
+     "name": "read",
+     "args": "{\"path\":\"b.txt\",\"offset\":-1}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "text": "All set."
+  }
+ ]
+}

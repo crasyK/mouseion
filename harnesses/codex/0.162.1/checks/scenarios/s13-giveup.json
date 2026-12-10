@@ -1,0 +1,47 @@
+{
+ "name": "s13-giveup",
+ "task": "Keep getting cut off.",
+ "replies": [
+  {
+   "reasoning": "cut 0",
+   "content": "partial 0",
+   "finish": "length"
+  },
+  {
+   "reasoning": "cut 1",
+   "content": "partial 1",
+   "finish": "length"
+  },
+  {
+   "reasoning": "cut 2",
+   "content": "partial 2",
+   "finish": "length"
+  },
+  {
+   "reasoning": "cut 3",
+   "content": "partial 3",
+   "finish": "length"
+  },
+  {
+   "reasoning": "cut 4",
+   "content": "partial 4",
+   "finish": "length"
+  },
+  {
+   "reasoning": "cut 5",
+   "content": "partial 5",
+   "finish": "length"
+  },
+  {
+   "reasoning": "cut 6",
+   "content": "partial 6",
+   "finish": "length"
+  },
+  {
+   "reasoning": "cut 7",
+   "content": "partial 7",
+   "finish": "length"
+  }
+ ],
+ "timeout": 90
+}

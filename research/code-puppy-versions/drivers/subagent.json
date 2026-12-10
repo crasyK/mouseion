@@ -1,0 +1,60 @@
+[
+ {
+  "match": "Your ID is `code-puppy-",
+  "reply": {
+   "reasoning_content": "Delegate.",
+   "tool_calls": [
+    {
+     "id": "call_sub1",
+     "name": "invoke_agent",
+     "arguments": "{\"agent_name\": \"planning-agent\", \"prompt\": \"Plan reading notes.txt\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ },
+ {
+  "match": "Your ID is `planning-agent-",
+  "reply": {
+   "reasoning_content": "Sub thinks.",
+   "tool_calls": [
+    {
+     "id": "call_subr1",
+     "name": "read_file",
+     "arguments": "{\"file_path\": \"notes.txt\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ },
+ {
+  "match": "Your ID is `planning-agent-",
+  "reply": {
+   "content": "Plan: 1. read notes. 2. done.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ },
+ {
+  "match": "Your ID is `code-puppy-",
+  "reply": {
+   "content": "Sub-agent done.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ }
+]

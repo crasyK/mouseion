@@ -1,0 +1,55 @@
+{
+ "name": "s17-compact-twice",
+ "task": "Compact twice.",
+ "replies": [
+  {
+   "content": "One.",
+   "calls": [
+    {
+     "id": "call_t1",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"echo 1\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 245000
+   }
+  },
+  {
+   "status": 400,
+   "error": "maximum context length exceeded"
+  },
+  {
+   "reasoning": "Only reasoning in the summary reply."
+  },
+  {
+   "content": "Two.",
+   "calls": [
+    {
+     "id": "call_t2",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"echo 2\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 244790
+   }
+  },
+  {
+   "content": "Second summary."
+  },
+  {
+   "content": "Three.",
+   "calls": [
+    {
+     "id": "call_t3",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"echo 3\"}"
+    }
+   ]
+  },
+  {
+   "content": "End."
+  }
+ ]
+}

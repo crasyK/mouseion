@@ -1,0 +1,27 @@
+{
+ "note": "An overflow whose summary comes back empty: the compaction fails and dsh's run ends with the original error.",
+ "task": "Fail the summary.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_s1",
+     "name": "bash",
+     "args": "{\"description\": \"Check\", \"command\": \"echo same\"}"
+    }
+   ]
+  },
+  {
+   "status": 400,
+   "body": "{\"error\": {\"message\": \"litellm.ContextWindowExceededError: This model's maximum context length is 524288 tokens. However, you requested 600003 tokens.\", \"type\": null, \"param\": null, \"code\": \"400\"}}"
+  }
+ ],
+ "compaction": [
+  {
+   "reasoning": [
+    "Only thinking."
+   ],
+   "content": []
+  }
+ ]
+}

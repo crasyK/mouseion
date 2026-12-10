@@ -1,0 +1,14 @@
+{
+  "task": "Work in a small window.",
+  "replay": ["--window", "40000"],
+  "openclaw_config": {"models": {"providers": {"openai": {"models": [
+    {"id": "kit.glm-5.3-flash", "name": "kit.glm-5.3-flash", "reasoning": true, "maxTokens": 131072, "contextWindow": 40000}]}}}},
+  "replies": [
+    {"content": ["Step one."], "calls": [{"id": "chatcmpl-tool-w000000000000001", "name": "exec", "args": "{\"command\": \"echo one\"}"}], "usage": {"prompt_tokens": 21000, "completion_tokens": 40}},
+    {"content": ["Step two."], "calls": [{"id": "chatcmpl-tool-w000000000000002", "name": "exec", "args": "{\"command\": \"echo two\"}"}], "usage": {"prompt_tokens": 36000, "completion_tokens": 40}},
+    {"content": ["## Goal\nWork.\n\n## Progress\n- one, two"], "usage": {"prompt_tokens": 9000, "completion_tokens": 400}},
+    {"content": ["## Goal\nWork."], "usage": {"prompt_tokens": 9000, "completion_tokens": 400}},
+    {"content": ["Done after compaction."], "usage": {"prompt_tokens": 12000, "completion_tokens": 20}},
+    {"content": ["Extra."]}
+  ]
+}

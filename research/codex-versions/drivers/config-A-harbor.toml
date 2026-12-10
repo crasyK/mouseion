@@ -1,0 +1,2 @@
+model_provider = "openai"
+openai_base_url = "http://192.0.2.1:8788/r/TRIAL/v1"

@@ -1,0 +1,123 @@
+{
+ "entry": "little-coder/1.20.0",
+ "runner": [
+  "node",
+  "--import",
+  "tsx",
+  "harnesses/little-coder/1.20.0/run.ts",
+  "replay"
+ ],
+ "note": "little-coder 1.20.0 (pi 0.83.0) recording run 1 (specialized round 2, decision 35, recorded 2026-12-10 on the gaming PC through the OpenRouter proxy, z-ai/glm-5.3-flash): the smoke (fix-git__4FUiLr7, job little-coder-1.20.0-smoke), then 10 Terminal-Bench tasks (job little-coder-1.20.0-rec1); expectations are the first replay's verdicts (README: The run).",
+ "recordings": [
+  {
+   "recording": "openrouter/fix-git__4FUiLr7",
+   "args": [
+    "--world",
+    "recordings/openrouter/fix-git__4FUiLr7.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/fix-git__4FUiLr7.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/cobol-modernization__7a4rKxK",
+   "args": [
+    "--world",
+    "recordings/openrouter/cobol-modernization__7a4rKxK.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/cobol-modernization__7a4rKxK.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/constraints-scheduling__26aA96g",
+   "args": [
+    "--world",
+    "recordings/openrouter/constraints-scheduling__26aA96g.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/constraints-scheduling__26aA96g.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/fix-git__HqEr8aP",
+   "args": [
+    "--world",
+    "recordings/openrouter/fix-git__HqEr8aP.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/fix-git__HqEr8aP.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/log-summary-date-ranges__wuYsNYw",
+   "args": [
+    "--world",
+    "recordings/openrouter/log-summary-date-ranges__wuYsNYw.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/log-summary-date-ranges__wuYsNYw.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nginx-request-logging__vmWYWKo",
+   "args": [
+    "--world",
+    "recordings/openrouter/nginx-request-logging__vmWYWKo.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/nginx-request-logging__vmWYWKo.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/openssl-selfsigned-cert__dVx7QnM",
+   "args": [
+    "--world",
+    "recordings/openrouter/openssl-selfsigned-cert__dVx7QnM.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/openssl-selfsigned-cert__dVx7QnM.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/overfull-hbox__rLihZJg",
+   "args": [
+    "--world",
+    "recordings/openrouter/overfull-hbox__rLihZJg.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/overfull-hbox__rLihZJg.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/polyglot-c-py__7WTUBmX",
+   "args": [
+    "--world",
+    "recordings/openrouter/polyglot-c-py__7WTUBmX.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/polyglot-c-py__7WTUBmX.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/regex-log__9AVn723",
+   "args": [
+    "--world",
+    "recordings/openrouter/regex-log__9AVn723.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/regex-log__9AVn723.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/sqlite-db-truncate__kFeBuSL",
+   "args": [
+    "--world",
+    "recordings/openrouter/sqlite-db-truncate__kFeBuSL.world.jsonl",
+    "--fs-diff",
+    "runs/2026-12-10-little-coder-rec1/fs-diff/sqlite-db-truncate__kFeBuSL.txt"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "task": "Exercise the error paths.",
+  "replies": [
+    {"reasoning": ["Try several calls."], "content": ["Running checks."],
+     "calls": [
+       {"id": "chatcmpl-tool-e000000000000001", "name": "no_such_tool", "args": "{\"x\": 1}"},
+       {"id": "chatcmpl-tool-e000000000000002", "name": "exec", "args": "{\"description\": \"no command\"}"},
+       {"id": "chatcmpl-tool-e000000000000004", "name": "exec", "args": "{\"command\": \"false\"}"},
+       {"id": "chatcmpl-tool-e000000000000005", "name": "exec", "args": "{\"command\": \"true\"}"},
+       {"id": "chatcmpl-tool-e000000000000006", "name": "exec", "args": "{\"command\": \"no_such_command_xyz\"}"},
+       {"id": "chatcmpl-tool-e000000000000007", "name": "read", "args": "{\"path\": \"missing.txt\"}"},
+       {"id": "chatcmpl-tool-e000000000000008", "name": "write", "args": "{\"path\": \"a.txt\", \"content\": \"x\\u00e9 \\ud83d\\ude42\", \"extra\": 1}"},
+       {"id": "chatcmpl-tool-e000000000000009", "name": "read", "args": "{\"path\": \"a.txt\", \"offset\": 1.0e0}"}
+     ]},
+    {"deltas": [{"reasoning_content": "Think A."}, {"reasoning_content": " B", "content": "Text one."}, {"tool_calls": [{"id": "chatcmpl-tool-e00000000000000a", "function": {"arguments": "{\"command\": \"ls -a\"}", "name": "exec"}, "type": "function", "index": 0}]}, {"content": "Text after the call."}],
+     "finish": "tool_calls"},
+    {"content": ["Done with ", "the checks."]}
+  ]
+}

@@ -1,0 +1,116 @@
+{
+ "name": "s12-history",
+ "task": "Start a slow job, then print a lot.",
+ "window": 64000,
+ "replies": [
+  {
+   "match": "context summarization assistant",
+   "repeat": true,
+   "content": "## Goal\nStub summary.",
+   "usage": {
+    "prompt_tokens": 5000,
+    "completion_tokens": 20
+   }
+  },
+  {
+   "match": "automatic /refine review gate",
+   "repeat": true,
+   "content": "{\"shouldRefine\": false, \"rationale\": \"stub\"}",
+   "usage": {
+    "prompt_tokens": 5000,
+    "completion_tokens": 20
+   }
+  },
+  {
+   "reasoning": "Start.",
+   "calls": [
+    {
+     "id": "call_h1",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"r = await bash('sleep 2; echo done-slow')\\nprint(r.running)\"}"
+    },
+    {
+     "id": "call_h2",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('a'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 15000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "Wait.",
+   "content": "Waiting.",
+   "usage": {
+    "prompt_tokens": 21000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "step 3",
+   "calls": [
+    {
+     "id": "call_h3",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('b'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 40000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "step 4",
+   "calls": [
+    {
+     "id": "call_h4",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('c'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 46000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "step 5",
+   "calls": [
+    {
+     "id": "call_h5",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('d'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 52000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "step 6",
+   "calls": [
+    {
+     "id": "call_h6",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('e'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 58000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "r",
+   "content": "All done (final answer).",
+   "usage": {
+    "prompt_tokens": 50500,
+    "completion_tokens": 20
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "s10-git",
+ "task": "What is in this repository?\n",
+ "git": true,
+ "files": {
+  "README.md": "# demo\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Just answer.",
+   "content": "A README."
+  }
+ ]
+}

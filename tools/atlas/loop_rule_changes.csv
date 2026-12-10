@@ -1,0 +1,134 @@
+entry,release,date,kind,name,source
+aider,v0.79.2,2025-03-27,retry,retries for OpenRouter choice errors,commit 673acf43
+aider,v0.82.3,2025-05-05,prompt,lazy/overeager instructions moved to final reminders,commit 849a379a
+aider,v0.82.3,2025-05-05,reminder,shell-command final reminders added,commit bdba0ca1
+aider,v0.85.2,2025-07-15,reminder,system-role reminder dropped for one model,commit 63d3dbcc
+cline,cli-v3.0.2,2026-05-13,prompt,complete-lines rule for diff edits,CHANGELOG.md 3.0.2
+cline,cli-v3.0.8,2026-05-19,prompt,auto-formatting note for diff edits,CHANGELOG.md 3.0.8
+cline,cli-v3.0.28,2026-06-19,truncation,tool-result truncation on by default with tighter limits,commit f5aa035a6
+cline,cli-v3.0.40,2026-07-13,compaction,compaction budget hardening,commit 10cb9bd97
+cline,cli-v3.0.41,2026-07-15,reminder,plan/act mode nudge in system prompt,commit dc4620c52
+cline,cli-v3.0.62,2026-09-14,retry,retry of transient provider errors,commit 722b640c2
+code-puppy,v0.0.511,2026-05-18,guard,request limit for judge agents,commit 6c1da0cd
+code-puppy,v0.0.512,2026-05-18,guard,max-iterations cap for goal loop,commit b9cb2dfe
+code-puppy,v0.0.551,2026-06-09,truncation,AGENTS.md capped at 10k chars,commit 398331aa
+code-puppy,v0.0.623,2026-07-10,compaction,compaction flow reworked,commit 27e04545
+code-puppy,v0.0.640,2026-07-15,retry,per-role/per-model retry profiles,commit bfbf762a
+code-puppy,v0.0.814,2026-09-01,prompt,extended-thinking note dropped from system prompt,commit 2abff323
+code-puppy-plugins,v0.0.5,2026-08-15,truncation,spill plugin for oversized tool results,commit 34e35b4
+code-puppy-plugins,v0.0.46,2026-09-08,retry,stacked SDK/transport retries removed,commit 0a82114
+code-puppy-plugins,v0.0.95,2026-10-16,guard,stuck goal judges detachable,commit b6d5d1a
+codex,rust-v0.51.0,2025-10-30,compaction,configurable compaction prompt,commit f4f9695978
+codex,rust-v0.54.0,2025-11-04,compaction,second compactor,commit 611e00c862
+codex,rust-v0.56.0,2025-11-07,reminder,model nudge for queries,commit 63e1ef25af
+codex,rust-v0.59.0,2025-11-19,truncation,truncation by tokens,commit 3de8790714
+codex,rust-v0.113.0,2026-03-09,guard,guardian approval reviewer,commit e84ee33cc0
+codex,rust-v0.117.0,2026-03-26,reminder,guardian follow-up reminder,commit b3a4da84da
+codex,rust-v0.134.0,2026-05-26,tooldesc,large tool schemas compacted,commit 464ab40dfa
+codex,rust-v0.158.0,2026-09-27,tooldesc,model-specific prefixes on indirect tool descriptions,commit 8c66a5a243
+continue-cli,v1.4.31,2025-08-27,side,session title generation,commit 04cd89775
+continue-cli,v1.4.31,2025-08-27,truncation,Bash output capped at 5k lines,commit 51f3df541
+continue-cli,v1.4.37,2025-09-08,prompt,edit-tool system prompt tweaks,commit 0cba03fa5
+continue-cli,v1.4.47,2025-10-03,tooldesc,status tool description revised,commit 60a08712c
+continue-cli,v1.5.20,2025-12-02,compaction,auto-continuation after compaction,commit ba603e8b4
+continue-cli,v1.5.30,2026-01-09,truncation,tool output truncation,commit 34537d926
+dsh,dsh-v0.1.0-rc.8,2026-08-19,retry,five-retry default,commit 0ca0f3d0b8
+dsh,dsh-v0.1.5-rc.1,2026-09-10,compaction,system head replayed as a message after compaction,commit 8bde913784
+dsh,dsh-v0.1.5-rc.1,2026-09-10,prompt,system prompt changes appended on capable routes,commit c988a6796f
+dsh,dsh-v0.1.7-rc.2,2026-09-24,tooldesc,system-prompt repeats of tool definitions dropped,commit ab2f5d3009
+dsh,dsh-v0.1.7-rc.2,2026-09-24,tooldesc,schedule tool descriptions trimmed,commit 341023a9e7
+dsh,dsh-v0.2.0-rc.2,2026-09-29,reminder,due reminders framed as scheduled user messages,commit af39300572
+fx,v0.0.4,2026-08-19,truncation,invalid output limits omitted,CHANGELOG.md 0.0.4
+fx,v0.0.7,2026-08-28,tooldesc,built-in tool schema records compacted,commit b0b855f5e
+fx,v0.0.10,2026-09-13,retry,retry guidance for shell parse errors,commit 79921b0a1
+fx,v0.0.11,2026-09-21,side,title from first prompt on resume,CHANGELOG.md 0.0.11
+fx,v0.0.15,2026-10-27,compaction,resume skips tool steps covered by the summary,CHANGELOG.md 0.0.15
+fx,v0.0.15,2026-10-27,retry,one retry for empty replies cut by output limit,CHANGELOG.md 0.0.15
+gemini-cli,v0.25.0,2026-01-21,retry,retry mechanism reworked,commit 4afd3741d
+gemini-cli,v0.27.0,2026-02-04,prompt,model-family-specific system prompts,commit dacc178d4
+gemini-cli,v0.28.0,2026-02-10,truncation,truncated tool outputs isolated,commit 59e3624ad
+gemini-cli,v0.29.0,2026-02-17,tooldesc,central tool definitions with model-specific schemas,commit 5d0570b11
+gemini-cli,v0.34.0,2026-03-17,guard,iterative loop detection with model feedback,commit e200b4040
+gemini-cli,v0.58.0,2026-09-01,reminder,retry nudge changes,commit 812f7a2bc
+goose,v1.22.0,2026-01-29,guard,max_turns for recipes and subagents,commit b8810be80
+goose,v1.26.0,2026-02-26,compaction,context utilisation shown to the model,commit c8d4057dd
+goose,v1.37.0,2026-06-02,truncation,configurable tool output size limit,commit 10ac6b18c
+goose,v1.46.0,2026-08-11,tooldesc,const-union enums collapsed in tool schemas,commit ca6ba6c44
+goose,v1.49.0,2026-09-02,side,session titles by subject,commit 18c77b7b2
+hermes,v2026.3.23,2026-03-23,compaction,context compressor reworked,commit e75f58420c
+hermes,v2026.3.23,2026-03-23,guard,pre-call sanitisation and post-call tool guardrails,commit 85993fbb5a
+hermes,v2026.3.23,2026-03-23,reminder,inline nudges replaced by background memory/skill review,commit 45058b4105
+hermes,v2026.3.23,2026-03-23,side,session titles after first exchange,commit e5fc916814
+hermes,v2026.4.8,2026-04-08,truncation,oversized tool results saved to file,commit 51ed7dc2f3
+hermes,v2026.8.27,2026-08-27,tooldesc,cronjob tool schema halved,commit 3e5c49643c
+kilo,v1.0.17,2026-02-12,prompt,model-specific system prompt (Trinity),commit 95ad6758af
+kilo,v1.0.24,2026-02-20,tooldesc,plugin hook to modify tool definitions,commit 1608565c80
+kilo,v7.2.30,2026-04-29,truncation,configurable tool output truncation limits,commit f8c6ddd4cb
+kilo,v7.4.0,2026-07-03,reminder,soft per-session max-cost nudge,commit 8cdd0aab15
+kimi-code,@moonshot-ai/kimi-code@0.6.0,2026-05-29,guard,per-turn step limit of 1000 removed,commit 537cf20d1
+kimi-code,@moonshot-ai/kimi-code@0.7.0,2026-06-02,compaction,micro-compaction,commit 1084f1d21
+kimi-code,@moonshot-ai/kimi-code@0.21.0,2026-07-01,compaction,compaction keeps only user prompts and summary,commit 86e0c9201
+kimi-code,@moonshot-ai/kimi-code@0.23.5,2026-07-10,retry,429 and overload handling hardened,commit 9f66ec416
+kimi-code,@moonshot-ai/kimi-code@0.31.1,2026-07-31,reminder,interruption reminder after user cancel,commit 1f3f5dada
+kimi-code,@moonshot-ai/kimi-code@0.36.1,2026-08-14,side,session titles via chat_title tool,commit 6be26978b
+kimi-code,@moonshot-ai/kimi-code@0.38.0,2026-08-20,guard,Edit/Write guarded against stale or unread files,commit 67fbcdf1b
+mimo-code,v0.1.14,2026-09-02,compaction,compaction as summary plus tail,commit f551822a
+mimo-code,v0.1.16,2026-10-26,retry,host-defined error classification and retry policies,commit 0968f56a
+mimo-code,v0.1.17,2026-11-13,prompt,unified default system prompt,commit e3592f0e
+mimo-code,v0.1.17,2026-11-13,reminder,per-window session environment reminder,commit 10b03cf0
+minimax-code,v0.6.3,2026-10-08,prompt,launch-scoped system prompt overrides,commit f7483f5
+minimax-code,v0.7.2,2026-10-31,compaction,lower auto-compaction trigger setting,commit a79348f
+minimax-code,v0.7.2,2026-10-31,reminder,per-turn reminders trimmed,commit 8e93b19
+minimax-code,v0.7.2,2026-10-31,guard,compaction steps no longer count toward max-steps,packages/tui/CHANGELOG.md 0.7.2
+mini-swe-agent,v1.14.3,2025-10-17,retry,configurable model retries,commit 7db1984
+mini-swe-agent,v1.17.3,2025-12-14,truncation,truncation in timeout template,commit f477fad
+mini-swe-agent,v2.4.5,2026-07-06,truncation,malformed tool calls no longer reported as truncation,commit 147121f
+mistral-vibe,v2.26.1,2026-10-09,guard,turn-limit exit code,CHANGELOG.md 2.26.1
+mistral-vibe,v3.0.3,2026-10-26,truncation,max_output_tokens no longer caps replies,CHANGELOG.md 3.0.3
+mistral-vibe,v3.0.4,2026-10-30,prompt,system prompt replaceable from a file,CHANGELOG.md 3.0.4
+mistral-vibe,v3.1.4,2026-11-20,compaction,custom compaction prompt id removed,CHANGELOG.md 3.1.4
+mistral-vibe,v3.1.5,2026-11-24,retry,mid-stream transient errors retried,CHANGELOG.md 3.1.5
+omp,v8.0.0,2026-01-23,tooldesc,tool descriptions restructured,commit 88a0386b04
+omp,v8.0.0,2026-01-23,truncation,lower default output truncation limit,commit 06fe114aba
+omp,v12.5.1,2026-02-15,tooldesc,repeatToolDescriptions setting,commit b947e6a681
+omp,v13.17.1,2026-04-01,side,title model priority with fallback,commit af8c264aad
+omp,v16.0.2,2026-06-16,reminder,task/todo nudges re-injected after compaction,commit c0ceef7af2
+omp,v16.3.0,2026-07-02,reminder,mid-run todo nudges for mutating tools,commit b149cfce71
+openclaw,v2026.1.8,2026-01-08,prompt,agent system prompt rebuilt,commit cad853b5479
+openclaw,v2026.1.8,2026-01-08,compaction,opt-in tool-result context pruning,commit eeaa6ea46fe
+openclaw,v2026.1.8,2026-01-08,retry,timeout treated as rate limit for profile rotation,commit 18c7795ee06
+openclaw,v2026.1.12,2026-01-13,truncation,configurable bootstrap truncation,commit 755a7e1b207
+openclaw,v2026.3.7,2026-03-08,truncation,head+tail tool-result truncation,commit 606cd0d591c
+openclaw,v2026.7.1,2026-07-13,side,utility model and generated session titles,commit 27d6c881672
+opencode,v1.0.165,2025-12-17,compaction,pre-compaction context hook,commit 24430287c5
+opencode,v1.0.191,2025-12-23,compaction,compaction hook may replace prompt,commit eab177f5e7
+opencode,v1.1.65,2026-02-13,tooldesc,plugin hook to modify tool definitions,commit 1608565c80
+opencode,v2.0.0,2026-09-11,prompt,system prompts selected through plugins,commit 720f062cd0
+opencode,v2.0.0,2026-09-11,prompt,comment guidance added to Anthropic system prompt,commit 9dd7149e75
+opencode,v2.0.0,2026-09-11,truncation,Responses truncation policy,commit 6baad7fc3e
+openhands-sdk,v1.5.0,2025-12-09,prompt,no-mocking instructions in system prompt,commit 9c9656f5d
+openhands-sdk,v1.7.0,2025-12-22,guard,configurable stuck-detection thresholds,commit 119b1ce56
+openhands-sdk,v1.7.1,2025-12-25,compaction,token-aware summarising condenser,commit 3bd0250ab
+openhands-sdk,v1.27.0,2026-06-09,retry,retry without prompt caching below provider minimum,commit 29820ee71
+openhands-sdk,v1.40.1,2026-08-05,reminder,nudge before hard stop on repeated action errors,commit c8a65f0db
+openhands-sdk,v1.60.0,2026-11-05,tooldesc,task_tracker description shortened,commit 67c82aa19
+pi,v0.12.5,2025-12-03,compaction,auto-compaction trigger,commit 1c18b8006
+pi,v0.13.2,2025-12-07,truncation,tool output truncation,commit 306f9cc66
+pi,v0.50.8,2026-02-01,retry,cap on server-requested retry delays,commit 030a61d88
+pi,v0.80.4,2026-07-09,retry,ResourceExhausted retryable,commit 57d96d72e
+pi,v0.84.2,2026-08-14,tooldesc,strict tool schema conversion,commit 7915cdac6
+prime-agent,v0.10.1,2026-10-21,prompt,per-model system prompt additions from a TOML map,commit 1e894a62c
+prime-agent,v0.10.4,2026-11-17,compaction,413 triggers one compact-and-retry,CHANGELOG.md 0.10.4
+prime-agent,v0.10.4,2026-11-17,compaction,auto-compaction toggle applies next turn,CHANGELOG.md 0.10.4
+qwen-code,v0.9.0,2026-02-03,retry,429/5xx retry logic,commit ca241bd4da
+qwen-code,v0.13.0,2026-03-23,truncation,central tool output truncation,commit 61347577ce
+qwen-code,v0.15.0,2026-04-22,guard,loop detection with stagnation checks,commit c175fd3d4a
+qwen-code,v0.15.2,2026-04-24,side,session auto-titles via fast model,commit d36f12c4c4
+qwen-code,v0.15.10,2026-05-10,tooldesc,ToolSearch for deferred tool schemas,commit ecc6828948
+qwen-code,v0.16.0,2026-05-21,prompt,git status injected into system prompt,commit aedbf37b9d
+qwen-code,v0.25.2,2026-10-15,reminder,convergence reminder for read-only exploration,commit 26c3fb7a5a
+swe-agent,d336402e7,2026-06-29,tooldesc,empty parameters.properties omitted for Gemini,commit 55829137
+swe-agent,d336402e7,2026-06-10,truncation,submit no longer prints the full patch,commit c53556f6
+trae-agent,9537fc280,2025-07-12,prompt,system prompt refactored,commit 9537fc2
+trae-agent,18e64ee74,2025-07-13,retry,one retry logic across model clients,commit 18e64ee
+trae-agent,14deed632,2025-07-14,tooldesc,tool schemas adapted for strict validation,commit 14deed6

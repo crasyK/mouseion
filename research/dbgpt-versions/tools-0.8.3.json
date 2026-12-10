@@ -1,0 +1,1082 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "load_skill",
+   "description": "Load skill content by skill name and file path. Returns the SKILL.md content of the specified skill. 参数: {\"skill_name\": \"技能名称\", \"file_path\": \"技能文件路径\"}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "skill_name": {
+      "type": "string",
+      "description": "Skill Name"
+     },
+     "file_path": {
+      "type": "string",
+      "description": "File Path"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "skill_name",
+     "file_path"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "load_tools",
+   "description": "Resolve required tools for the selected skill.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "knowledge_retrieve",
+   "description": "Retrieve relevant information from the knowledge base. Use this tool when the user question involves content that may be in the knowledge base. Parameters: {{\"query\": \"search query\"}}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Query"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "execute_skill_script",
+   "description": "执行技能中的脚本。参数: {\"skill_name\": \"技能名称\", \"script_name\": \"脚本名称\", \"args\": {参数}}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "skill_name": {
+      "type": "string",
+      "description": "Skill Name"
+     },
+     "script_name": {
+      "type": "string",
+      "description": "Script Name"
+     },
+     "args": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Args"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "skill_name",
+     "script_name",
+     "args"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_skill_resource",
+   "description": "获取技能资源文件内容。根据路径读取技能中的参考文档、配置文件等非脚本资源。参数: {\"skill_name\": \"技能名称\", \"resource_path\": \"资源路径\"}\\n示例:\\n- 读取参考文档: {\"skill_name\": \"my-skill\", \"resource_path\": \"references/analysis_framework.md\"}\n注意: 执行技能脚本请使用 execute_skill_script_file 工具",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "skill_name": {
+      "type": "string",
+      "description": "Skill Name"
+     },
+     "resource_path": {
+      "type": "string",
+      "description": "Resource Path"
+     },
+     "args": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Args"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "skill_name",
+     "resource_path"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "execute_skill_script_file",
+   "description": "执行技能scripts目录下的脚本文件。参数: {\"skill_name\": \"技能名称\", \"script_file_name\": \"脚本文件名\", \"args\": {参数}}。JSON 脚本用 args；命令行脚本用 argv 字符串列表，二者不能同时提供。例如 init_skill.py 用 argv=[\"sql-data-analysis\", \"--path\", \"技能目录的绝对路径\"]。返回真实 artifact_id。复用上一步结果时，用 input_artifact_ids 标明输入产物。",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "skill_name": {
+      "type": "string",
+      "description": "Skill Name"
+     },
+     "script_file_name": {
+      "type": "string",
+      "description": "Script File Name"
+     },
+     "args": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Args"
+     },
+     "input_artifact_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Input Artifact Ids"
+     },
+     "argv": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Argv"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "skill_name",
+     "script_file_name"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "code_interpreter",
+   "description": "Execute Python code for data analysis and computation. Supports pandas, numpy, matplotlib, json, os, etc. Use this tool when you need to run Python code to process data, generate charts, or perform calculations. When SQL was executed earlier in this report turn, use the injected SQL_RESULTS list or sql_result_frame(index) instead of reconnecting to or scanning for the database. Each item has artifact_id, sql, columns, rows, row_count and truncated; index -1 is the latest query. For report analysis, assign the computed results to REPORT_RESULT (a JSON-compatible dict/list). Convert DataFrames to {columns: [...], rows: frame.to_dict(orient='records')}. REPORT_RESULT is captured separately from printed progress. Parameters: {{\"code\": \"python code string\"}}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "Code"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "code"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "load_file",
+   "description": "Inspect files attached to this conversation. Returns public file metadata, schema/preview summaries and the per-turn materialized local path, bounded in size. Use the returned path with code_interpreter for free-form analysis; the path is valid only for the current turn — call load_file again in a new turn. Reference files by file_id.Parameters: {\"file_ids\": \"optional subset of file ids\"}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "File Ids"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "execute_analysis",
+   "description": "Execute quick analysis on the uploaded Excel/CSV file(s). Parameters: {\"file_ids\": \"optional subset of file ids; defaults to all files selected for this turn\"}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "File Ids"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "generate_report",
+   "description": "把【生成/修复分析报告】交给专职报告子代理，独占模板与证据绑定流程，返回报告状态。分析完成后调用一次；报告渲染失败时也用本工具继续（在 instructions 里说明按最新错误清单修正 spec）。needs_analysis 需主代理仅补算缺失项。草稿 HTML 不表示完成，只有 status=completed 表示正式报告完成。参数: {\"instructions\": \"报告标题、必须包含的章节与建议条数\"}。可选 metric_definitions 一次提交已确认的业务含义与粒度：[{\"artifact_id\":\"真实ID\",\"selector\":{\"field\":\"字段\",\"path\":[]},\"meaning\":\"指标含义\",\"grain\":\"数据粒度\"}]。不知道口径时省略，不能猜。",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "instructions": {
+      "type": "string",
+      "description": "Instructions"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     },
+     "metric_definitions": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Metric Definitions"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sql_query",
+   "description": "对用户选择的数据库执行 SQL 查询（仅支持 SELECT）。参数: {\"sql\": \"SELECT 语句\"}。单次查询默认最多 30 秒，超时后先查看 EXPLAIN QUERY PLAN 与关联索引，优化查询；不要原样反复提交超时 SQL。",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sql": {
+      "type": "string",
+      "description": "Sql"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "sql"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "chart_query",
+   "description": "使用 DB-GPT 原生图表能力执行只读 SQL 并返回可交互的图表。适用于趋势、对比、占比和分布；图表与 SQL 会作为同一条原生执行链路被记录。参数: {\"sql\":\"SELECT ...\", \"display_type\":\"response_line_chart\", \"thought\":\"图表说明\"}。",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sql": {
+      "type": "string",
+      "description": "Sql"
+     },
+     "display_type": {
+      "type": "string",
+      "description": "Display Type"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     }
+    },
+    "required": [
+     "sql"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "read_file",
+   "description": "Read a file from disk with pagination. Use this when you see a <persisted-output> block with a file path and need to access the full content, or when you need to read an operation snapshot. Also read the current report's saved pending.html, last-attempt.html or checkpoint.json using the paths returned by html_interpreter. For a repair target use offset=html_line-1; copy file text without line prefixes. Supports offset/limit and char_offset for bounded reading. Each response is limited to 20000 content characters, even for one-line JSON. When truncated, use next_read arguments to continue. Parameters: {\"file_path\": \"absolute path from <persisted-output> block\", \"offset\": \"start line number, 0-based (optional, default 0)\", \"limit\": \"max lines to read (optional, default 100)\"}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "type": "string",
+      "description": "File Path"
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Offset"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Limit"
+     },
+     "char_offset": {
+      "type": "integer",
+      "description": "Char Offset"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "file_path"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "todowrite",
+   "description": "Create and manage a structured task list for the current session. Use this tool to plan complex tasks (3+ steps) or tasks containing 2 or more mutually independent subtasks, track progress, and show the user what you are doing. Pass the FULL todo list every time (not incremental). Each todo has: content (brief description), status (pending | in_progress | completed | cancelled), priority (high | medium | low). Rules: only ONE task in_progress at a time; mark tasks completed immediately after finishing; do NOT use for single trivial tasks.\nParameter: {\"todos\": [{\"content\": \"...\", \"status\": \"...\", \"priority\": \"...\"}]}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "todos": {
+      "type": "string",
+      "description": "Todos"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "todos"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "execute_tool",
+   "description": "Execute a tool by name with JSON args.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "tool_name": {
+      "type": "string",
+      "description": "Tool Name"
+     },
+     "args": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Args"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "tool_name",
+     "args"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "dispatch_parallel_tasks",
+   "description": "把多个【相互独立、无依赖】的子任务并行交给子 Agent 执行，返回各自结果。任务包含至少 2 个可独立交付、可同时开始、且各自值得独立上下文的目标时使用。同一数据库或同一张表上的独立只读分析也可以并行；只有共享中间结果、计算状态或存在前后依赖时才应串行。单次最多 3 个子任务，超出请分批多轮调用。参数: {\"tasks\": [{\"goal\": \"...\", \"context\": \"...\", \"title\": \"...\"}]}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "tasks": {
+      "items": {},
+      "type": "array",
+      "description": "Tasks"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "tasks"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "question",
+   "description": "Use this tool when you need to ask the user questions during execution. This allows you to:\n1. Gather user preferences or requirements\n2. Clarify ambiguous instructions\n3. Get decisions on implementation choices as you work\n4. Offer choices to the user about what direction to take.\n\nUsage notes:\n- Only ask for missing business information. Tool failures, invalid parameters,\n  and internal exceptions are execution failures, never questions for the user.\n- IMPORTANT: Always write the question text, header, option labels, and descriptions in the SAME language the user is using. If the user writes in English, all content must be in English; if in Chinese, use Chinese, etc.\n- When `custom` is enabled (default), a \"Type your own answer\" option is added automatically; don't include \"Other\" or catch-all options\n- Answers are returned as arrays of labels; set `multiple: true` to allow selecting more than one\n- options and header are optional; omitting options asks a free-text question.\n- If you recommend a specific option, make that the first option in the list and add \"(Recommended)\" at the end of the label\nParameter: {\"questions\": [{\"question\": \"...\", \"header\": \"...\", \"options\": [{\"label\": \"...\", \"description\": \"...\"}], \"multiple\": false}]}\n",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "questions": {
+      "type": "array",
+      "items": {},
+      "description": "Non-empty array of {question: string, header?: string, options?: [{label: string, description?: string}], multiple?: boolean, custom?: boolean}. Defaults: options=[], multiple=false, custom=true. Legacy strings become free-text questions; a JSON-encoded array is also accepted."
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "questions"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "terminate",
+   "description": "Terminate action representing the task is finished, or you think it is impossible for you to complete the task",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "output": {
+      "type": "string",
+      "description": "Final answer to the task, or the reason why you think it is impossible to complete the task"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "output"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "baidu_search",
+   "description": "Baidu search and return the results as a markdown string. Please set number of results not less than 8 for rich search results.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "The search query."
+     },
+     "num_results": {
+      "type": "integer",
+      "description": "The number of search results to return."
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "serply_search",
+   "description": "Google search through the Serply API and return the results as a markdown string. Please set number of results not less than 8 for rich search results.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "The search query."
+     },
+     "num_results": {
+      "type": "integer",
+      "description": "The number of search results to return."
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "list_dbgpt_support_models",
+   "description": "List the supported models in DB-GPT project.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "model_type": {
+      "type": "string",
+      "description": "The model type, LLM(Large Language Model) and EMBEDDING)."
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_current_host_cpu_status",
+   "description": "Get current host CPU status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_current_host_memory_status",
+   "description": "Get current host memory status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_current_host_system_load",
+   "description": "Get current host system load.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "load_dashboard_style",
+   "description": "Load an internal dashboard-design style before planning. Pass an exact style display name or a selection (catalog:ID or design:ID). Omit selection only when you need to discover the available styles. Use only when the user requests a style and no gallery reference is already loaded. This loads instructions, not data or queries.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "selection": {
+      "type": "string",
+      "description": "Selection"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "load_dashboard_draft",
+   "description": "Load an existing editable dashboard before modifying it. This is a read-only operation: it returns the authoritative current revision and complete Dashboard Schema, and never creates a new dashboard. Call it in the same turn before resolve_dashboard_reference or modify_dashboard_draft.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "dashboard_id": {
+      "type": "string",
+      "description": "Dashboard Id"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "dashboard_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "resolve_dashboard_reference",
+   "description": "Resolve a natural reference such as 'this chart' or 'the one on the right' against the existing dashboard loaded in this turn. The reference must be copied from the current user message. The server uses deterministic title/id, layout-position, and explicit-selection rules. If the result needs clarification, stop and ask the returned question; do not modify the dashboard.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "dashboard_id": {
+      "type": "string",
+      "description": "Dashboard Id"
+     },
+     "reference": {
+      "type": "string",
+      "description": "Reference"
+     },
+     "selected_widget_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Selected Widget Id"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "dashboard_id",
+     "reference"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "plan_dashboard",
+   "description": "First phase for dashboard generation. Submit a DashboardPlan as JSON with no SQL. Required keys and allowed types are defined by the generated DashboardPlan shape below. Keep business definitions concise but explicit about scope and grain. Omit optional/default fields unless they clarify a real decision or data limitation. For a selected gallery style, do not repeat layout hints or visual rationale; the server keeps that appearance. metrics and dimensions are string arrays, never objects. filters may be empty. Layout families are not released. Use individual widget layout width/height hints only. Each filter uses real source field names. Range filters require a two-value default; select/multi_select require non-empty label/value options discovered from the data. Each widget requires id, type (kpi|line|bar|pie|table), title, business_question, metric, and a dimensions string array. Include analysis_level (1 is the highest decision level), rationale, and layout width/height intent when needed for a custom layout; omit them for a selected gallery style. The schema supplies defaults when omitted. Example widget: {id: sales_trend, type: line, title: Sales trend, business_question: How did sales change?, metric: sales, dimensions: [month]}. The server validates and stores this plan for the current ReAct run. Parameter: {\"plan\": \"JSON object or JSON string\"}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "plan": {
+      "type": "object",
+      "description": "Complete SQL-free DashboardPlan object. A JSON-encoded string is also accepted for compatibility. See generated DashboardPlan validation shape."
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "plan"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "create_dashboard_draft",
+   "description": "Second phase for dashboard generation. Call only in a later user turn whose exact input contains [[confirm-dashboard:DASHBOARD_ID]]. Never call it in the same turn as plan_dashboard and never ask for another confirmation when that marker is present. Pass dashboard_id and expected_revision as explicit tool arguments. Pass widget_queries as a JSON object with exactly one top-level key, widgets. Each widget requires widget_id, sql, output_fields, encoding, and may include filter_parameters, default_parameters, timeout_seconds, max_rows, grain, publication, and anomaly_rules. anomaly_rules are deterministic server rules, not model opinions: each enabled rule must name a numeric value_field, optionally a time_field, choose previous_period, rolling_average, or target_value, and supply an explicit relative_change or absolute_change threshold. Never hard-code an unrequested percentage or claim an anomaly in prose. SQL must be a single read-only SELECT/CTE and all user filter values must use named parameters such as :start_date. The selected SQL dialect is sqlite. Use SQLite syntax only: strftime for date parts; never use TO_CHAR, EXTRACT, or PostgreSQL :: casts. The server injects the selected data source, validates and test-runs each widget independently, preserves failed widgets as editable errors, and saves a draft. output_fields must be objects such as {name: total_sales, type: number}, not strings. For bar and line widgets, encoding.x is the category/time field and encoding.y is the numeric measure, including horizontal bars. Encoding examples: KPI {value: total_sales}; line/bar {x: month, y: sales}; pie {category: holiday, angle: sales}; table {columns: [store, sales]}. Every planned filter must be mapped by at least one widget. Example date mapping: filter_parameters {date_range: {start_parameter: start_date, end_parameter: end_date}} with :start_date and :end_date in SQL. number_range uses the same start_parameter/end_parameter pair (e.g. year_start/year_end) and BETWEEN :year_start AND :year_end, never a scalar equality binding. Example multi-select mapping: {store_filter: store_ids} with :store_ids in SQL. For multi-selects use only field IN (:parameter); do not add an IS NULL guard because the backend implements the empty/All semantics. Never use INSTR, LIKE or comma-delimited strings for a list parameter. For a dashboard with filters, add publication to every widget so the anonymous share page can filter a frozen dataset without querying the database. publication.query must be a bounded, unfiltered SELECT that returns all filter dimensions plus grouping and measure fields; do not include data_source_id because the server injects it. Map Dashboard filter ids with publication.filter_fields, define group_by and measures, and list the final widget fields in output_columns. Aggregated example: {publication: {query: {sql: 'SELECT store, sales FROM sales', output_fields: [{name: store, type: string}, {name: sales, type: number}]}, filter_fields: {store_filter: store}, group_by: [store], measures: [{source_field: sales, output_field: total_sales, aggregation: sum}], output_columns: [store, total_sales]}}. For a weighted ratio, use aggregation: ratio with denominator_field and scale (for example 100 for a percentage). Both query.max_rows and max_output_rows are at most 5000 (default 1000); truncated frozen data is rejected. If raw rows exceed the bound, pre-aggregate at the complete filter/grouping grain while preserving the measure (sum of sums, or numerator and denominator for a weighted ratio; never average averages). Do not silently LIMIT away source rows. Use row_mode only for bounded detail tables. Every widget requires publication when the plan has filters, including widgets unaffected by a particular filter. Submit at most 4 widgets per call. Use fewer for long queries. The server safely stages bounded batches in this Agent run and creates the Dashboard atomically only after every confirmed-plan widget has been received. When the tool reports missing widget ids, call it again with only those missing widgets; never repeat the whole payload. Parameters: dashboard_id (string), expected_revision (integer), widget_queries ({widgets: [...]} object or JSON string). The legacy draft alias is accepted for compatibility, but never send both.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "dashboard_id": {
+      "type": "string",
+      "description": "Confirmed Dashboard ID; supply explicitly."
+     },
+     "expected_revision": {
+      "type": "integer",
+      "description": "Confirmed plan revision; supply explicitly."
+     },
+     "widget_queries": {
+      "type": "object",
+      "description": "Required unless legacy draft is supplied: {widgets: DashboardWidgetQueryDraft[]}. At most 4 widgets per call; see generated validation shapes. JSON string also accepted."
+     },
+     "draft": {
+      "type": "object",
+      "description": "Legacy alias; prefer widget_queries and omit draft."
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "repair_dashboard_draft",
+   "description": "Repair selected widgets in the current dashboard draft after create_dashboard_draft reports failures. Submit {widgets: [{widget_id, sql, filter_parameters, output_fields, encoding, publication}]} and include only failed widgets; successful widgets remain unchanged. Repeat filter_parameters for every repaired widget. Keys are saved Dashboard filter ids and values are named SQL parameters (or start_parameter/end_parameter for a range). For a multi-select, use only field IN (:parameter), without an IS NULL guard. Every widget in a filtered plan also requires publication. publication.query must be a bounded, unfiltered SELECT (max_rows <= 5000), optionally pre-aggregated at the complete filter/grouping grain while preserving the measure, with output_fields that declare every field referenced by publication.filter_fields, group_by, and measures.source_field. publication.filter_fields maps saved filter ids to those raw query field names. group_by plus each measures.output_field must produce exactly output_columns, which must also equal the editor widget output names. Example KPI publication: {query: {sql: 'SELECT store, sales FROM sales', output_fields: [{name: store, type: string}, {name: sales, type: number}]}, filter_fields: {store_filter: store}, group_by: [], measures: [{source_field: sales, output_field: total_sales, aggregation: sum}], output_columns: [total_sales], row_mode: false}. Do not send schema_version or invent dataset_fields; the server upgrades the Dashboard to Schema 1.3 after a valid publication contract. The object, list, and widget-id map wrappers accepted by create_dashboard_draft are also normalized here.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "widget_queries": {
+      "type": "object",
+      "description": "DashboardQueryDraftRequest object with widgets containing only failed components. Put dashboard_id inside this object for a later repair. JSON string also accepted; see generated validation shapes."
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "widget_queries"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "revise_dashboard_plan",
+   "description": "Revise a saved SQL-free dashboard plan before confirmation. Call only when the current user input contains [[revise-dashboard-plan:DASHBOARD_ID]]. Parameters: dashboard_id, expected_revision, and plan (the complete replacement DashboardPlan JSON without SQL). The revised plan pauses for confirmation again.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "dashboard_id": {
+      "type": "string",
+      "description": "Dashboard Id"
+     },
+     "expected_revision": {
+      "type": "integer",
+      "description": "Expected Revision"
+     },
+     "plan": {
+      "type": "string",
+      "description": "Plan"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "dashboard_id",
+     "expected_revision",
+     "plan"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "modify_dashboard_draft",
+   "description": "Modify an existing editable dashboard when the user explicitly asks. You must call load_dashboard_draft for the same dashboard in this turn first. If the request uses a relative or deictic target, also call resolve_dashboard_reference and proceed only when it resolves uniquely. Submit dashboard_id and a JSON array of bounded RFC 6902 add/remove/replace operations. Prefer narrow paths such as /dashboard/title, /widgets/0/title, /widgets/0/type, /widgets/0/query/sql, /widgets/0/encoding, /filters, or /layouts. Identity, status, data-source bindings, execution metadata, and Agent metadata cannot be changed. The complete patched schema and every query are validated and test-run before the atomic save.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "dashboard_id": {
+      "type": "string",
+      "description": "Dashboard Id"
+     },
+     "operations": {
+      "type": "string",
+      "description": "Operations"
+     },
+     "expected_revision": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Expected Revision"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "dashboard_id",
+     "operations"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "propose_dashboard_change",
+   "description": "Propose, but do not save, a modification for a persisted Dashboard annotation. Use only when the current message contains the exact [[dashboard-annotation:ID]] marker. Address widgets and filters by stable paths such as /widgets/by-id/total-sales/title, /widgets/by-id/store-ranking/presentation/visualization, or /filters/by-id/store/default. The server resolves ids, applies the patch in memory, validates the complete Schema and test-runs queries. The user must explicitly apply the returned proposal in the UI.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "string {\"minLength\":1,\"maxLength\":2000}"
+     },
+     "operations": {
+      "type": "array",
+      "items": {},
+      "description": "array<DashboardStablePatchOperation> {\"minItems\":1,\"maxItems\":50}"
+     },
+     "before": {
+      "type": "array",
+      "items": {},
+      "description": "array<string> {\"maxItems\":50}"
+     },
+     "after": {
+      "type": "array",
+      "items": {},
+      "description": "array<string> {\"maxItems\":50}"
+     },
+     "dashboard_id": {
+      "type": "string",
+      "description": "string {\"minLength\":1,\"maxLength\":64}"
+     },
+     "annotation_id": {
+      "type": "string",
+      "description": "string {\"minLength\":1,\"maxLength\":64}"
+     },
+     "intention": {
+      "type": "string",
+      "description": "这一步的意图（给用户看，一句话）"
+     },
+     "thought": {
+      "type": "string",
+      "description": "思考过程（给用户看，简短说明）"
+     }
+    },
+    "required": [
+     "summary",
+     "operations",
+     "dashboard_id",
+     "annotation_id"
+    ]
+   }
+  }
+ }
+]

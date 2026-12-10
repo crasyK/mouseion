@@ -1,0 +1,59 @@
+{
+ "name": "s1-basic",
+ "task": "Print the contents of notes.txt.",
+ "files": {
+  "notes.txt": "hello world\nsecond line\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Let me look.",
+   "content": "Viewing ü.",
+   "calls": [
+    {
+     "id": "call_e1",
+     "name": "str_replace_based_edit_tool",
+     "arguments": "{\"command\": \"view\", \"path\": \"${APP}/notes.txt\"}"
+    },
+    {
+     "id": "call_b1",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo hi\", \"restart\": false}"
+    },
+    {
+     "id": "call_s1",
+     "name": "sequentialthinking",
+     "arguments": "{\"thought\": \"Check the file.\", \"thought_number\": 1, \"total_thoughts\": 2, \"next_thought_needed\": true}"
+    },
+    {
+     "id": "call_s2",
+     "name": "sequentialthinking",
+     "arguments": "{\"thought\": \"Check the file.\", \"next_thought_needed\": true, \"thought_number\": 1, \"total_thoughts\": 2, \"is_revision\": null, \"revises_thought\": null, \"branch_from_thought\": null, \"branch_id\": null, \"needs_more_thoughts\": null}"
+    },
+    {
+     "id": "call_e2",
+     "name": "str_replace_based_edit_tool",
+     "arguments": "{\"command\": \"view\", \"path\": \"${APP}/missing.txt\"}"
+    },
+    {
+     "id": "call_x1",
+     "name": "read_file",
+     "arguments": "{\"path\":\"${APP}/notes.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "content": "The file says hello world."
+  },
+  {
+   "reasoning": "Finish.",
+   "calls": [
+    {
+     "id": "call_d1",
+     "name": "task_done",
+     "arguments": "{}"
+    }
+   ]
+  }
+ ]
+}

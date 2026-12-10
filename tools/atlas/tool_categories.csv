@@ -1,0 +1,646 @@
+harness,category,tools
+Hermes,tool search / MCP,3
+Hermes,subagents,1
+Hermes,skills,3
+Hermes,ask the user,0
+Hermes,memory,0
+Hermes,scheduling / background,0
+Hermes,plans / todos / goals,0
+Hermes,web,3
+Hermes,shell / code exec,2
+Hermes,edit,1
+Hermes,search files,2
+Hermes,read,1
+Hermes,write / create,1
+Hermes,finish,0
+Hermes,other,2
+mini-swe-agent,tool search / MCP,0
+mini-swe-agent,subagents,0
+mini-swe-agent,skills,0
+mini-swe-agent,ask the user,0
+mini-swe-agent,memory,0
+mini-swe-agent,scheduling / background,0
+mini-swe-agent,plans / todos / goals,0
+mini-swe-agent,web,0
+mini-swe-agent,shell / code exec,1
+mini-swe-agent,edit,0
+mini-swe-agent,search files,0
+mini-swe-agent,read,0
+mini-swe-agent,write / create,0
+mini-swe-agent,finish,0
+mini-swe-agent,other,0
+OpenCode,tool search / MCP,0
+OpenCode,subagents,1
+OpenCode,skills,1
+OpenCode,ask the user,1
+OpenCode,memory,0
+OpenCode,scheduling / background,0
+OpenCode,plans / todos / goals,0
+OpenCode,web,2
+OpenCode,shell / code exec,2
+OpenCode,edit,1
+OpenCode,search files,2
+OpenCode,read,2
+OpenCode,write / create,1
+OpenCode,finish,0
+OpenCode,other,0
+pi,tool search / MCP,0
+pi,subagents,0
+pi,skills,0
+pi,ask the user,0
+pi,memory,0
+pi,scheduling / background,0
+pi,plans / todos / goals,0
+pi,web,0
+pi,shell / code exec,1
+pi,edit,1
+pi,search files,0
+pi,read,1
+pi,write / create,1
+pi,finish,0
+pi,other,0
+Codex,tool search / MCP,0
+Codex,subagents,0
+Codex,skills,0
+Codex,ask the user,1
+Codex,memory,0
+Codex,scheduling / background,1
+Codex,plans / todos / goals,3
+Codex,web,0
+Codex,shell / code exec,1
+Codex,edit,0
+Codex,search files,0
+Codex,read,1
+Codex,write / create,0
+Codex,finish,0
+Codex,other,0
+Kimi Code,tool search / MCP,0
+Kimi Code,subagents,2
+Kimi Code,skills,1
+Kimi Code,ask the user,4
+Kimi Code,memory,0
+Kimi Code,scheduling / background,4
+Kimi Code,plans / todos / goals,7
+Kimi Code,web,1
+Kimi Code,shell / code exec,1
+Kimi Code,edit,1
+Kimi Code,search files,2
+Kimi Code,read,2
+Kimi Code,write / create,1
+Kimi Code,finish,0
+Kimi Code,other,0
+OpenClaw,tool search / MCP,2
+OpenClaw,subagents,1
+OpenClaw,skills,0
+OpenClaw,ask the user,0
+OpenClaw,memory,0
+OpenClaw,scheduling / background,2
+OpenClaw,plans / todos / goals,0
+OpenClaw,web,0
+OpenClaw,shell / code exec,1
+OpenClaw,edit,3
+OpenClaw,search files,1
+OpenClaw,read,2
+OpenClaw,write / create,1
+OpenClaw,finish,0
+OpenClaw,other,0
+Qwen Code,tool search / MCP,2
+Qwen Code,subagents,0
+Qwen Code,skills,1
+Qwen Code,ask the user,0
+Qwen Code,memory,0
+Qwen Code,scheduling / background,0
+Qwen Code,plans / todos / goals,0
+Qwen Code,web,0
+Qwen Code,shell / code exec,1
+Qwen Code,edit,2
+Qwen Code,search files,2
+Qwen Code,read,1
+Qwen Code,write / create,1
+Qwen Code,finish,0
+Qwen Code,other,0
+dsh,tool search / MCP,0
+dsh,subagents,4
+dsh,skills,1
+dsh,ask the user,1
+dsh,memory,0
+dsh,scheduling / background,3
+dsh,plans / todos / goals,4
+dsh,web,1
+dsh,shell / code exec,1
+dsh,edit,1
+dsh,search files,3
+dsh,read,2
+dsh,write / create,1
+dsh,finish,0
+dsh,other,1
+fx,tool search / MCP,2
+fx,subagents,1
+fx,skills,2
+fx,ask the user,1
+fx,memory,0
+fx,scheduling / background,0
+fx,plans / todos / goals,0
+fx,web,1
+fx,shell / code exec,1
+fx,edit,1
+fx,search files,2
+fx,read,2
+fx,write / create,1
+fx,finish,0
+fx,other,0
+Aider,tool search / MCP,0
+Aider,subagents,0
+Aider,skills,0
+Aider,ask the user,0
+Aider,memory,0
+Aider,scheduling / background,0
+Aider,plans / todos / goals,0
+Aider,web,0
+Aider,shell / code exec,0
+Aider,edit,0
+Aider,search files,0
+Aider,read,0
+Aider,write / create,0
+Aider,finish,0
+Aider,other,0
+Cline,tool search / MCP,0
+Cline,subagents,0
+Cline,skills,0
+Cline,ask the user,0
+Cline,memory,0
+Cline,scheduling / background,0
+Cline,plans / todos / goals,0
+Cline,web,0
+Cline,shell / code exec,1
+Cline,edit,1
+Cline,search files,0
+Cline,read,1
+Cline,write / create,0
+Cline,finish,1
+Cline,other,0
+Gemini CLI,tool search / MCP,0
+Gemini CLI,subagents,1
+Gemini CLI,skills,1
+Gemini CLI,ask the user,0
+Gemini CLI,memory,0
+Gemini CLI,scheduling / background,2
+Gemini CLI,plans / todos / goals,2
+Gemini CLI,web,2
+Gemini CLI,shell / code exec,1
+Gemini CLI,edit,1
+Gemini CLI,search files,3
+Gemini CLI,read,1
+Gemini CLI,write / create,1
+Gemini CLI,finish,0
+Gemini CLI,other,0
+OpenHands SDK,tool search / MCP,0
+OpenHands SDK,subagents,0
+OpenHands SDK,skills,0
+OpenHands SDK,ask the user,1
+OpenHands SDK,memory,0
+OpenHands SDK,scheduling / background,0
+OpenHands SDK,plans / todos / goals,0
+OpenHands SDK,web,0
+OpenHands SDK,shell / code exec,1
+OpenHands SDK,edit,1
+OpenHands SDK,search files,0
+OpenHands SDK,read,0
+OpenHands SDK,write / create,0
+OpenHands SDK,finish,1
+OpenHands SDK,other,0
+Goose,tool search / MCP,0
+Goose,subagents,0
+Goose,skills,1
+Goose,ask the user,0
+Goose,memory,0
+Goose,scheduling / background,0
+Goose,plans / todos / goals,1
+Goose,web,0
+Goose,shell / code exec,1
+Goose,edit,1
+Goose,search files,2
+Goose,read,1
+Goose,write / create,1
+Goose,finish,0
+Goose,other,0
+Kilo,tool search / MCP,0
+Kilo,subagents,2
+Kilo,skills,1
+Kilo,ask the user,0
+Kilo,memory,1
+Kilo,scheduling / background,6
+Kilo,plans / todos / goals,5
+Kilo,web,1
+Kilo,shell / code exec,1
+Kilo,edit,1
+Kilo,search files,2
+Kilo,read,1
+Kilo,write / create,1
+Kilo,finish,0
+Kilo,other,1
+MiMo Code,tool search / MCP,2
+MiMo Code,subagents,2
+MiMo Code,skills,2
+MiMo Code,ask the user,1
+MiMo Code,memory,2
+MiMo Code,scheduling / background,1
+MiMo Code,plans / todos / goals,1
+MiMo Code,web,1
+MiMo Code,shell / code exec,1
+MiMo Code,edit,2
+MiMo Code,search files,2
+MiMo Code,read,1
+MiMo Code,write / create,1
+MiMo Code,finish,0
+MiMo Code,other,0
+omp,tool search / MCP,0
+omp,subagents,1
+omp,skills,0
+omp,ask the user,0
+omp,memory,0
+omp,scheduling / background,1
+omp,plans / todos / goals,1
+omp,web,1
+omp,shell / code exec,2
+omp,edit,1
+omp,search files,2
+omp,read,1
+omp,write / create,1
+omp,finish,0
+omp,other,0
+Prime Agent,tool search / MCP,0
+Prime Agent,subagents,0
+Prime Agent,skills,0
+Prime Agent,ask the user,0
+Prime Agent,memory,0
+Prime Agent,scheduling / background,0
+Prime Agent,plans / todos / goals,0
+Prime Agent,web,0
+Prime Agent,shell / code exec,1
+Prime Agent,edit,0
+Prime Agent,search files,0
+Prime Agent,read,0
+Prime Agent,write / create,0
+Prime Agent,finish,0
+Prime Agent,other,0
+MiniMax Code,tool search / MCP,2
+MiniMax Code,subagents,1
+MiniMax Code,skills,1
+MiniMax Code,ask the user,4
+MiniMax Code,memory,0
+MiniMax Code,scheduling / background,0
+MiniMax Code,plans / todos / goals,3
+MiniMax Code,web,2
+MiniMax Code,shell / code exec,1
+MiniMax Code,edit,1
+MiniMax Code,search files,2
+MiniMax Code,read,1
+MiniMax Code,write / create,1
+MiniMax Code,finish,0
+MiniMax Code,other,0
+Mistral Vibe,tool search / MCP,1
+Mistral Vibe,subagents,0
+Mistral Vibe,skills,1
+Mistral Vibe,ask the user,0
+Mistral Vibe,memory,1
+Mistral Vibe,scheduling / background,1
+Mistral Vibe,plans / todos / goals,1
+Mistral Vibe,web,0
+Mistral Vibe,shell / code exec,2
+Mistral Vibe,edit,1
+Mistral Vibe,search files,0
+Mistral Vibe,read,1
+Mistral Vibe,write / create,1
+Mistral Vibe,finish,0
+Mistral Vibe,other,0
+SWE-agent,tool search / MCP,0
+SWE-agent,subagents,0
+SWE-agent,skills,0
+SWE-agent,ask the user,0
+SWE-agent,memory,0
+SWE-agent,scheduling / background,0
+SWE-agent,plans / todos / goals,0
+SWE-agent,web,0
+SWE-agent,shell / code exec,1
+SWE-agent,edit,1
+SWE-agent,search files,0
+SWE-agent,read,0
+SWE-agent,write / create,0
+SWE-agent,finish,1
+SWE-agent,other,0
+Code Puppy,tool search / MCP,0
+Code Puppy,subagents,2
+Code Puppy,skills,3
+Code Puppy,ask the user,0
+Code Puppy,memory,0
+Code Puppy,scheduling / background,0
+Code Puppy,plans / todos / goals,0
+Code Puppy,web,0
+Code Puppy,shell / code exec,1
+Code Puppy,edit,2
+Code Puppy,search files,2
+Code Puppy,read,3
+Code Puppy,write / create,2
+Code Puppy,finish,0
+Code Puppy,other,2
+Continue CLI,tool search / MCP,0
+Continue CLI,subagents,0
+Continue CLI,skills,1
+Continue CLI,ask the user,1
+Continue CLI,memory,0
+Continue CLI,scheduling / background,1
+Continue CLI,plans / todos / goals,1
+Continue CLI,web,1
+Continue CLI,shell / code exec,1
+Continue CLI,edit,1
+Continue CLI,search files,1
+Continue CLI,read,1
+Continue CLI,write / create,1
+Continue CLI,finish,1
+Continue CLI,other,0
+Trae Agent,tool search / MCP,0
+Trae Agent,subagents,0
+Trae Agent,skills,0
+Trae Agent,ask the user,1
+Trae Agent,memory,0
+Trae Agent,scheduling / background,0
+Trae Agent,plans / todos / goals,1
+Trae Agent,web,0
+Trae Agent,shell / code exec,1
+Trae Agent,edit,1
+Trae Agent,search files,0
+Trae Agent,read,0
+Trae Agent,write / create,0
+Trae Agent,finish,0
+Trae Agent,other,0
+AgentLab,tool search / MCP,0
+AgentLab,subagents,0
+AgentLab,skills,0
+AgentLab,ask the user,0
+AgentLab,memory,0
+AgentLab,scheduling / background,0
+AgentLab,plans / todos / goals,0
+AgentLab,web,0
+AgentLab,shell / code exec,0
+AgentLab,edit,0
+AgentLab,search files,0
+AgentLab,read,0
+AgentLab,write / create,0
+AgentLab,finish,0
+AgentLab,other,0
+AIDE,tool search / MCP,0
+AIDE,subagents,0
+AIDE,skills,0
+AIDE,ask the user,0
+AIDE,memory,0
+AIDE,scheduling / background,0
+AIDE,plans / todos / goals,0
+AIDE,web,0
+AIDE,shell / code exec,0
+AIDE,edit,0
+AIDE,search files,0
+AIDE,read,1
+AIDE,write / create,0
+AIDE,finish,0
+AIDE,other,0
+browser-use,tool search / MCP,0
+browser-use,subagents,0
+browser-use,skills,0
+browser-use,ask the user,0
+browser-use,memory,0
+browser-use,scheduling / background,0
+browser-use,plans / todos / goals,0
+browser-use,web,0
+browser-use,shell / code exec,0
+browser-use,edit,0
+browser-use,search files,0
+browser-use,read,0
+browser-use,write / create,0
+browser-use,finish,2
+browser-use,other,1
+ChatDev,tool search / MCP,0
+ChatDev,subagents,0
+ChatDev,skills,0
+ChatDev,ask the user,0
+ChatDev,memory,0
+ChatDev,scheduling / background,0
+ChatDev,plans / todos / goals,0
+ChatDev,web,0
+ChatDev,shell / code exec,0
+ChatDev,edit,1
+ChatDev,search files,2
+ChatDev,read,1
+ChatDev,write / create,2
+ChatDev,finish,0
+ChatDev,other,5
+DB-GPT,tool search / MCP,0
+DB-GPT,subagents,0
+DB-GPT,skills,4
+DB-GPT,ask the user,2
+DB-GPT,memory,1
+DB-GPT,scheduling / background,0
+DB-GPT,plans / todos / goals,10
+DB-GPT,web,0
+DB-GPT,shell / code exec,2
+DB-GPT,edit,0
+DB-GPT,search files,3
+DB-GPT,read,1
+DB-GPT,write / create,0
+DB-GPT,finish,0
+DB-GPT,other,10
+DeerFlow,tool search / MCP,0
+DeerFlow,subagents,0
+DeerFlow,skills,1
+DeerFlow,ask the user,1
+DeerFlow,memory,0
+DeerFlow,scheduling / background,0
+DeerFlow,plans / todos / goals,0
+DeerFlow,web,2
+DeerFlow,shell / code exec,0
+DeerFlow,edit,1
+DeerFlow,search files,5
+DeerFlow,read,2
+DeerFlow,write / create,1
+DeerFlow,finish,0
+DeerFlow,other,2
+DR Tulu 2,tool search / MCP,0
+DR Tulu 2,subagents,0
+DR Tulu 2,skills,0
+DR Tulu 2,ask the user,0
+DR Tulu 2,memory,0
+DR Tulu 2,scheduling / background,0
+DR Tulu 2,plans / todos / goals,0
+DR Tulu 2,web,1
+DR Tulu 2,shell / code exec,0
+DR Tulu 2,edit,0
+DR Tulu 2,search files,1
+DR Tulu 2,read,0
+DR Tulu 2,write / create,0
+DR Tulu 2,finish,0
+DR Tulu 2,other,0
+GPT-Researcher,tool search / MCP,0
+GPT-Researcher,subagents,0
+GPT-Researcher,skills,0
+GPT-Researcher,ask the user,0
+GPT-Researcher,memory,0
+GPT-Researcher,scheduling / background,0
+GPT-Researcher,plans / todos / goals,0
+GPT-Researcher,web,0
+GPT-Researcher,shell / code exec,0
+GPT-Researcher,edit,0
+GPT-Researcher,search files,0
+GPT-Researcher,read,0
+GPT-Researcher,write / create,0
+GPT-Researcher,finish,0
+GPT-Researcher,other,0
+little-coder,tool search / MCP,0
+little-coder,subagents,3
+little-coder,skills,0
+little-coder,ask the user,0
+little-coder,memory,0
+little-coder,scheduling / background,0
+little-coder,plans / todos / goals,0
+little-coder,web,0
+little-coder,shell / code exec,0
+little-coder,edit,0
+little-coder,search files,0
+little-coder,read,0
+little-coder,write / create,0
+little-coder,finish,0
+little-coder,other,0
+Nod,tool search / MCP,1
+Nod,subagents,2
+Nod,skills,1
+Nod,ask the user,2
+Nod,memory,1
+Nod,scheduling / background,0
+Nod,plans / todos / goals,0
+Nod,web,4
+Nod,shell / code exec,1
+Nod,edit,1
+Nod,search files,1
+Nod,read,1
+Nod,write / create,2
+Nod,finish,0
+Nod,other,10
+Open Deep Research,tool search / MCP,0
+Open Deep Research,subagents,0
+Open Deep Research,skills,0
+Open Deep Research,ask the user,0
+Open Deep Research,memory,0
+Open Deep Research,scheduling / background,0
+Open Deep Research,plans / todos / goals,0
+Open Deep Research,web,0
+Open Deep Research,shell / code exec,0
+Open Deep Research,edit,0
+Open Deep Research,search files,2
+Open Deep Research,read,0
+Open Deep Research,write / create,0
+Open Deep Research,finish,0
+Open Deep Research,other,1
+pine,tool search / MCP,0
+pine,subagents,3
+pine,skills,1
+pine,ask the user,1
+pine,memory,0
+pine,scheduling / background,1
+pine,plans / todos / goals,1
+pine,web,1
+pine,shell / code exec,1
+pine,edit,1
+pine,search files,5
+pine,read,1
+pine,write / create,1
+pine,finish,0
+pine,other,9
+PR-Agent,tool search / MCP,0
+PR-Agent,subagents,0
+PR-Agent,skills,0
+PR-Agent,ask the user,0
+PR-Agent,memory,0
+PR-Agent,scheduling / background,0
+PR-Agent,plans / todos / goals,0
+PR-Agent,web,0
+PR-Agent,shell / code exec,0
+PR-Agent,edit,0
+PR-Agent,search files,0
+PR-Agent,read,0
+PR-Agent,write / create,0
+PR-Agent,finish,0
+PR-Agent,other,0
+Prospero,tool search / MCP,0
+Prospero,subagents,2
+Prospero,skills,1
+Prospero,ask the user,1
+Prospero,memory,1
+Prospero,scheduling / background,3
+Prospero,plans / todos / goals,3
+Prospero,web,0
+Prospero,shell / code exec,1
+Prospero,edit,1
+Prospero,search files,2
+Prospero,read,1
+Prospero,write / create,1
+Prospero,finish,0
+Prospero,other,0
+R&D-Agent,tool search / MCP,0
+R&D-Agent,subagents,0
+R&D-Agent,skills,0
+R&D-Agent,ask the user,0
+R&D-Agent,memory,0
+R&D-Agent,scheduling / background,0
+R&D-Agent,plans / todos / goals,0
+R&D-Agent,web,0
+R&D-Agent,shell / code exec,0
+R&D-Agent,edit,0
+R&D-Agent,search files,0
+R&D-Agent,read,0
+R&D-Agent,write / create,0
+R&D-Agent,finish,0
+R&D-Agent,other,0
+Stagehand,tool search / MCP,0
+Stagehand,subagents,0
+Stagehand,skills,0
+Stagehand,ask the user,0
+Stagehand,memory,0
+Stagehand,scheduling / background,0
+Stagehand,plans / todos / goals,0
+Stagehand,web,0
+Stagehand,shell / code exec,0
+Stagehand,edit,0
+Stagehand,search files,0
+Stagehand,read,0
+Stagehand,write / create,0
+Stagehand,finish,0
+Stagehand,other,0
+STORM,tool search / MCP,0
+STORM,subagents,0
+STORM,skills,0
+STORM,ask the user,0
+STORM,memory,0
+STORM,scheduling / background,0
+STORM,plans / todos / goals,0
+STORM,web,0
+STORM,shell / code exec,0
+STORM,edit,0
+STORM,search files,0
+STORM,read,0
+STORM,write / create,0
+STORM,finish,0
+STORM,other,0
+Vanna,tool search / MCP,0
+Vanna,subagents,0
+Vanna,skills,0
+Vanna,ask the user,1
+Vanna,memory,0
+Vanna,scheduling / background,0
+Vanna,plans / todos / goals,0
+Vanna,web,0
+Vanna,shell / code exec,0
+Vanna,edit,0
+Vanna,search files,1
+Vanna,read,0
+Vanna,write / create,0
+Vanna,finish,0
+Vanna,other,2

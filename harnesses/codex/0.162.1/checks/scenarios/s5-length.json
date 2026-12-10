@@ -1,0 +1,25 @@
+{
+ "name": "s5-length",
+ "task": "Explain something long.",
+ "replies": [
+  {
+   "reasoning": "Thinking a lot",
+   "content": "Partial answer that was cut",
+   "finish": "length"
+  },
+  {
+   "reasoning": "Again with a call",
+   "calls": [
+    {
+     "id": "call_l1",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"echo cut\"}"
+    }
+   ],
+   "finish": "length"
+  },
+  {
+   "content": "Complete answer."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+  "entry": "prospero/0.24.0",
+  "runner": [
+    ".venv/bin/python",
+    "harnesses/prospero/0.24.0/run.py",
+    "replay"
+  ],
+  "note": "Prospero 0.24.0 recording run 1 (specialized round 2, batch 4, decision 35, recorded 2026-12-10 on the gaming PC through the OpenRouter proxy, z-ai/glm-5.3-flash, effort high): the smoke (fix-git__MDkCBAY, job prospero-0.24.0-smoke), then 10 Terminal-Bench tasks (job prospero-0.24.0-rec1); expectations are the first replay's verdicts (README: The run).",
+  "recordings": [
+    {
+      "recording": "openrouter/fix-git__MDkCBAY",
+      "args": [
+        "--world",
+        "recordings/openrouter/fix-git__MDkCBAY.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openrouter/cobol-modernization__Y2sP3CY",
+      "args": [
+        "--world",
+        "recordings/openrouter/cobol-modernization__Y2sP3CY.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openrouter/constraints-scheduling__hYgSe2m",
+      "args": [
+        "--world",
+        "recordings/openrouter/constraints-scheduling__hYgSe2m.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openrouter/fix-git__a5rYGou",
+      "args": [
+        "--world",
+        "recordings/openrouter/fix-git__a5rYGou.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openrouter/log-summary-date-ranges__8yDPT2M",
+      "args": [
+        "--world",
+        "recordings/openrouter/log-summary-date-ranges__8yDPT2M.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openrouter/nginx-request-logging__7vp2fZT",
+      "args": [
+        "--world",
+        "recordings/openrouter/nginx-request-logging__7vp2fZT.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openrouter/openssl-selfsigned-cert__EMHL7qW",
+      "args": [
+        "--world",
+        "recordings/openrouter/openssl-selfsigned-cert__EMHL7qW.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openrouter/overfull-hbox__QZEDZQH",
+      "args": [
+        "--world",
+        "recordings/openrouter/overfull-hbox__QZEDZQH.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openrouter/polyglot-c-py__QsgcdzQ",
+      "args": [
+        "--world",
+        "recordings/openrouter/polyglot-c-py__QsgcdzQ.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openrouter/regex-log__WxPnA9S",
+      "args": [
+        "--world",
+        "recordings/openrouter/regex-log__WxPnA9S.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openrouter/sqlite-db-truncate__kbDgxtJ",
+      "args": [
+        "--world",
+        "recordings/openrouter/sqlite-db-truncate__kbDgxtJ.world.jsonl"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    }
+  ]
+}

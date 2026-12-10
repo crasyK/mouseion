@@ -1,0 +1,311 @@
+set,harness,group,lines
+coding,Aider,loop,5406
+coding,Aider,integrations,627
+coding,Aider,config,2548
+coding,Aider,util,269
+coding,Aider,tools,3230
+coding,Aider,storage,515
+coding,Aider,ui,3896
+coding,Cline,loop,37269
+coding,Cline,integrations,93824
+coding,Cline,config,27274
+coding,Cline,borderline,1910
+coding,Cline,tools,11665
+coding,Cline,storage,10240
+coding,Cline,ui,57929
+coding,Cline,util,1709
+coding,Code Puppy,loop,20995
+coding,Code Puppy,integrations,44930
+coding,Code Puppy,config,16174
+coding,Code Puppy,util,12046
+coding,Code Puppy,borderline,6181
+coding,Code Puppy,tools,9673
+coding,Code Puppy,storage,1492
+coding,Code Puppy,ui,17451
+coding,Codex,loop,121549
+coding,Codex,integrations,182404
+coding,Codex,config,77385
+coding,Codex,borderline,29692
+coding,Codex,tools,73758
+coding,Codex,storage,28635
+coding,Codex,ui,200514
+coding,Codex,util,64883
+coding,Continue CLI,loop,29529
+coding,Continue CLI,integrations,20581
+coding,Continue CLI,config,21336
+coding,Continue CLI,borderline,2627
+coding,Continue CLI,tools,8889
+coding,Continue CLI,storage,107
+coding,Continue CLI,ui,11750
+coding,Continue CLI,util,9071
+coding,dsh,loop,48962
+coding,dsh,integrations,53825
+coding,dsh,config,15074
+coding,dsh,borderline,8620
+coding,dsh,tools,37405
+coding,dsh,storage,16384
+coding,dsh,ui,188628
+coding,dsh,util,93059
+coding,fx,loop,75991
+coding,fx,integrations,100912
+coding,fx,config,61146
+coding,fx,borderline,25229
+coding,fx,tools,48745
+coding,fx,storage,16693
+coding,fx,ui,138926
+coding,fx,util,146705
+coding,Gemini CLI,loop,39490
+coding,Gemini CLI,integrations,32342
+coding,Gemini CLI,config,36101
+coding,Gemini CLI,borderline,10313
+coding,Gemini CLI,tools,27003
+coding,Gemini CLI,storage,3182
+coding,Gemini CLI,ui,81934
+coding,Gemini CLI,util,16818
+coding,Goose,loop,48782
+coding,Goose,integrations,48668
+coding,Goose,config,13746
+coding,Goose,borderline,11861
+coding,Goose,util,23094
+coding,Goose,tools,3067
+coding,Goose,storage,443
+coding,Goose,ui,8493
+coding,Hermes,loop,148911
+coding,Hermes,integrations,308120
+coding,Hermes,config,181328
+coding,Hermes,util,39331
+coding,Hermes,borderline,126751
+coding,Hermes,tools,69946
+coding,Hermes,storage,40056
+coding,Hermes,ui,246648
+coding,Kilo,loop,48539
+coding,Kilo,integrations,64396
+coding,Kilo,config,29440
+coding,Kilo,borderline,6698
+coding,Kilo,tools,28927
+coding,Kilo,storage,18637
+coding,Kilo,ui,86791
+coding,Kilo,util,43686
+coding,Kimi Code,loop,56131
+coding,Kimi Code,integrations,66086
+coding,Kimi Code,config,24172
+coding,Kimi Code,borderline,6057
+coding,Kimi Code,tools,16150
+coding,Kimi Code,storage,10447
+coding,Kimi Code,ui,80276
+coding,Kimi Code,util,65573
+coding,MiMo Code,loop,34463
+coding,MiMo Code,integrations,23855
+coding,MiMo Code,config,24386
+coding,MiMo Code,borderline,27313
+coding,MiMo Code,tools,11661
+coding,MiMo Code,storage,6219
+coding,MiMo Code,ui,32457
+coding,MiMo Code,util,1184
+coding,mini-swe-agent,loop,2355
+coding,mini-swe-agent,config,370
+coding,mini-swe-agent,tools,811
+coding,mini-swe-agent,ui,463
+coding,mini-swe-agent,util,52
+coding,MiniMax Code,loop,112640
+coding,MiniMax Code,integrations,98749
+coding,MiniMax Code,config,19673
+coding,MiniMax Code,borderline,54396
+coding,MiniMax Code,tools,28309
+coding,MiniMax Code,storage,57801
+coding,MiniMax Code,ui,125200
+coding,MiniMax Code,util,88603
+coding,Mistral Vibe,loop,54959
+coding,Mistral Vibe,integrations,113660
+coding,Mistral Vibe,config,58844
+coding,Mistral Vibe,util,33721
+coding,Mistral Vibe,borderline,16826
+coding,Mistral Vibe,tools,28246
+coding,Mistral Vibe,storage,19476
+coding,Mistral Vibe,ui,30229
+coding,omp,loop,216424
+coding,omp,integrations,201582
+coding,omp,config,107778
+coding,omp,util,291499
+coding,omp,borderline,6944
+coding,omp,tools,95168
+coding,omp,storage,19167
+coding,omp,ui,147873
+coding,OpenClaw,loop,648830
+coding,OpenClaw,integrations,1383266
+coding,OpenClaw,config,537005
+coding,OpenClaw,util,256768
+coding,OpenClaw,borderline,143829
+coding,OpenClaw,tools,169726
+coding,OpenClaw,storage,227106
+coding,OpenClaw,ui,576789
+coding,OpenCode,loop,36471
+coding,OpenCode,integrations,39088
+coding,OpenCode,config,16505
+coding,OpenCode,borderline,2823
+coding,OpenCode,tools,43696
+coding,OpenCode,storage,6968
+coding,OpenCode,ui,119086
+coding,OpenCode,util,47615
+coding,OpenHands SDK,loop,36546
+coding,OpenHands SDK,integrations,33145
+coding,OpenHands SDK,config,2899
+coding,OpenHands SDK,borderline,3673
+coding,OpenHands SDK,tools,18165
+coding,OpenHands SDK,storage,963
+coding,OpenHands SDK,ui,438
+coding,pi,loop,31391
+coding,pi,integrations,27981
+coding,pi,config,8183
+coding,pi,borderline,893
+coding,pi,tools,5318
+coding,pi,storage,711
+coding,pi,ui,42681
+coding,pi,util,19379
+coding,Prime Agent,loop,69967
+coding,Prime Agent,integrations,72846
+coding,Prime Agent,config,33271
+coding,Prime Agent,borderline,2111
+coding,Prime Agent,tools,13372
+coding,Prime Agent,storage,2953
+coding,Prime Agent,ui,78713
+coding,Prime Agent,util,17930
+coding,Qwen Code,loop,170435
+coding,Qwen Code,integrations,360725
+coding,Qwen Code,config,262925
+coding,Qwen Code,util,171077
+coding,Qwen Code,borderline,30032
+coding,Qwen Code,tools,85645
+coding,Qwen Code,storage,25154
+coding,Qwen Code,ui,414641
+coding,SWE-agent,loop,6872
+coding,SWE-agent,config,2154
+coding,SWE-agent,integrations,338
+coding,SWE-agent,tools,1575
+coding,SWE-agent,ui,1487
+coding,SWE-agent,util,372
+coding,Trae Agent,loop,2281
+coding,Trae Agent,config,1136
+coding,Trae Agent,integrations,87
+coding,Trae Agent,tools,3042
+coding,Trae Agent,storage,233
+coding,Trae Agent,ui,857
+coding,Trae Agent,util,9
+specialized,AIDE,loop,1298
+specialized,AIDE,config,399
+specialized,AIDE,util,124
+specialized,AIDE,tools,260
+specialized,AIDE,ui,921
+specialized,browser-use,loop,3129
+specialized,browser-use,integrations,4914
+specialized,browser-use,config,3433
+specialized,browser-use,borderline,569
+specialized,browser-use,util,896
+specialized,browser-use,tools,1964
+specialized,browser-use,ui,475
+specialized,pine,loop,12952
+specialized,pine,integrations,22867
+specialized,pine,config,5884
+specialized,pine,borderline,2781
+specialized,pine,tools,1202
+specialized,pine,storage,3390
+specialized,pine,ui,12028
+specialized,pine,util,4260
+specialized,Open Deep Research,loop,1725
+specialized,Open Deep Research,integrations,124
+specialized,Open Deep Research,config,239
+specialized,Nod,loop,19512
+specialized,Nod,integrations,47206
+specialized,Nod,config,16416
+specialized,Nod,borderline,5264
+specialized,Nod,util,4771
+specialized,Nod,tools,426
+specialized,Nod,storage,924
+specialized,Nod,ui,59458
+specialized,PR-Agent,loop,23352
+specialized,PR-Agent,integrations,26935
+specialized,PR-Agent,config,1959
+specialized,PR-Agent,util,3766
+specialized,PR-Agent,borderline,445
+specialized,PR-Agent,ui,130
+specialized,little-coder,loop,6746
+specialized,little-coder,config,1574
+specialized,little-coder,integrations,487
+specialized,little-coder,borderline,1367
+specialized,little-coder,tools,1618
+specialized,little-coder,storage,69
+specialized,little-coder,ui,664
+specialized,Vanna,loop,7631
+specialized,Vanna,config,592
+specialized,Vanna,integrations,12569
+specialized,Vanna,storage,82
+specialized,Vanna,tools,1527
+specialized,Vanna,ui,1506
+specialized,Vanna,util,744
+specialized,AgentLab,loop,9999
+specialized,AgentLab,config,511
+specialized,AgentLab,util,2208
+specialized,AgentLab,tools,623
+specialized,AgentLab,ui,3158
+specialized,Stagehand,loop,2242
+specialized,Stagehand,integrations,27620
+specialized,Stagehand,config,744
+specialized,Stagehand,borderline,321
+specialized,Stagehand,storage,484
+specialized,Stagehand,ui,384
+specialized,GPT-Researcher,loop,5713
+specialized,GPT-Researcher,config,784
+specialized,GPT-Researcher,integrations,6524
+specialized,GPT-Researcher,util,590
+specialized,GPT-Researcher,borderline,14
+specialized,GPT-Researcher,storage,60
+specialized,GPT-Researcher,tools,299
+specialized,GPT-Researcher,ui,108
+specialized,STORM,loop,6770
+specialized,STORM,integrations,1290
+specialized,STORM,util,687
+specialized,STORM,config,184
+specialized,STORM,ui,108
+specialized,DR Tulu 2,loop,762
+specialized,DR Tulu 2,config,240
+specialized,DR Tulu 2,integrations,536
+specialized,DR Tulu 2,util,1221
+specialized,DR Tulu 2,ui,32
+specialized,ChatDev,loop,15636
+specialized,ChatDev,integrations,2848
+specialized,ChatDev,config,1614
+specialized,ChatDev,util,2339
+specialized,ChatDev,tools,2335
+specialized,ChatDev,borderline,7895
+specialized,ChatDev,storage,324
+specialized,ChatDev,ui,15807
+specialized,Prospero,loop,35879
+specialized,Prospero,integrations,9460
+specialized,Prospero,config,23985
+specialized,Prospero,borderline,4560
+specialized,Prospero,util,21999
+specialized,Prospero,tools,13614
+specialized,Prospero,storage,3305
+specialized,Prospero,ui,118571
+specialized,R&D-Agent,loop,43172
+specialized,R&D-Agent,config,3485
+specialized,R&D-Agent,integrations,1120
+specialized,R&D-Agent,tools,1531
+specialized,R&D-Agent,ui,7640
+specialized,R&D-Agent,util,940
+specialized,DeerFlow,loop,50433
+specialized,DeerFlow,integrations,20679
+specialized,DeerFlow,config,4367
+specialized,DeerFlow,borderline,35702
+specialized,DeerFlow,tools,35907
+specialized,DeerFlow,storage,18853
+specialized,DeerFlow,ui,2174
+specialized,DeerFlow,util,8031
+specialized,DB-GPT,loop,46415
+specialized,DB-GPT,integrations,62771
+specialized,DB-GPT,config,6830
+specialized,DB-GPT,borderline,12106
+specialized,DB-GPT,util,53766
+specialized,DB-GPT,tools,18551
+specialized,DB-GPT,storage,13467
+specialized,DB-GPT,ui,98503

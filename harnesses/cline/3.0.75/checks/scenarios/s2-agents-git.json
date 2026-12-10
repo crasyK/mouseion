@@ -1,0 +1,66 @@
+{
+ "note": "A git repository with AGENTS.md and .clinerules (the rules section), an @-mention-free task with leading spaces and unicode, out-of-order keys and spaced JSON; the run ends on a text reply, the reminder, then submit with a call after it in the same reply.",
+ "task": "Fix the typo in README.md — it says “teh”.",
+ "git": true,
+ "files": {
+  "AGENTS.md": "# Project rules\nUse tabs.\n",
+  "README.md": "teh project\n"
+ },
+ "replies": [
+  {
+   "reasoning": [
+    "Look."
+   ],
+   "content": [
+    "Looking."
+   ],
+   "calls": [
+    {
+     "id": "call_l1",
+     "name": "run_commands",
+     "args": "{ \"commands\" : [ \"git status --short\", \"cat README.md\" ] }"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Fix."
+   ],
+   "calls": [
+    {
+     "id": "call_f1",
+     "name": "editor",
+     "args": "{\"new_text\": \"the\", \"old_text\": \"teh\", \"path\": \"@APP@/README.md\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Fixed."
+   ]
+  },
+  {
+   "content": [
+    "Still here."
+   ],
+   "finish": "stop"
+  },
+  {
+   "reasoning": [
+    "Submit."
+   ],
+   "calls": [
+    {
+     "id": "call_x1",
+     "name": "submit_and_exit",
+     "args": "{\"summary\": \"Fixed the typo in README.md.\", \"verified\": true}"
+    },
+    {
+     "id": "call_x2",
+     "name": "run_commands",
+     "args": "{\"commands\": [\"cat README.md\"]}"
+    }
+   ]
+  }
+ ]
+}

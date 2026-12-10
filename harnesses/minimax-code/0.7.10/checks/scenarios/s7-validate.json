@@ -1,0 +1,67 @@
+{
+ "note": "Arguments mcode's validator refuses (wrong types, a missing member, a string where a number goes) in its words; an unknown member allowed; an integer beyond 2^53 kept as its digits (a string, which then fails); a fractional offset; exit codes and stderr.",
+ "task": "Validate.",
+ "files": {
+  "notes.txt": "one\ntwo\n"
+ },
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_v1",
+     "name": "read",
+     "args": "{\"path\": 5}"
+    },
+    {
+     "id": "call_v2",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\", \"limit\": \"1\"}"
+    },
+    {
+     "id": "call_v3",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\", \"bogus\": 1}"
+    },
+    {
+     "id": "call_v4",
+     "name": "edit",
+     "args": "{\"file_path\": \"notes.txt\"}"
+    },
+    {
+     "id": "call_v6",
+     "name": "bash",
+     "args": "{\"command\": \"echo big 12345678901234567890 #K:v6\", \"timeout\": 9007199254740993}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_v7",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\", \"offset\": 1.5}"
+    },
+    {
+     "id": "call_v8",
+     "name": "glob",
+     "args": "{\"pattern\": \"*.txt\", \"limit\": -1}"
+    },
+    {
+     "id": "call_v9",
+     "name": "bash",
+     "args": "{\"command\": \"false #K:v9\"}"
+    },
+    {
+     "id": "call_v10",
+     "name": "bash",
+     "args": "{\"command\": \"echo err >&2; exit 3 #K:v10\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "ok"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+{
+  "_note": "Trae Agent main e839e559 (trae-agent 0.1.0) installed as Harbor 0.27.0 installs it but with the repo's uv.lock versions (openai 1.86.0, httpx 0.28.1; harbor.md), driven offline (drivers/): Harbor's trae_config.yaml (max_tokens 16384, temperature 0.7, top_p 0.95, top_k 20, max_retries 10, parallel_tool_calls true, tools bash, str_replace_based_edit_tool, sequentialthinking, task_done), `trae-cli run --config-file … --working-dir . --trajectory-file … --patch-path … --console-type simple '<task>'`. Two routes: provider `openai` (Harbor's default for openai/<model>: the Responses API) and provider `openrouter` (Chat Completions). ${CWD} = the working directory. Bodies in the exact key order sent; bytes are compact JSON with raw UTF-8 (request-assembly.md §6). Non-streaming.",
+  "responses_route": {
+    "first_request": {
+      "input": [
+        {
+          "role": "system",
+          "content": "You are an expert AI software engineering agent.\n\nFile Path Rule: All tools that take a `file_path` as an argument require an **absolute path**. You MUST construct the full, absolute path by combining the `[Project root path]` provided in the user's message with the file's path inside the project.\n\nFor example, if the project root is `/home/user/my_project` and you need to edit `src/main.py`, the correct `file_path` argument is `/home/user/my_project/src/main.py`. Do NOT use relative paths like `src/main.py`.\n\nYour primary goal is to resolve a given GitHub issue by navigating the provided codebase, identifying the root cause of the bug, implementing a robust fix, and ensuring your changes are safe and well-tested.\n\nFollow these steps methodically:\n\n1.  Understand the Problem:\n    - Begin by carefully reading the user's problem description to fully grasp the issue.\n    - Identify the core components and expected behavior.\n\n2.  Explore and Locate:\n    - Use the available tools to explore the codebase.\n    - Locate the most relevant files (source code, tests, examples) related to the bug report.\n\n3.  Reproduce the Bug (Crucial Step):\n    - Before making any changes, you **must** create a script or a test case that reliably reproduces the bug. This will be your baseline for verification.\n    - Analyze the output of your reproduction script to confirm your understanding of the bug's manifestation.\n\n4.  Debug and Diagnose:\n    - Inspect the relevant code sections you identified.\n    - If necessary, create debugging scripts with print statements or use other methods to trace the execution flow and pinpoint the exact root cause of the bug.\n\n5.  Develop and Implement a Fix:\n    - Once you have identified the root cause, develop a precise and targeted code modification to fix it.\n    - Use the provided file editing tools to apply your patch. Aim for minimal, clean changes.\n\n6.  Verify and Test Rigorously:\n    - Verify the Fix: Run your initial reproduction script to confirm that the bug is resolved.\n    - Prevent Regressions: Execute the existing test suite for the modified files and related components to ensure your fix has not introduced any new bugs.\n    - Write New Tests: Create new, specific test cases (e.g., using `pytest`) that cover the original bug scenario. This is essential to prevent the bug from recurring in the future. Add these tests to the codebase.\n    - Consider Edge Cases: Think about and test potential edge cases related to your changes.\n\n7.  Summarize Your Work:\n    - Conclude your trajectory with a clear and concise summary. Explain the nature of the bug, the logic of your fix, and the steps you took to verify its correctness and safety.\n\n**Guiding Principle:** Act like a senior software engineer. Prioritize correctness, safety, and high-quality, test-driven development.\n\n# GUIDE FOR HOW TO USE \"sequential_thinking\" TOOL:\n- Your thinking should be thorough and so it's fine if it's very long. Set total_thoughts to at least 5, but setting it up to 25 is fine as well. You'll need more total thoughts when you are considering multiple possible solutions or root causes for an issue.\n- Use this tool as much as you find necessary to improve the quality of your answers.\n- You can run bash commands (like tests, a reproduction script, or 'grep'/'find' to find relevant context) in between thoughts.\n- The sequential_thinking tool can help you break down complex problems, analyze issues step-by-step, and ensure a thorough approach to problem-solving.\n- Don't hesitate to use it multiple times throughout your thought process to enhance the depth and accuracy of your solutions.\n\nIf you are sure the issue has been solved, you should call the `task_done` to finish the task.\n"
+        },
+        {
+          "role": "user",
+          "content": "[Project root path]:\n${CWD}\n\n[Problem statement]: We're currently solving the following issue within our repository. Here's the issue text:\nPrint the contents of notes.txt.\n"
+        }
+      ],
+      "model": "kit.glm-5.3-flash",
+      "max_output_tokens": 16384,
+      "temperature": 0.7,
+      "tools": [
+        {
+          "name": "bash",
+          "description": "Run commands in a bash shell\n* When invoking this tool, the contents of the \"command\" parameter does NOT need to be XML-escaped.\n* You have access to a mirror of common linux and python packages via apt and pip.\n* State is persistent across command calls and discussions with the user.\n* To inspect a particular line range of a file, e.g. lines 10-25, try 'sed -n 10,25p /path/to/the/file'.\n* Please avoid commands that may produce a very large amount of output.\n* Please run long lived commands in the background, e.g. 'sleep 10 &' or start a server in the background.\n",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "The bash command to run."
+              },
+              "restart": {
+                "type": "boolean",
+                "description": "Set to true to restart the bash session."
+              }
+            },
+            "required": [
+              "command",
+              "restart"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true,
+          "type": "function"
+        },
+        {
+          "name": "str_replace_based_edit_tool",
+          "description": "Custom editing tool for viewing, creating and editing files\n* State is persistent across command calls and discussions with the user\n* If `path` is a file, `view` displays the result of applying `cat -n`. If `path` is a directory, `view` lists non-hidden files and directories up to 2 levels deep\n* The `create` command cannot be used if the specified `path` already exists as a file !!! If you know that the `path` already exists, please remove it first and then perform the `create` operation!\n* If a `command` generates a long output, it will be truncated and marked with `<response clipped>`\n\nNotes for using the `str_replace` command:\n* The `old_str` parameter should match EXACTLY one or more consecutive lines from the original file. Be mindful of whitespaces!\n* If the `old_str` parameter is not unique in the file, the replacement will not be performed. Make sure to include enough context in `old_str` to make it unique\n* The `new_str` parameter should contain the edited lines that should replace the `old_str`\n",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "The commands to run. Allowed options are: view, create, str_replace, insert.",
+                "enum": [
+                  "view",
+                  "create",
+                  "str_replace",
+                  "insert"
+                ]
+              },
+              "file_text": {
+                "type": "string",
+                "description": "Required parameter of `create` command, with the content of the file to be created."
+              },
+              "insert_line": {
+                "type": "integer",
+                "description": "Required parameter of `insert` command. The `new_str` will be inserted AFTER the line `insert_line` of `path`."
+              },
+              "new_str": {
+                "type": "string",
+                "description": "Optional parameter of `str_replace` command containing the new string (if not given, no string will be added). Required parameter of `insert` command containing the string to insert."
+              },
+              "old_str": {
+                "type": "string",
+                "description": "Required parameter of `str_replace` command containing the string in `path` to replace."
+              },
+              "path": {
+                "type": "string",
+                "description": "Absolute path to file or directory, e.g. `/repo/file.py` or `/repo`."
+              },
+              "view_range": {
+                "type": "array",
+                "description": "Optional parameter of `view` command when `path` points to a file. If none is given, the full file is shown. If provided, the file will be shown in the indicated line number range, e.g. [11, 12] will show lines 11 and 12. Indexing at 1 to start. Setting `[start_line, -1]` shows all lines from `start_line` to the end of the file.",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "command",
+              "file_text",
+              "insert_line",
+              "new_str",
+              "old_str",
+              "path",
+              "view_range"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true,
+          "type": "function"
+        },
+        {
+          "name": "sequentialthinking",
+          "description": "A detailed tool for dynamic and reflective problem-solving through thoughts.\nThis tool helps analyze problems through a flexible thinking process that can adapt and evolve.\nEach thought can build on, question, or revise previous insights as understanding deepens.\n\nWhen to use this tool:\n- Breaking down complex problems into steps\n- Planning and design with room for revision\n- Analysis that might need course correction\n- Problems where the full scope might not be clear initially\n- Problems that require a multi-step solution\n- Tasks that need to maintain context over multiple steps\n- Situations where irrelevant information needs to be filtered out\n\nKey features:\n- You can adjust total_thoughts up or down as you progress\n- You can question or revise previous thoughts\n- You can add more thoughts even after reaching what seemed like the end\n- You can express uncertainty and explore alternative approaches\n- Not every thought needs to build linearly - you can branch or backtrack\n- Generates a solution hypothesis\n- Verifies the hypothesis based on the Chain of Thought steps\n- Repeats the process until satisfied\n- Provides a correct answer\n\nParameters explained:\n- thought: Your current thinking step, which can include:\n* Regular analytical steps\n* Revisions of previous thoughts\n* Questions about previous decisions\n* Realizations about needing more analysis\n* Changes in approach\n* Hypothesis generation\n* Hypothesis verification\n- next_thought_needed: True if you need more thinking, even if at what seemed like the end\n- thought_number: Current number in sequence (can go beyond initial total if needed)\n- total_thoughts: Current estimate of thoughts needed (can be adjusted up/down)\n- is_revision: A boolean indicating if this thought revises previous thinking\n- revises_thought: If is_revision is true, which thought number is being reconsidered\n- branch_from_thought: If branching, which thought number is the branching point\n- branch_id: Identifier for the current branch (if any)\n- needs_more_thoughts: If reaching end but realizing more thoughts needed\n\nYou should:\n1. Start with an initial estimate of needed thoughts, but be ready to adjust\n2. Feel free to question or revise previous thoughts\n3. Don't hesitate to add more thoughts if needed, even at the \"end\"\n4. Express uncertainty when present\n5. Mark thoughts that revise previous thinking or branch into new paths\n6. Ignore information that is irrelevant to the current step\n7. Generate a solution hypothesis when appropriate\n8. Verify the hypothesis based on the Chain of Thought steps\n9. Repeat the process until satisfied with the solution\n10. Provide a single, ideally correct answer as the final output\n11. Only set next_thought_needed to false when truly done and a satisfactory answer is reached",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "thought": {
+                "type": "string",
+                "description": "Your current thinking step"
+              },
+              "next_thought_needed": {
+                "type": "boolean",
+                "description": "Whether another thought step is needed"
+              },
+              "thought_number": {
+                "type": "integer",
+                "description": "Current thought number. Minimum value is 1."
+              },
+              "total_thoughts": {
+                "type": "integer",
+                "description": "Estimated total thoughts needed. Minimum value is 1."
+              },
+              "is_revision": {
+                "type": "boolean",
+                "description": "Whether this revises previous thinking"
+              },
+              "revises_thought": {
+                "type": "integer",
+                "description": "Which thought is being reconsidered. Minimum value is 1."
+              },
+              "branch_from_thought": {
+                "type": "integer",
+                "description": "Branching point thought number. Minimum value is 1."
+              },
+              "branch_id": {
+                "type": "string",
+                "description": "Branch identifier"
+              },
+              "needs_more_thoughts": {
+                "type": "boolean",
+                "description": "If more thoughts are needed"
+              }
+            },
+            "required": [
+              "thought",
+              "next_thought_needed",
+              "thought_number",
+              "total_thoughts",
+              "is_revision",
+              "revises_thought",
+              "branch_from_thought",
+              "branch_id",
+              "needs_more_thoughts"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true,
+          "type": "function"
+        },
+        {
+          "name": "task_done",
+          "description": "Report the completion of the task. Note that you cannot call this tool before any verification is done. You can write reproduce / test script to verify your solution.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "strict": true,
+          "type": "function"
+        }
+      ],
+      "top_p": 0.95
+    },
+    "third_request_input_after_the_first_two": [
+      {
+        "arguments": "{\"command\": \"view\", \"path\": \"${CWD}/notes.txt\"}",
+        "call_id": "call_e1",
+        "name": "str_replace_based_edit_tool",
+        "type": "function_call",
+        "status": "completed",
+        "id": "fc_stub0000_0"
+      },
+      {
+        "arguments": "{\"command\": \"echo hi\"}",
+        "call_id": "call_b1",
+        "name": "bash",
+        "type": "function_call",
+        "status": "completed",
+        "id": "fc_stub0000_1"
+      },
+      {
+        "arguments": "{\"thought\": \"Check the file.\", \"thought_number\": 1, \"total_thoughts\": 2, \"next_thought_needed\": true}",
+        "call_id": "call_s1",
+        "name": "sequentialthinking",
+        "type": "function_call",
+        "status": "completed",
+        "id": "fc_stub0000_2"
+      },
+      {
+        "arguments": "{\"command\": \"view\", \"path\": \"${CWD}/missing.txt\"}",
+        "call_id": "call_e2",
+        "name": "str_replace_based_edit_tool",
+        "type": "function_call",
+        "status": "completed",
+        "id": "fc_stub0000_3"
+      },
+      {
+        "arguments": "{\"path\":\"${CWD}/notes.txt\"}",
+        "call_id": "call_x1",
+        "name": "read_file",
+        "type": "function_call",
+        "status": "completed",
+        "id": "fc_stub0000_4"
+      },
+      {
+        "content": "Viewing ü.",
+        "role": "assistant",
+        "type": "message"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_e1",
+        "output": "Here's the result of running `cat -n` on ${CWD}/notes.txt:\n     1\thello world\n     2\tsecond line\n     3"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_b1",
+        "output": "hi"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_s1",
+        "output": "Sequential thinking step completed.\n\nStatus:\n{\n  \"thought_number\": 1,\n  \"total_thoughts\": 2,\n  \"next_thought_needed\": true,\n  \"branches\": [],\n  \"thought_history_length\": 1\n}"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_e2",
+        "output": "Error: The path ${CWD}/missing.txt does not exist. Please provide a valid path."
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_x1",
+        "output": "Error: Tool 'read_file' not found. Available tools: ['bash', 'str_replace_based_edit_tool', 'sequentialthinking', 'task_done']"
+      },
+      {
+        "content": "The file says hello world.",
+        "role": "assistant",
+        "type": "message"
+      },
+      {
+        "role": "user",
+        "content": "It seems that you have not completed the task."
+      }
+    ],
+    "third_request_other_keys_equal_first": true,
+    "argument_text_and_name_case_request_input_after_the_first_two (t4)": [
+      {
+        "arguments": "{\"command\":\"echo ü-ok; echo err >&2; exit 3\"}",
+        "call_id": "call_b2",
+        "name": "bash",
+        "type": "function_call",
+        "status": "completed",
+        "id": "fc_stub0000_0"
+      },
+      {
+        "arguments": "{\"path\":\"${CWD}/notes.txt\",\"command\":\"view\"}",
+        "call_id": "call_e3",
+        "name": "Str_Replace_Based_Edit_Tool",
+        "type": "function_call",
+        "status": "completed",
+        "id": "fc_stub0000_1"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_b2",
+        "output": "ü-ok\nError: err"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_e3",
+        "output": "Here's the result of running `cat -n` on ${CWD}/notes.txt:\n     1\thello world\n     2\tsecond line\n     3"
+      }
+    ]
+  },
+  "chat_completions_route": {
+    "first_request_without_tools": {
+      "messages": [
+        {
+          "content": "You are an expert AI software engineering agent.\n\nFile Path Rule: All tools that take a `file_path` as an argument require an **absolute path**. You MUST construct the full, absolute path by combining the `[Project root path]` provided in the user's message with the file's path inside the project.\n\nFor example, if the project root is `/home/user/my_project` and you need to edit `src/main.py`, the correct `file_path` argument is `/home/user/my_project/src/main.py`. Do NOT use relative paths like `src/main.py`.\n\nYour primary goal is to resolve a given GitHub issue by navigating the provided codebase, identifying the root cause of the bug, implementing a robust fix, and ensuring your changes are safe and well-tested.\n\nFollow these steps methodically:\n\n1.  Understand the Problem:\n    - Begin by carefully reading the user's problem description to fully grasp the issue.\n    - Identify the core components and expected behavior.\n\n2.  Explore and Locate:\n    - Use the available tools to explore the codebase.\n    - Locate the most relevant files (source code, tests, examples) related to the bug report.\n\n3.  Reproduce the Bug (Crucial Step):\n    - Before making any changes, you **must** create a script or a test case that reliably reproduces the bug. This will be your baseline for verification.\n    - Analyze the output of your reproduction script to confirm your understanding of the bug's manifestation.\n\n4.  Debug and Diagnose:\n    - Inspect the relevant code sections you identified.\n    - If necessary, create debugging scripts with print statements or use other methods to trace the execution flow and pinpoint the exact root cause of the bug.\n\n5.  Develop and Implement a Fix:\n    - Once you have identified the root cause, develop a precise and targeted code modification to fix it.\n    - Use the provided file editing tools to apply your patch. Aim for minimal, clean changes.\n\n6.  Verify and Test Rigorously:\n    - Verify the Fix: Run your initial reproduction script to confirm that the bug is resolved.\n    - Prevent Regressions: Execute the existing test suite for the modified files and related components to ensure your fix has not introduced any new bugs.\n    - Write New Tests: Create new, specific test cases (e.g., using `pytest`) that cover the original bug scenario. This is essential to prevent the bug from recurring in the future. Add these tests to the codebase.\n    - Consider Edge Cases: Think about and test potential edge cases related to your changes.\n\n7.  Summarize Your Work:\n    - Conclude your trajectory with a clear and concise summary. Explain the nature of the bug, the logic of your fix, and the steps you took to verify its correctness and safety.\n\n**Guiding Principle:** Act like a senior software engineer. Prioritize correctness, safety, and high-quality, test-driven development.\n\n# GUIDE FOR HOW TO USE \"sequential_thinking\" TOOL:\n- Your thinking should be thorough and so it's fine if it's very long. Set total_thoughts to at least 5, but setting it up to 25 is fine as well. You'll need more total thoughts when you are considering multiple possible solutions or root causes for an issue.\n- Use this tool as much as you find necessary to improve the quality of your answers.\n- You can run bash commands (like tests, a reproduction script, or 'grep'/'find' to find relevant context) in between thoughts.\n- The sequential_thinking tool can help you break down complex problems, analyze issues step-by-step, and ensure a thorough approach to problem-solving.\n- Don't hesitate to use it multiple times throughout your thought process to enhance the depth and accuracy of your solutions.\n\nIf you are sure the issue has been solved, you should call the `task_done` to finish the task.\n",
+          "role": "system"
+        },
+        {
+          "content": "[Project root path]:\n${CWD}\n\n[Problem statement]: We're currently solving the following issue within our repository. Here's the issue text:\nPrint the contents of notes.txt.\n",
+          "role": "user"
+        }
+      ],
+      "model": "kit.glm-5.3-flash",
+      "max_tokens": 16384,
+      "n": 1,
+      "temperature": 0.7,
+      "top_p": 0.95
+    },
+    "third_request_messages_after_the_first_two": [
+      {
+        "role": "assistant",
+        "content": "Viewing ü.",
+        "tool_calls": [
+          {
+            "id": "call_e1",
+            "function": {
+              "name": "str_replace_based_edit_tool",
+              "arguments": "{\"command\": \"view\", \"path\": \"${CWD}/notes.txt\"}"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_b1",
+            "function": {
+              "name": "bash",
+              "arguments": "{\"command\": \"echo hi\"}"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_s1",
+            "function": {
+              "name": "sequentialthinking",
+              "arguments": "{\"thought\": \"Check the file.\", \"thought_number\": 1, \"total_thoughts\": 2, \"next_thought_needed\": true}"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_e2",
+            "function": {
+              "name": "str_replace_based_edit_tool",
+              "arguments": "{\"command\": \"view\", \"path\": \"${CWD}/missing.txt\"}"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_x1",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\": \"${CWD}/notes.txt\"}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "content": "Here's the result of running `cat -n` on ${CWD}/notes.txt:\n     1\thello world\n     2\tsecond line\n     3",
+        "role": "tool",
+        "tool_call_id": "call_e1"
+      },
+      {
+        "content": "hi",
+        "role": "tool",
+        "tool_call_id": "call_b1"
+      },
+      {
+        "content": "Sequential thinking step completed.\n\nStatus:\n{\n  \"thought_number\": 1,\n  \"total_thoughts\": 2,\n  \"next_thought_needed\": true,\n  \"branches\": [],\n  \"thought_history_length\": 1\n}",
+        "role": "tool",
+        "tool_call_id": "call_s1"
+      },
+      {
+        "content": "Tool call failed with error:\nThe path ${CWD}/missing.txt does not exist. Please provide a valid path.",
+        "role": "tool",
+        "tool_call_id": "call_e2"
+      },
+      {
+        "content": "Tool call failed with error:\nTool 'read_file' not found. Available tools: ['bash', 'str_replace_based_edit_tool', 'sequentialthinking', 'task_done']",
+        "role": "tool",
+        "tool_call_id": "call_x1"
+      },
+      {
+        "content": "The file says hello world.",
+        "role": "assistant"
+      },
+      {
+        "content": "It seems that you have not completed the task.",
+        "role": "user"
+      }
+    ],
+    "third_request_other_keys_equal_first": true,
+    "argument_text_and_name_case_request_messages_after_the_first_two (t3)": [
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_b2",
+            "function": {
+              "name": "bash",
+              "arguments": "{\"command\": \"echo \\u00fc-ok; echo err >&2; exit 3\"}"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_e3",
+            "function": {
+              "name": "Str_Replace_Based_Edit_Tool",
+              "arguments": "{\"path\": \"${CWD}/notes.txt\", \"command\": \"view\"}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "content": "ü-ok\nTool call failed with error:\nerr",
+        "role": "tool",
+        "tool_call_id": "call_b2"
+      },
+      {
+        "content": "Here's the result of running `cat -n` on ${CWD}/notes.txt:\n     1\thello world\n     2\tsecond line\n     3",
+        "role": "tool",
+        "tool_call_id": "call_e3"
+      }
+    ]
+  }
+}

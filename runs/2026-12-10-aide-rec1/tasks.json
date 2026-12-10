@@ -1,0 +1,111 @@
+[
+ {
+  "name": "iris",
+  "goal": "Predict the species of each iris flower in test.csv from its four measurements. Save the test predictions to ./working/submission.csv in the format of sample_submission.csv.",
+  "eval": "Classification accuracy on the test set (higher is better).",
+  "files": {
+   "sample_submission.csv": "f51e95f10d7e7a4cf714777821789f89a353da65f9224ed1995a8ee62319a1f4",
+   "test.csv": "08e90a1f55b7ee289a077894d0e90ee0687b5ac1f0ae3d2f45060ad5b76ebecd",
+   "train.csv": "68e1fabcd352c0729fc44bc70ae70e3e4e897000a585dac74bb106fa47383ec7"
+  }
+ },
+ {
+  "name": "house_prices",
+  "goal": "Predict the sales price for each house",
+  "eval": "Use the RMSE metric between the logarithm of the predicted and observed values.",
+  "files": {
+   "data_description.txt": "356a4670aa688afa8ba44b1365b633fbbac2dae535fe4638532630607d64070d",
+   "sample_submission.csv": "f19e99699b925aa3085c8d2ae43c62f15fbcd35e4a953b98025f8392c3ffa807",
+   "test.csv": "8fdd3d829d4d986b58f845c9553b225e67dd8383624d90fb6ca1d4bed5798c1e",
+   "train.csv": "1e18addf81e5e4d347cc17ee6075bbe4a42b7fa26b9e5b063e8f692a5f929d41"
+  }
+ },
+ {
+  "name": "bitcoin_price",
+  "goal": "Build a timeseries forecasting model for bitcoin close price.",
+  "eval": "Root-Mean-Squared-Error (RMSE) between the logarithm of the predicted value and the logarithm of the observed price.",
+  "files": {
+   "BTC-USD.csv": "ca388783a9c655f256dc1ce5af5d6b876846e1ca428979a1d096f7b25324e487"
+  }
+ },
+ {
+  "name": "wine",
+  "goal": "Predict the cultivar (0, 1 or 2) of each wine in test.csv from its chemical analysis. Save the test predictions to ./working/submission.csv in the format of sample_submission.csv.",
+  "eval": "Classification accuracy on the test set (higher is better).",
+  "files": {
+   "sample_submission.csv": "66e1e45a44a4836b412c5828d851fe51dc2c0d2b3b542862aee7dc80f650aab9",
+   "test.csv": "932a03eec100ded80732991a74d358d0cbb331180d705e4a658f85858c593ba8",
+   "train.csv": "93daab379bfaedaa3fe0e9264a7529cefe743e8c471311847a01a4e7a209038a"
+  }
+ },
+ {
+  "name": "breast_cancer",
+  "goal": "Predict the probability that each tumour in test.csv is benign (target 1) from the cell nuclei features. Save the test predictions to ./working/submission.csv in the format of sample_submission.csv.",
+  "eval": "ROC AUC on the test set (higher is better).",
+  "files": {
+   "sample_submission.csv": "e95e0599349219e7a8ed013c025eb203383b55f42fdbbc9520e4c07659eba993",
+   "test.csv": "1c29acd2e38e47392b273561c6efe8ddf4cf0f5ddbec91058be340d8b32f38c7",
+   "train.csv": "4a9ba168ad7e29885440b7449fdeddc8fffd5ce5c3e4f81b1dc4301df3771062"
+  }
+ },
+ {
+  "name": "digits",
+  "goal": "Recognise the handwritten digit (0 to 9) of each 8x8 image in test.csv, given as 64 pixel columns. Save the test predictions to ./working/submission.csv in the format of sample_submission.csv.",
+  "eval": "Classification accuracy on the test set (higher is better).",
+  "files": {
+   "sample_submission.csv": "7762c28732f532cb2b78675e01bf897c5de75dcbf9cb52af99f7789fd8d25b6f",
+   "test.csv": "71f823ce99107d6aa47a9b7e923931d9c7b292e66ab86df9f5c60515c90df0b1",
+   "train.csv": "53610aa2b8f6e523950212ea60149d94b99a999202bb6e3115e13b13b29a70e0"
+  }
+ },
+ {
+  "name": "diabetes",
+  "goal": "Predict the disease progression one year after baseline for each patient in test.csv. Save the test predictions to ./working/submission.csv in the format of sample_submission.csv.",
+  "eval": "Root mean squared error on the test set (lower is better).",
+  "files": {
+   "sample_submission.csv": "5fc5ef04748a8cda70e91119f881bc51e4214b9a494bd9890545326f48f67a28",
+   "test.csv": "8545aa8eebc9deb56f0db8e2679fce4571abae58a29beb7718525612657a0a24",
+   "train.csv": "50c8c0e375c4a24ec7b359eb5f82e8861597bfca89aa1a2f9770f2a046ed3fb4"
+  }
+ },
+ {
+  "name": "linnerud",
+  "goal": "Predict the three exercise results (Chins, Situps, Jumps) of each man in test.csv from his weight, waist and pulse. Save the test predictions to ./working/submission.csv in the format of sample_submission.csv.",
+  "eval": "Mean absolute error over the three targets (lower is better).",
+  "files": {
+   "sample_submission.csv": "f2d4be1b0ffb8e940ef2a56b6d055d6432441caa9af8fb09d863246748d35f4d",
+   "test.csv": "fd01f069bb19c356bdfceb4e7cc3a9291bc151f6107bdfeb5a5bd2c526b34fd9",
+   "train.csv": "0d15e35318d26a688679d8f86829e2c6c83789419be5e222a8e04d2cfcfbc184"
+  }
+ },
+ {
+  "name": "friedman1",
+  "goal": "Predict the target y of each row in test.csv from the ten numeric features. Save the test predictions to ./working/submission.csv in the format of sample_submission.csv.",
+  "eval": "Root mean squared error on the test set (lower is better).",
+  "files": {
+   "sample_submission.csv": "24586817ecd8563bf576651d7573128be12335b45d5271394ecc15d6aff13a49",
+   "test.csv": "0be8b4f3784be2d89446c8056fba5e7499715c0b83eeeeef3c6040ebdce5ad30",
+   "train.csv": "0aacd3585f32d1ff5cb86c92b726fe7b4438ee88f90edfa07d0b971a6831b5cc"
+  }
+ },
+ {
+  "name": "imbalanced",
+  "goal": "Predict the binary label of each row in test.csv; about one row in ten is positive. Save the test predictions to ./working/submission.csv in the format of sample_submission.csv.",
+  "eval": "F1 score of the positive class on the test set (higher is better).",
+  "files": {
+   "sample_submission.csv": "162d41da7dbf4048cdbac82d2b608224c995a8023c9b68210d6a1adb4fece288",
+   "test.csv": "1754a28ab796f92afdd34ff847989c1a1b18350be7276d211206045e715b6c32",
+   "train.csv": "59d2de6be45f7a07750e9bdd63d129a894789d55be84ba0fee44cfce6a93cd62"
+  }
+ },
+ {
+  "name": "hastie",
+  "goal": "Predict the label (1 or -1) of each row in test.csv from ten standard normal features. Save the test predictions to ./working/submission.csv in the format of sample_submission.csv.",
+  "eval": "Classification accuracy on the test set (higher is better).",
+  "files": {
+   "sample_submission.csv": "b76522a5f5fc90744b99137d230611d2dbcf2a4a27d5533ebe739f9275e23774",
+   "test.csv": "f0a4f91a25e1736172227e8216e4bac864e4246000efdf4a721a5fa91c35d34a",
+   "train.csv": "58ed6f0bc396530af8f0c9c4f819229368aeca40cfab52c2a7317b51960a3728"
+  }
+ }
+]

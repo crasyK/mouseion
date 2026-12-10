@@ -1,0 +1,34 @@
+{
+ "task": "Echo once with a server error first. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, so nothing depends on the length.",
+ "title": [
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-title1",
+     "name": "StructuredOutput",
+     "arguments": "{\"title\": \"Retry\"}"
+    }
+   ]
+  }
+ ],
+ "replies": [
+  {
+   "status": 500,
+   "error": "upstream failure"
+  },
+  {
+   "reasoning": "Echo.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-r1",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo x\", \"description\": \"x\"}"
+    }
+   ]
+  },
+  {
+   "content": "Done."
+  }
+ ],
+ "name": "s9-retry"
+}

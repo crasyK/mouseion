@@ -1,0 +1,12 @@
+Saved to /app/regex.txt (single line, verified with the exact `re.findall(pattern, log_text, re.MULTILINE)` usage; 50/50 unit tests plus a realistic multi-line log pass).
+
+How it works:
+
+- **Line must contain an IPv4** — the leading lookahead `(?=[^\n]*IPv4)` scans the current line only (`[^\n]` keeps everything line-scoped; `^` + MULTILINE anchors per line).
+- **Strict IPv4** — octets `(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])` reject 256+, leading zeros (`01.2.3.4`), and neighbor-guarding with `(?<![A-Za-z0-9])(?<![0-9]\.)…(?![A-Za-z0-9])(?!\.[0-9])` rejects `a1.2.3.4`, `v1.2.3.4`, and 5+-octet look-alikes like `1.2.3.4.5` or `2024.10.0.0.1`, while still allowing `1.2.3.4.` (sentence period), `1.2.3.4:8080`, `1.2.3.4/24`.
+- **Strict date** — `[0-9]{4}-(month-day)` with real calendar validation: 31-day months allow 31, 30-day months cap at 30, and `02` allows up to 29 in every year (no leap-year split). Guarded with alphanumeric lookarounds so `1134-12-1234`, `2024-01-153`, `x2024-05-05` never match.
+- **Last date only** — the trailing `(?![^\n]*?<guarded date>)` asserts no later valid guarded date exists on the line; the lazy `[^\n]*?` walks forward from earlier dates until it lands on the last one, which is the sole capture group (so `findall` returns exactly the last date per qualifying line).
+
+Verified behaviors include: multiple dates → last only; date lines without an IP → no match; Feb 29 matched, Feb 30 rejected; `1134-12-1234` ignored while `2024-02-29` on the same line is captured.
+
+session_id: local-13ea9534867479c2c2210d58dd684ea2acf24f379bbefa06b06376cabb069e04

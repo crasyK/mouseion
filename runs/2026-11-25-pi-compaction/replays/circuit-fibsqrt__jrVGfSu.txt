@@ -1,0 +1,6 @@
+recording: recordings/circuit-fibsqrt__jrVGfSu.jsonl
+calls: 2 (0 summary requests; 0 failed and retried)
+context window 64000, max tokens 16384
+request 1 (seq 1): identical, same bytes
+request 2 (seq 2): identical, same bytes
+TOKEN-IDENTICAL (2 of 2 requests also byte-identical; 0 compactions)

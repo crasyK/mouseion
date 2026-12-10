@@ -1,0 +1,24 @@
+{
+ "name": "s5-length",
+ "task": "Write a long answer.",
+ "replies": [
+  {
+   "reasoning": "Long.",
+   "content": "partial answer that was cut",
+   "finish": "length"
+  },
+  {
+   "calls": [
+    {
+     "id": "call_l1",
+     "name": "bash",
+     "arguments": "{\"command\": \"ec"
+    }
+   ],
+   "finish": "length"
+  },
+  {
+   "content": "never asked"
+  }
+ ]
+}

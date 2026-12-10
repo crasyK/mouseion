@@ -1,0 +1,77 @@
+{
+ "entry": "aider/0.86.2",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/aider/0.86.2/run.py",
+  "replay"
+ ],
+ "note": "aider/0.86.2 recording run 1 (2026-11-30, on the PC): smoke fix-git__5mKavfV (job aider-0.86.2-smoke), then the 10 tasks (aider-0.86.2-rec1).",
+ "recordings": [
+  {
+   "recording": "fix-git__5mKavfV",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "cobol-modernization__p7gPy6V",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "constraints-scheduling__Ynas42a",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "fix-git__UoTzgft",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "log-summary-date-ranges__ZykM5x5",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "nginx-request-logging__AV6374W",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openssl-selfsigned-cert__ePMWiw4",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "overfull-hbox__m24rNZu",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "polyglot-c-py__4pjBDiY",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "regex-log__fM7gp6D",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "sqlite-db-truncate__utZiMuJ",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

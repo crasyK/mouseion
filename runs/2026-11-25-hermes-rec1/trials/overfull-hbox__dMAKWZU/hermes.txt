@@ -1,0 +1,12 @@
+Done. `main.tex` now compiles with pdflatex (two consecutive runs, exit 0, 5-page PDF) and the log contains zero "Overfull \hbox" warnings. Only `input.tex` was edited; `main.tex` and `synonyms.txt` are untouched (original timestamps intact).
+
+The fix required 13 word swaps, each a synonym from the same line of `synonyms.txt`:
+
+- curious → odd, veteran → dated, quality → trait, hostile levity → hostile humor (¶ at line 5)
+- riotous → wild, responsiveness → reaction, impressionability → influence, temperament → mood (¶ at line 7)
+- communicative → open, reserved → quiet, intimate → close (reflow fixes for the "unsought---" line)
+- weatherbeaten → worn, pathfinder → scout (¶ at lines 13 and 19)
+
+The last holdout was a 5.7pt overfull line in the "snobbishly suggested" sentence — it contained no replaceable words, so I shortened words earlier in the same paragraph until TeX's line breaking reflowed it. Deliverable: `/app/main.pdf`.
+
+session_id: local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b

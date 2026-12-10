@@ -1,0 +1,14 @@
+[
+ {"label":"title","match":"You name coding-agent sessions","repeat":true,"reply":{"content":"<title>Stub title</title>"}},
+ {"label":"m1","reply":{"reasoning":"big","content":"","tool_calls":[
+   {"id":"call_b1","name":"bash","arguments":"{\"command\": \"seq 1 20000\"}"},
+   {"id":"call_b2","name":"bash","arguments":"{\"command\": \"seq 1 3000 > big.txt; python3 -c 'print(1)'; nosuchcmd\"}"}],
+   "usage":{"prompt_tokens":9000,"completion_tokens":40,"total_tokens":9040}}},
+ {"label":"m2","reply":{"reasoning":"read big","content":"","tool_calls":[
+   {"id":"call_b3","name":"read","arguments":"{\"path\": \"big.txt\"}"},
+   {"id":"call_b4","name":"edit","arguments":"{\"input\": \"[a.txt#2172]\\nPUT 2.=2:\\n+line TWO\"}"},
+   {"id":"call_b5","name":"glob","arguments":"{\"pattern\": \"*.txt\"}"},
+   {"id":"call_b6","name":"grep","arguments":"{\"pattern\": \"notes\"}"}],
+   "usage":{"prompt_tokens":9400,"completion_tokens":30,"total_tokens":9430}}},
+ {"label":"m3","reply":{"reasoning":"done","content":"Done.","usage":{"prompt_tokens":9600,"completion_tokens":5,"total_tokens":9605}}}
+]

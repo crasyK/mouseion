@@ -1,0 +1,17 @@
+recording: recordings/nginx-request-logging__xSVstUn.jsonl
+requests: 11 (main 10, title 1, checkpoint writer 0 in 0 launch(es), other 0)
+host values: {"CWD":"/app","GIT_ROOT":"/","NO_GIT":"","PLATFORM":"linux","XDG_DATA_HOME":"/logs/agent/mimo/xdg-data","PROJECT_ID":"global","SESSION_ID":"ses_ffe5dd44fda9fffeeNpdzfMJXD","INSTRUCTIONS":""}
+title 1 (seq 1): identical, same bytes
+main 1 (seq 2): identical, same bytes
+main 2 (seq 3): identical, same bytes
+main 3 (seq 4): identical, same bytes
+main 4 (seq 5): identical, same bytes
+main 5 (seq 6): identical, same bytes
+main 6 (seq 7): identical, same bytes
+main 7 (seq 8): identical, same bytes
+main 8 (seq 9): identical, same bytes
+main 9 (seq 10): identical, same bytes
+main 10 (seq 11): identical, same bytes
+title: the title request completed
+TOKEN-IDENTICAL (11 of 11 requests also byte-identical)
+WIRE-IDENTICAL (every recorded request is one the copy sent)

@@ -1,0 +1,22 @@
+{"name": "s6-repair", "task": "Repair test.\n", "files": {"a.txt": "one\n"},
+ "replies": [
+  {"reasoning": "Many.", "calls": [
+    {"id": "call_r1", "name": "tree", "arguments": "```json\n{\"path\": \".\", \"depth\": \"1\"}\n```"},
+    {"id": "call_r2", "name": "shell", "arguments": "\"{\\\"command\\\": \\\"echo dbl\\\"}\""},
+    {"id": "call_r3", "name": "write", "arguments": "{\"path\": \"b.txt\", \"content\": \"line1\nline2 é ✓\"}"},
+    {"id": "call_r4", "name": "shell", "arguments": "{\"command\": \"echo t\", \"timeout_secs\": 30.0}"},
+    {"id": "call_r5", "name": "functions.shell", "arguments": "{\"command\": \"echo f\"}"},
+    {"id": "call_r6", "name": "developer.tree", "arguments": "{\"path\": \".\"}"},
+    {"id": "call_r7", "name": "todo.todo_write", "arguments": "{\"content\": \"- [x] a\\n- [ ] b\"}"},
+    {"id": "call_r8", "name": "shell", "arguments": "[1, 2]"},
+    {"id": "call_r9", "name": "tree", "arguments": ""},
+    {"id": "call_r10", "name": "my.tool", "arguments": "{\"a\": 1e3}"},
+    {"id": "call_r11", "name": "shell", "arguments": "<args>{\"command\": \"echo tag\"}</args>"},
+    {"id": "call_r12", "name": "shell", "arguments": "{\"command\": \"echo x\"} trailing"}
+  ]},
+  {"reasoning": "Second.", "content": "Again.", "calls": [
+    {"id": "call_r13", "name": "todo__todo_write", "arguments": "{\"content\": \"\"}"},
+    {"id": "call_r14", "name": "shell", "arguments": "{\"command\": \"true\"}"}
+  ]},
+  {"content": "Done."}
+ ]}

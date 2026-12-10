@@ -1,0 +1,21 @@
+{
+ "note": "Text then a stream without finish_reason: a failure after output, not retried; mcode's run ends.",
+ "task": "Break late.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_a",
+     "name": "bash",
+     "args": "{\"command\": \"echo a #K:a\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "no finish"
+   ],
+   "finish": null
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "offered": "${LOADED_CREATE_AUDIO}",
+  "description": "Send a spoken reply to the user in their selected voice. Use natural spoken text in the conversation language. This delivers the audio immediately; do not repeat it in another message.\n\nCodemode: `tools.create_audio(args)` resolves to a string.",
+  "input": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "minLength": 1,
+        "maxLength": 4096,
+        "type": "string"
+      }
+    }
+  }
+}

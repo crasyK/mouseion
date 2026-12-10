@@ -1,0 +1,27 @@
+{
+  "description": "Add one fitting emoji to an owner message (e.g. 👍, 👌, 📝), or null to remove it. Use to quickly acknowledge FYIs, new context, or short updates when no full reply is needed, varying with brief replies like \"Got it.\" so it feels natural. A reaction never grants permission.\n\nCodemode: `tools.react_to_message(args)` resolves to a string.",
+  "input": {
+    "type": "object",
+    "required": [
+      "messageId",
+      "reaction"
+    ],
+    "properties": {
+      "messageId": {
+        "pattern": "^[0-9a-fA-F-]{36}$",
+        "type": "string"
+      },
+      "reaction": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    }
+  }
+}

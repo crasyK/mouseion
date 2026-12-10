@@ -1,0 +1,88 @@
+{
+ "task": "Exercise error paths in this test.",
+ "files": {
+  "a.txt": "one\ntwo\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Bad JSON.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q1",
+     "name": "bash",
+     "args": "{\"command\": \"ls\", \"description\": "
+    }
+   ]
+  },
+  {
+   "reasoning": "Empty args.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q2",
+     "name": "read",
+     "args": ""
+    }
+   ]
+  },
+  {
+   "reasoning": "Unknown tool.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q3",
+     "name": "shell",
+     "args": "{\"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Wrong type.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q4",
+     "name": "read",
+     "args": "{\"filePath\": \"a.txt\", \"offset\": \"2\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Not an object.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q5",
+     "name": "bash",
+     "args": "[1, 2]"
+    }
+   ]
+  },
+  {
+   "reasoning": "Missing file and failing command.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q6",
+     "name": "read",
+     "args": "{\"filePath\": \"nope.txt\"}"
+    },
+    {
+     "id": "chatcmpl-tool-q7",
+     "name": "bash",
+     "args": "{\"command\": \"exit 3\", \"description\": \"fail\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Whitespace text with a call.",
+   "text": "   ",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q8",
+     "name": "bash",
+     "args": "{\"command\": \"echo hi\", \"description\": \"echo\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "",
+   "text": "Done."
+  }
+ ]
+}

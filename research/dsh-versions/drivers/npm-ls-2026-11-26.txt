@@ -1,0 +1,2578 @@
+x@ <prefix>
+└─┬ @deepseek-ai/dsh@0.2.2-rc.1
+  ├─┬ @deepseek-ai/cordis-plugin-include@1.1.0
+  │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/cosmokit@1.9.0
+  │ └── js-yaml@4.3.2 deduped
+  ├─┬ @deepseek-ai/cordis-plugin-loader@1.1.0
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/cosmokit@1.9.0 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── node-addon-require-builtin@0.1.10 deduped
+  ├─┬ @deepseek-ai/cordis-plugin-timer@1.2.0
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ └── @deepseek-ai/cosmokit@1.9.0 deduped
+  ├─┬ @deepseek-ai/cordis@4.1.0
+  │ ├── @deepseek-ai/cordis-plugin-include@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ ├── @deepseek-ai/cosmokit@1.9.0 deduped
+  │ └── @standard-schema/spec@1.1.0
+  ├─┬ @deepseek-ai/dsh-acp-app@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-acp@0.2.2-rc.1
+  │ │ ├─┬ @agentclientprotocol/sdk@1.4.0
+  │ │ │ └── zod@4.6.7 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-attachment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-mcp-client@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-token-meter@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-cmdline@0.2.2-rc.1 deduped
+  │ └── commander@15.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-agent-instructions@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-agent@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-workspace@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-fs@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-fs-patch@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-home-paths@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-llm@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-util-crypto@0.2.2-rc.1
+  │ │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-session@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-tools@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-util-values@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-working-directory@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.6.7
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-agent-preset@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-agent-preset-registry@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis-plugin-include@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-app-boot@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-settings@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── js-yaml@4.3.2 deduped
+  │ │ └── zod@4.4.3
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-agent-tool-presentation@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-tool-executor-native@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-tool-executor-ptc@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-ptc-runtime@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-app-boot@0.2.2-rc.1
+  │ ├─┬ @deepseek-ai/cordis-plugin-group@1.1.0
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/cordis-plugin-include@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-atomic-write@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-home-paths@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-official-bundles@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-package-manifest@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @eslint-community/regexpp@4.12.3
+  │ ├─┬ ajv@8.20.0
+  │ │ ├── fast-deep-equal@3.1.3
+  │ │ ├── fast-uri@3.1.9
+  │ │ ├── json-schema-traverse@1.0.0
+  │ │ └── require-from-string@2.0.2
+  │ ├── js-yaml@4.3.2 deduped
+  │ ├── node-addon-require-builtin@0.1.10 deduped
+  │ ├── resolve.exports@2.0.4
+  │ └── semver@7.8.6
+  ├─┬ @deepseek-ai/dsh-atomic-write@0.2.2-rc.1
+  │ └── @deepseek-ai/cordis@4.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-base@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis-plugin-timer@1.2.0 deduped
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-agent-default-model@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-config-editor@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-agent-instructions@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-agent-loop@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-api-gateway@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-deque@0.2.2-rc.1
+  │ │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── ws@8.23.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-api-remote-access@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-attachment-local@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-attachment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-home-paths@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-lazy-require@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └─┬ sharp@0.35.5
+  │ │   ├── @img/colour@1.1.0
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-darwin-arm64@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-darwin-x64@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-freebsd-wasm32@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-libvips-darwin-arm64@1.3.4
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-libvips-darwin-x64@1.3.4
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-libvips-linux-arm@1.3.4
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-libvips-linux-arm64@1.3.4
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-libvips-linux-ppc64@1.3.4
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-libvips-linux-riscv64@1.3.4
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-libvips-linux-s390x@1.3.4
+  │ │   ├── @img/sharp-libvips-linux-x64@1.3.4
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-libvips-linuxmusl-arm64@1.3.4
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-libvips-linuxmusl-x64@1.3.4
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-linux-arm@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-linux-arm64@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-linux-ppc64@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-linux-riscv64@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-linux-s390x@0.35.5
+  │ │   ├─┬ @img/sharp-linux-x64@0.35.5
+  │ │   │ └── @img/sharp-libvips-linux-x64@1.3.4 deduped
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-linuxmusl-arm64@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-linuxmusl-x64@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-webcontainers-wasm32@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-win32-arm64@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-win32-ia32@0.35.5
+  │ │   ├── UNMET OPTIONAL DEPENDENCY @img/sharp-win32-x64@0.35.5
+  │ │   ├── detect-libc@2.1.2
+  │ │   └── semver@7.8.6 deduped
+  │ ├─┬ @deepseek-ai/dsh-authorization@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-credentials@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ └── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-bash-sandbox@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-bash-local@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-shell@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-shell@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-command-compact@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-command-feedback@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-anonymous-user-id@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ │ └── @deepseek-ai/dsh-home-paths@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-commands@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-command-goal@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-commands@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-attachment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-crypto@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-compaction-basic@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-compaction-image-offload@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-compaction@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-compaction-tool-result-pruner@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-config-editor@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis-plugin-include@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-app-boot@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-atomic-write@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-hmr@0.2.2-rc.1 deduped
+  │ │ ├── js-yaml@4.3.2 deduped
+  │ │ └── yaml@2.9.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-credentials-local@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-atomic-write@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-credentials@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-home-paths@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── chokidar@5.0.0 deduped
+  │ │ └── yaml@2.9.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-deepseek-account-platform@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-authorization@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-credentials@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-deepseek-account@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-host-webserver@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-deepseek-llm-api-extensions@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-fs-local@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-fs-observation-policy@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-fs-sandbox@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-fs-local@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-goal-round-driver@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-goal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-hmr@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-jobs-local@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-llm-deepseek-account@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/cosmokit@1.9.0 deduped
+  │ │ ├── @deepseek-ai/dsh-deepseek-account@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-llm-deepseek@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/cosmokit@1.9.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-anonymous-user-id@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-atomic-write@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-attachment@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-deepseek-llm-api-extensions@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-home-paths@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ │ ├── eventsource-parser@3.1.1 deduped
+  │ │ │ └── semver@7.8.6 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-llm-deepseek-api-key@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-credentials@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm-deepseek@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-llm-pi-ai@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-attachment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-authorization@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-credentials@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └─┬ @earendil-works/pi-ai@1.6.1
+  │ │   ├─┬ @anthropic-ai/sdk@0.129.0
+  │ │   │ ├─┬ json-schema-to-ts@3.1.1
+  │ │   │ │ ├── @babel/runtime@7.29.15
+  │ │   │ │ └── ts-algebra@2.0.0
+  │ │   │ ├─┬ standardwebhooks@1.3.0
+  │ │   │ │ ├── @stablelib/base64@1.0.1
+  │ │   │ │ └── fast-sha256@1.3.0
+  │ │   │ └── zod@4.6.7 deduped
+  │ │   ├─┬ @aws-sdk/client-bedrock-runtime@3.1127.0
+  │ │   │ ├─┬ @aws-sdk/core@3.981.2
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├─┬ @aws-sdk/xml-builder@3.972.43
+  │ │   │ │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ │ └── tslib@2.9.1 deduped
+  │ │   │ │ ├── @aws/lambda-invoke-store@0.3.0
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/signature-v4@5.7.5 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ ├── bowser@2.15.1
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├── @aws-sdk/credential-provider-node@3.972.82 deduped
+  │ │   │ ├─┬ @aws-sdk/eventstream-handler-node@3.972.43
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @aws-sdk/middleware-eventstream@3.972.39
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @aws-sdk/middleware-websocket@3.972.68
+  │ │   │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/fetch-http-handler@5.8.1 deduped
+  │ │   │ │ ├── @smithy/signature-v4@5.7.5 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @aws-sdk/token-providers@3.1127.0
+  │ │   │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ ├─┬ @aws-sdk/nested-clients@3.998.5
+  │ │   │ │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ │ ├─┬ @aws-sdk/signature-v4-multi-region@3.996.52
+  │ │   │ │ │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ │ │ ├── @smithy/signature-v4@5.7.5 deduped
+  │ │   │ │ │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ │ │ └── tslib@2.9.1 deduped
+  │ │   │ │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ │ ├── @smithy/fetch-http-handler@5.8.1 deduped
+  │ │   │ │ │ ├─┬ @smithy/node-http-handler@4.14.2
+  │ │   │ │ │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ │ │ └── tslib@2.9.1 deduped
+  │ │   │ │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ │ └── tslib@2.9.1 deduped
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @aws-sdk/types@3.975.1
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @smithy/core@3.41.1
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @smithy/fetch-http-handler@5.8.1
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├── @smithy/node-http-handler@4.12.1 deduped
+  │ │   │ ├─┬ @smithy/types@4.20.0
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ └── tslib@2.9.1 deduped
+  │ │   ├─┬ @aws-sdk/credential-provider-node@3.972.82
+  │ │   │ ├─┬ @aws-sdk/credential-provider-env@3.972.86
+  │ │   │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @aws-sdk/credential-provider-http@3.972.88
+  │ │   │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/fetch-http-handler@5.8.1 deduped
+  │ │   │ │ ├─┬ @smithy/node-http-handler@4.14.2
+  │ │   │ │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ │ └── tslib@2.9.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @aws-sdk/credential-provider-ini@3.973.32
+  │ │   │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ ├── @aws-sdk/credential-provider-env@3.972.86 deduped
+  │ │   │ │ ├── @aws-sdk/credential-provider-http@3.972.88 deduped
+  │ │   │ │ ├─┬ @aws-sdk/credential-provider-login@3.972.94
+  │ │   │ │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ │ ├── @aws-sdk/nested-clients@3.998.5 deduped
+  │ │   │ │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ │ └── tslib@2.9.1 deduped
+  │ │   │ │ ├── @aws-sdk/credential-provider-process@3.972.86 deduped
+  │ │   │ │ ├── @aws-sdk/credential-provider-sso@3.973.30 deduped
+  │ │   │ │ ├── @aws-sdk/credential-provider-web-identity@3.972.92 deduped
+  │ │   │ │ ├── @aws-sdk/nested-clients@3.998.5 deduped
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/credential-provider-imds@4.5.2 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @aws-sdk/credential-provider-process@3.972.86
+  │ │   │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @aws-sdk/credential-provider-sso@3.973.30
+  │ │   │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ ├── @aws-sdk/nested-clients@3.998.5 deduped
+  │ │   │ │ ├─┬ @aws-sdk/token-providers@3.1177.0
+  │ │   │ │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ │ ├── @aws-sdk/nested-clients@3.998.5 deduped
+  │ │   │ │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ │ └── tslib@2.9.1 deduped
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├─┬ @aws-sdk/credential-provider-web-identity@3.972.92
+  │ │   │ │ ├── @aws-sdk/core@3.981.2 deduped
+  │ │   │ │ ├── @aws-sdk/nested-clients@3.998.5 deduped
+  │ │   │ │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├── @aws-sdk/types@3.975.1 deduped
+  │ │   │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ ├─┬ @smithy/credential-provider-imds@4.5.2
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ └── tslib@2.9.1 deduped
+  │ │   ├── @earendil-works/pi-schema@1.6.1
+  │ │   ├── @earendil-works/pi-telemetry@1.6.1
+  │ │   ├─┬ @google/genai@3.6.1
+  │ │   │ ├── UNMET OPTIONAL DEPENDENCY @modelcontextprotocol/sdk@^1.25.2
+  │ │   │ ├─┬ google-auth-library@10.9.1
+  │ │   │ │ ├── base64-js@1.5.1 deduped
+  │ │   │ │ ├─┬ ecdsa-sig-formatter@1.0.11
+  │ │   │ │ │ └── safe-buffer@5.2.1 deduped
+  │ │   │ │ ├─┬ gaxios@7.3.1
+  │ │   │ │ │ ├── extend@3.0.2
+  │ │   │ │ │ ├─┬ https-proxy-agent@7.0.6
+  │ │   │ │ │ │ ├── agent-base@7.1.4
+  │ │   │ │ │ │ └─┬ debug@4.4.3
+  │ │   │ │ │ │   └── ms@2.1.3
+  │ │   │ │ │ └─┬ node-fetch@3.3.2
+  │ │   │ │ │   ├── data-uri-to-buffer@4.0.1
+  │ │   │ │ │   ├─┬ fetch-blob@3.2.0
+  │ │   │ │ │   │ ├── node-domexception@1.0.0
+  │ │   │ │ │   │ └── web-streams-polyfill@3.3.3
+  │ │   │ │ │   └─┬ formdata-polyfill@4.0.10
+  │ │   │ │ │     └── fetch-blob@3.2.0 deduped
+  │ │   │ │ ├─┬ gcp-metadata@8.1.2
+  │ │   │ │ │ ├── gaxios@7.3.1 deduped
+  │ │   │ │ │ ├── google-logging-utils@1.1.3 deduped
+  │ │   │ │ │ └─┬ json-bigint@1.0.0
+  │ │   │ │ │   └── bignumber.js@9.3.1
+  │ │   │ │ ├── google-logging-utils@1.1.3
+  │ │   │ │ └─┬ jws@4.0.1
+  │ │   │ │   ├─┬ jwa@2.0.1
+  │ │   │ │   │ ├── buffer-equal-constant-time@1.0.1
+  │ │   │ │   │ ├── ecdsa-sig-formatter@1.0.11 deduped
+  │ │   │ │   │ └── safe-buffer@5.2.1 deduped
+  │ │   │ │   └── safe-buffer@5.2.1 deduped
+  │ │   │ ├─┬ p-retry@4.6.2
+  │ │   │ │ ├── @types/retry@0.12.0
+  │ │   │ │ └── retry@0.13.1
+  │ │   │ ├─┬ protobufjs@7.6.6
+  │ │   │ │ ├── @protobufjs/aspromise@1.1.2
+  │ │   │ │ ├── @protobufjs/base64@1.1.2
+  │ │   │ │ ├── @protobufjs/codegen@2.0.5
+  │ │   │ │ ├── @protobufjs/eventemitter@1.1.1
+  │ │   │ │ ├─┬ @protobufjs/fetch@1.1.1
+  │ │   │ │ │ └── @protobufjs/aspromise@1.1.2 deduped
+  │ │   │ │ ├── @protobufjs/float@1.0.2
+  │ │   │ │ ├── @protobufjs/path@1.1.2
+  │ │   │ │ ├── @protobufjs/pool@1.1.0
+  │ │   │ │ ├── @protobufjs/utf8@1.1.2
+  │ │   │ │ ├─┬ @types/node@26.6.10
+  │ │   │ │ │ └── undici-types@8.9.0
+  │ │   │ │ └── long@5.3.2
+  │ │   │ └── ws@8.23.0 deduped
+  │ │   ├─┬ @smithy/node-http-handler@4.12.1
+  │ │   │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ └── tslib@2.9.1 deduped
+  │ │   ├─┬ http-proxy-agent@9.1.0
+  │ │   │ ├── agent-base@9.0.0
+  │ │   │ ├─┬ debug@4.4.3
+  │ │   │ │ └── ms@2.1.3
+  │ │   │ └─┬ proxy-agent-negotiate@1.1.0
+  │ │   │   └── UNMET OPTIONAL DEPENDENCY kerberos@^2.0.0
+  │ │   ├─┬ https-proxy-agent@9.1.0
+  │ │   │ ├── agent-base@9.0.0 deduped
+  │ │   │ ├─┬ debug@4.4.3
+  │ │   │ │ └── ms@2.1.3
+  │ │   │ └── proxy-agent-negotiate@1.1.0 deduped
+  │ │   ├─┬ openai@7.59.0
+  │ │   │ ├── @aws-sdk/credential-provider-node@3.972.82 deduped
+  │ │   │ ├── UNMET OPTIONAL DEPENDENCY @smithy/hash-node@>=4.3.0 <5
+  │ │   │ ├─┬ @smithy/signature-v4@5.7.5
+  │ │   │ │ ├── @smithy/core@3.41.1 deduped
+  │ │   │ │ ├── @smithy/types@4.20.0 deduped
+  │ │   │ │ └── tslib@2.9.1 deduped
+  │ │   │ ├── google-auth-library@10.9.1 deduped
+  │ │   │ ├── undici@8.11.2 deduped
+  │ │   │ ├── ws@8.23.0 deduped
+  │ │   │ └── zod@4.6.7 deduped
+  │ │   └── partial-json@0.1.7
+  │ ├─┬ @deepseek-ai/dsh-llm-retry@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-mcp-resources@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-otel@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├─┬ @opentelemetry/api-logs@0.222.0
+  │ │ │ └── @opentelemetry/api@1.9.1 deduped
+  │ │ ├── @opentelemetry/api@1.9.1
+  │ │ ├─┬ @opentelemetry/core@2.11.0
+  │ │ │ ├── @opentelemetry/api@1.9.1 deduped
+  │ │ │ └── @opentelemetry/semantic-conventions@1.45.0
+  │ │ ├─┬ @opentelemetry/otlp-exporter-base@0.222.0
+  │ │ │ ├── @opentelemetry/api@1.9.1 deduped
+  │ │ │ ├── @opentelemetry/core@2.11.0 deduped
+  │ │ │ └── @opentelemetry/otlp-transformer@0.222.0 deduped
+  │ │ ├─┬ @opentelemetry/otlp-transformer@0.222.0
+  │ │ │ ├── @opentelemetry/api-logs@0.222.0 deduped
+  │ │ │ ├── @opentelemetry/api@1.9.1 deduped
+  │ │ │ ├── @opentelemetry/core@2.11.0 deduped
+  │ │ │ ├── @opentelemetry/resources@2.11.0 deduped
+  │ │ │ ├── @opentelemetry/sdk-logs@0.222.0 deduped
+  │ │ │ ├─┬ @opentelemetry/sdk-metrics@2.11.0
+  │ │ │ │ ├── @opentelemetry/api@1.9.1 deduped
+  │ │ │ │ ├── @opentelemetry/core@2.11.0 deduped
+  │ │ │ │ └── @opentelemetry/resources@2.11.0 deduped
+  │ │ │ └─┬ @opentelemetry/sdk-trace@2.11.0
+  │ │ │   ├── @opentelemetry/api@1.9.1 deduped
+  │ │ │   ├── @opentelemetry/core@2.11.0 deduped
+  │ │ │   ├── @opentelemetry/resources@2.11.0 deduped
+  │ │ │   └── @opentelemetry/semantic-conventions@1.45.0 deduped
+  │ │ ├─┬ @opentelemetry/resources@2.11.0
+  │ │ │ ├── @opentelemetry/api@1.9.1 deduped
+  │ │ │ ├── @opentelemetry/core@2.11.0 deduped
+  │ │ │ └── @opentelemetry/semantic-conventions@1.45.0 deduped
+  │ │ ├─┬ @opentelemetry/sdk-logs@0.222.0
+  │ │ │ ├── @opentelemetry/api-logs@0.222.0 deduped
+  │ │ │ ├── @opentelemetry/api@1.9.1 deduped
+  │ │ │ ├── @opentelemetry/core@2.11.0 deduped
+  │ │ │ ├── @opentelemetry/resources@2.11.0 deduped
+  │ │ │ └── @opentelemetry/semantic-conventions@1.45.0 deduped
+  │ │ └─┬ got@14.6.6
+  │ │   ├── @sindresorhus/is@7.2.0
+  │ │   ├── byte-counter@0.1.0
+  │ │   ├── cacheable-lookup@7.0.0
+  │ │   ├─┬ cacheable-request@13.0.19
+  │ │   │ ├── @types/http-cache-semantics@4.2.0
+  │ │   │ ├── get-stream@9.0.1 deduped
+  │ │   │ ├── http-cache-semantics@4.3.0
+  │ │   │ ├── keyv@5.6.0 deduped
+  │ │   │ ├── mimic-response@4.0.0
+  │ │   │ ├── normalize-url@8.1.1
+  │ │   │ └── responselike@4.0.2 deduped
+  │ │   ├─┬ decompress-response@10.0.0
+  │ │   │ └── mimic-response@4.0.0 deduped
+  │ │   ├── form-data-encoder@4.1.0
+  │ │   ├─┬ http2-wrapper@2.2.4
+  │ │   │ ├── quick-lru@5.1.1
+  │ │   │ └── resolve-alpn@1.2.1
+  │ │   ├─┬ keyv@5.6.0
+  │ │   │ └── @keyv/serialize@1.1.1
+  │ │   ├── lowercase-keys@3.0.0
+  │ │   ├── p-cancelable@4.0.1
+  │ │   ├─┬ responselike@4.0.2
+  │ │   │ └── lowercase-keys@3.0.0 deduped
+  │ │   └── type-fest@4.41.0
+  │ ├─┬ @deepseek-ai/dsh-permission-presets@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-commands@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-shell@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-plan-mode@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-plugin-manager@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-plugin-package-inventory-deepseek@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent-preset-registry@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-deepseek-llm-api-extensions@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-ptc-runtime-node@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-ptc-runtime@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├─┬ acorn-walk@8.3.5
+  │ │ │ └── acorn@8.19.0 deduped
+  │ │ ├── acorn@8.19.0
+  │ │ └── birpc@4.2.0
+  │ ├── @deepseek-ai/dsh-pwsh-sandbox@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-repeat-tool-reminder@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-sandbox-local@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-sandbox-windows-acl@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-lazy-require@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-skill@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-win32-process@0.2.2-rc.1 deduped
+  │ │ │ ├── koffi@3.1.1 deduped
+  │ │ │ └── yaml@2.9.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/node-addon-system@0.1.2
+  │ │ │ ├── UNMET OPTIONAL DEPENDENCY @deepseek-ai/node-addon-system-darwin-arm64@0.1.2
+  │ │ │ ├── UNMET OPTIONAL DEPENDENCY @deepseek-ai/node-addon-system-darwin-x64@0.1.2
+  │ │ │ ├── UNMET OPTIONAL DEPENDENCY @deepseek-ai/node-addon-system-linux-arm64@0.1.2
+  │ │ │ └── @deepseek-ai/node-addon-system-linux-x64@0.1.2
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-session-checkpoint-policy@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-session-log-deepseek@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-deepseek-llm-api-extensions@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-session-persistence-jsonl@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-session-format-catalog@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-compaction-image-offload@0.2.2-rc.1 deduped
+  │ │ │ ├─┬ @deepseek-ai/dsh-session-format-v0-to-v1@0.2.2-rc.1
+  │ │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ │ ├── @deepseek-ai/dsh-session-format@0.2.2-rc.1 deduped
+  │ │ │ │ ├── @deepseek-ai/dsh-util-time@0.2.2-rc.1 deduped
+  │ │ │ │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ │ ├─┬ @deepseek-ai/dsh-session-format-v1-to-v2@0.2.2-rc.1
+  │ │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ │ │ ├── @deepseek-ai/dsh-session-format-v0-to-v1@0.2.2-rc.1 deduped
+  │ │ │ │ ├── @deepseek-ai/dsh-session-format@0.2.2-rc.1 deduped
+  │ │ │ │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ │ ├─┬ @deepseek-ai/dsh-session-format-v2-to-v3@0.2.2-rc.1
+  │ │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ │ ├── @deepseek-ai/dsh-session-format-v0-to-v1@0.2.2-rc.1 deduped
+  │ │ │ │ ├── @deepseek-ai/dsh-session-format-v1-to-v2@0.2.2-rc.1 deduped
+  │ │ │ │ └── @deepseek-ai/dsh-session-format@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-session-format-v3-to-v4@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-session-format@0.2.2-rc.1 deduped
+  │ │ │ └── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-session-format-v3-to-v4@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-session-format-v2-to-v3@0.2.2-rc.1 deduped
+  │ │ │ └── @deepseek-ai/dsh-session-format@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-session-format@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/node-addon-system@0.1.2 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── koffi@3.1.1 deduped
+  │ │ └─┬ p-limit@7.3.3
+  │ │   └── yocto-queue@1.2.2
+  │ ├─┬ @deepseek-ai/dsh-session-projection-cache@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-storage-domain@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-session-query-sqlite@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-query@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-session-telemetry-otel@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-anonymous-user-id@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-command-feedback@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-message-feedback@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-otel@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-session-telemetry@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ │ └── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── @opentelemetry/api-logs@0.222.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-session-title-first-prompt-llm@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-session-title-llm@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-session-title@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── @deepseek-ai/dsh-session-title@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-session-title@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-settings@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/cosmokit@1.9.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-config-editor@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── yaml@2.9.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-shell-env@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-app-boot@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-home-paths@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-shell@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-skill-filesystem@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-skill@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-spill-local@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-spill@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-spill-policy@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-attachment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-output-retention@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-spill@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-token-meter@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-storage-domain@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-storage@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-storage-json@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-storage@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-storage@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-subagent-fork-in-process@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-subagent-spawn-in-process@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-subagent@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent-preset-registry@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-attachment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-chunked-list@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ └── zod@4.4.3
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-permission-presets@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-query@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-time@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-workspace@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-subprocess-local@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-lazy-require@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-win32-process@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-lazy-require@0.2.2-rc.1 deduped
+  │ │ │ └── koffi@3.1.1 deduped
+  │ │ ├── koffi@3.1.1 deduped
+  │ │ └─┬ node-pty@1.2.0-beta.15
+  │ │   └── node-addon-api@7.1.1
+  │ ├─┬ @deepseek-ai/dsh-system-prompt@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-token-meter@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-bash@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-tool-call-timeout-policy@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-executor-native@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-executor-ptc@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-fs-search@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-fs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-goal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-jobs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-present@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-pwsh@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-skill@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-subagent-control@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-subagent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-todo@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-web@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-workflow@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-tool-working-directory@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-typert-loader@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-registry@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-typert-registry@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-user-approval@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-user-questions@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-web-deepseek-api@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-credentials@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-deepseek-account@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-web@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-web-fetch-http@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-web@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── undici@8.11.2 deduped
+  │ ├─┬ @deepseek-ai/dsh-web-search-deepseek@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-credentials@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-deepseek-account@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-web@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-web@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-workflow-ptc@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-client-ui-agent-preset@0.2.2-rc.1
+  │ └── @deepseek-ai/cordis@4.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-client-ui-cordis@0.2.2-rc.1
+  │ └── @deepseek-ai/cordis@4.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-cmdline@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ └── @deepseek-ai/cordis@4.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-command-compact@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-commands@0.2.2-rc.1 deduped
+  │ └─┬ @deepseek-ai/dsh-compaction@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-commands@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │   └── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-command-goal@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-commands@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-goal@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-compaction-basic@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-commands@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-compaction-tool-result-pruner@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-compaction@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-token-meter@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-compaction-tool-result-pruner@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-compaction@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-token-meter@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-cordis-client-runner@0.2.2-rc.1
+  │ └── @deepseek-ai/cordis@4.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-agent-team-profile@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-agent-team@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-experimental-client-ui-agent-team@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ └─┬ @deepseek-ai/dsh-experimental-tool-agent-team@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-experimental-agent-team@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │   └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-auto-review@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent-instructions@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-permission-presets@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-badge-skill-bundle@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ └─┬ @deepseek-ai/dsh-skill-badge@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   └── @deepseek-ai/dsh-skill@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-cot-translation-bundle@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-client-ui-cot-translation@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-experimental-translator@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.6.7 deduped
+  │ └─┬ @deepseek-ai/dsh-experimental-translator@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   ├── @deepseek-ai/dsh-credentials@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │   └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-forge-bundle@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-client-ui-forge@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-experimental-forge@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-experimental-worktree@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-storage-domain@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── diff@9.0.0 deduped
+  │ │ └── zod@4.6.7 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-forge-github@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-experimental-forge@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── execa@10.2.1 deduped
+  │ │ └── zod@4.6.7 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-forge-session@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-experimental-forge@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-shell-env@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-shell@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── shell-quote@1.12.0
+  │ │ └── zod@4.6.7 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-forge@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-experimental-tool-worktree@0.2.2-rc.1 deduped
+  │ └─┬ @deepseek-ai/dsh-experimental-worktree@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │   └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-inspector-profile@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-client-ui-stats@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-inspector@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-app-boot@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-crypto@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── open@11.0.4 deduped
+  │ │ ├─┬ serve-static@2.2.1
+  │ │ │ ├── encodeurl@2.0.3
+  │ │ │ ├── escape-html@1.0.3
+  │ │ │ ├── parseurl@1.3.3
+  │ │ │ └─┬ send@1.2.1
+  │ │ │   ├─┬ debug@4.4.3
+  │ │ │   │ └── ms@2.1.3 deduped
+  │ │ │   ├── encodeurl@2.0.3 deduped
+  │ │ │   ├── escape-html@1.0.3 deduped
+  │ │ │   ├── etag@1.8.1
+  │ │ │   ├── fresh@2.0.0
+  │ │ │   ├─┬ http-errors@2.0.1
+  │ │ │   │ ├── depd@2.0.0
+  │ │ │   │ ├── inherits@2.0.4
+  │ │ │   │ ├── setprototypeof@1.2.0
+  │ │ │   │ ├── statuses@2.0.2 deduped
+  │ │ │   │ └── toidentifier@1.0.1
+  │ │ │   ├── mime-types@3.0.2 deduped
+  │ │ │   ├── ms@2.1.3
+  │ │ │   ├─┬ on-finished@2.4.2
+  │ │ │   │ └── ee-first@1.1.1
+  │ │ │   ├── range-parser@1.3.0
+  │ │ │   └── statuses@2.0.2
+  │ │ └── ws@8.23.0 deduped
+  │ └─┬ @deepseek-ai/dsh-experimental-session-inspector@0.2.2-rc.1
+  │   └── @deepseek-ai/cordis@4.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-liveshare@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-atomic-write@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-brand@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-liveshare-protocol@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-scope@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ └── zod@4.6.7 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├─┬ ws@8.23.0
+  │ │ ├── UNMET OPTIONAL DEPENDENCY bufferutil@^4.0.1
+  │ │ └── UNMET OPTIONAL DEPENDENCY utf-8-validate@>=5.0.2
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-experimental-plugin-market-bundle@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-plugin-market@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ └─┬ @deepseek-ai/dsh-plugin-market@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   ├── @deepseek-ai/dsh-app-boot@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-atomic-write@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-package-manifest@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-plugin-detail@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-plugin-manager@0.2.2-rc.1 deduped
+  │   ├─┬ @deepseek-ai/dsh-plugin-market-index@0.2.2-rc.1
+  │   │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   │ ├── @deepseek-ai/dsh-package-manifest@0.2.2-rc.1 deduped
+  │   │ └── semver@7.8.6 deduped
+  │   ├── @deepseek-ai/dsh-settings@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │   ├── execa@10.2.1 deduped
+  │   ├── hosted-git-info@9.0.3 deduped
+  │   ├── minisearch@7.2.0
+  │   ├── semver@7.8.6 deduped
+  │   └── zod@4.6.7 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-ralph-bundle@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-tool-ralph@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-workflow@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── @deepseek-ai/dsh-workflow-ptc@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-session-search@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-session-query-sqlite@0.2.2-rc.1 deduped
+  │ └─┬ @deepseek-ai/dsh-tool-session-query@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-session-query@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │   └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-session-titles-bundle@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ └─┬ @deepseek-ai/dsh-session-title-all-prompts-llm@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-session-title-llm@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-session-title@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │   └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-terminal-bundle@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-terminal-bash@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-terminal@0.2.2-rc.1 deduped
+  │ └─┬ @deepseek-ai/dsh-tool-terminal@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-jobs@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-output-retention@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-terminal@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │   └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-tool-worktree@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-experimental-worktree@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-experimental-voice-input-bundle@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-api-speech-to-text@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-experimental-speech-to-text@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-experimental-client-ui-voice-input@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-experimental-speech-to-text-sensevoice@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-experimental-speech-to-text@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├─┬ sherpa-onnx-node@1.13.8
+  │ │ │ ├── UNMET OPTIONAL DEPENDENCY sherpa-onnx-darwin-arm64@^1.13.8
+  │ │ │ ├── UNMET OPTIONAL DEPENDENCY sherpa-onnx-darwin-x64@^1.13.8
+  │ │ │ ├── UNMET OPTIONAL DEPENDENCY sherpa-onnx-linux-arm64@^1.13.8
+  │ │ │ ├── sherpa-onnx-linux-x64@1.13.8
+  │ │ │ ├── UNMET OPTIONAL DEPENDENCY sherpa-onnx-win-ia32@^1.13.8
+  │ │ │ └── UNMET OPTIONAL DEPENDENCY sherpa-onnx-win-x64@^1.13.8
+  │ │ └── zod@4.4.3
+  │ └─┬ @deepseek-ai/dsh-experimental-speech-to-text@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-settings@0.2.2-rc.1 deduped
+  │   └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-fs-local@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-fs-patch@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ chokidar@5.0.0
+  │ │ └── readdirp@5.1.1
+  │ └─┬ koffi@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-darwin-arm64@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-darwin-x64@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-freebsd-arm64@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-freebsd-ia32@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-freebsd-x64@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-linux-arm64@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-linux-ia32@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-linux-loong64@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-linux-riscv64@3.1.1
+  │   ├── @koromix/koffi-linux-x64@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-openbsd-ia32@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-openbsd-x64@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-win32-arm64@3.1.1
+  │   ├── UNMET OPTIONAL DEPENDENCY @koromix/koffi-win32-ia32@3.1.1
+  │   └── UNMET OPTIONAL DEPENDENCY @koromix/koffi-win32-x64@3.1.1
+  ├─┬ @deepseek-ai/dsh-goal-round-driver@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-goal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-goal@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-headless@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent-default-model@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-cmdline@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-permission-presets@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-session-query@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-format-catalog@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection-cache@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-title@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-tool-todo@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── commander@15.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-hmr@0.2.2-rc.1
+  │ ├─┬ @babel/code-frame@7.29.7
+  │ │ ├── @babel/helper-validator-identifier@7.29.7
+  │ │ ├── js-tokens@4.0.0
+  │ │ └── picocolors@1.1.1
+  │ ├── @deepseek-ai/cordis-plugin-include@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis-plugin-timer@1.2.0 deduped
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-app-boot@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-cmdline@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── chokidar@5.0.0 deduped
+  │ ├── node-addon-require-builtin@0.1.10 deduped
+  │ └── picomatch@4.0.7
+  ├─┬ @deepseek-ai/dsh-home-paths@0.2.2-rc.1
+  │ └── @deepseek-ai/cordis@4.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-http-proxy@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ └── undici@8.11.2
+  ├─┬ @deepseek-ai/dsh-jobs-local@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-jobs@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-workspace@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-timeout@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-launch-environment@0.2.2-rc.1
+  │ └── @deepseek-ai/cordis@4.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-mcp-client@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-attachment@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-mcp-resources@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-subprocess@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/dsh-http-proxy@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └─┬ @modelcontextprotocol/client@2.2.0
+  │   ├─┬ @modelcontextprotocol/core@2.2.0
+  │   │ └── zod@4.6.7 deduped
+  │   ├─┬ cross-spawn@7.0.6
+  │   │ ├── path-key@3.1.1
+  │   │ ├─┬ shebang-command@2.0.0
+  │   │ │ └── shebang-regex@3.0.0
+  │   │ └─┬ which@2.0.2
+  │   │   └── isexe@2.0.0
+  │   ├── eventsource-parser@3.1.1
+  │   ├─┬ eventsource@3.0.7
+  │   │ └── eventsource-parser@3.1.1 deduped
+  │   ├── jose@6.2.18
+  │   ├── pkce-challenge@5.0.2
+  │   └── zod@4.6.7 deduped
+  ├─┬ @deepseek-ai/dsh-mcp-resources@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-official-bundles@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ └── @deepseek-ai/dsh-package-manifest@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-persona@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-personalized-recommendations@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-action-cards@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-client-ui-action-cards@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-creation-recommendations@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-plugin-recommendations@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-creation-recommendations@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-action-cards@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-client-ui-action-cards@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-client-ui-creation-recommendations@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-skill@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── resolve.exports@2.0.4 deduped
+  │ │ ├── yaml@2.9.1 deduped
+  │ │ └── zod@4.4.3
+  │ └─┬ @deepseek-ai/dsh-plugin-recommendations@0.2.2-rc.1
+  │   ├── @deepseek-ai/cordis@4.1.0 deduped
+  │   ├── @deepseek-ai/dsh-action-cards@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-client-ui-action-cards@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-client-ui-plugin-recommendations@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-skill@0.2.2-rc.1 deduped
+  │   ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │   └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-plan-mode@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-commands@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-user-questions@0.2.2-rc.1 deduped
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-plugin-manager@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-app-boot@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-atomic-write@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-hmr@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-host-plugin-inventory@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent-preset-registry@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-official-bundles@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-plugin-detail@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-sandbox@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ execa@10.2.1
+  │ │ ├── @sindresorhus/merge-streams@4.0.0
+  │ │ ├─┬ figures@6.1.0
+  │ │ │ └── is-unicode-supported@2.1.0
+  │ │ ├─┬ get-stream@9.0.1
+  │ │ │ ├── @sec-ant/readable-stream@0.4.1
+  │ │ │ └── is-stream@4.0.1 deduped
+  │ │ ├── human-signals@8.0.1
+  │ │ ├── is-plain-obj@4.1.0
+  │ │ ├── is-stream@4.0.1
+  │ │ ├─┬ npm-run-path@6.0.0
+  │ │ │ ├── path-key@4.0.0
+  │ │ │ └── unicorn-magic@0.3.0
+  │ │ ├─┬ pretty-ms@9.3.1
+  │ │ │ └── parse-ms@4.0.0
+  │ │ ├── signal-exit@4.1.0
+  │ │ ├── strip-final-newline@4.0.0
+  │ │ ├── which-command@0.1.0
+  │ │ └── yoctocolors@2.2.0
+  │ ├─┬ hosted-git-info@9.0.3
+  │ │ └── lru-cache@11.5.3
+  │ ├── semver@7.8.6 deduped
+  │ ├── yaml@2.9.1
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-pwsh-local@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-shell@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-pwsh-sandbox@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-pwsh-local@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-shell@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-schedule@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-api-session-controller@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent-default-model@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-agent-preset-registry@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-api-gateway@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-attachment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-client-connection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-client-file-upload@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-commands@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-credentials@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-deque@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-file-reference@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-native-command@0.2.2-rc.1
+  │ │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection-cache@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-query@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-title@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-settings@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-skill@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-registry@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-time@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-util-workspace-path@0.2.2-rc.1
+  │ │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-workspace@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├─┬ mime-types@3.0.2
+  │ │ │ └── mime-db@1.54.0
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-session-persistence@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-storage-domain@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-util-time@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @js-temporal/polyfill@0.5.1 deduped
+  │ │ └─┬ rrule@2.8.1
+  │ │   └── tslib@2.9.1
+  │ ├─┬ @deepseek-ai/dsh-workspace@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-storage-domain@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-storage@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @js-temporal/polyfill@0.5.1
+  │ │ └── jsbi@4.3.2
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-sdk-app@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-connection@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-credentials@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-client-file-upload@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-cmdline@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-deliverable-file-references@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-file-reference-local@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-file-reference@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-schedule@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-sdk-jsonrpc-server@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-attachment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-commands@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-goal@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm-deepseek-api-key@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-schedule@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-sdk-protocol@0.2.2-rc.1
+  │ │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ │ ├── @deepseek-ai/dsh-commands@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ │ │ └── @deepseek-ai/dsh-user-questions@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-user-questions@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-skill-office@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-time-context@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-ask-user@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-present@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-schedule@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-workspace-dependencies@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-workspace@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── commander@15.1.0 deduped
+  ├─┬ @deepseek-ai/dsh-sdk-minimal@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis-plugin-timer@1.2.0 deduped
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent-loop@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-attachment-local@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-compaction-basic@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-compaction-image-offload@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-deepseek-llm-api-extensions@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-fs-local@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-jobs-local@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm-deepseek-api-key@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm-retry@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-mcp-resources@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-plugin-package-inventory-deepseek@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-local@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sdk-app@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sdk-jsonrpc-server@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-checkpoint-policy@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-log-deepseek@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-persistence-jsonl@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-title@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subprocess-local@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-terminal-bash@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-terminal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-token-meter@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-bash-persistent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-executor-native@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-fs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-pwsh-persistent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-working-directory@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-session-projection@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-session-reference@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-compaction@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-output-retention@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-session-projection-cache@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-query@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-title@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-spill@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-skill-filesystem@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-home-paths@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-skill@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── chokidar@5.0.0 deduped
+  │ └── yaml@2.9.1 deduped
+  ├─┬ @deepseek-ai/dsh-skill-office@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-skill@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/libreoffice-kit@0.1.5
+  │ │ ├── UNMET OPTIONAL DEPENDENCY @deepseek-ai/libreoffice-kit-darwin-arm64@0.1.5
+  │ │ ├── UNMET OPTIONAL DEPENDENCY @deepseek-ai/libreoffice-kit-darwin-x64@0.1.5
+  │ │ ├── @deepseek-ai/libreoffice-kit-wasm@0.1.5
+  │ │ ├── UNMET OPTIONAL DEPENDENCY @deepseek-ai/libreoffice-kit-win32-arm64@0.1.5
+  │ │ ├── UNMET OPTIONAL DEPENDENCY @deepseek-ai/libreoffice-kit-win32-x64@0.1.5
+  │ │ ├── fflate@0.8.2
+  │ │ ├─┬ fontkit@2.0.4
+  │ │ │ ├── @swc/helpers@0.5.24
+  │ │ │ ├─┬ brotli@1.3.3
+  │ │ │ │ └── base64-js@1.5.1
+  │ │ │ ├── clone@2.1.2
+  │ │ │ ├── dfa@1.2.0
+  │ │ │ ├── fast-deep-equal@3.1.3 deduped
+  │ │ │ ├── restructure@3.0.2
+  │ │ │ ├── tiny-inflate@1.0.3
+  │ │ │ ├─┬ unicode-properties@1.4.1
+  │ │ │ │ ├── base64-js@1.5.1 deduped
+  │ │ │ │ └── unicode-trie@2.0.0 deduped
+  │ │ │ └─┬ unicode-trie@2.0.0
+  │ │ │   ├── pako@0.2.9
+  │ │ │   └── tiny-inflate@1.0.3 deduped
+  │ │ ├── koffi@3.1.1 deduped
+  │ │ └─┬ saxes@6.0.0
+  │ │   └── xmlchars@2.2.0
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── yaml@2.9.1 deduped
+  ├─┬ @deepseek-ai/dsh-skill@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-terminal-bash@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-lazy-require@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-pwsh-local@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-terminal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── @xterm/headless@6.0.0
+  ├─┬ @deepseek-ai/dsh-terminal@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-time-context@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-time@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-tmux-context@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-shell@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-token-meter@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-compaction-image-offload@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-compaction@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm-retry@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-tool-ask-user@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-user-questions@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-bash-persistent@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-output-retention@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-terminal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-bash@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-jobs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-shell-env@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-shell@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-cordis@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-app-boot@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-cordis-host-runner@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ └── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-tool-fs-search@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-output-retention@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-spill@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └─┬ @vscode/ripgrep@1.18.0
+  │   ├── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-darwin-arm64@1.18.0
+  │   ├── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-darwin-x64@1.18.0
+  │   ├── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-linux-arm@1.18.0
+  │   ├── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-linux-arm64@1.18.0
+  │   ├── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-linux-ia32@1.18.0
+  │   ├── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-linux-ppc64@1.18.0
+  │   ├── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-linux-riscv64@1.18.0
+  │   ├── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-linux-s390x@1.18.0
+  │   ├── @vscode/ripgrep-linux-x64@1.18.0
+  │   ├── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-win32-arm64@1.18.0
+  │   ├── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-win32-ia32@1.18.0
+  │   └── UNMET OPTIONAL DEPENDENCY @vscode/ripgrep-win32-x64@1.18.0
+  ├─┬ @deepseek-ai/dsh-tool-fs@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-attachment@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-fs-patch@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-util-code-language@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── diff@9.0.0
+  ├─┬ @deepseek-ai/dsh-tool-goal@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-goal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-jobs@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-jobs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-output-retention@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-present@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-pwsh-persistent@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-output-retention@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-terminal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-pwsh@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-jobs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-shell-env@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-shell@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-user-approval@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-schedule@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-schedule@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-tool-skill@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-skill@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-str-replace-editor@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-output-retention@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-subagent-control@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  ├─┬ @deepseek-ai/dsh-tool-subagent@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent-preset-registry@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-tool-todo@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ └── zod@4.4.3
+  ├─┬ @deepseek-ai/dsh-tool-web@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-output-retention@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-web@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @joplin/turndown-plugin-gfm@1.0.71
+  │ └─┬ turndown@7.2.5
+  │   └── @mixmark-io/domino@2.2.0
+  ├─┬ @deepseek-ai/dsh-tool-workflow@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-jobs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-workflow@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-tool-workspace-dependencies@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/dsh-web-app@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent-instructions@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-agent-preset-registry@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-agent-preset@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-api-account-controller@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-deepseek-account@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-api-job-controller@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-api-remotes@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-deque@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-scope@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-api-session-controller@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-api-settings-controller@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent-preset-registry@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-credentials@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-native-command@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-settings@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-api-terminal-controller@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-deque@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-lazy-require@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── @xterm/addon-serialize@0.14.0
+  │ │ ├── @xterm/headless@6.0.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-api-workspace-controller@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-api-gateway@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-client-connection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-deque@0.2.2-rc.1 deduped
+  │ │ ├─┬ @deepseek-ai/dsh-host-directory-picker@0.2.2-rc.1
+  │ │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-native-command@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-storage-domain@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-workspace@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-api-workspace-files@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-deque@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-app-boot@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-client-connection@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-client-file-upload@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-hmr@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-locale@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-modules@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-product-analytics@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-client-resources@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-shortcuts@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-util-crypto@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-client-ui-agent-preset@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-approval@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-attachment@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-brand-official@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-chat@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-commands@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-context-menu@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-conversation@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-client-ui-cordis@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-deliverables@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-directory-picker-browse@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-directory-picker-native@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-entry-customization@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-file-actions@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-file-drag@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-goal@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-input-trigger@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-jobs@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-layout@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-message-feedback@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-model-selection@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-open-in-app@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-permission-presets@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-plan@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-plugin-manager@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-timeout@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-client-ui-reference@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-renderer@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-schedule@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-secret-mask@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-session@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings-account@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings-agent-loop@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings-general@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings-models@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings-plugin-inventory@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings-plugins@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings-session-log@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings-shell@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings-subagent@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings-web-search@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-settings@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-shortcuts@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-sidebar-browser@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-sidebar-documentpreview@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-sidebar-files@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-sidebar-right@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-sidebar-terminal@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-sidebar@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-skill@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-subagent@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-theme@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-tool@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-trajectory@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-client-ui-user-questions@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-workflow-run@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-client-ui-workspace@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-cmdline@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-command-compact@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-command-goal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-compaction-basic@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-compaction-tool-result-pruner@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-cordis-client-runner@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-cordis-host-runner@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-deliverable-file-references@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-file-reference-local@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-file-reference@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-harness-dev-context@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-system-prompt@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-host-directory-picker-auto@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis-plugin-loader@1.1.0 deduped
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-client-connection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-client-ui-directory-picker-browse@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-client-ui-directory-picker-native@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-host-directory-picker-browse@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-host-directory-picker-native@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-host-webserver@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-host-directory-picker-browse@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-host-directory-picker@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-host-directory-picker-native@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-host-directory-picker@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-native-command@0.2.2-rc.1 deduped
+  │ │ └── koffi@3.1.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-host-frontend-static@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-client-connection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-host-webserver@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-host-open-in-app@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-native-command@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── @deepseek-ai/dsh-host-plugin-inventory@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-host-product-telemetry-otel@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-otel@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├── @opentelemetry/api-logs@0.222.0 deduped
+  │ │ ├── @opentelemetry/otlp-exporter-base@0.222.0 deduped
+  │ │ └── @opentelemetry/sdk-logs@0.222.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-host-webserver@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ ├─┬ compression@1.8.2
+  │ │ │ ├── bytes@3.1.2
+  │ │ │ ├─┬ compressible@2.0.18
+  │ │ │ │ └── mime-db@1.54.0 deduped
+  │ │ │ ├─┬ debug@2.6.9
+  │ │ │ │ └── ms@2.0.0
+  │ │ │ ├── destroy@1.2.0
+  │ │ │ ├── negotiator@0.6.4
+  │ │ │ ├── on-headers@1.1.0
+  │ │ │ ├── safe-buffer@5.2.1
+  │ │ │ └── vary@1.1.2
+  │ │ ├── ipaddr.js@2.5.0
+  │ │ └─┬ negotiator@1.1.0
+  │ │   └── content-type@2.1.0
+  │ ├── @deepseek-ai/dsh-launch-environment@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-message-feedback@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-command-feedback@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-message-quotes@0.2.2-rc.1
+  │ │ └── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├─┬ @deepseek-ai/dsh-office-to-pdf@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-typert-protocol@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/libreoffice-kit@0.1.5 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-persona@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-plan-mode@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-plugin-manager@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-plugin-market@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-schedule@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-session-log-export@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-format@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-persistence@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── fflate@0.8.3
+  │ ├── @deepseek-ai/dsh-session-reference@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-session-stats@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├─┬ @deepseek-ai/dsh-session-turn-outline@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session-projection@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ └── zod@4.4.3
+  │ ├── @deepseek-ai/dsh-shell-env@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-skill-filesystem@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-terminal-bash@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-terminal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-time-context@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-ask-user@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-bash-persistent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-bash@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-cordis@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-executor-ptc@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-fs-search@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-fs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-goal@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-jobs@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-present@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-pwsh-persistent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-pwsh@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-schedule@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-skill@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-subagent-control@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-subagent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-todo@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-web@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tool-workflow@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-web-frontend@0.2.2-rc.1
+  │ │ └── @deepseek-ai/dsh-message-quotes@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-workflow-ptc@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-workspace-changes@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-fs@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-subprocess@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ │ └── diff@9.0.0 deduped
+  │ ├── @deepseek-ai/dsh-workspace@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/schemastery@3.19.0 deduped
+  │ ├── commander@15.1.0 deduped
+  │ └─┬ open@11.0.4
+  │   ├─┬ default-browser@5.5.1
+  │   │ ├─┬ bundle-name@4.1.1
+  │   │ │ └── run-applescript@7.1.0
+  │   │ └── default-browser-id@5.0.1
+  │   ├── define-lazy-prop@3.0.0
+  │   ├── is-in-ssh@1.0.0
+  │   ├─┬ is-inside-container@1.0.0
+  │   │ └── is-docker@3.0.0
+  │   ├── powershell-utils@0.2.1
+  │   └─┬ wsl-utils@1.0.1
+  │     ├─┬ is-wsl@3.1.1
+  │     │ └── is-inside-container@1.0.0 deduped
+  │     └── powershell-utils@0.2.1 deduped
+  ├─┬ @deepseek-ai/dsh-workflow-ptc@0.2.2-rc.1
+  │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ ├── @deepseek-ai/dsh-agent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-brand@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-llm@0.2.2-rc.1 deduped
+  │ ├─┬ @deepseek-ai/dsh-ptc-runtime@0.2.2-rc.1
+  │ │ ├── @deepseek-ai/cordis@4.1.0 deduped
+  │ │ └── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox-policy@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-sandbox@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-session@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-subagent@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-tools@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-util-values@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-workflow@0.2.2-rc.1 deduped
+  │ ├── @deepseek-ai/dsh-working-directory@0.2.2-rc.1 deduped
+  │ └── @deepseek-ai/schemastery@3.19.0 deduped
+  ├─┬ @deepseek-ai/schemastery@3.19.0
+  │ ├── @deepseek-ai/cosmokit@1.9.0 deduped
+  │ └── @standard-schema/spec@1.1.0 deduped
+  ├── commander@15.1.0
+  ├─┬ js-yaml@4.3.2
+  │ └── argparse@2.0.1
+  └─┬ node-addon-require-builtin@0.1.10
+    ├── node-addon-native-custom-loader@0.1.10
+    ├── UNMET OPTIONAL DEPENDENCY node-addon-require-builtin-darwin-arm64@0.1.10
+    ├── UNMET OPTIONAL DEPENDENCY node-addon-require-builtin-darwin-x64@0.1.10
+    ├── UNMET OPTIONAL DEPENDENCY node-addon-require-builtin-linux-arm64-gnu@0.1.10
+    ├── UNMET OPTIONAL DEPENDENCY node-addon-require-builtin-linux-arm64-musl@0.1.10
+    ├─┬ node-addon-require-builtin-linux-x64-gnu@0.1.10
+    │ └── node-addon-native-custom-loader@0.1.10 deduped
+    ├── UNMET OPTIONAL DEPENDENCY node-addon-require-builtin-linux-x64-musl@0.1.10
+    ├── UNMET OPTIONAL DEPENDENCY node-addon-require-builtin-win32-arm64-msvc@0.1.10
+    ├── UNMET OPTIONAL DEPENDENCY node-addon-require-builtin-win32-ia32-msvc@0.1.10
+    └── UNMET OPTIONAL DEPENDENCY node-addon-require-builtin-win32-x64-msvc@0.1.10
+

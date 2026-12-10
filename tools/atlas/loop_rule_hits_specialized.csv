@@ -1,0 +1,888 @@
+set,entry,release,date,kind,text,source
+specialized,browser-use,0.11.1,2025-12-12,prompt,update system prompts,commit 110b96dc
+specialized,browser-use,0.11.3,2026-01-16,prompt,Fix system prompt code use,commit aac5cad6
+specialized,browser-use,0.11.3,2026-01-16,prompt,Prompt,commit 9609aa10
+specialized,browser-use,0.11.3,2026-01-16,prompt,Prompts,commit fc2dc27c
+specialized,browser-use,0.11.3,2026-01-16,retry,feat: added exp backoff retry and minimum element load,commit 0da9457f
+specialized,browser-use,0.11.3,2026-01-16,retry,feat: remove redundant retry step from history,commit bb13679f
+specialized,browser-use,0.11.5,2026-01-27,retry,fix(#2867): verify dropdown selection and retry if reverted addresses select_dropdown silently claiming success even when frameworks intercepted and reverted the selection,commit 64ada819
+specialized,browser-use,0.11.5,2026-01-27,prompt,use longer prompts for opus/haiku 4.5 to allow caching,commit 2f24f539
+specialized,browser-use,0.11.6,2026-01-31,prompt,"only use special anthropic prompt for flash, as thinking & main sys are now min length",commit 2c568261
+specialized,browser-use,0.11.6,2026-01-31,prompt,Backport prompt improvements from anthropic variants to standard prompts,commit 4b0413ee
+specialized,browser-use,0.11.6,2026-01-31,prompt,fixed prompt voilation of under 10 step instruction,commit 9b0d2f68
+specialized,browser-use,0.11.6,2026-01-31,prompt,add step budget awareness to prompt,commit 65c59be2
+specialized,browser-use,0.11.6,2026-01-31,side,fix(cli): use 'cdp-default' session name when --cdp-url is provided,commit 9a1fb547
+specialized,browser-use,0.11.8,2026-02-02,side,"feat(cli): add get command for info retrieval (title, html, text, value, attributes, bbox)",commit 9abfc327
+specialized,browser-use,0.11.9,2026-02-05,compaction,changed the threshold for compaction,commit 6b9910a5
+specialized,browser-use,0.11.9,2026-02-05,compaction,added message compaction for agent,commit 79501fe2
+specialized,browser-use,0.11.9,2026-02-05,reminder,added milder nudge for action loop,commit bb5914f2
+specialized,browser-use,0.11.9,2026-02-05,guard,increased threshold for loop detection,commit cec4aea3
+specialized,browser-use,0.11.9,2026-02-05,guard,fixed agent loop detection,commit b96b9436
+specialized,browser-use,0.11.9,2026-02-05,guard,Action Loop detection,commit bd4ead5d
+specialized,browser-use,0.11.9,2026-02-05,truncation,mitigate injection; don't drop overbudget pages - restricted read_long_content file access to only paths in available_file_paths or browser_session.download_files to mitigate injection - made PDF page,commit 799e714c
+specialized,browser-use,0.11.9,2026-02-05,retry,added one more retry if simple judge thinks it failed the task,commit 71e74810
+specialized,browser-use,0.11.11,2026-02-19,truncation,fix: truncate done_output to max length in UpdateAgentTaskEvent.from_agent(),commit cc4e5185
+specialized,browser-use,0.11.11,2026-02-19,retry,fix: retry select_dropdown when options are lazily populated,commit 30dbf9e5
+specialized,browser-use,0.11.11,2026-02-19,prompt,fix: improve sensitive_data placeholder instructions for LLM clarity,commit ab83ee7a
+specialized,browser-use,0.11.12,2026-02-22,prompt,feat: add Browser.from_system_chrome() for real browser auto-detection - auto-detects chrome executable and user data dir on macos/windows/linux - auto-selects first available profile if none specifie,commit 77160b7d
+specialized,browser-use,0.12.2,2026-03-12,prompt,Fix prompt guidance for find_elements,commit b3ea4d82
+specialized,browser-use,0.12.2,2026-03-12,prompt,made prompt bit more linient,commit 00748baa
+specialized,browser-use,0.12.2,2026-03-12,prompt,improved scrolling instruction for agent,commit 360f5842
+specialized,browser-use,0.12.2,2026-03-12,retry,fix: detect empty DOM after navigation and retry before reporting failur,commit 1d9049fc
+specialized,browser-use,0.12.3,2026-03-23,retry,pin profile-use version in install.sh to avoid GitHub API rate limiting,commit 63819868
+specialized,browser-use,0.12.3,2026-03-23,guard,guard s.close() in is_daemon_alive against UnboundLocalError,commit e0027909
+specialized,browser-use,0.12.3,2026-03-23,guard,"address PR review comments: fix cloud v2 --help, guard double signal, error to stderr, stale port",commit 54f3febd
+specialized,browser-use,0.12.3,2026-03-23,retry,fix: detect skeleton screens and retry navigation for blank SPA pages,commit 6d86be3a
+specialized,browser-use,0.12.3,2026-03-23,prompt,fixed system prompt for data grounding,commit 70ced22b
+specialized,browser-use,0.12.3,2026-03-23,compaction,changed default compaction to 25 steps,commit 653d795f
+specialized,browser-use,0.12.3,2026-03-23,compaction,fix: prevent compaction hallucination,commit 02349f1d
+specialized,browser-use,0.12.6,2026-04-02,guard,fix(agent): prevent stale history and stuck step counter on timeout,commit 909e80a1
+specialized,browser-use,0.12.7,2026-05-18,retry,fix(mcp): default retry_with_browser_use_agent allowed_domains to None,commit 92defb6e
+specialized,browser-use,0.12.7,2026-05-18,reminder,"Improve OSS-to-cloud conversion: UTM tracking, better error messages, and cloud nudges",commit 76569995
+specialized,browser-use,0.12.7,2026-05-18,guard,fix: guard against missing stdin in MCP stdio server startup,commit 674547a4
+specialized,browser-use,0.12.7,2026-05-18,truncation,"fix: truncate CDP URL in sessions table, full URL in --json",commit 8c6d042a
+specialized,browser-use,0.12.7,2026-05-18,side,"fix: title fallback checks if focused tab was found, not if title is empty",commit 4163531d
+specialized,browser-use,0.12.7,2026-05-18,side,fix: state reports focused tab's title instead of tabs[0],commit 074ff9c2
+specialized,browser-use,0.12.7,2026-05-18,guard,"fix: only create new profile on 404, guard JSON parsing",commit 6c0ac3ad
+specialized,browser-use,0.12.7,2026-05-18,guard,feat: add daemon lifecycle state file and shutdown re-entrancy guard,commit 8ade5748
+specialized,browser-use,0.12.8,2026-05-23,prompt,agent(prompts): move per-step metadata out of <agent_state> into a tail block,commit a3bae60e
+specialized,browser-use,0.12.8,2026-05-23,guard,refactor(tools): tighten evaluate() guard comment,commit e5f9b46f
+specialized,browser-use,0.12.8,2026-05-23,guard,fix(tools): include prohibited_domains in evaluate guard,commit 8f2967a5
+specialized,browser-use,0.13.0,2026-06-08,tooldesc,Trace Rust Agent tool definitions in Laminar,commit bcf147a2
+specialized,browser-use,0.13.0,2026-06-08,compaction,Compact large Rust terminal history outputs,commit 71a4ddbc
+specialized,browser-use,0.13.0,2026-06-08,retry,Retry Rust history reruns like Browser Use,commit 1bec5d3a
+specialized,browser-use,0.13.0,2026-06-08,retry,Log Rust empty model action retries,commit 226e9c89
+specialized,browser-use,0.13.0,2026-06-08,compaction,Apply Rust terminal compaction replay boundary,commit dfbfe071
+specialized,browser-use,0.13.3,2026-07-01,truncation,fix(tools): truncate long URLs in save_as_pdf footer so page numbers stay visible,commit b88fd704
+specialized,browser-use,0.13.4,2026-07-11,guard, shared mcp runner + max_dim guard,commit 133761db
+specialized,browser-use,0.13.4,2026-07-11,guard,Detect truncation before the missing-content guard,commit e672ab6d
+specialized,browser-use,0.13.4,2026-07-11,truncation,Detect truncation before the missing-content guard,commit e672ab6d
+specialized,browser-use,0.13.4,2026-07-11,truncation,Let truncation errors switch to the fallback LLM,commit db70a813
+specialized,browser-use,0.13.4,2026-07-11,truncation,Describe truncation gracefully when the token cap is unset,commit db2b2c67
+specialized,browser-use,0.13.4,2026-07-11,truncation,Detect LLM output truncation instead of failing with misleading parse errors,commit 5f690c20
+specialized,browser-use,0.13.7,2026-07-27,compaction,fix(dom): allow compact cross-origin controls safely,commit ffe93c19
+specialized,browser-use,0.13.7,2026-07-27,compaction,fix(dom): index compact cross-origin payment fields,commit 53c3317f
+specialized,browser-use,0.13.7,2026-07-27,retry,"review fixes: instanceof-guarded native setter (web components keep their own setter), drop dead honest-failure hunk, fix same descriptor bug in the concat-retry path",commit d4abb276
+specialized,browser-use,0.13.7,2026-07-27,guard,"review fixes: instanceof-guarded native setter (web components keep their own setter), drop dead honest-failure hunk, fix same descriptor bug in the concat-retry path",commit d4abb276
+specialized,browser-use,0.13.7,2026-07-27,prompt,fix: prompts referenced non-existent tool name replace_file_str (registered tool is replace_file),commit daf7a3e1
+specialized,browser-use,0.13.8,2026-08-16,compaction,fix(agent): honor zero message compaction threshold,commit f39f5053
+specialized,browser-use,0.13.8,2026-08-16,guard,fix(agent): guard _inject_budget_warning against ZeroDivisionError,commit cce61283
+specialized,browser-use,0.13.8,2026-08-16,guard,fix(agent): guard last_action() against empty action list,commit d41448e4
+specialized,browser-use,0.13.9,2026-09-03,retry,fix(llm): preserve zero retries for Anthropic Bedrock,commit 5ec35bea
+specialized,browser-use,1.0.0,2026-11-09,prompt,"rc5 review: browser-use names in Snap hint, Ctrl-C at key prompt, test hygiene",commit 44e94b30
+specialized,browser-use,1.0.0,2026-11-09,retry,"page_info(): retry page_info() itself while waiting for <html>, so an alert() during load returns {dialog} (cli-1)",commit b624bd58
+specialized,browser-use,1.0.0,2026-11-09,side,browser: Browser('chrome') reads unmarked titles on a daemon that marks them,commit d3d79dcc
+specialized,browser-use,1.0.0,2026-11-09,side,browser: Browser('chrome') reads page titles without the horse marker,commit c701eaea
+specialized,browser-use,1.0.0,2026-11-09,prompt,domains: the prohibited_domains prompt line no longer says all other navigation is blocked,commit 2442e898
+specialized,browser-use,1.0.0,2026-11-09,compaction,Compaction size counts Pydantic AI 2.x retries as bu-pi does,commit 4d1a795b
+specialized,browser-use,1.0.0,2026-11-09,retry,Compaction size counts Pydantic AI 2.x retries as bu-pi does,commit 4d1a795b
+specialized,browser-use,1.0.0,2026-11-09,retry,"Redact secrets in the retry messages that quote model output back, in result.messages",commit 6c717a7f
+specialized,browser-use,1.0.0,2026-11-09,retry,retry: a Claude stream or Gemini body cut off mid-way gets the one retry,commit 05cc1e9f
+specialized,browser-use,1.0.0,2026-11-09,retry,gateway-stream-error: upstream_stream_failed before any output is retried once,commit 3d4fdc79
+specialized,browser-use,1.0.0,2026-11-09,compaction,fix: the gateway's 400 on a compacted request resends it once without the item,commit 57354bfe
+specialized,browser-use,1.0.0,2026-11-09,compaction,fix: streamed compaction items match the non-stream response,commit ee55c85f
+specialized,browser-use,1.0.0,2026-11-09,retry,"stream-end: a Responses stream that ends early is retried, never taken as the answer",commit 4b5f79be
+specialized,browser-use,1.0.0,2026-11-09,side,0x-errors: from browser_use.browser import session names the replacement too,commit cc744608
+specialized,browser-use,1.0.0,2026-11-09,prompt,"upload-overwrite: the prompt says to upload the existing file, never make it",commit 609e4ca3
+specialized,browser-use,1.0.0,2026-11-09,prompt,fix(dialogs): the first navigation a beforeunload prompt holds names it within seconds,commit 61c6f27f
+specialized,browser-use,1.0.0,2026-11-09,compaction,fix(compaction): a Responses request over the context window compacts once and is sent again (gap responses-overflow),commit 6388d667
+specialized,browser-use,1.0.0,2026-11-09,retry,fix(llm): stream every Responses request; retry a failure inside HTTP 200 once (gap C5 / loop-4 / failure-1),commit 4d2c6e0e
+specialized,browser-use,1.0.0,2026-11-09,retry,fix(loop): a request the SDK retried per the max_retries setting is not sent again,commit cc773b52
+specialized,browser-use,1.0.0,2026-11-09,prompt,fix(dialogs): a navigation held by a beforeunload prompt names it,commit e07e5909
+specialized,browser-use,1.0.0,2026-11-09,retry,fix(llm): Gemini requests get the client retries OpenAI and Anthropic have,commit 42be4fba
+specialized,browser-use,1.0.0,2026-11-09,retry,fix(retries): give python and custom tools the same retry budget as unknown tools,commit 747a8992
+specialized,browser-use,1.0.0,2026-11-09,compaction,fix(compaction): cap the server-side threshold at 65% of the model's window,commit f4938f29
+specialized,browser-use,1.0.0,2026-11-09,prompt,fix(downloads): downloads() lists the browser's finished files; the prompt points to it,commit cbaffd69
+specialized,browser-use,1.0.0,2026-11-09,compaction,"fix(compaction): ask Claude for summarized thinking, as Browser Use Pi does",commit adb2d66c
+specialized,browser-use,1.0.0,2026-11-09,compaction,feat(compaction): a context-window error compacts once and sends the request again,commit 9a7bf312
+specialized,browser-use,1.0.0,2026-11-09,compaction,fix(compaction): count and trigger like Browser Use Pi; one failure no longer turns it off,commit 2e9438cd
+specialized,browser-use,1.0.0,2026-11-09,retry,fix(agent): no provider retry on top of xai-sdk's own UNAVAILABLE retries,commit ba3606e2
+specialized,browser-use,1.0.0,2026-11-09,compaction,"fix(agent): compaction size counts reasoning text, as bu-pi's contextChars",commit a43e46f1
+specialized,browser-use,1.0.0,2026-11-09,retry,"fix(agent): retry a rate limit, overload, 5xx or dropped connection once per run, as bu-pi",commit 288b3caf
+specialized,browser-use,1.0.0,2026-11-09,compaction,"fix(agent): compaction trigger as bu-pi: 4 chars per context-window token, Agent(max_context_chars=), JSON.stringify size",commit e1d9f719
+specialized,browser-use,1.0.0,2026-11-09,compaction,"fix(agent): compaction review: follow-ups keep the checkpoint, bu-pi trigger, content-only size, summarizer limits",commit 9fb8b0b6
+specialized,browser-use,1.0.0,2026-11-09,compaction,fix(agent): LazyCompaction settings as a typed def (pyright red on v1-engine),commit 2e9b6d95
+specialized,browser-use,1.0.0,2026-11-09,compaction,feat(agent): client-side compaction for models without server-side compaction (port of bu-pi context.ts),commit 3e16c6fe
+specialized,browser-use,1.0.0,2026-11-09,side,"fix(search): split hits only before 'Title: ', not on '---' inside highlights",commit 4b422af0
+specialized,browser-use,1.0.0,2026-11-09,compaction,perf(llm): request server-side compaction only once the last request passed the threshold,commit 77e64652
+specialized,browser-use,1.0.0,2026-11-09,guard,"fix(agent): C57 max_steps matches 0.x: last request is the forced delivery, N-1 browser steps, max_steps>=1",commit 84c93ced
+specialized,browser-use,1.0.0,2026-11-09,prompt,fix(cli): C51 1.0 migration text; run/-p/--prompt point to Agent; --mcp notice names browser_login,commit 6429ffb7
+specialized,browser-use,1.0.0,2026-11-09,prompt,"fix(prompt): C34 native <select> is set in page code, never clicked",commit f9acef5a
+specialized,browser-use,1.0.0,2026-11-09,prompt,"fix(repl): C31 http_get returns bytes for binary; prompt says it runs from this machine, not the browser",commit 2be9aab8
+specialized,browser-use,1.0.0,2026-11-09,prompt,"fix(llm): M6 Anthropic prompt caching for instructions, tools and the conversation",commit e70a4e66
+specialized,browser-use,1.0.0,2026-11-09,guard,"fix(agent): M9 M10 M11 reject max_steps<3, a non-text task and run_sync inside a running loop",commit 92e5ef09
+specialized,browser-use,1.0.0,2026-11-09,guard,agent: drop the early-partial guard and the two prompt paragraphs bu-pi lacks,commit 5e6ba9b6
+specialized,browser-use,1.0.0,2026-11-09,prompt,agent: drop the early-partial guard and the two prompt paragraphs bu-pi lacks,commit 5e6ba9b6
+specialized,browser-use,1.0.0,2026-11-09,compaction,v1: gateway models on stateless Responses with server-side compaction,commit 7e369a05
+specialized,browser-use,1.0.0,2026-11-09,prompt,"v1: paste-in agent prompts install browser-use 1.0 (pre-release), not the latest stable 0.x",commit 9aca574f
+specialized,browser-use,1.0.0,2026-11-09,truncation,"v1: bu_2fa_code secrets type the current TOTP code (0.x), truncated downloads are rejected, screenshots get the harness's 60s timeout",commit f91342a6
+specialized,browser-use,1.0.0,2026-11-09,tooldesc,"v1: OpenAI-compatible chat backends get no ""strict"" tool definitions (Ollama and others do not support them)",commit 036ceb93
+specialized,browser-use,1.0.0,2026-11-09,retry,v1: Browser start/stop never interleave; stop runs even if download collection is cancelled; bounded download passes; a failed download is retried,commit f6cb8a05
+specialized,browser-use,1.0.0,2026-11-09,retry,v1: custom tool results and retry messages are secret-redacted before the model sees them,commit d12f0724
+specialized,browser-use,1.0.0,2026-11-09,retry,"v1: cloud browser lifecycle: a cancelled or concurrent start never leaks a browser, a failed stop stays retryable",commit 08ae8e56
+specialized,browser-use,1.0.1,2026-11-10,retry,1.0.1: provider retry gets a fresh deadline and never waits into the delivery turn,commit 45817b26
+specialized,browser-use,1.0.4,2026-11-13,compaction,"agent: prune screenshots in one batch past 20, not on every new one",commit 6c637257
+specialized,browser-use,1.0.5,2026-11-14,retry,"Address review: doc conditions, probe timeout, log the text-only retry",commit bd1581cf
+specialized,browser-use,1.0.5,2026-11-14,retry,"Bound the final capture end to end, skip a hidden tab, retry text-only only for image errors",commit 34bd97c2
+specialized,browser-use,1.0.8,2026-11-21,retry,"judge: a 429 is a rate limit, not screenshots rejected",commit de933f7f
+specialized,browser-use,1.0.8,2026-11-21,prompt,"judge: one more turn of the run, so its prefix is read from the prompt cache",commit c59e40c2
+specialized,browser-use,1.0.9,2026-11-26,prompt,"rotate_proxy: guidance lives in its docstring; a block page points to it, the system prompt is unchanged",commit 91b932d2
+specialized,browser-use,1.0.9,2026-11-26,retry,"rotate_proxy prompt: only for a page that is itself a block, once per site, not for API rate limits",commit a3b1a251
+specialized,browser-use,1.0.9,2026-11-26,prompt,"rotate_proxy prompt: only for a page that is itself a block, once per site, not for API rate limits",commit a3b1a251
+specialized,browser-use,1.0.9,2026-11-26,prompt,"rotate_proxy: Browser() (cloud) offers it before it starts, so the prompt line is there",commit e744cdaf
+specialized,browser-use,1.0.9,2026-11-26,prompt,rotate_proxy prompt: also on pages that keep stalling after a wait (as the v4 agent),commit 07111d66
+specialized,pine,v0.16.0,2026-11-13,prompt,feat: how fast the model read and wrote is shown: prompt processing and tokens a second,commit 5296df2
+specialized,pine,v0.32.0,2026-11-16,guard,"fix: a page in pine's browser can no longer send anything past the guard, by WebRTC or QUIC",commit 3215992
+specialized,pine,v0.42.0,2026-11-18,reminder,"fix: an agent uses the tools of a server it just added, sets a reminder seconds away and removes a source it names by kind",commit 738013c
+specialized,pine,v0.44.0,2026-11-18,side,"feat: in the Pine app the browser has an aside of its own at the right of the window, toggled from the title bar beside the side panel (#27)",commit bc0b1ad
+specialized,pine,v0.53.0,2026-11-22,prompt,"feat: Settings in the Pine app is tidied into one layout with plainer words, with App folded into General and Instructions into Agents; prime can sign pine in to model providers and MCP servers for yo",commit 72b99b0
+specialized,pine,v0.58.0,2026-11-25,prompt,"fix: a conversation that ran a swarm or a goal shows your message as you wrote it after a reload, not with pine's instructions to the agent",commit 5af9a5f
+specialized,pine,v0.63.0,2026-11-26,prompt,"feat(agents): pine's prompt says in one line what pine has and what each is for (sources, schedules, routes, decision models, models, MCP servers, skills, other agents), in place of a note about decis",commit a1f97e4
+specialized,pine,v0.63.0,2026-11-26,prompt,"fix: an MCP server works on the first try: its instructions and the words for its shared arguments reach the agent, it signs in with its own action, and NO_REPLY is no longer shown",commit 40c978a
+specialized,pine,v0.63.0,2026-11-26,prompt,feat: in safe mode an agent asks you once before it changes its own memory or instructions after reading outside content,commit a76c0f5
+specialized,pine,v0.63.0,2026-11-26,guard,"fix(sandbox): a shell command in a tree too large for the guard says that what it made past the look may still be there, and the manual states the limit",commit d692818
+specialized,pine,v0.74.0,2026-12-03,prompt,"fix: Claude Agent works as a model and nothing more: pine's prompt and pine's tools, none of its own, nothing of the signed-in account",commit 69c1545
+specialized,pine,v0.74.0,2026-12-03,prompt,"fix: an agent runs on Claude Agent: pine's prompt in the shape ACP programs take, the session in the program's own home, the sign-in behind its sandbox",commit 2bb2080
+specialized,pine,v0.79.0,2026-12-06,compaction,fix: show compact in-place sub-agent progress rows instead of interleaving child tool calls (#191),commit 80ce51f
+specialized,pine,v0.79.1,2026-12-06,compaction,"fix(github,desktop): auto-detect gh auth token, fix folder PR/stack noise, and compact worktree chips (#211)",commit 16c62d9
+specialized,pine,v0.84.0,2026-12-07,compaction,feat: show conversation compaction summaries inline (#230),commit 9a062f4
+specialized,pine,v0.85.0,2026-12-08,guard,"fix(desktop): guard model, reasoning, and mode updates against stale async follow-ups",commit 9ce976f
+specialized,pine,v0.85.0,2026-12-08,prompt,fix(acp): deliver instruction file and dynamic system-prompt updates on active sessions (#234),commit 287c300
+specialized,nod,nod-v0.1.0,2026-10-22,prompt,perf(pi): keep owner context out of the system prompt so memory changes keep the prompt cache (#387),commit e94479a9
+specialized,nod,nod-v0.1.0,2026-10-22,prompt,perf(pi): share one prompt cache key per thread (#385),commit 52277de2
+specialized,nod,nod-v0.1.0,2026-10-22,guard,fix: end stuck turns at once and kill browsers that stop responding (#383),commit f4fd4502
+specialized,nod,nod-v0.2.3,2026-10-23,side,feat(ui): switch to n8n icons and tidy the sidebar and page titles,commit 7ba4fa7d
+specialized,nod,nod-v0.3.0,2026-10-26,prompt,perf(runtime): reuse cached prompts and tool catalogs (#486),commit 28eb93ba
+specialized,nod,nod-v0.3.1,2026-10-26,side,fix(runtime): fit small models and OpenRouter routers (#491),commit 1a468808
+specialized,nod,nod-v0.3.1,2026-10-26,prompt,fix(apps): make account recovery prompts actionable (#489),commit 060a60e5
+specialized,nod,nod-v0.3.2,2026-10-26,retry,fix(apps): end abandoned app sign-ins and retry malformed message drafts (#497),commit 168a0427
+specialized,nod,nod-v0.3.3,2026-10-27,reminder,fix(proactivity): act on a yes to a nudge in chat even when its task waits (#505),commit b31069b4
+specialized,nod,nod-v0.4.0,2026-10-29,side,fix: Show full chat activity titles and steps (#543),commit a7a3ba85
+specialized,nod,nod-v0.4.2,2026-10-30,compaction,"chore: prune dead code, retired features and pre-Nod compatibility code (#569)",commit 2833ef69
+specialized,nod,nod-v0.5.2,2026-11-08,truncation,fix(models): use the target model output limit (#613),commit 0091bc83
+specialized,nod,nod-v0.6.0,2026-11-09,compaction,fix: answer before compacting and say what questions are for (#631),commit 3642fe2f
+specialized,nod,nod-v0.6.1,2026-11-10,retry,fix: clarify model quota and rate limit failures (#641),commit 3d6aa648
+specialized,nod,nod-v0.6.2,2026-11-11,reminder,perf: stream memory replies and cut reminder and calendar round trips (#655),commit d5e7ae2c
+specialized,nod,nod-v0.7.2,2026-11-12,guard,fix(backend): guard missing token and text values,commit 1de94edc
+specialized,nod,nod-v0.7.5,2026-11-13,compaction,fix(pi): recover context overflows across models (#843),commit 8c862513
+specialized,nod,nod-v0.7.5,2026-11-13,side,feat(desktop): use Nod's own title bar on Windows,commit a521e8a6
+specialized,nod,nod-v0.8.0,2026-11-16,prompt,fix(trust): preserve owner instructions across schedule updates (#888),commit 9be6b246
+specialized,nod,nod-v0.8.0,2026-11-16,retry,fix(apps): back off connection service reads after a rate limit,commit ac8854ac
+specialized,nod,nod-v0.8.2,2026-11-16,compaction,fix(pi): fit requests before context overflow (#946),commit 48e853ca
+specialized,nod,nod-v0.8.3,2026-11-17,tooldesc,fix(pi): send tool schemas that match JSON Schema draft 2020-12 (LAB-1295) (#968),commit c8921502
+specialized,nod,nod-v0.9.0,2026-11-19,prompt,fix(schedules): show complete checked instructions (#1176),commit 493c5698
+specialized,nod,nod-v0.9.0,2026-11-19,prompt,fix(tasks): exclude withdrawn requests from resume prompts (LAB-1399) (#1131),commit 7f7e5948
+specialized,nod,nod-v0.9.0,2026-11-19,retry,fix: Keep the original request when retrying a task (#1114),commit f9f07392
+specialized,nod,nod-v0.9.1,2026-11-20,side,fix(schedules): keep an emoji whole when a run track title is shortened (#1097),commit 7f99b2d4
+specialized,nod,nod-v0.9.1,2026-11-20,compaction,fix(models): use the loaded Ollama context limit (#1238),commit 0db6d58e
+specialized,nod,nod-v0.9.2,2026-11-22,prompt,perf(prompt): cut Nod's context by a third and stop resending it every turn (#1353),commit d0e4d57b
+specialized,nod,nod-v0.9.2,2026-11-22,prompt,"fix(runtime): drop the leftover ""No subagents."" from the prompt",commit 1b42e689
+specialized,nod,nod-v0.9.2,2026-11-22,truncation,fix(workspace): name the time or output limit a command hit (#1086),commit 780ad49e
+specialized,nod,nod-v0.9.3,2026-11-23,compaction,"feat(schedules): choose each schedule's model on the Scheduled page, with compact rows and ideas (#1441)",commit 3b20226c
+specialized,nod,nod-v0.9.3,2026-11-23,compaction,feat(results): compact result cards with See details and a Check on site button (#1431),commit 638cf167
+specialized,nod,nod-v0.9.8,2026-11-26,side,fix(web): keep the task title draft when Escape cancels an IME candidate (#1342),commit fc260783
+specialized,nod,nod-v0.9.8,2026-11-26,retry,fix(speech): keep the service's reason and stop calling a rate limit a credit problem (#1334),commit 97ddc185
+specialized,nod,nod-v0.9.8,2026-11-26,prompt,"feat(traces): show every model call, prompt and tool of a turn in dev mode",commit 0ea0c725
+specialized,nod,nod-v0.10.0,2026-11-27,guard,"fix: unify card picking state, restore runtime guards, and share background visibility SQL",commit 797cc574
+specialized,nod,nod-v0.10.0,2026-11-27,guard,"fix: isolate map tile aborts, tighten reply/subagent/batch guards, and include parent turn in background context",commit 7b240578
+specialized,nod,nod-v0.10.0,2026-11-27,prompt,"fix(runtime,server,evals): normalize presentation inputs, isolate background language, coalesce bursts, and tighten prompt guidance",commit 87bc319f
+specialized,nod,nod-v0.10.0,2026-11-27,guard,"fix(evals,runtime): read card text in traces, guard pick with final, and tighten trust/schedule guidance",commit f1c0eb75
+specialized,nod,nod-v0.10.0,2026-11-27,prompt,fix(trust): honour owner follow-ups in running tasks and keep saved schedule instructions after a stop (#1534),commit ecdef859
+specialized,nod,nod-v0.10.0,2026-11-27,retry,fix(desktop): retry apt fetches in runtime images and build jobs (#1533),commit 5fe9bc9b
+specialized,nod,nod-v0.10.1,2026-11-27,side,Bound tool results by the context room left so small models never overflow,commit 28809e01
+specialized,nod,nod-v0.10.1,2026-11-27,retry,Remove invalid app_actions.status check from retryable queries,commit 0e56282c
+specialized,nod,nod-v0.10.2,2026-11-27,compaction,"perf(memory): speed up recall, unblock ranker, and guide compaction summaries (LAB-2730)",commit 5c22889a
+specialized,nod,nod-v0.10.4,2026-11-30,prompt,fix(prompt): tighten approval wording to fit 8k fixture context,commit a4f85749
+specialized,nod,nod-v0.10.4,2026-11-30,prompt,fix(trust): drop the broad facts sentence from the checker prompt,commit 7c252055
+specialized,nod,nod-v0.10.4,2026-11-30,prompt,fix(trust): keep checkInstructions static for prompt prefix caching and rule-prompt checks,commit f36e8c01
+specialized,nod,nod-v0.10.4,2026-11-30,retry,"fix(trust): enforce trust source schema, retry length-capped reviews, and stop chat go-ahead pauses",commit 6bfe62c1
+specialized,nod,nod-v0.10.4,2026-11-30,retry,feat(web): structure model quota and rate-limit errors across UI surfaces,commit 87f33479
+specialized,nod,nod-v0.10.4,2026-11-30,guard,fix(chat): keep owner-words guard on model-failure withdraw and mark dismissed questions unavailable,commit 67ef356d
+specialized,nod,nod-v0.10.4,2026-11-30,guard,"fix(chat): guard interaction dismiss, keep request history, and clear replyTo",commit 236843d6
+specialized,nod,nod-v0.10.4,2026-11-30,prompt,fix(chat): cancel dismissed prompt sessions through cancelTurns,commit 8a37d807
+specialized,nod,nod-v0.10.4,2026-11-30,prompt,"fix(chat): persist prompt dismiss, close waiting turns, and trim prompt size",commit 6cc1d0a7
+specialized,nod,nod-v0.10.8,2026-12-03,reminder,fix(schedules): anchor quiet nudge decline check and restore ownerBrowser lifecycle,commit 5d0ca8c7
+specialized,nod,nod-v0.10.8,2026-12-03,reminder,"fix(schedules): resolve PR review edge cases for nudges, leases, telemetry and browser reconnect",commit 6beb0c10
+specialized,nod,nod-v0.10.8,2026-12-03,reminder,fix(tests): handle scheduled runtime nudges and harden browser crash recovery,commit 5cdc8008
+specialized,nod,nod-v0.10.8,2026-12-03,prompt,fix(prompt): restore the approval instruction shortened in #1700 (#1834),commit b4d19fa1
+specialized,nod,nod-v0.10.8,2026-12-03,retry,fix(desktop): Keep the update notice dismissable and readable after a failed retry (#1816),commit 1c6c70ab
+specialized,nod,nod-v0.10.9,2026-12-06,compaction,fix(runtime): clear the sent-memory record when the session is compacted,commit 3c1d16eb
+specialized,nod,nod-v0.10.9,2026-12-06,guard,"feat(evals): efficiency trap battery, comparison guards and OpenAI cancellation estimates (#1842)",commit 5252a3c5
+specialized,nod,nod-v0.10.10,2026-12-08,retry,fix(models): name per-minute quota limits and the provider's retry delay (#1963),commit 5efa54b0
+specialized,nod,nod-v0.10.10,2026-12-08,tooldesc,fix(providers): normalize outgoing tool schemas for strict providers (#1876),commit 0ca541b6
+specialized,nod,nod-v0.10.10,2026-12-08,side,fix(artifacts): read page titles as HTML so entities and long titles show correctly (#1880),commit ebb67f86
+specialized,nod,nod-v0.10.10,2026-12-08,reminder,fix(schedules): ignore the hidden first morning brief in the sleep reminder (#1915),commit bb9efd65
+specialized,nod,nod-v0.10.10,2026-12-08,guard,"fix(browser): harden handoff reconnect, paste, task browser persistence, and reply guard",commit 701ccb29
+specialized,nod,nod-v0.10.10,2026-12-08,retry,fix(schedules): fail the run when a refused scheduled read is not retried,commit 01a52a6b
+specialized,nod,nod-v0.10.10,2026-12-08,retry,fix(schedules): gate the scheduled read retry on a connection-service code and an independent read-only check,commit b216e356
+specialized,nod,nod-v0.10.10,2026-12-08,retry,fix(schedules): retry a refused scheduled read once after a short random wait,commit 54ceb690
+specialized,nod,nod-v0.10.11,2026-12-09,retry,fix(thread): stop retrying unclassified model errors and skipped turns (#2059),commit 6ee926db
+specialized,pr-agent,v0.35.0,2026-05-14,compaction,"fix(sambanova): correct context windows, add MiniMax-M2.7, cover key forwarding (#2394)",commit fd9cd6e6
+specialized,pr-agent,v0.36.0,2026-06-01,prompt,fix: use instance prompt variable for user prompt in code suggestions,commit 5c7c29fd
+specialized,pr-agent,v0.38.0,2026-06-26,guard,fix(describe): guard pr_description config reads against missing keys (#2238) (#2478),commit 254ab008
+specialized,pr-agent,v0.38.0,2026-06-26,side,fix: don't overwrite PR title in /describe when generate_ai_title is false (#2475),commit 9f34d73e
+specialized,pr-agent,v0.39.0,2026-07-05,prompt,"feat: include per-repo context files (AGENTS.md, CLAUDE.md, etc.) as AI prompt context (#2387)",commit 3ee267c9
+specialized,pr-agent,v0.39.0,2026-07-05,prompt,feat(ask): add extra_instructions support for /ask (#2473) (#2482),commit ed636d1a
+specialized,pr-agent,v0.40.0,2026-07-25,side,AI: fix(gitea): allow description updates without titles (#2526),commit e101b910
+specialized,pr-agent,v0.41.1,2026-08-01,retry,fix(litellm): surface the real provider error instead of RetryError (#2586),commit 5726c027
+specialized,pr-agent,v0.41.1,2026-08-01,side,feat: optional provider-side request attribution via the OpenAI user field (#2584),commit e46707de
+specialized,pr-agent,v0.42.0,2026-08-08,prompt,feat(litellm): pass-through cache_control_injection_points for Anthropic prompt caching (#2610),commit 0adbeaaa
+specialized,pr-agent,v0.44.0,2026-08-30,retry,fix(gitlab): retry overflowed merge request diffs (#2810),commit 5d991339
+specialized,pr-agent,v0.44.0,2026-08-30,truncation,fix(pr_agent/algo/skills_loader.py): keeping truncated skills inside the token budget (#2770),commit f76c74cb
+specialized,pr-agent,v0.44.0,2026-08-30,guard,fix(pr_agent/algo/ai_handlers/langchain_ai_handler.py): moving the Runnable import inside the guard (#2732),commit e44639f5
+specialized,pr-agent,v0.44.0,2026-08-30,guard,fix(pr_agent/algo/utils.py): guarding the empty relevant line lookup (#2772),commit 1c256d78
+specialized,pr-agent,v0.45.0,2026-09-05,prompt,fix(tickets): refresh prompt budgets after extraction (#3036),commit 4c4e9f4e
+specialized,pr-agent,v0.45.0,2026-09-05,prompt,fix: enable describe large-diff chunking prompts (#3006),commit 1193880b
+specialized,pr-agent,v0.45.0,2026-09-05,prompt,refactor(prompts): share diff-hunk guidance across tools (#2994),commit eee75e1b
+specialized,pr-agent,v0.45.0,2026-09-05,retry,feat: opt-in to skip same-model retry on timeout (#2995),commit c69c2f4d
+specialized,pr-agent,v0.45.0,2026-09-05,guard,fix: guard against empty commit list in Azure DevOps get_latest_commit_url (#2940),commit 9075921f
+specialized,pr-agent,v0.45.0,2026-09-05,guard,fix(review): guard label updates by provider capability (#2938),commit 6e04cbbf
+specialized,pr-agent,v0.45.0,2026-09-05,retry,fix(fallback): restore deployment after model retries (#2929),commit 6832b3a1
+specialized,pr-agent,v0.46.0,2026-09-21,prompt,perf(tokens): reuse compiled templates during prompt fitting (#3570),commit f6b9a43f
+specialized,pr-agent,v0.46.0,2026-09-21,retry,fix(azure): retry renamed files at incremental checkpoint (#3489),commit b1634d69
+specialized,pr-agent,v0.46.0,2026-09-21,prompt,fix: fit final prompts per model attempt (#3395),commit da5bf559
+specialized,pr-agent,v0.46.0,2026-09-21,retry,fix: retry only failed chunks in large PR reviews (#3402),commit f957b669
+specialized,pr-agent,v0.46.0,2026-09-21,compaction,fix: correct MAX_TOKENS entries understating LiteLLM's context window (#3196) (#3329),commit 862efa80
+specialized,pr-agent,v0.46.0,2026-09-21,prompt,feat: add typed prompt output models (#3371),commit a4dfdc5a
+specialized,pr-agent,v0.46.0,2026-09-21,retry,fix(review): retry malformed responses with fallback models (#3359),commit 4e015033
+specialized,pr-agent,v0.46.0,2026-09-21,prompt,fix(reviewer): make the prompt examples agree with the types they declare (#3366),commit d048e728
+specialized,pr-agent,v0.46.0,2026-09-21,prompt,fix(review): align ticket compliance prompt examples (#3326),commit 5a3dbc7d
+specialized,pr-agent,v0.46.0,2026-09-21,prompt,fix(help): fit prompts for each attempted model (#3308),commit 6ac10ea8
+specialized,pr-agent,v0.46.0,2026-09-21,prompt,fix(add_docs): align prompt example field (#3325),commit fe771a15
+specialized,pr-agent,v0.46.0,2026-09-21,truncation,fix: keep truncated comments within character limit (#3258),commit e92eaa15
+specialized,pr-agent,v0.46.0,2026-09-21,retry,refactor: remove dead shared rate-limit handlers (#3140),commit 34c6592b
+specialized,pr-agent,v0.46.0,2026-09-21,retry,fix(improve): report exhausted suggestion publication retries (#3062),commit 2b1b2319
+specialized,pr-agent,v0.46.0,2026-09-21,retry,fix(pr_agent/algo/ai_handlers/litellm_helpers.py): raising a retryable error on an empty stream (#2907),commit 54ce0267
+specialized,pr-agent,v0.47.0,2026-10-02,truncation,fix(tokens): drop dangling bytes when fitting truncated prompt text (#3771),commit 1117b513
+specialized,pr-agent,v0.47.0,2026-10-02,prompt,fix(tokens): drop dangling bytes when fitting truncated prompt text (#3771),commit 1117b513
+specialized,pr-agent,v0.47.0,2026-10-02,prompt,perf(tokens): avoid redundant initial prompt counting (#3762),commit 2fa12902
+specialized,pr-agent,v0.47.0,2026-10-02,prompt,fix(diff): a deletion-only diff is dropped from the compressed prompt with no bookkeeping (#3699),commit 0978e433
+specialized,pr-agent,v0.47.0,2026-10-02,compaction,fix(diff): preserve deleted file metadata when pruning (#3697),commit bb92f222
+specialized,pr-agent,v0.47.0,2026-10-02,prompt,feat(ai_handlers): surface prompt cache visibility (#3618),commit 28588393
+specialized,pr-agent,v0.47.0,2026-10-02,retry,fix: classify retryable model fallback failures (#3631),commit da625202
+specialized,pr-agent,v0.47.0,2026-10-02,truncation,fix(github): keep dedup markers when truncating invalid suggestions (#3668),commit 26bff9f4
+specialized,pr-agent,v0.47.0,2026-10-02,prompt,fix(help_docs): fit the dispatched prompt per fallback model (#3657),commit d41e8e3a
+specialized,pr-agent,v0.47.0,2026-10-02,compaction,fix(improve): fall back to summarized comment when inline publish is exhausted (#3605),commit 1f11725b
+specialized,pr-agent,v0.48.0,2026-10-16,compaction,feat: support CompactifAI provider credentials (#3737),commit 482d03a6
+specialized,pr-agent,v0.48.0,2026-10-16,retry,fix(gitlab): retry the first merge request lookup on 404 for new MR webhooks (#3995),commit 5efac2ed
+specialized,pr-agent,v0.48.0,2026-10-16,retry,fix(settings): redact shared errors and retry transient fetches (#4071),commit c57882b2
+specialized,pr-agent,v0.48.0,2026-10-16,compaction,fix(models): correct Claude Sonnet 4.6 and Opus 4.6 context windows (#4058),commit 828ae46b
+specialized,pr-agent,v0.48.0,2026-10-16,compaction,chore(models): prune retired and obsolete static model entries (#4026),commit 8a03ea94
+specialized,pr-agent,v0.48.0,2026-10-16,retry,fix(github): avoid retrying permanent diff collection failures (#4045),commit 7cfa9ebe
+specialized,pr-agent,v0.48.0,2026-10-16,prompt,fix: redact CI artifact credentials before prompt injection (#3989),commit 9cc928cd
+specialized,pr-agent,v0.48.0,2026-10-16,truncation,feat(artifacts): choose which end of the file truncation keeps (#3990),commit ab2a226d
+specialized,pr-agent,v0.48.0,2026-10-16,prompt,fix: preserve extra instructions in suggestion reflection (#3987),commit 0fe355ac
+specialized,pr-agent,v0.48.0,2026-10-16,prompt,perf(context): load instruction files lazily by line budget (#3985),commit c7a1dd49
+specialized,pr-agent,v0.48.0,2026-10-16,side,feat(tickets): include native issue references from PR titles (#3980),commit a0731020
+specialized,pr-agent,v0.48.0,2026-10-16,side,fix(review): mark PR title/description/commits/tickets/code as untrusted in reviewer system prompt (#3921),commit 73d03d1b
+specialized,pr-agent,v0.48.0,2026-10-16,prompt,fix(review): mark PR title/description/commits/tickets/code as untrusted in reviewer system prompt (#3921),commit 73d03d1b
+specialized,pr-agent,v0.48.0,2026-10-16,retry,fix(litellm): skip same-model retry on length truncation (#3827),commit fc143e01
+specialized,pr-agent,v0.48.0,2026-10-16,truncation,fix(litellm): skip same-model retry on length truncation (#3827),commit fc143e01
+specialized,pr-agent,v0.48.0,2026-10-16,compaction,fix(bitbucket): summarize sensitive webhook payload logs (#3818),commit 82c85359
+specialized,pr-agent,v0.48.0,2026-10-16,prompt,refactor(prompt): standardize on sandboxed Jinja (#3819),commit 6f3eb148
+specialized,pr-agent,v0.49.0,2026-10-25,retry,fix(add-docs): retry malformed model responses with fallback models (#4346),commit 94ba9d9e
+specialized,pr-agent,v0.49.0,2026-10-25,retry,fix: retry whitespace-only model completions (#4348),commit 666d2912
+specialized,pr-agent,v0.49.0,2026-10-25,retry,fix(changelog): retry empty model responses before publishing (#4209),commit 1d110ab1
+specialized,pr-agent,v0.49.0,2026-10-25,retry,perf(similar_issue): batch embeddings before individual retries (#4189),commit cbaa5f0d
+specialized,pr-agent,v0.49.0,2026-10-25,prompt,feat(help): prioritize a matching document in constrained prompts (#4101),commit e0d744e5
+specialized,pr-agent,v0.49.0,2026-10-25,retry,fix(models): avoid same-model retries for authentication failures (#4167),commit d24cd3e9
+specialized,pr-agent,v0.49.0,2026-10-25,retry,fix(gitlab): retry not-ready merge request diffs with bounded backoff (#4150),commit 49bec6f2
+specialized,pr-agent,v0.49.0,2026-10-25,truncation,perf(improve): avoid truncation work for required suggestion chunks (#4146),commit 1c4ab5d8
+specialized,pr-agent,v0.49.0,2026-10-25,retry,fix(similar_issue): retry after filtering excluded hits (#4104),commit 6350ffe4
+specialized,pr-agent,v0.50.0,2026-11-08,prompt,feat(config): add protected host system instructions (#4716),commit d5e17db1
+specialized,pr-agent,v0.50.0,2026-11-08,prompt,fix: scope response language instructions to each command (#4645),commit 535e718c
+specialized,pr-agent,v0.50.0,2026-11-08,retry,fix: retry truncated responses before publishing tool results (#4640),commit 9415b420
+specialized,pr-agent,v0.50.0,2026-11-08,truncation,fix: retry truncated responses before publishing tool results (#4640),commit 9415b420
+specialized,pr-agent,v0.50.0,2026-11-08,prompt,feat(review): include commit messages in /review and /improve prompts (#4603),commit eef5358f
+specialized,pr-agent,v0.50.0,2026-11-08,retry,fix(improve): retry truncated suggestion responses (#4582),commit b2b555d9
+specialized,pr-agent,v0.50.0,2026-11-08,truncation,fix(improve): retry truncated suggestion responses (#4582),commit b2b555d9
+specialized,pr-agent,v0.50.0,2026-11-08,side,fix(plain-diff): preserve the default title in describe output (#4571),commit 5234365a
+specialized,pr-agent,v0.50.0,2026-11-08,side,fix: narrow default auto title ignore (#4554),commit e5615bff
+specialized,pr-agent,v0.50.0,2026-11-08,retry,fix(review): retry truncated model completions before publishing (#4533),commit d5ef0dab
+specialized,pr-agent,v0.50.0,2026-11-08,truncation,fix(review): retry truncated model completions before publishing (#4533),commit d5ef0dab
+specialized,pr-agent,v0.50.0,2026-11-08,guard,fix: clarify unresolved token limits and guard model budgets (#4539),commit e3c782fe
+specialized,pr-agent,v0.50.0,2026-11-08,retry,refactor(deps): Reuse Tenacity for GitHub diffs and remove legacy retry (#4495),commit 298fa1d9
+specialized,pr-agent,v0.50.0,2026-11-08,prompt,perf(models): skip tokenizing uncached user prompts (#4494),commit 08249b25
+specialized,pr-agent,v0.50.0,2026-11-08,guard,feat: support Amazon Bedrock guardrails on the Converse route (#4420),commit 0db5dbab
+specialized,pr-agent,v0.50.0,2026-11-08,retry,fix(security): make pacing and retry settings host-only (#4445),commit 59072fa4
+specialized,pr-agent,v0.50.0,2026-11-08,retry,fix(litellm): make the handler the only retry layer (#4425),commit 3871edae
+specialized,pr-agent,v0.50.0,2026-11-08,retry,fix(improve): retry malformed suggestion responses with fallback models (#4408),commit 5eaa1265
+specialized,pr-agent,v0.50.0,2026-11-08,side,fix(describe): preserve title and labels in structured outputs (#4405),commit 22bb9b15
+specialized,pr-agent,v0.50.0,2026-11-08,retry,fix(improve): retry unusable self-reflection feedback (#4377),commit a6c93a9d
+specialized,pr-agent,v0.50.0,2026-11-08,prompt,perf(context): bound instruction rendering to retained lines (#4366),commit bcbd938b
+specialized,pr-agent,v0.50.0,2026-11-08,retry,fix(help): retry unusable structured answers with fallback models (#4365),commit 03ede7fc
+specialized,pr-agent,v0.50.0,2026-11-08,truncation,perf: skip truncation when commands require the full diff (#4362),commit 1f4c7fab
+specialized,pr-agent,v0.51.0,2026-11-30,retry,fix(github): retry a transient failure on the first PR read (#5189),commit 25dd2433
+specialized,pr-agent,v0.51.0,2026-11-30,prompt,fix(diff): preserve filename identity across prompt headers and fallback (#5168),commit 883e23ae
+specialized,pr-agent,v0.51.0,2026-11-30,prompt,chore: remove unused benchmark evaluation prompt and PRRankResponses (#5075),commit b75a0d24
+specialized,pr-agent,v0.51.0,2026-11-30,prompt,feat(add_docs): honor repository instructions by default (#4896),commit 5e811974
+specialized,pr-agent,v0.51.0,2026-11-30,prompt,fix(openai): log prompts and responses at DEBUG and honor the message-logging opt-out (#5023),commit fe7b7f70
+specialized,pr-agent,v0.51.0,2026-11-30,side,fix(gitlab): keep the /describe title within the API limit (#4973),commit 68826a52
+specialized,pr-agent,v0.51.0,2026-11-30,side,fix(github): keep the /describe title within the API limit (#4972),commit c0ff7d2b
+specialized,pr-agent,v0.51.0,2026-11-30,prompt,feat(chunks): stagger the first chunk when the prompt cache will apply (#4877),commit c1e4fe2d
+specialized,pr-agent,v0.51.0,2026-11-30,side,fix(codecommit): keep the /describe title within the API limit (#4965),commit 62380ee2
+specialized,pr-agent,v0.51.0,2026-11-30,truncation,fix(help_docs): fall back when the model response is truncated (#4958),commit 00705eb0
+specialized,pr-agent,v0.51.0,2026-11-30,guard,fix: guard GitLab ticket context with project issue visibility (#4932),commit 683b004d
+specialized,pr-agent,v0.51.0,2026-11-30,prompt,fix(azure): pass work item tags to ticket prompts as labels (#4903),commit 7621657f
+specialized,pr-agent,v0.51.0,2026-11-30,retry,fix(gitlab): avoid retrying unconfirmed suggestion writes (#4894),commit 5b2cdc23
+specialized,pr-agent,v0.51.0,2026-11-30,prompt,feat(ask_line): honor repo instructions in inline questions (#4897),commit af82fe26
+specialized,pr-agent,v0.51.0,2026-11-30,retry,fix(improve): retry when every suggestion fails processing (#4811),commit 364b2ea4
+specialized,pr-agent,v0.51.0,2026-11-30,retry,fix(gitlab): retry MR diffs with 20 per page when GitLab answers HTTP 500 (#4796),commit 4a2b2490
+specialized,pr-agent,v0.51.0,2026-11-30,prompt,feat(ask): honor repository instructions by default (#4756),commit a76cb911
+specialized,pr-agent,v0.51.0,2026-11-30,truncation,fix(github): resolve the actual PR head when commit lists are truncated (#4750),commit bb78b212
+specialized,pr-agent,v0.51.0,2026-11-30,truncation,"fix(questions): fall back to the next model when /ask, /ask_line or /help is truncated (#4746)",commit 1d937fe0
+specialized,little-coder,v0.1.4,2026-04-23,guard,v0.1.4: observability + TB max_turns 25→40,commit f4c1b4e
+specialized,little-coder,v1.4.1,2026-05-16,side,v1.4.1: fix quietStartup wiring + title reassertion,commit 55a8352
+specialized,little-coder,v1.6.0,2026-05-23,compaction,v1.6.0: add read-guard intervention for context-window-overflowing reads,commit 7538c4d
+specialized,little-coder,v1.6.0,2026-05-23,guard,v1.6.0: add read-guard intervention for context-window-overflowing reads,commit 7538c4d
+specialized,little-coder,v1.8.0,2026-05-23,compaction,v1.8.0: auto-detect llama.cpp live context window at startup,commit c3a7144
+specialized,little-coder,v1.9.5,2026-06-18,truncation,Fixes Issues #48 - TUI component not truncating output,commit 446df62
+specialized,little-coder,v1.9.10,2026-06-28,guard,v1.9.10: serial sub-coder default + reserved-name write guard + bun launcher + ctrl-h shortcuts panel,commit f592c73
+specialized,little-coder,v1.9.11,2026-06-28,compaction,v1.9.11: re-probe llama.cpp context window on model swap (#54),commit f5cf27b
+specialized,little-coder,v1.9.12,2026-07-04,compaction,v1.9.12: mid-run compaction watchdog + update-prompt timeout/notice/command + Zed ACP guide,commit 4fedf26
+specialized,little-coder,v1.9.12,2026-07-04,prompt,v1.9.12: mid-run compaction watchdog + update-prompt timeout/notice/command + Zed ACP guide,commit 4fedf26
+specialized,little-coder,v1.9.13,2026-07-05,compaction,v1.9.13: resume the task after mid-run compaction (fix #59 follow-up),commit 064dfe8
+specialized,little-coder,v1.11.0,2026-07-18,compaction,v1.11.0: compaction-loop guard (#68) + default model (#65) + relaunch-after-update (#66),commit 7f9c11c
+specialized,little-coder,v1.11.0,2026-07-18,guard,v1.11.0: compaction-loop guard (#68) + default model (#65) + relaunch-after-update (#66),commit 7f9c11c
+specialized,little-coder,v1.12.0,2026-07-24,guard,"v1.12.0 — shell write guard (#70), KV-cache-safe injection (#73), user extensions (#67/#69) (#76)",commit 24dea1c
+specialized,little-coder,v1.13.0,2026-07-30,guard,v1.13.0: plan-mode launch flag (#84) + loop-guard false-positive fix (#81),commit cf5102f
+specialized,little-coder,v1.15.0,2026-08-15,prompt,"v1.15.0: pi 0.83 tool-name fix (#92), sub-coder instruction/permission mismatch (#97), correctness batch (#102), lockfile integrity (#103)",commit edac2ee
+specialized,little-coder,v1.18.0,2026-08-22,compaction,"v1.18.0: fix the compaction crash (#108) and the halted-run ""Already compacted"" (#109, #91)",commit db75137
+specialized,little-coder,v1.18.0,2026-08-22,prompt,feat(permission): prompt for confirmation in manual mode (#90),commit b8f6a6d
+specialized,little-coder,v1.19.0,2026-08-29,compaction,"v1.19.0: headless survives compaction (#115), plus #112/#114/#117/#118/#119",commit a9e467f
+specialized,little-coder,v1.19.0,2026-08-29,compaction, llama-cpp-provider: detect live context window through llama-swap router mode (#116),commit ae5e9de
+specialized,little-coder,v1.20.0,2026-09-19,compaction,fix: prune test files from pi package build,commit fe17e68
+specialized,little-coder,v1.20.0,2026-09-19,retry,**A multi-line `edit` no longer deadlocks the run** ([#127](https://github.com/itayinbarr/little-coder/issues/127) by [@brlucasdx](https://github.com/brlucasdx)). pi already recovers an `edits` argume,CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,compaction,"**Behind a router, each model keeps its own context window** ([#121](https://github.com/itayinbarr/little-coder/issues/121) by [@araujoigor](https://github.com/araujoigor)). Two bugs, one line apart. ",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,guard,"**Behind a router, each model keeps its own context window** ([#121](https://github.com/itayinbarr/little-coder/issues/121) by [@araujoigor](https://github.com/araujoigor)). Two bugs, one line apart. ",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,truncation,"**Behind a router, each model keeps its own context window** ([#121](https://github.com/itayinbarr/little-coder/issues/121) by [@araujoigor](https://github.com/araujoigor)). Two bugs, one line apart. ",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,reminder,"**A tool call in prose is no longer ""recovered""** ([#96](https://github.com/itayinbarr/little-coder/issues/96) by [@cal101](https://github.com/cal101)). Working on JS, cal101 got `harness intervention",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,prompt,"**A tool call in prose is no longer ""recovered""** ([#96](https://github.com/itayinbarr/little-coder/issues/96) by [@cal101](https://github.com/cal101)). Working on JS, cal101 got `harness intervention",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,compaction,"**Compaction no longer arrives late on Ollama** ([#128](https://github.com/itayinbarr/little-coder/issues/128) by [@brlucasdx](https://github.com/brlucasdx)). Measured, not inferred: ~50k tokens of Py",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,truncation,"**Compaction no longer arrives late on Ollama** ([#128](https://github.com/itayinbarr/little-coder/issues/128) by [@brlucasdx](https://github.com/brlucasdx)). Measured, not inferred: ~50k tokens of Py",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,prompt,"**Compaction no longer arrives late on Ollama** ([#128](https://github.com/itayinbarr/little-coder/issues/128) by [@brlucasdx](https://github.com/brlucasdx)). Measured, not inferred: ~50k tokens of Py",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,tooldesc,"**Compaction no longer arrives late on Ollama** ([#128](https://github.com/itayinbarr/little-coder/issues/128) by [@brlucasdx](https://github.com/brlucasdx)). Measured, not inferred: ~50k tokens of Py",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,guard,"**Your project's `AGENTS.md` is read again** ([#104](https://github.com/itayinbarr/little-coder/issues/104) by [@highlyunavailable](https://github.com/highlyunavailable), confirmed by [@dcazrael](http",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,truncation,"**Your project's `AGENTS.md` is read again** ([#104](https://github.com/itayinbarr/little-coder/issues/104) by [@highlyunavailable](https://github.com/highlyunavailable), confirmed by [@dcazrael](http",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,prompt,"**Your project's `AGENTS.md` is read again** ([#104](https://github.com/itayinbarr/little-coder/issues/104) by [@highlyunavailable](https://github.com/highlyunavailable), confirmed by [@dcazrael](http",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,prompt,"**`little-coder -p --plan-mode` works** ([#95](https://github.com/itayinbarr/little-coder/issues/95) by [@cal101](https://github.com/cal101)). A local model is a slow shared resource, so cal101 queues",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,tooldesc,**Write-capable sub-coders** ([#93](https://github.com/itayinbarr/little-coder/issues/93) by [@aole](https://github.com/aole)). `LITTLE_CODER_SUBCODER_ACCESS=write` adds `edit`/`write` to a child's to,CHANGELOG.md 1.20.0
+specialized,little-coder,v1.20.0,2026-09-19,guard,"**`manual` mode asks about `edit` and `write` too** ([#122](https://github.com/itayinbarr/little-coder/pull/122) by [@marek2901](https://github.com/marek2901)). It gated shell commands only, so the to",CHANGELOG.md 1.20.0
+specialized,little-coder,v1.19.0,2026-08-29,compaction,**`little-coder -p` survives a compaction instead of losing the run** ([#115](https://github.com/itayinbarr/little-coder/issues/115) by [@Or1j1n](https://github.com/Or1j1n)). v1.18.0 stopped the crash,CHANGELOG.md 1.19.0
+specialized,little-coder,v1.19.0,2026-08-29,prompt,**`little-coder -p` survives a compaction instead of losing the run** ([#115](https://github.com/itayinbarr/little-coder/issues/115) by [@Or1j1n](https://github.com/Or1j1n)). v1.18.0 stopped the crash,CHANGELOG.md 1.19.0
+specialized,little-coder,v1.19.0,2026-08-29,compaction,"**The compaction resume no longer errors with ""Agent is already processing a prompt""** ([#114](https://github.com/itayinbarr/little-coder/issues/114) by [@guppy42](https://github.com/guppy42)). The re",CHANGELOG.md 1.19.0
+specialized,little-coder,v1.19.0,2026-08-29,prompt,"**The compaction resume no longer errors with ""Agent is already processing a prompt""** ([#114](https://github.com/itayinbarr/little-coder/issues/114) by [@guppy42](https://github.com/guppy42)). The re",CHANGELOG.md 1.19.0
+specialized,little-coder,v1.19.0,2026-08-29,reminder,**A bare-JSON tool call whose arguments are an object is recognised again** ([#117](https://github.com/itayinbarr/little-coder/issues/117) by [@mth-farias](https://github.com/mth-farias)). The recover,CHANGELOG.md 1.19.0
+specialized,little-coder,v1.19.0,2026-08-29,guard,**The llamacpp context probe works behind a router and behind an API key** ([#116](https://github.com/itayinbarr/little-coder/pull/116) by [@bjornclauw](https://github.com/bjornclauw)). `/props` sits ,CHANGELOG.md 1.19.0
+specialized,little-coder,v1.18.0,2026-08-22,compaction,**A compaction that settles after the session is gone no longer takes the process down** ([#108](https://github.com/itayinbarr/little-coder/issues/108) by [@heinrichI](https://github.com/heinrichI)). ,CHANGELOG.md 1.18.0
+specialized,little-coder,v1.18.0,2026-08-22,compaction,"**""Already compacted"" no longer halts the run** ([#109](https://github.com/itayinbarr/little-coder/issues/109) by [@guppy42](https://github.com/guppy42), [#91](https://github.com/itayinbarr/little-cod",CHANGELOG.md 1.18.0
+specialized,little-coder,v1.18.0,2026-08-22,guard,"**""Already compacted"" no longer halts the run** ([#109](https://github.com/itayinbarr/little-coder/issues/109) by [@guppy42](https://github.com/guppy42), [#91](https://github.com/itayinbarr/little-cod",CHANGELOG.md 1.18.0
+specialized,little-coder,v1.18.0,2026-08-22,prompt,"**""Already compacted"" no longer halts the run** ([#109](https://github.com/itayinbarr/little-coder/issues/109) by [@guppy42](https://github.com/guppy42), [#91](https://github.com/itayinbarr/little-cod",CHANGELOG.md 1.18.0
+specialized,little-coder,v1.18.0,2026-08-22,compaction,**A turn boundary during an in-flight compaction can no longer start a second one** (found while fixing the above; no issue). The `compacting` flag was cleared at every `before_agent_start` so a lost ,CHANGELOG.md 1.18.0
+specialized,little-coder,v1.18.0,2026-08-22,guard,**A `/dev/null` redirect butted straight up against a chain operator is no longer read as a file write** ([#107](https://github.com/itayinbarr/little-coder/issues/107) by [@ashalliants](https://github,CHANGELOG.md 1.18.0
+specialized,little-coder,v1.18.0,2026-08-22,compaction,"**Approving a plan saves it; `/implement` runs it** ([#105](https://github.com/itayinbarr/little-coder/pull/105) by [@dcazrael](https://github.com/dcazrael), for [#98](https://github.com/itayinbarr/li",CHANGELOG.md 1.18.0
+specialized,little-coder,v1.18.0,2026-08-22,guard,**`manual` permission mode actually asks** ([#90](https://github.com/itayinbarr/little-coder/pull/90) by [@marek2901](https://github.com/marek2901)). It blocked exactly what `auto` blocks and differed,CHANGELOG.md 1.18.0
+specialized,little-coder,v1.18.0,2026-08-22,prompt,**`manual` permission mode actually asks** ([#90](https://github.com/itayinbarr/little-coder/pull/90) by [@marek2901](https://github.com/marek2901)). It blocked exactly what `auto` blocks and differed,CHANGELOG.md 1.18.0
+specialized,little-coder,v1.16.0,2026-08-16,guard,**A refused shell command now says what to do instead of just what was refused** ([#94](https://github.com/itayinbarr/little-coder/issues/94)). Observed live: a refusal on `./build.sh` was followed by,CHANGELOG.md 1.16.0
+specialized,little-coder,v1.16.0,2026-08-16,guard,"**The list of shell-executing tools is shared by both guards** (no issue; found while adding `ShellStart`). `permission-gate` and `write-guard` each kept their own copy, which is exactly how [#70](htt",CHANGELOG.md 1.16.0
+specialized,little-coder,v1.15.0,2026-08-15,prompt,"**Tool calls resolve again on pi 0.83** ([#92](https://github.com/itayinbarr/little-coder/pull/92) by [@rfairburn](https://github.com/rfairburn), confirmed by [@highlyunavailable](https://github.com/h",CHANGELOG.md 1.15.0
+specialized,little-coder,v1.15.0,2026-08-15,guard,**Sub-coders are no longer told to use tools they are forbidden to call** ([#97](https://github.com/itayinbarr/little-coder/issues/97) by [@heinrichI](https://github.com/heinrichI)). The evidence-firs,CHANGELOG.md 1.15.0
+specialized,little-coder,v1.15.0,2026-08-15,truncation,"**The update check validates the version it gets from the registry** ([#102](https://github.com/itayinbarr/little-coder/pull/102)). A non-semver `latest` reached `compareSemver` (NaN math) and, on Win",CHANGELOG.md 1.15.0
+specialized,little-coder,v1.15.0,2026-08-15,guard,"**`AGENTS.md` no longer promises ""full system access""** ([#94](https://github.com/itayinbarr/little-coder/issues/94) by [@Franck-Nein](https://github.com/Franck-Nein), with [@mac-edmondson](https://gi",CHANGELOG.md 1.15.0
+specialized,little-coder,v1.15.0,2026-08-15,prompt,"**`AGENTS.md` no longer promises ""full system access""** ([#94](https://github.com/itayinbarr/little-coder/issues/94) by [@Franck-Nein](https://github.com/Franck-Nein), with [@mac-edmondson](https://gi",CHANGELOG.md 1.15.0
+specialized,little-coder,v1.14.0,2026-07-31,guard,**`/dev/null` redirects are no longer blocked** ([#87](https://github.com/itayinbarr/little-coder/issues/87) by [@manueloverride](https://github.com/manueloverride)). The shell-write guard counted `2>,CHANGELOG.md 1.14.0
+specialized,little-coder,v1.13.0,2026-07-30,guard,**Re-running a build command after editing a file is no longer mis-flagged as a loop** ([#81](https://github.com/itayinbarr/little-coder/issues/81) by [@manueloverride](https://github.com/manueloverri,CHANGELOG.md 1.13.0
+specialized,little-coder,v1.12.0,2026-07-24,guard,**`ShellSession` no longer routes around the write guard and the permission gate** ([#70](https://github.com/itayinbarr/little-coder/issues/70) by [@rvanswieten](https://github.com/rvanswieten)). Qwen,CHANGELOG.md 1.12.0
+specialized,little-coder,v1.12.0,2026-07-24,prompt,"**Per-turn skill and knowledge injection no longer destroys the KV cache** ([#73](https://github.com/itayinbarr/little-coder/issues/73) by [@manueloverride](https://github.com/manueloverride), with [@",CHANGELOG.md 1.12.0
+specialized,little-coder,v1.12.0,2026-07-24,prompt,**The startup header no longer advertises a key that does nothing** ([#74](https://github.com/itayinbarr/little-coder/issues/74) by [@heinrichI](https://github.com/heinrichI)). The header's hint row l,CHANGELOG.md 1.12.0
+specialized,little-coder,v1.12.0,2026-07-24,truncation,**Two panels were silently losing their last rows to pi's widget height cap** (found while verifying this release against a live TUI; no issue). pi renders a string-array widget through `content.slice,CHANGELOG.md 1.12.0
+specialized,little-coder,v1.12.0,2026-07-24,prompt,**`--with-pi-extensions`** (or `LITTLE_CODER_PI_EXTENSIONS=1`) — omits `--no-extensions` so pi discovers its own extensions from `~/.pi/agent/extensions` and `./.pi/extensions`. Off by default and it ,CHANGELOG.md 1.12.0
+specialized,little-coder,v1.12.0,2026-07-24,prompt,"**New guide: [`docs/extensions.md`](docs/extensions.md)** — how to write an extension, where to put it, which bundled extension to read as a reference for each kind of change, the two things to know b",CHANGELOG.md 1.12.0
+specialized,little-coder,v1.12.0,2026-07-24,compaction,"**The status line is documented** ([#71](https://github.com/itayinbarr/little-coder/issues/71) by [@johnzan](https://github.com/johnzan), first answered by [@charly1r](https://github.com/charly1r)). A",CHANGELOG.md 1.12.0
+specialized,little-coder,v1.11.0,2026-07-18,compaction,"**The context watchdog no longer wedges a session into an unrecoverable ""Nothing to compact"" loop after a mid-run compaction** ([#68](https://github.com/itayinbarr/little-coder/issues/68) by [@charly1",CHANGELOG.md 1.11.0
+specialized,little-coder,v1.11.0,2026-07-18,retry,"**The context watchdog no longer wedges a session into an unrecoverable ""Nothing to compact"" loop after a mid-run compaction** ([#68](https://github.com/itayinbarr/little-coder/issues/68) by [@charly1",CHANGELOG.md 1.11.0
+specialized,little-coder,v1.11.0,2026-07-18,guard,"**The context watchdog no longer wedges a session into an unrecoverable ""Nothing to compact"" loop after a mid-run compaction** ([#68](https://github.com/itayinbarr/little-coder/issues/68) by [@charly1",CHANGELOG.md 1.11.0
+specialized,little-coder,v1.11.0,2026-07-18,compaction,"**A configurable default model, so bare `little-coder` ""just works""** ([#65](https://github.com/itayinbarr/little-coder/issues/65) by [@cndjonno](https://github.com/cndjonno)). `models.json` now takes",CHANGELOG.md 1.11.0
+specialized,little-coder,v1.11.0,2026-07-18,prompt,**Auto-relaunch after an in-place update** ([#66](https://github.com/itayinbarr/little-coder/issues/66) by [@cndjonno](https://github.com/cndjonno)). Answering `Y` to the launcher's `Update now? [Y/n],CHANGELOG.md 1.11.0
+specialized,little-coder,v1.10.0,2026-07-06,prompt,**Deep Research — a Scope → Research → Write flow that fans out read-only research sub-coders and writes one cited report.** Toggle it with **`f2`** (an indicator appears below the input; the next pro,CHANGELOG.md 1.10.0
+specialized,little-coder,v1.10.0,2026-07-06,retry,"**Grounding and honesty enforced in the prompts.** Research children must cite the **full source URL** for every factual claim and end with a `Sources:` list, and are told an honest ""not found"" beats ",CHANGELOG.md 1.10.0
+specialized,little-coder,v1.10.0,2026-07-06,prompt,"**Grounding and honesty enforced in the prompts.** Research children must cite the **full source URL** for every factual claim and end with a `Sources:` list, and are told an honest ""not found"" beats ",CHANGELOG.md 1.10.0
+specialized,little-coder,v1.9.13,2026-07-05,compaction,**The mid-run compaction watchdog now *resumes* the task instead of stranding it at the prompt** ([#59](https://github.com/itayinbarr/little-coder/issues/59) follow-up by [@charly1r](https://github.co,CHANGELOG.md 1.9.13
+specialized,little-coder,v1.9.13,2026-07-05,retry,**The mid-run compaction watchdog now *resumes* the task instead of stranding it at the prompt** ([#59](https://github.com/itayinbarr/little-coder/issues/59) follow-up by [@charly1r](https://github.co,CHANGELOG.md 1.9.13
+specialized,little-coder,v1.9.13,2026-07-05,guard,**The mid-run compaction watchdog now *resumes* the task instead of stranding it at the prompt** ([#59](https://github.com/itayinbarr/little-coder/issues/59) follow-up by [@charly1r](https://github.co,CHANGELOG.md 1.9.13
+specialized,little-coder,v1.9.13,2026-07-05,prompt,**The mid-run compaction watchdog now *resumes* the task instead of stranding it at the prompt** ([#59](https://github.com/itayinbarr/little-coder/issues/59) follow-up by [@charly1r](https://github.co,CHANGELOG.md 1.9.13
+specialized,little-coder,v1.9.12,2026-07-04,compaction,**Long autonomous runs now compact *before* they overflow the context window** ([#59](https://github.com/itayinbarr/little-coder/issues/59) by [@charly1r](https://github.com/charly1r)). pi only re-eva,CHANGELOG.md 1.9.12
+specialized,little-coder,v1.9.12,2026-07-04,guard,**Long autonomous runs now compact *before* they overflow the context window** ([#59](https://github.com/itayinbarr/little-coder/issues/59) by [@charly1r](https://github.com/charly1r)). pi only re-eva,CHANGELOG.md 1.9.12
+specialized,little-coder,v1.9.12,2026-07-04,side,**Long autonomous runs now compact *before* they overflow the context window** ([#59](https://github.com/itayinbarr/little-coder/issues/59) by [@charly1r](https://github.com/charly1r)). pi only re-eva,CHANGELOG.md 1.9.12
+specialized,little-coder,v1.9.12,2026-07-04,prompt,**Long autonomous runs now compact *before* they overflow the context window** ([#59](https://github.com/itayinbarr/little-coder/issues/59) by [@charly1r](https://github.com/charly1r)). pi only re-eva,CHANGELOG.md 1.9.12
+specialized,little-coder,v1.9.12,2026-07-04,prompt,"**The launcher's update prompt auto-continues instead of blocking, plus an in-app notice and `/update` command** ([#64](https://github.com/itayinbarr/little-coder/issues/64) by [@cndjonno](https://git",CHANGELOG.md 1.9.12
+specialized,little-coder,v1.9.11,2026-06-28,compaction,**The context window now re-probes when llama-swap swaps the loaded model** ([#54](https://github.com/itayinbarr/little-coder/issues/54) by [@cndjonno](https://github.com/cndjonno)). `llama-cpp-provid,CHANGELOG.md 1.9.11
+specialized,little-coder,v1.9.11,2026-06-28,guard,**The context window now re-probes when llama-swap swaps the loaded model** ([#54](https://github.com/itayinbarr/little-coder/issues/54) by [@cndjonno](https://github.com/cndjonno)). `llama-cpp-provid,CHANGELOG.md 1.9.11
+specialized,little-coder,v1.9.10,2026-06-28,guard,"**Write is refused for Windows reserved device names (`nul`, `con`, `com1`–`com9`, `lpt1`–`lpt9`, `aux`, `prn`)** ([#60](https://github.com/itayinbarr/little-coder/issues/60) by [@charly1r](https://gi",CHANGELOG.md 1.9.10
+specialized,little-coder,v1.9.10,2026-06-28,compaction,**`ctrl-h` toggles an on-screen keyboard-shortcuts panel** ([#55](https://github.com/itayinbarr/little-coder/issues/55) by [@cndjonno](https://github.com/cndjonno)). New hotkeys keep getting added (Pl,CHANGELOG.md 1.9.10
+specialized,little-coder,v1.9.6,2026-06-18,prompt,No CLI-flag or public-API breakage. Windows users on v1.9.5 or earlier should manually `npm install -g little-coder@1.9.6` this once; future updates will work via the in-app prompt or `little-coder --,CHANGELOG.md 1.9.6
+specialized,little-coder,v1.9.5,2026-06-18,truncation,**Dispatch tool-result panel now word-wraps wide report lines instead of truncating them** ([PR #49](https://github.com/itayinbarr/little-coder/pull/49) by [@steverhoades](https://github.com/steverhoa,CHANGELOG.md 1.9.5
+specialized,little-coder,v1.9.5,2026-06-18,truncation,"No CLI-flag or public-API changes. If you upgraded from v1.9.3 → v1.9.4 → v1.9.5, the user-visible difference between the last two is just wrap-vs-truncate in the dispatch tool's expanded report panel",CHANGELOG.md 1.9.5
+specialized,little-coder,v1.9.4,2026-06-18,truncation,"**Dispatch tool-result panel overflows the terminal on wide report lines** ([#51](https://github.com/itayinbarr/little-coder/issues/51), reopen of [#48](https://github.com/itayinbarr/little-coder/issu",CHANGELOG.md 1.9.4
+specialized,little-coder,v1.9.2,2026-06-18,compaction,**Width-overflow crash from custom widgets** ([#48](https://github.com/itayinbarr/little-coder/issues/48)). pi-tui throws `Rendered line N exceeds terminal width` whenever a custom TUI component emits,CHANGELOG.md 1.9.2
+specialized,little-coder,v1.9.2,2026-06-18,retry,**Width-overflow crash from custom widgets** ([#48](https://github.com/itayinbarr/little-coder/issues/48)). pi-tui throws `Rendered line N exceeds terminal width` whenever a custom TUI component emits,CHANGELOG.md 1.9.2
+specialized,little-coder,v1.9.2,2026-06-18,truncation,**Width-overflow crash from custom widgets** ([#48](https://github.com/itayinbarr/little-coder/issues/48)). pi-tui throws `Rendered line N exceeds terminal width` whenever a custom TUI component emits,CHANGELOG.md 1.9.2
+specialized,little-coder,v1.9.0,2026-06-16,prompt,"**Plan Mode (shift+tab).** A Claude-Code-style ""research → ask → plan"" flow, built as the new `plan-mode` extension. Press **shift+tab** to toggle it (an honey `◆ PLAN MODE` indicator appears below th",CHANGELOG.md 1.9.0
+specialized,little-coder,v1.9.0,2026-06-16,prompt,"**Up-arrow prompt history** (`prompt-history` extension), **persisted across sessions**. pi's default editor has no prompt recall; from an empty prompt, **↑** now walks back through your recent prompt",CHANGELOG.md 1.9.0
+specialized,little-coder,v1.9.0,2026-06-16,guard,"**Live sub-coder tracker.** A small animated panel above the input shows each running/finished sub-coder with a spinner, status (✓/✗), elapsed time, and current activity (the latest tool call or repor",CHANGELOG.md 1.9.0
+specialized,little-coder,v1.9.0,2026-06-16,side,"**Session naming + terminal title sync.** The session is auto-named from your first prompt (overridable any time with pi's `/name`), and the terminal tab title now shows the session name (`little-code",CHANGELOG.md 1.9.0
+specialized,little-coder,v1.9.0,2026-06-16,prompt,"**Session naming + terminal title sync.** The session is auto-named from your first prompt (overridable any time with pi's `/name`), and the terminal tab title now shows the session name (`little-code",CHANGELOG.md 1.9.0
+specialized,little-coder,v1.9.0,2026-06-16,guard,"**Read-before-edit guard.** New `read-guard-edit` extension: a file must be **Read** in the current session before it can be **Edited** — an edit to an unread file is blocked with ""File must be read f",CHANGELOG.md 1.9.0
+specialized,little-coder,v1.9.0,2026-06-16,reminder,"**Read-before-edit guard.** New `read-guard-edit` extension: a file must be **Read** in the current session before it can be **Edited** — an edit to an unread file is blocked with ""File must be read f",CHANGELOG.md 1.9.0
+specialized,little-coder,v1.9.0,2026-06-16,side,**`glob` match cap lowered 500 → 100** (`extra-tools/glob.ts`) to keep results focused for small models. (`grep` was already capped at 100.),CHANGELOG.md 1.9.0
+specialized,little-coder,v1.9.0,2026-06-16,truncation,"**Auto-named session titles are capped at 4 words**, cut on word boundaries (no more mid-word truncation) with a trailing `…` when the prompt was longer.",CHANGELOG.md 1.9.0
+specialized,little-coder,v1.9.0,2026-06-16,side,"**Auto-named session titles are capped at 4 words**, cut on word boundaries (no more mid-word truncation) with a trailing `…` when the prompt was longer.",CHANGELOG.md 1.9.0
+specialized,little-coder,v1.9.0,2026-06-16,prompt,"**Auto-named session titles are capped at 4 words**, cut on word boundaries (no more mid-word truncation) with a trailing `…` when the prompt was longer.",CHANGELOG.md 1.9.0
+specialized,little-coder,v1.8.4,2026-06-08,guard,"**`output-parser` now recognizes LFM2 / Liquid ""Pythonic"" tool calls** ([#42](https://github.com/itayinbarr/little-coder/issues/42)). LiquidAI LFM2 models emit tool calls as a Python list wrapped in s",CHANGELOG.md 1.8.4
+specialized,little-coder,v1.8.4,2026-06-08,reminder,"**`output-parser` now recognizes LFM2 / Liquid ""Pythonic"" tool calls** ([#42](https://github.com/itayinbarr/little-coder/issues/42)). LiquidAI LFM2 models emit tool calls as a Python list wrapped in s",CHANGELOG.md 1.8.4
+specialized,little-coder,v1.8.4,2026-06-08,truncation,"**`output-parser` now recognizes LFM2 / Liquid ""Pythonic"" tool calls** ([#42](https://github.com/itayinbarr/little-coder/issues/42)). LiquidAI LFM2 models emit tool calls as a Python list wrapped in s",CHANGELOG.md 1.8.4
+specialized,little-coder,v1.8.1,2026-05-23,compaction,"**`glob` no longer exhausts memory on a recursive search from a huge root.** The tool capped *matches* at 500 but never bounded the *walk*: run from a home directory (or any tree with macOS `Library`,",CHANGELOG.md 1.8.1
+specialized,little-coder,v1.8.1,2026-05-23,guard,"**`glob` no longer exhausts memory on a recursive search from a huge root.** The tool capped *matches* at 500 but never bounded the *walk*: run from a home directory (or any tree with macOS `Library`,",CHANGELOG.md 1.8.1
+specialized,little-coder,v1.8.0,2026-05-23,compaction,"**Live context-window detection for llama.cpp.** On startup `llama-cpp-provider` GETs the server's `/props` endpoint, reads its actual `n_ctx`, and registers the model with that window in place of the",CHANGELOG.md 1.8.0
+specialized,little-coder,v1.8.0,2026-05-23,guard,"**Live context-window detection for llama.cpp.** On startup `llama-cpp-provider` GETs the server's `/props` endpoint, reads its actual `n_ctx`, and registers the model with that window in place of the",CHANGELOG.md 1.8.0
+specialized,little-coder,v1.7.0,2026-05-23,guard,**`context_limit` is no longer a hardcoded per-profile setting.** It's removed from `default_model_profile` and every base per-model profile in `.pi/settings.json`. `benchmark-profiles` now resolves t,CHANGELOG.md 1.7.0
+specialized,little-coder,v1.6.0,2026-05-23,compaction,"**`read-guard` extension — trims a Read that would overflow the context window.** On the `tool_result` event, when a successful `read`'s content would push context usage past the window (`ctx.getConte",CHANGELOG.md 1.6.0
+specialized,little-coder,v1.6.0,2026-05-23,guard,"**`read-guard` extension — trims a Read that would overflow the context window.** On the `tool_result` event, when a successful `read`'s content would push context usage past the window (`ctx.getConte",CHANGELOG.md 1.6.0
+specialized,little-coder,v1.6.0,2026-05-23,compaction,"No CLI flag, `models.json` shape, `.pi/settings.json`, or per-model-profile schema changes. The new extension auto-loads like every other `.pi/extensions/*/index.ts`, and only changes behaviour when a",CHANGELOG.md 1.6.0
+specialized,little-coder,v1.5.1,2026-05-22,prompt,"**TUI header adopts the honey ""prompt lockup.""** The interactive startup header (`.pi/extensions/branding/index.ts`) now renders `> little-coder▌` with a honey prompt caret and block cursor — the bran",CHANGELOG.md 1.5.1
+specialized,little-coder,v1.5.0,2026-05-22,compaction,"**Thinking-budget recovery no longer dies on a stale `pi` ([#8](https://github.com/itayinbarr/little-coder/issues/8), second reproduction).** The v1.0.0 fix deferred recovery (`setThinkingLevel(""off"")",CHANGELOG.md 1.5.0
+specialized,little-coder,v1.5.0,2026-05-22,retry,"**Thinking-budget recovery no longer dies on a stale `pi` ([#8](https://github.com/itayinbarr/little-coder/issues/8), second reproduction).** The v1.0.0 fix deferred recovery (`setThinkingLevel(""off"")",CHANGELOG.md 1.5.0
+specialized,little-coder,v1.5.0,2026-05-22,prompt,"**Thinking stays off across the forced restart turn.** Even with recovery firing, the post-abort run could re-resolve the thinking level back to the profile default. A `forcedOff` latch now re-asserts",CHANGELOG.md 1.5.0
+specialized,little-coder,v1.5.0,2026-05-22,prompt,"**No more spurious ""your previous response was empty"" after an interrupt.** `quality-monitor` assessed *every* `turn_end`, including turns the user interrupted with ESC or that the harness aborted (th",CHANGELOG.md 1.5.0
+specialized,little-coder,v1.5.0,2026-05-22,guard,**Existing files can no longer be silently overwritten via Write.** pi ships a built-in `write` tool that overwrites existing files (`core/tools/write.js`) and shadowed little-coder's custom guarded `,CHANGELOG.md 1.5.0
+specialized,little-coder,v1.5.0,2026-05-22,prompt,"**`/clear` command.** Starts a fresh session as if little-coder were closed and relaunched — re-renders the banner, rebuilds the AGENTS.md/system-prompt context, and resets session-scoped extension st",CHANGELOG.md 1.5.0
+specialized,little-coder,v1.5.0,2026-05-22,guard,"**One-line ""harness intervention"" UX.** Every moment the scaffolding overrides or redirects the model — thinking-budget cap, write-guard redirect, turn-cap, finalize-warn, quality-monitor corrections,",CHANGELOG.md 1.5.0
+specialized,little-coder,v1.5.0,2026-05-22,reminder,"**One-line ""harness intervention"" UX.** Every moment the scaffolding overrides or redirects the model — thinking-budget cap, write-guard redirect, turn-cap, finalize-warn, quality-monitor corrections,",CHANGELOG.md 1.5.0
+specialized,little-coder,v1.5.0,2026-05-22,guard,"The custom `write` tool the `write-guard` extension used to register is gone — writes go through pi's built-in `write`, guarded at the `tool_call` event. If you depended on the old tool's `file_path` ",CHANGELOG.md 1.5.0
+specialized,little-coder,v1.4.2,2026-05-19,compaction,**`npm install -g little-coder` no longer emits `@mariozechner/pi-*` deprecation warnings ([#25](https://github.com/itayinbarr/little-coder/issues/25)).** Upstream pi published the new scope as `@eare,CHANGELOG.md 1.4.2
+specialized,little-coder,v1.4.2,2026-05-19,prompt,**`npm install -g little-coder` no longer emits `@mariozechner/pi-*` deprecation warnings ([#25](https://github.com/itayinbarr/little-coder/issues/25)).** Upstream pi published the new scope as `@eare,CHANGELOG.md 1.4.2
+specialized,little-coder,v1.4.1,2026-05-16,prompt,"**`quietStartup` is now actually applied for end users.** v1.4.0 set `""quietStartup"": true` in our shipped `.pi/settings.json`, but pi reads global settings from `~/.pi/agent/settings.json` (or the di",CHANGELOG.md 1.4.1
+specialized,little-coder,v1.4.1,2026-05-16,side,"**Terminal title now reasserts on `turn_start` / `turn_end`.** Pi's `updateTerminalTitle()` fires multiple times during a session (init, provider count update, session-name change) and was clobbering ",CHANGELOG.md 1.4.1
+specialized,little-coder,v1.4.1,2026-05-16,prompt,"**Terminal title now reasserts on `turn_start` / `turn_end`.** Pi's `updateTerminalTitle()` fires multiple times during a session (init, provider count update, session-name change) and was clobbering ",CHANGELOG.md 1.4.1
+specialized,little-coder,v1.4.0,2026-05-16,compaction,**New `.pi/extensions/branding/` extension.** Calls `pi.ui.setHeader()` and `pi.ui.setTitle()` on every `session_start` event to install a little-coder banner: `little-coder vX.Y.Z` (logo) + `A coding,CHANGELOG.md 1.4.0
+specialized,little-coder,v1.4.0,2026-05-16,side,**New `.pi/extensions/branding/` extension.** Calls `pi.ui.setHeader()` and `pi.ui.setTitle()` on every `session_start` event to install a little-coder banner: `little-coder vX.Y.Z` (logo) + `A coding,CHANGELOG.md 1.4.0
+specialized,little-coder,v1.4.0,2026-05-16,prompt,"**`.pi/settings.json` now ships `""quietStartup"": true`.** This is what suppresses pi's built-in loaded-resources block — the long list of extension paths, skills, prompts, themes that previously flood",CHANGELOG.md 1.4.0
+specialized,little-coder,v1.3.0,2026-05-16,guard,"**Write tool no longer writes to filesystem root when the model emits `/<filename>`.** Previously the tool's schema described `file_path` as *""Absolute file path""*, so models that had no obvious worki",CHANGELOG.md 1.3.0
+specialized,little-coder,v1.3.0,2026-05-16,tooldesc,"**Write tool no longer writes to filesystem root when the model emits `/<filename>`.** Previously the tool's schema described `file_path` as *""Absolute file path""*, so models that had no obvious worki",CHANGELOG.md 1.3.0
+specialized,little-coder,v1.3.0,2026-05-16,prompt,"No CLI flag, settings.json, or skill-pack breaks. Existing `LITTLE_CODER_BASH_ALLOW` overrides continue to compose on top of the (now-wider) built-in list. Existing `models.json` user-override files f",CHANGELOG.md 1.3.0
+specialized,little-coder,v1.3.0,2026-05-16,tooldesc,"No CLI flag, settings.json, or skill-pack breaks. Existing `LITTLE_CODER_BASH_ALLOW` overrides continue to compose on top of the (now-wider) built-in list. Existing `models.json` user-override files f",CHANGELOG.md 1.3.0
+specialized,little-coder,v1.2.1,2026-05-16,compaction,"No `models.json` or `.pi/settings.json` shape change. Per-model profiles (context limit, thinking budget, temperature) continue to apply regardless of where the inference server lives — they're keyed ",CHANGELOG.md 1.2.1
+specialized,little-coder,v1.0.1,2026-04-28,prompt,**Interactive TTY:** prompt `Update now? [Y/n]` — Enter or `y` runs `npm install -g little-coder@latest` and asks you to re-run; `n` skips for this session.,CHANGELOG.md 1.0.1
+specialized,little-coder,v1.0.1,2026-04-28,prompt,"**Non-TTY (CI, scripts, pipes, `--print` pipelines):** prints a one-line stderr notice with the install command, never prompts.",CHANGELOG.md 1.0.1
+specialized,little-coder,v1.0.0,2026-04-28,prompt,"**`bin/little-coder.mjs`** — global launcher that runs from any working directory, loads our `AGENTS.md` via `--system-prompt` and every bundled `.pi/extensions/<name>/index.ts` via `-e`, and forwards",CHANGELOG.md 1.0.0
+specialized,little-coder,v0.1.26,2026-04-27,prompt,**Prompt**: v0.1.24 (the prompt-repetition fix that validated 4 / 4 on the `prove-plus-comm` pilot) — same prompt as the upcoming 35B-A3B re-run would use.,CHANGELOG.md 0.1.26
+specialized,little-coder,v0.1.24,2026-04-26,prompt,"`Be concise. Lead with the answer.` — restored from the pre-dedup AGENTS.md (was dropped in v0.1.20 as ""duplicative with pi's `Be concise in your responses`""; pi's base is now gone, so this rule no lo",CHANGELOG.md 0.1.24
+specialized,little-coder,v0.1.24,2026-04-26,prompt,**5 / 5**: hypothesis strongly supported; promote v0.1.24 prompt to a full leaderboard re-run.,CHANGELOG.md 0.1.24
+specialized,little-coder,v0.1.22,2026-04-26,prompt,"**`--system-prompt <path>`** — pi's `resource-loader.js::resolvePromptInput` resolves an existing path to its file contents and uses that as `customPrompt`, which `system-prompt.js::buildSystemPrompt`",CHANGELOG.md 0.1.22
+specialized,little-coder,v0.1.19,2026-04-26,prompt,"Benchmark table row (was `v0.1.9+ — in progress … Result —`) → now points to v0.1.13 (the prompt-fidelity release whose state actually produced the run, per `agent_info.version` in the trial `result.j",CHANGELOG.md 0.1.19
+specialized,little-coder,v0.1.18,2026-04-26,prompt,"**Agent version captured in trials**: `agent_info.version = ""0.1.13""` — the version that was live when the run started (per the v0.1.13 prompt-fidelity restart noted earlier). The submission represent",CHANGELOG.md 0.1.18
+specialized,little-coder,v0.1.16,2026-04-24,compaction,"`retention.test.ts` — 11 unit tests for `pruneMessages` + `buildPlaceholder` (URL walk-back, rank-from-end, already-pruned idempotency, evidence source matching, retain = 0 edge case, only-touches-Bro",CHANGELOG.md 0.1.16
+specialized,little-coder,v0.1.13,2026-04-24,reminder,**Restored the full v0.0.5 `SYSTEM_PROMPT_TEMPLATE` into `AGENTS.md`.** The port's original AGENTS.md was a ~12-line summary that omitted three load-bearing sections from the Python version: **Capabil,CHANGELOG.md 0.1.13
+specialized,little-coder,v0.1.13,2026-04-24,prompt,**Restored the full v0.0.5 `SYSTEM_PROMPT_TEMPLATE` into `AGENTS.md`.** The port's original AGENTS.md was a ~12-line summary that omitted three load-bearing sections from the Python version: **Capabil,CHANGELOG.md 0.1.13
+specialized,little-coder,v0.1.13,2026-04-24,prompt,"Sections not carried forward: the Python prompt's Multi-Agent, Memory, MCP, Skill (tool), Task-Management, and Plugin descriptions (those tools aren't shipped in the pi port). The Environment block (`",CHANGELOG.md 0.1.13
+specialized,little-coder,v0.1.13,2026-04-24,prompt,"Added v0.1.0-era additions the Python prompt didn't have: the Write-vs-Edit runtime invariant note, the per-turn context-augmentation explainer (so the model knows what the `## Tool Usage Guidance` an",CHANGELOG.md 0.1.13
+specialized,little-coder,v0.1.11,2026-04-24,compaction,"**Architecture diagram updated** to show both `tb_adapter/` and `harbor_adapter/` (TB 1.0 + 2.0), both pilot + status scripts, and the extension count bumped to 16 (evidence-compact now included).",CHANGELOG.md 0.1.11
+specialized,little-coder,v0.1.9,2026-04-23,guard,"`package.json` has been stuck at `""version"": ""0.1.0""` since the pi-port cut, despite tags advancing through v0.1.8. Bumped to **0.1.9** and will sync on future tags.",CHANGELOG.md 0.1.9
+specialized,little-coder,v0.1.7,2026-04-23,guard,"**Reproducibility note: v0.1.4 did not actually commit `.pi/settings.json`.** My v0.1.4 commit message claimed `max_turns` bumped from 25 to 40, but I forgot to stage the settings file — only the test",CHANGELOG.md 0.1.7
+specialized,little-coder,v0.1.6,2026-04-23,prompt,"**`benchmarks/harbor_adapter/little_coder_agent.py`** — subclasses `harbor.agents.base.BaseAgent`. Implements `name()`, `version()`, `setup()`, and async `run(instruction, environment, context)`. Reus",CHANGELOG.md 0.1.6
+specialized,little-coder,v0.1.6,2026-04-23,prompt,"Download TB 2.0 tasks locally for inspection: `harbor dataset download terminal-bench@2.0` — 89 tasks, different layout from TB 1.0 (`task.toml` + `instruction.md` + `environment/` + `tests/` per task",CHANGELOG.md 0.1.6
+specialized,little-coder,v0.1.5,2026-04-23,guard,"The v0.1.4 `max_turns` bump (25 → 40) was empirically correct: cap-hits dropped from ~20 / 80 (projected at 25) to **8 / 80** at 40, and the 72 non-cap tasks passed at **43 %**.",CHANGELOG.md 0.1.5
+specialized,little-coder,v0.1.4,2026-04-23,compaction,"Existing `thinking-budget`, `quality-monitor`, `turn-cap`, `evidence-compact`, `output-parser` notify events were already there, now surfaced in the metrics.",CHANGELOG.md 0.1.4
+specialized,little-coder,v0.1.4,2026-04-23,guard,"`gaia` max_turns remains at 30 (different workload, different budget — revisit if GAIA fails similarly).",CHANGELOG.md 0.1.4
+specialized,little-coder,v0.1.4,2026-04-23,guard,"Polyglot has no `max_turns` override (Python runs use pi's default, typically ~50).",CHANGELOG.md 0.1.4
+specialized,little-coder,v0.1.4,2026-04-23,tooldesc,"Tool schemas, protocol, environment-variable names, other benchmark_overrides fields.",CHANGELOG.md 0.1.4
+specialized,little-coder,v0.1.2,2026-04-22,prompt,Accidental shell-command-as-prompt (`ls -alrt`) is sent to the model as ordinary input; pi treats it as a user message rather than executing. The explicit `!command` editor prefix is the opt-in shell ,CHANGELOG.md 0.1.2
+specialized,little-coder,v0.1.2,2026-04-22,compaction,"[#3](https://github.com/itayinbarr/little-coder/issues/3) *""Context handling with llama-server""* (cmhamiche). v0.0.x hardcoded context limits in `local/config.py`; v0.1.0 reads them from `.pi/settings",CHANGELOG.md 0.1.2
+specialized,little-coder,v0.1.1,2026-04-22,tooldesc,"Tool schemas, JSON protocol names, environment-variable names (`LITTLE_CODER_*`), or the whitepaper's mechanism contracts.",CHANGELOG.md 0.1.1
+specialized,little-coder,v0.1.0,2026-04-22,guard,"`write-guard` — overrides pi's built-in `write` tool with the exact Python `_write` refusal string, directing the model to `edit` on existing files.",CHANGELOG.md 0.1.0
+specialized,little-coder,v0.1.0,2026-04-22,prompt,"`knowledge-inject` — scores algorithm cheat sheets against the user prompt (word=1.0, bigram=2.0, threshold=2.0); publishes `requires_tools` back onto `systemPromptOptions.littleCoder` so skill-inject",CHANGELOG.md 0.1.0
+specialized,little-coder,v0.1.0,2026-04-22,reminder,"`output-parser` — exposes `repairJson` + `parseTextToolCalls` (fenced ``` ```tool ```/`json` ``` blocks, `<tool_call>` tags, bare JSON, trailing-comma/single-quote/missing-brace repair, JSON string ne",CHANGELOG.md 0.1.0
+specialized,little-coder,v0.1.0,2026-04-22,guard,`turn-cap` — hard `max_turns` early-break via `turn_start` counter + `ctx.abort()`.,CHANGELOG.md 0.1.0
+specialized,little-coder,v0.1.0,2026-04-22,truncation,`shell-session` — `ShellSession`/`ShellSessionCwd`/`ShellSessionReset` with two backends: **tmux-proxy** via `extension_ui_request` (the TB adapter routes commands back to the TB `TmuxSession`) and **,CHANGELOG.md 0.1.0
+specialized,little-coder,v0.1.0,2026-04-22,compaction,`evidence-compact` — on `session_compact` emits the `[Preserved evidence from earlier in the conversation follows.]` bridge follow-up with entry count. The Python version's `_PRESERVE_TOOL_NAMES` set ,CHANGELOG.md 0.1.0
+specialized,little-coder,v0.1.0,2026-04-22,retry,"`aider_polyglot.py` — Polyglot driver with per-language descriptors (Python wired, others copy verbatim from the v0.0.5 tag). Retry enabled by default. Results flushed atomically.",CHANGELOG.md 0.1.0
+specialized,little-coder,v0.1.0,2026-04-22,prompt,`AGENTS.md` — pi's project system prompt (replaces Python `context.py`'s SYSTEM_PROMPT_TEMPLATE).,CHANGELOG.md 0.1.0
+specialized,little-coder,v0.1.0,2026-04-22,guard,"`.pi/settings.json` — per-model profiles including `benchmark_overrides.terminal_bench` (`thinking_budget: 3000, max_turns: 25, temperature: 0.2`) and `benchmark_overrides.gaia` (`thinking_budget: 200",CHANGELOG.md 0.1.0
+specialized,little-coder,v0.1.0,2026-04-22,compaction,"The entire Python implementation: top-level `agent.py`, `tools.py`, `context.py`, `compaction.py`, `config.py`, `providers.py`, `theme.py`, `workspace.py`, `cloudsave.py`, `little_coder.py`, `demo.py`",CHANGELOG.md 0.1.0
+specialized,little-coder,v0.1.0,2026-04-22,tooldesc,**Tool schemas weren't filtered by `_allowed_tools`.** `tool-gating` blocked execution but pi still presented all registered schemas to the model. Fixed by having `PiRpc` pass pi's `--tools` CLI flag ,CHANGELOG.md 0.1.0
+specialized,little-coder,v0.0.5,2026-04-22,retry,"Full write-up with per-language tables, retry-recovery analysis, exercise-level stability, persistent cross-language failures, tool-use metrics, and reproduction instructions: [`docs/benchmark-qwen3.6",CHANGELOG.md 0.0.5
+specialized,little-coder,v0.0.5,2026-04-22,prompt,"Full write-up with per-language tables, retry-recovery analysis, exercise-level stability, persistent cross-language failures, tool-use metrics, and reproduction instructions: [`docs/benchmark-qwen3.6",CHANGELOG.md 0.0.5
+specialized,little-coder,v0.0.3,2026-04-21,prompt,"On a consumer laptop (RTX 5070 Laptop 8 GB VRAM Blackwell, i9-14900HX, 32 GB RAM) with llama.cpp + `--n-cpu-moe 999`, `Qwen3.6-35B-A3B UD-Q4_K_M` runs at **38.55 tok/s** generation, **77.94 tok/s** pr",CHANGELOG.md 0.0.3
+specialized,little-coder,v0.0.2,2026-04-19,retry,Ollama provider with thinking-budget cap (stream-level token counting → abort at budget → retry with `think:false`) to prevent reasoning models from hanging on hard problems while preserving their par,CHANGELOG.md 0.0.2
+specialized,vanna,v2.0.0,2025-11-19,compaction,more component pruning,commit 5542b3b
+specialized,vanna,v2.0.0,2025-11-19,compaction,prune unused components,commit b0a74e3
+specialized,vanna,v2.0.0,2025-11-19,guard,warning on tool iteration limit,commit ed440b1
+specialized,vanna,v2.0.0,2025-11-19,prompt,update system prompt,commit c47f3ec
+specialized,vanna,v2.0.0,2025-11-19,prompt,update default system prompt builder,commit 1feec51
+specialized,agentlab,v0.4.1,2025-12-05,guard,Add max_steps parameter to OsworldGym and OsworldEnvArgs for step limit control,commit 2d7d5a2
+specialized,agentlab,v0.4.1,2025-12-05,compaction,Disable mouse pointer addition in Obs class; refine summarizer instructions and improve observation message handling in ToolUseAgent,commit d4780b0
+specialized,agentlab,v0.4.1,2025-12-05,prompt,Disable mouse pointer addition in Obs class; refine summarizer instructions and improve observation message handling in ToolUseAgent,commit d4780b0
+specialized,agentlab,v0.4.1,2025-12-05,prompt,Add cache_complete_prompt option for caching complete prompts in LLM response for claude.,commit 3bb882f
+specialized,agentlab,v0.4.1,2025-12-05,compaction,Improve error handling and calculation in global stats and summarization functions,commit 1f83b1c
+specialized,agentlab,v0.4.1,2025-12-05,compaction,"Enhance summarization functionality in ToolUseAgent: add detailed initialization for summarizer, improve logging, and update hints formatting.",commit c5ea716
+specialized,agentlab,v0.4.1,2025-12-05,compaction,"Refactor Obs and Summarizer classes: remove unused tool_calls in Obs, add summary toggle in Summarizer, and adjust ToolUseAgent message handling.",commit 21be58f
+specialized,agentlab,v0.4.1,2025-12-05,retry,Refactor: Enhance API call retry logic and add pricing tracking for OpenAI and Anthropic models,commit 01cf22f
+specialized,agentlab,v0.4.1,2025-12-05,retry,Refactor: Enhance API call retry logic and add pricing tracking for OpenAI and Anthropic models,commit 230701e
+specialized,agentlab,v0.4.1,2025-12-05,truncation,treat tapes without stop step as truncated,commit b57a1ab
+specialized,stagehand,@browserbasehq/stagehand@4.3.0,2026-10-20,side,[feat]: define RPC contract for client side requests (#3204),commit 2b050db1f
+specialized,stagehand,a64ed2a87f4128a918f8ab2dca6f59f0c5aed1a7,2026-11-25,side,[feat]: define RPC contract for client side requests (#3204),commit 2b050db1f
+specialized,stagehand,@browserbasehq/stagehand@3.7.0,2026-07-13,prompt,[#2345](https://github.com/browserbase/stagehand/pull/2345) [`21826c7`](https://github.com/browserbase/stagehand/commit/21826c75ce978832c5be5bc3e3a06806dd91086e) Thanks [@monadoid](https://github.com/,CHANGELOG.md 3.7.0
+specialized,stagehand,@browserbasehq/stagehand@3.7.0,2026-07-13,compaction,[#2278](https://github.com/browserbase/stagehand/pull/2278) [`022d68f`](https://github.com/browserbase/stagehand/commit/022d68fc81ffe96e16008c3c751ea005eeb0b929) Thanks [@shrey150](https://github.com/,CHANGELOG.md 3.7.0
+specialized,stagehand,@browserbasehq/stagehand@3.4.0,2026-05-11,prompt,[#2089](https://github.com/browserbase/stagehand/pull/2089) [`8d2f354`](https://github.com/browserbase/stagehand/commit/8d2f3541427ca7c9c6d9a831601a6a5babc48502) Thanks [@shrey150](https://github.com/,CHANGELOG.md 3.4.0
+specialized,stagehand,@browserbasehq/stagehand@3.1.0,2026-02-24,prompt,[#1706](https://github.com/browserbase/stagehand/pull/1706) [`957d82b`](https://github.com/browserbase/stagehand/commit/957d82b9845b4413b123539e81a2e4a490e74a8a) Thanks [@chrisreadsf](https://github.c,CHANGELOG.md 3.1.0
+specialized,stagehand,@browserbasehq/stagehand@3.1.0,2026-02-24,prompt,[#1609](https://github.com/browserbase/stagehand/pull/1609) [`3f9ca4d`](https://github.com/browserbase/stagehand/commit/3f9ca4d9acc109101357378d29cf969168991608) Thanks [@miguelg719](https://github.co,CHANGELOG.md 3.1.0
+specialized,gpt-researcher,v3.4.3,2026-03-13,retry,fix: improve retry handling in create_chat_completion,commit d8becf3d
+specialized,gpt-researcher,v3.5.0,2026-05-28,truncation,fix: truncate document content to prevent embedding token limit errors,commit ea305eb5
+specialized,gpt-researcher,v3.6.0,2026-07-14,prompt,"fix: make search query prompt retriever-agnostic, prohibit operator syntax",commit a0dacc23
+specialized,gpt-researcher,v3.6.0,2026-07-14,side,fix(scraper): return empty string from extract_title for empty title tags,commit b5f445ca
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(context): guard SearchAPIRetriever against None raw_content,commit b9f1192e
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard OpenAlex against malformed result payloads,commit 68a9687e
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard GroundRoute against malformed result fields,commit 8ced8e77
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard Searx against malformed/missing result fields,commit 8927ccf4
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard ExaSearch against null url/id/text on result objects,commit b55be535
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard GoogleSearch against malformed CSE content items,commit 1f4d302d
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard TavilySearch against malformed/missing result fields,commit c84c6338
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard SerpApiSearch against malformed/missing result fields,commit d82b1ed4
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard BingSearch against malformed/missing result fields,commit 17923cf1
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard XquikSearch against null author/tweets/text fields,commit ebc17919
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard Semantic Scholar openAccessPdf shapes,commit eb23f296
+specialized,gpt-researcher,v3.6.0,2026-07-14,guard,fix(retriever): guard Serper organic items against missing keys,commit a0326150
+specialized,gpt-researcher,v3.6.1,2026-08-23,guard,"fix(utils, config, document, vector_store): guard null and non-dict inputs",commit 3de74650
+specialized,gpt-researcher,v3.6.1,2026-08-23,guard,"fix(actions, skills, mcp): recover fenced LLM JSON and guard partial payloads",commit bf6f1b3f
+specialized,gpt-researcher,v3.6.1,2026-08-23,guard,"fix(scrapers): guard null sessions, null content, and partial payloads",commit f29f3e18
+specialized,gpt-researcher,v3.7.0,2026-09-26,guard,fix(semantic-scholar): bound and guard API response,commit 57941d24
+specialized,gpt-researcher,v3.7.0,2026-09-26,guard,fix: initialize deep research state before zero-query guard,commit a5e30c27
+specialized,gpt-researcher,v3.7.0,2026-09-26,prompt,"fix: correct typos in user-facing warnings, subtopic prompt, and docstring",commit 46014ea4
+specialized,gpt-researcher,v3.8.0,2026-11-09,guard,fix(costs): guard estimate_embedding_cost against None and non-str inputs,commit 29df10e4
+specialized,gpt-researcher,v3.8.0,2026-11-09,retry,fix(deep-research): honor token budget and retry costs,commit d201b0bf
+specialized,gpt-researcher,v3.8.0,2026-11-09,prompt,fix(prompts): preserve config when falling back to the default family,commit b85291e4
+specialized,gpt-researcher,v3.8.0,2026-11-09,retry,fix(scraper): retry 403 with transparent identity,commit 6141e71b
+specialized,gpt-researcher,v3.8.0,2026-11-09,retry,fix: revalidate PyMuPDFScraper retry output against content-quality checks,commit fb7e24a9
+specialized,chatdev,v2.1.0,2026-01-20,compaction,add: context window size usage description,commit 5cf51c7
+specialized,prospero,v0.9.0,2026-10-30,compaction,Layouts: Compact and Focus hide Prompt's tab bar,commit 9afa868
+specialized,prospero,v0.9.0,2026-10-30,prompt,Layouts: Compact and Focus hide Prompt's tab bar,commit 9afa868
+specialized,prospero,v0.11.0,2026-11-01,prompt,"Prompt progress: an estimate from the first batch, lines per model",commit 12b1484
+specialized,prospero,v0.11.0,2026-11-01,prompt,Prompt progress: an estimate of the time left,commit 9a3bab2
+specialized,prospero,v0.13.0,2026-11-03,prompt,"Mode, model and shell lead the Prompt's status line; folder, terminal by Attach",commit bff0205
+specialized,prospero,v0.13.0,2026-11-03,prompt,"After a summary, the agent is told again what its system prompt lacks",commit 5de027c
+specialized,prospero,v0.14.0,2026-11-04,compaction,A prune is enough only if it leaves the prompt at 70% of the threshold,commit 6e0c333
+specialized,prospero,v0.14.0,2026-11-04,prompt,A prune is enough only if it leaves the prompt at 70% of the threshold,commit 6e0c333
+specialized,prospero,v0.14.0,2026-11-04,prompt,"Prompt processing shows its rate in tok/s, as the output does",commit 247d0ad
+specialized,prospero,v0.14.0,2026-11-04,compaction,Word wrap breaks ASCII at blanks only; a /compact focus shows and is restated,commit 55aee0c
+specialized,prospero,v0.15.0,2026-11-06,compaction,Compaction: fail a summary over its limit or without a Goal,commit d6756df
+specialized,prospero,v0.16.0,2026-11-08,compaction,"Compaction: ask once more for a summary too long, and shorter",commit c81a50d
+specialized,prospero,v0.16.0,2026-11-08,prompt,"Roles: a prompt from a file, prompt_file",commit c916dbf
+specialized,prospero,v0.17.0,2026-11-10,compaction,"Layouts: Standard and Compact place the Terminal, Focus leaves it out",commit 2727ca7
+specialized,prospero,v0.17.0,2026-11-10,prompt,Terminal: the prompt's button opens the pane on every host,commit 66a44de
+specialized,prospero,v0.17.0,2026-11-10,prompt,Terminal: the prompt's terminal button opens the Terminal pane,commit 3f90a72
+specialized,prospero,v0.17.0,2026-11-10,side,Sessions: a row's trash icon no longer reads a freed title,commit 0196a5f
+specialized,prospero,v0.17.0,2026-11-10,side,"Terminal: a tab bar, and titles naming tabs",commit ec733e0
+specialized,prospero,v0.17.0,2026-11-10,side,"Terminal: tab sets and tab titles, apart from the pane",commit 1e42b75
+specialized,prospero,v0.18.0,2026-11-13,prompt,"Pause and Continue, and the prompt's buttons in two columns",commit cadcb91
+specialized,prospero,v0.18.0,2026-11-13,reminder,"The end-of-turn todo nudge is one line, not the list",commit 2ced95a
+specialized,prospero,v0.18.0,2026-11-13,compaction,Compact puts Terminal as a tab behind Prompt,commit 7f8fca5
+specialized,prospero,v0.18.0,2026-11-13,prompt,Compact puts Terminal as a tab behind Prompt,commit 7f8fca5
+specialized,prospero,v0.18.0,2026-11-13,prompt,The system prompt asks for file links,commit 221a3e0
+specialized,prospero,v0.18.0,2026-11-13,compaction,The summarizer sees reasoning the agent never surfaced (#41),commit 3319941
+specialized,prospero,v0.18.0,2026-11-13,prompt,A paste posted with Cmd in its flags alone reaches the prompt,commit 3b91f71
+specialized,prospero,v0.19.0,2026-11-16,compaction,A compaction rebuilds the session's prefix,commit 5edfeb2
+specialized,prospero,v0.19.0,2026-11-16,prompt,Dictation edits the prompt through the text model,commit 5b2f72e
+specialized,prospero,v0.19.0,2026-11-16,prompt,Voice Control reads and edits the prompt by ranges,commit 17f99f2
+specialized,prospero,v0.19.0,2026-11-16,prompt,The prompt and its pickers have names,commit 5869558
+specialized,prospero,v0.19.0,2026-11-16,prompt,"Assistive tools edit the prompt, focus it, and press buttons",commit 2030dde
+specialized,prospero,v0.20.0,2026-11-17,prompt,"After a summary the agent is told of it, for steps its instructions ask",commit 67d83b9
+specialized,prospero,v0.20.0,2026-11-17,compaction,The Compacted card says the system prompt was rebuilt,commit 9fe26d9
+specialized,prospero,v0.20.0,2026-11-17,prompt,The Compacted card says the system prompt was rebuilt,commit 9fe26d9
+specialized,prospero,v0.20.0,2026-11-17,prompt,Terminal: Ask about this attaches a command to the prompt,commit 90349c7
+specialized,prospero,v0.20.0,2026-11-17,prompt,The Prompt box is disabled with no session open,commit 8581b6b
+specialized,prospero,v0.20.0,2026-11-17,prompt,Run in Terminal types the block at the user's own shell's prompt,commit c2f423e
+specialized,prospero,v0.20.0,2026-11-17,prompt,The agent hears how a Run typed at a shell's prompt ended,commit 097e1a9
+specialized,prospero,v0.20.0,2026-11-17,prompt,Terminal tabs' shells mark their prompts and commands,commit 332ad48
+specialized,prospero,v0.21.0,2026-11-21,prompt,Scenarios: session logs read whole lines; marks wait for the whole prompt,commit 15a9e63
+specialized,prospero,v0.21.0,2026-11-21,reminder,"Built-in model: fewer tools, and a reminder to test",commit 122772b
+specialized,prospero,v0.21.0,2026-11-21,compaction,Built-in model: list a 64k context window,commit 82c2ea0
+specialized,prospero,v0.21.0,2026-11-21,side,"Import: a log's title and model records are kept once, cut short",commit 568c33b
+specialized,prospero,v0.21.0,2026-11-21,truncation,"Read: a line offset past an iz's range is clamped, not truncated",commit 6e6698f
+specialized,prospero,v0.21.0,2026-11-21,retry,Retry-After: a date's day and year are range-checked,commit 64bd9e5
+specialized,prospero,v0.21.0,2026-11-21,side,"Titles: a title of only marks is emptied, not indexed past",commit 1d3376f
+specialized,prospero,v0.21.0,2026-11-21,side,Containers: the sessions kept for container.ini own their titles,commit f52778d
+specialized,prospero,v0.21.0,2026-11-21,prompt,"cut: only the chosen turn's prompt is kept, not every one before it",commit 59709d1
+specialized,prospero,v0.21.0,2026-11-21,compaction,"Compaction: a summary with no files is kept, not left in the attempt",commit db218d1
+specialized,prospero,v0.21.0,2026-11-21,compaction,Stop keeps queued messages; steers reach the request after a compaction,commit 67d167b
+specialized,prospero,v0.21.0,2026-11-21,prompt,Scenarios: a Run is typed once the prompt is drawn whole,commit 3161a7e
+specialized,prospero,v0.22.0,2026-11-24,side,Accessibility: two-line rows report their title line,commit 12f4b50
+specialized,prospero,v0.22.0,2026-11-24,prompt,Windows: the prompt's text through UI Automation's Value pattern,commit a03c7c1
+specialized,prospero,v0.22.0,2026-11-24,prompt,View: a prompt with folded notes still begins its turn,commit 6d7a242
+specialized,prospero,v0.23.0,2026-11-30,reminder,Reminders to the agent fold like its notices,commit 8ac4d56
+specialized,prospero,v0.23.0,2026-11-30,prompt,A nested instruction file the agent read whole comes once,commit 63e349a
+specialized,prospero,v0.23.0,2026-11-30,guard,bash (builtin): the guard holds what a script names (access hook),commit 1345677
+specialized,prospero,v0.23.0,2026-11-30,compaction,MCP tools join once per prefix; compaction keeps them,commit 999e4fc
+specialized,prospero,v0.23.0,2026-11-30,guard,"guard: a denial's note last, in its own paragraph",commit 7e65f37
+specialized,prospero,v0.23.0,2026-11-30,prompt,"Plan mode: Keep planning from the Prompt, and [plan] prompt",commit 19b7be3
+specialized,prospero,v0.24.0,2026-12-04,side,Titles give way to other requests where they go one at a time,commit 2aad5ef
+specialized,prospero,v0.24.0,2026-12-04,compaction,Compaction leaves no sequence in the built-in model,commit 9f53605
+specialized,prospero,v0.24.0,2026-12-04,side,Titles on the built-in model don't reason,commit 3ee6c99
+specialized,prospero,v0.24.0,2026-12-04,side,Fork titles carry the session's pick of effort,commit 04bd7ad
+specialized,prospero,v0.24.0,2026-12-04,side,Title requests keep no sequence in the built-in model,commit 46297c6
+specialized,prospero,v0.24.0,2026-12-04,prompt,"Plan mode: Approve with message, from the Prompt's draft",commit 80bd522
+specialized,prospero,v0.24.0,2026-12-04,compaction,Sessions compacted by hand park,commit 7f44b7f
+specialized,prospero,v0.24.0,2026-12-04,compaction,Compactor defaults by endpoint and for all models,commit fdfbe6a
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(models): guard Claude credential loader against malformed claudeAiOauth (#5473) (#5494),commit bec423188
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(agents): key read_file loop detection on its exact line window (#5486),commit 582a63286
+specialized,deerflow,v2.1.0,2026-09-24,compaction,"fix(agents): make create_deerflow_agent's subagent limit, summarization and token_budget features take effect (#5488)",commit 86406cf19
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(subagents): scale max_turns into the graph's super-step budget (#5485),commit 53798b44c
+specialized,deerflow,v2.1.0,2026-09-24,truncation,fix(sandbox): report the line a read_file truncation lands on (#5478),commit 49f2197ba
+specialized,deerflow,v2.1.0,2026-09-24,prompt,"feat(projects): Projects MVP Phase 2 — instructions, document shelf, promotion, trash (#5443)",commit a58ab484a
+specialized,deerflow,v2.1.0,2026-09-24,retry,fix(agents): keep queued guard warnings when a model call is retried (#5433),commit 0f2813f6b
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(agents): keep queued guard warnings when a model call is retried (#5433),commit 0f2813f6b
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(agents): remove provider tool-call blocks when guards strip calls (#5447),commit f7f4a022e
+specialized,deerflow,v2.1.0,2026-09-24,compaction,fix(subagents): keep the subagent system prompt through context compaction (#5454),commit 740dbc4b3
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(subagents): keep the subagent system prompt through context compaction (#5454),commit 740dbc4b3
+specialized,deerflow,v2.1.0,2026-09-24,truncation,fix(sandbox): report truncated remote glob and grep results (#5427),commit ed986a10e
+specialized,deerflow,v2.1.0,2026-09-24,compaction,fix(summarization): keep a Human Input Card reply as the current request (#5416),commit f5cf25a8b
+specialized,deerflow,v2.1.0,2026-09-24,compaction,feat: add opt-in task notes and compacted history recall (#5382),commit 1b76ab906
+specialized,deerflow,v2.1.0,2026-09-24,side,feat(title): use filenames for attachment-only conversations (#5304),commit 9f4a7823e
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(scheduler): reconcile stuck once tasks from committed run outcome (#5035),commit cd0e74eda
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(agents): isolate loop detection state by run (#5344),commit 36ce7590b
+specialized,deerflow,v2.1.0,2026-09-24,side,fix(tavily): handle Extract responses without a title (#5280),commit dde131a80
+specialized,deerflow,v2.1.0,2026-09-24,compaction,fix(subagents): preserve actionable acceptance gaps after compaction (#5287),commit ca23703ef
+specialized,deerflow,v2.1.0,2026-09-24,compaction,fix: preserve assistant/tool history in compaction summaries (#5248),commit f8f6cde23
+specialized,deerflow,v2.1.0,2026-09-24,compaction,fix(summarization): stop fraction triggers from crashing the agent build (#4901),commit ae82f426b
+specialized,deerflow,v2.1.0,2026-09-24,retry,"feat(auth): make login rate-limit parameters configurable, fixes #5108 (#5110)",commit 08b27aef7
+specialized,deerflow,v2.1.0,2026-09-24,side,fix(title): ignore upload context in conversation titles (#4729),commit 30788c79f
+specialized,deerflow,v2.1.0,2026-09-24,guard,feat(observability): persist loop detection events (#5127),commit 9b32b5d84
+specialized,deerflow,v2.1.0,2026-09-24,compaction,fix(history): early user messages vanish or jump mid-run when pagination and context compaction overlap (#4696),commit cd35363a0
+specialized,deerflow,v2.1.0,2026-09-24,tooldesc,fix(sandbox): make tool descriptions optional (#4878),commit cdc886ae8
+specialized,deerflow,v2.1.0,2026-09-24,compaction,fix(middleware): Fix the issue where summarization compressed away the user message of the current request (#4882),commit 0a3c04ebc
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(todo-middleware): call super in wrap_model_call to restore write_todos prompt injection (#4714) (#4735),commit 2bb230b33
+specialized,deerflow,v2.1.0,2026-09-24,truncation,fix(memory): truncate mem0 context injection on entry boundaries (#4600),commit c86071442
+specialized,deerflow,v2.1.0,2026-09-24,compaction,feat: show real-time context window usage (#3125) (#3183),commit 85c3909c2
+specialized,deerflow,v2.1.0,2026-09-24,retry,fix(memory): harden OpenViking retries and watermarks (#4552),commit 9bb822507
+specialized,deerflow,v2.1.0,2026-09-24,compaction,"fix(summarization): summarize with the run model, fall back on summary-provider failure (#4361)",commit 37c343fe3
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix: guard pending run startup cancellation (#4450),commit 735f67a5b
+specialized,deerflow,v2.1.0,2026-09-24,retry,feat(backend): bound LLM call concurrency and shed burst-rate (429) retries (#4294),commit ac5fd4628
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(skills): reuse the resolved app config in the no-arg skills prompt section (#4160),commit 16919f7c5
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(agents): require config.yaml in update_agent's legacy-agent guard (#4166),commit 0dd90ccfd
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(subagents): prohibit task tool in general-purpose system prompt (#4161),commit 60e50537f
+specialized,deerflow,v2.1.0,2026-09-24,compaction,fix(security): html-escape the summary input blocks in the summarization prompt (#4182),commit c57cf221d
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(security): html-escape the summary input blocks in the summarization prompt (#4182),commit c57cf221d
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(security): block forged framework tags in the input guardrail (#4155),commit 41b137c4c
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(mcp): validate MCP tool names at load so deferred prompts stay inert (#4154),commit 79cdd99fc
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(security): html-escape SOUL.md before it enters the <soul> prompt block (#4137),commit 807c3c521
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(skills): escape untrusted skill metadata before it enters the model prompt (#4128),commit 42544755a
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(sandbox): guard the command path-translation regex with a segment boundary (#4110),commit c82fba41d
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(security): html-escape memory context summaries rendered into the injection prompt (#4119),commit feb287077
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(security): neutralize prompt-injection tags in web_capture results (#4099),commit 5edc7a889
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(security): html-escape memory facts rendered into the injection prompt (#4097),commit 158c4f962
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(sandbox): guard the output-masking regex with a segment boundary (#4053),commit 1df9abc92
+specialized,deerflow,v2.1.0,2026-09-24,side,fix(agent): reserve ellipsis room so the local title respects max_chars (#4052),commit ca18cf0b2
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(guardrails): empty allowlist must deny all tools instead of failing open (#4067),commit 4fd521e88
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(security): html-escape fact content in memory prompt sections (#4028),commit 54f3c43fe
+specialized,deerflow,v2.1.0,2026-09-24,compaction,fix(subagents): inject durable context before compaction (#4040),commit 8fbf101de
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(sandbox): guard the reverse path-translation regex with a segment boundary (#4035),commit 446ae9864
+specialized,deerflow,v2.1.0,2026-09-24,compaction,fix(subagents): inherit summarization middleware and harden step capture (#3875 Phase 3) (#4009),commit 266883b3d
+specialized,deerflow,v2.1.0,2026-09-24,truncation,fix(agent): snap tool-output tail forward so fallback truncation respects max_chars (#4017),commit 3be3969f8
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(security): neutralize prompt-injection tags in remote tool results (#4002),commit b36d7194d
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(subagents): unify guardrail caps on additive stop_reason + add token_budget (#3875 Phase 2) (#3980),commit c9fb9768d
+specialized,deerflow,v2.1.0,2026-09-24,compaction,feat: add manual context compaction (#3969),commit 26d7a5970
+specialized,deerflow,v2.1.0,2026-09-24,compaction,feat(memory): add staleness review to prune silently-outdated facts (#3860),commit 28f2b07b7
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(subagents): surface turn-budget cap as MAX_TURNS_REACHED with partial result (#3875 Phase 2) (#3949),commit 0664ea224
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(web_fetch): add SSRF guard for self-hosted providers (#3942),commit 12eda6c70
+specialized,deerflow,v2.1.0,2026-09-24,guard,feat(guardrails): persist security interventions as run events (#3837),commit e5d361876
+specialized,deerflow,v2.1.0,2026-09-24,guard,fix(gateway): clamp client-supplied recursion_limit to prevent runaway runs (#3903),commit 4e6248f01
+specialized,deerflow,v2.1.0,2026-09-24,truncation,fix: don't flag outline as truncated at exactly MAX_OUTLINE_ENTRIES headings (#3856),commit d9305989f
+specialized,deerflow,v2.1.0,2026-09-24,side,fix: generate fallback title for interrupted first-turn runs (#3874),commit 2e15e3fe0
+specialized,deerflow,v2.1.0,2026-09-24,compaction,feat: preserve durable context across summarization (#3887),commit 442248dd0
+specialized,deerflow,v2.1.0,2026-09-24,side,fix(title): avoid default LLM call before stream end (#3885),commit 2453718ac
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix: ignore middleware prompts in run journal input (#3780),commit e5a610e84
+specialized,deerflow,v2.1.0,2026-09-24,reminder,fix(agents): skip dateless reminders in dynamic-context date scan (#3685),commit 2f9ceacb9
+specialized,deerflow,v2.1.0,2026-09-24,side,fix(middleware): prevent title middleware from streaming tokens (#3566),commit c495736f0
+specialized,deerflow,v2.1.0,2026-09-24,prompt,fix(security): add input sanitization middleware for prompt-injection defense (#3630) (#3662),commit e7b88a97e
+specialized,deerflow,v2.1.0,2026-09-24,guard,feat(guardrails): expose authenticated runtime context in GuardrailRequest (#3665),commit 5a699e24a
+specialized,deerflow,v2.2.0,2026-11-04,prompt,fix(tool-output): preserve prompt prefixes by default (#7455),commit 89acf51ca
+specialized,deerflow,v2.2.0,2026-11-04,compaction,fix(memory): flush pre-compaction memory off the event loop (#7530),commit 30b3a012c
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(channels): retry the runtime config file lock instead of failing after ~10s on Windows (#6888),commit 737d50f62
+specialized,deerflow,v2.2.0,2026-11-04,truncation,fix(subagents): preserve test summaries before evidence truncation (#7407),commit 8237bc6c9
+specialized,deerflow,v2.2.0,2026-11-04,truncation,fix(uploads): never truncate an existing upload on same-name collision (#7388),commit c9d3e48a4
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(goal): retain supplied evidence and retry one malformed evaluator verdict (#7345),commit fc4f71966
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(models): honor HTTP-date Retry-After hints in Claude retries (#7295),commit 1278c5192
+specialized,deerflow,v2.2.0,2026-11-04,truncation,fix(workspace): don't infer created or deleted files from truncated snapshots (#7172),commit f5907405a
+specialized,deerflow,v2.2.0,2026-11-04,side,fix(uploads): preserve separate bold spans in outline titles (#7150),commit 1ce0b765d
+specialized,deerflow,v2.2.0,2026-11-04,compaction,fix(memory): preserve consecutive pre-compaction snapshots (#7152),commit ee02e51df
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(codex): honor Retry-After in the provider retry loop (#7151),commit 5e5913f4c
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(sandbox): exempt awk field arithmetic from the shell-variable path guard (#7023),commit 8a1acf800
+specialized,deerflow,v2.2.0,2026-11-04,prompt,fix(agents): strip a leading BOM from SOUL.md before prompt injection (#7061),commit dfb32ef52
+specialized,deerflow,v2.2.0,2026-11-04,guard,feat(skills): add guarded evolution host APIs (#5645),commit d1d0958be
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(sandbox): make failed AIO teardown safely retryable (#7001),commit eae908c00
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(sandbox): reject shell-variable path prefixes in the host-bash guard (#6930),commit 6a6aeb4bf
+specialized,deerflow,v2.2.0,2026-11-04,compaction,fix(summarization): cover all selected history before compaction (#6918),commit 246456694
+specialized,deerflow,v2.2.0,2026-11-04,compaction,fix(compaction): reject manual compaction of threads with pending execution (#6929),commit 3fd03ec2e
+specialized,deerflow,v2.2.0,2026-11-04,truncation,fix(sandbox): truncate quarantine path keys to stay under Windows MAX_PATH (#6880),commit c324f351e
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(llm-error): retry provider errors reported inside a 200 stream (#6897),commit 51bc0f160
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(lark): retry the Windows install lock instead of failing after ~10s (#6881),commit 2fe325f8a
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(memory): retry the scope lock open to absorb a Windows create race (#6870),commit 4e6c18ad9
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(persistence): retry feedback and conversation upserts that lose a race (#6852),commit 4e9f6c68e
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(uploads): stop Windows replacement uploads from being skipped by the multi-link guard (#6821),commit 6ce385b96
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(jina): classify retry budget expiry reliably on Windows (#6789),commit a5e71751d
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(llm-error): retry streamed 200-OK responses that carry no generation chunk (#6803),commit 2cf7424a8
+specialized,deerflow,v2.2.0,2026-11-04,retry,feat(serper): add opt-in bounded transient retries (#6456),commit be62fff07
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(models): keep Claude retries behind request admission (#6545),commit 215758818
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(gateway): make resume retries idempotent (#6499),commit 8b8fdf438
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(skills): keep a slash skill activation when the model call is retried (#6506),commit 16b4fcd96
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(middleware): guard OverflowError when parsing non-finite Retry-After hints (#6455),commit 9472579ef
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(middleware): guard OverflowError when parsing non-finite Retry-After hints (#6455),commit 9472579ef
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(harness): keep a paused batch paused when retrying one failed item (#6417),commit a9e5b6a85
+specialized,deerflow,v2.2.0,2026-11-04,retry,feat(jina): honor bounded Retry-After recovery (#6352),commit 2afd1211a
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(persistence): drain retry dispose across cancellation (#6349),commit e05ca0c4e
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(aio): keep renewal shutdown retryable (#6317),commit c5b9964c2
+specialized,deerflow,v2.2.0,2026-11-04,compaction,perf(summarization): skip the summarizer LLM call for an input already proven no-op (#6318),commit a558884c3
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(subagents): keep isolated-loop shutdown ownership retryable (#6316),commit 78150e9b3
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(e2b): keep shutdown retryable while maintenance workers are live (#6244),commit 6cdc60089
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(boxlite): keep private-loop shutdown retryable (#6283),commit 8237dd75b
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(tui): guard conversation switching and invalid resume references (#6249),commit 4dad94dcc
+specialized,deerflow,v2.2.0,2026-11-04,compaction,feat(runtime): add per-LLM-call telemetry and summarization no-op event (#6236),commit 20bd989fc
+specialized,deerflow,v2.2.0,2026-11-04,guard,refactor(config): converge the boolean guards into one shared helper (#6226),commit 0eed90df3
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(sandbox): keep shutdown retryable while idle reaper is live (#6231),commit 68dcaa602
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(community): refuse non-global addresses in the shared SSRF guard (#6202),commit 7f7668d97
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(community): resolve SSRF-guarded hostnames off the event loop (#6140),commit 457aa3a49
+specialized,deerflow,v2.2.0,2026-11-04,retry,feat(community): add bounded retries for Jina web fetch (#6143),commit f4af75a7f
+specialized,deerflow,v2.2.0,2026-11-04,side,fix(config): reject boolean title max_words/max_chars (#6187),commit 2d192dc24
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(config): reject boolean loop detection thresholds (#6017),commit 63e399f2b
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(agents): keep the todo completion reminder when a model call is retried (#6132),commit 1f1192fd8
+specialized,deerflow,v2.2.0,2026-11-04,reminder,fix(agents): keep the todo completion reminder when a model call is retried (#6132),commit 1f1192fd8
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(config): guard the recovered stream cleanup delay like its heartbeat sibling (#5850),commit 0110845f6
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(config): guard numeric config fields that accepted silently-broken values (#6026),commit f2f9e6f6f
+specialized,deerflow,v2.2.0,2026-11-04,compaction,fix(agent): anchor compaction to runtime model profile (#5566),commit 0ef405a77
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(agents): treat non-finite read_file line bounds as unusable in loop detection (#5990),commit 857eac45c
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(agents): key generic tool calls on all non-narration args in loop detection (#5872),commit 711035d2d
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(tools): make the search coercion guards catch OverflowError (#5957),commit 5092a4594
+specialized,deerflow,v2.2.0,2026-11-04,guard,fix(scheduler): re-read the run row under the writer before guarding update_status (#5860),commit 052ad76f0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,fix(skills): prune ancestor cycles during discovery (#5921),commit bd168e355
+specialized,deerflow,v2.2.0,2026-11-04,prompt,fix(models): keep Claude prompt-cache markers out of thread messages (#5892),commit 4028b6364
+specialized,deerflow,v2.2.0,2026-11-04,prompt,feat(prompts): add operator overlays for core system prompts (#5794),commit 1da284bb3
+specialized,deerflow,v2.2.0,2026-11-04,guard,feat(guardrails): add TypeSafe (Jev) pre-execution tool risk gate (#5712),commit 577c39643
+specialized,deerflow,v2.2.0,2026-11-04,retry,fix(logging): redact space-carrying origin-form targets in urllib3 retry lines (#5745),commit 22b5b5999
+specialized,deerflow,v2.2.0,2026-11-04,compaction,fix: discard stale todo reminders during context compaction (#5614),commit ef21855b8
+specialized,deerflow,v2.2.0,2026-11-04,reminder,fix: discard stale todo reminders during context compaction (#5614),commit ef21855b8
+specialized,deerflow,v2.2.0,2026-11-04,compaction,fix(sandbox): prune ignored entries before the listing limit (#5676),commit 9ae1e585b
+specialized,deerflow,v2.2.0,2026-11-04,prompt,fix(agent): align unattended prompt with tool policy (#4919),commit bd995a6a2
+specialized,deerflow,v2.2.0,2026-11-04,retry,**serper:** Opt-in bounded transient retries for Serper web and image,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,**examples:** The extension example middleware summarizes tool call,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**jina:** Jina web fetch honors provider-directed `Retry-After` recovery,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,side,**scheduler:** Scheduled tasks can be searched by title or prompt. Finding a,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,prompt,**scheduler:** Scheduled tasks can be searched by title or prompt. Finding a,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,prompt,**config:** Operators can now overlay core system prompts without source,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,**context:** Compaction skips the summarizer LLM call when the exact rendered,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**fetch:** Jina `web_fetch` supports opt-in bounded retries through,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,"**guardrails:** New opt-in TypeSafe (Jev) risk gate for tool calls,",CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,"**skills:** Add guarded evolution host APIs for trusted learning extensions,",CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,side,**tui:** The `/threads` and `/model` pickers show thread titles and model,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**web fetch:** Cache unavailable Readability.js probes and stop retrying the,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,**artifacts:** Parse `write-file:` URLs through the exported guarded helper,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,**memory:** Automatic context compaction no longer blocks the event loop,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**scheduler:** Keep manual-trial launch origins stable across retries. A,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**channels:** Retry the runtime channel config sidecar file lock on Windows,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,truncation,**uploads:** Never truncate an existing upload on a same-name collision. The,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**models:** Honor HTTP-date `Retry-After` hints in Claude provider retries.,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,truncation,**workspace:** Stop inferring file creation or deletion from a truncated,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,side,**uploads:** Preserve separate bold spans in document-outline titles such,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,**memory:** Preserve consecutive emergency pre-compaction snapshots in,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**codex:** Honor valid `retry-after-ms` and `Retry-After` hints in provider,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**frontend:** Retry failed Custom Agent setup saves and report creation,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,**summarization:** Consume all selected history from oldest to newest in,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,**compaction:** Reject manual compaction with HTTP 409 when raw checkpoints,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**memory:** Retry transient Windows failures while opening the per-scope,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**llm:** Retry streamed HTTP-200 responses that produce no generation chunk,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,truncation,**agents:** Artifact text detection no longer truncates remote file,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**models:** The Claude adapter no longer retries inside a single request,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,truncation,**llm:** Reasoning-tag cleanup no longer truncates unrelated tags whose,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**gateway:** Keyed resume retries are idempotent. Run execution gives,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**middleware:** A non-finite `Retry-After` hint no longer kills the whole,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**harness:** Retrying one failed item no longer resumes a paused batch.,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**persistence:** The PostgreSQL startup-recovery retry path drains its,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,prompt,**models:** Claude prompt caching no longer places cache breakpoints on,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**skills:** A `/skill-name` activation now survives a retried model call. The,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**frontend:** Retrying a message after its attachment upload fails now keeps,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**frontend:** A failed reconnect after a page refresh is now retried in the same,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,prompt,**tui:** A new prompt no longer races an interrupted run in the same,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,"**community:** The shared SSRF guard now refuses every non-global address,",CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,**community:** The SSRF URL guard no longer stalls the Gateway event loop,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**agents:** A retried model call in plan mode no longer loses the todo,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,**agents:** Context-compaction fraction triggers and fraction-based retention,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,side,**scheduler:** Editing an interval task's title or prompt no longer fails with,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,prompt,**scheduler:** Editing an interval task's title or prompt no longer fails with,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,**composer:** Reserve `context` as a slash command alias. `/context compact` is,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,side,**scheduler:** Preserve a one-time task's execution instant across title and,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,side,**frontend:** Derive the `web_fetch` tool-step title from the first non-blank,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,**middleware:** Discard stale todo reminders during context compaction. After,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,reminder,**middleware:** Discard stale todo reminders during context compaction. After,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,compaction,**sandbox:** Prune ignored entries before applying the remote `ls` listing,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**frontend:** Stop retrying the initial run-creation request after an,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,**agents:** Loop detection no longer hard-stops paginated or content-varying,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,side,**frontend:** Web-fetch result titles no longer show trailing closing,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,side,**config:** `title.max_words` and `title.max_chars` reject YAML booleans.,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**sandbox:** E2B shutdown stays retryable while a maintenance worker is live:,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,"**tui:** Conversation switching is guarded during active runs: `/resume`,",CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,"**sandbox:** With host bash enabled, the local path guard now rejects a",CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,"**sandbox:** With host bash enabled, the local path guard accepts awk",CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**logging:** Redact space-carrying request targets in urllib3 retry log lines.,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,prompt,**docs:** Fix the Apple Container verification instructions. The guide,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,retry,**mcp:** Add test coverage showing that waiters on other event loops retry the,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,**guardrails:** The TypeSafe risk-gate evaluation script,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.2.0,2026-11-04,guard,**config:** The 14 copies of the boolean-rejection guard across `deerflow/config` converge,CHANGELOG.md 2.2.0
+specialized,deerflow,v2.1.0,2026-09-24,compaction,"**context:** Opt-in task notes and compacted-history recall, gated by",CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,guard,**memory:** Opt-in write-side guard against storing paraphrases of a fact,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,guard,"**guardrails:** Authenticated runtime context is exposed in `GuardrailRequest`,",CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,prompt,"**frontend:** Voice dictation, prompt-history recall with arrow keys, composer",CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,compaction,**frontend:** Real-time context window usage is shown as a conversation,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,side,**threads:** Branched conversations get distinguishing titles,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,side,**title:** Attachment-only first turns get a real title instead of the,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,compaction,**client:** Context compaction stores its result in,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,guard,**models:** Guard the Claude Code credential loader against a malformed,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,guard,**middleware:** Stop loop detection from cutting off an agent that pages,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,guard,**subagents:** Give `max_turns` the meaning operators read it as. It was,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,guard,**middleware:** Stop a guard that removes tool calls from breaking every later,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,retry,**runtime:** Stop a keyed run retry from failing with 500 on the SQL run,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,reminder,**agents:** Skip dateless reminders in the dynamic-context date scan; load,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,compaction,**subagents:** Inherit `LoopDetectionMiddleware` and summarization middleware,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,guard,**sandbox:** Guard the reverse path-translation and output-masking regexes,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,compaction,**frontend:** Preserve messages and durable context across summarization;,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,truncation,**harness:** Don't flag the outline as truncated at exactly `MAX_OUTLINE_ENTRIES`,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,guard,**guardrails:** Propagate internal owner attribution into the guardrail,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,compaction,**summarization:** Summarize with the run model and fall back on,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,prompt,**nginx:** Allow long chat prompts through `/api/langgraph/` without a raw,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,prompt,**middleware:** Restore the system-prompt injection that teaches the model,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,retry,**agents:** A retried model call no longer reaches the provider without the,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,prompt,**subagents:** A subagent keeps its instructions after its context is,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,truncation,**sandbox:** Report `read_file` truncation in lines and name the line to,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,side,**frontend:** Keep a renamed thread's title in sync across the active chat,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,truncation,"**frontend:** Truncate selected model names to the selector button width, so",CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,truncation,"**frontend:** Truncate long subtask card titles to one line with a tooltip,",CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,side,"**frontend:** Truncate long subtask card titles to one line with a tooltip,",CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,side,**agents:** Conversation titles are generated from the user's original,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,compaction,**agents:** Fraction summarization triggers resolve against the model's,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,side,**community:** Tavily Extract results without a `title` fall back to the,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,compaction,"**subagents:** After compaction, the delegation ledger distinguishes",CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,prompt,**prompt-injection:** New input-sanitization middleware defends against,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,prompt,**prompt-injection:** HTML-escape untrusted content rendered into model prompts,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,prompt,**prompt-injection:** Escape MindIE tool-response framing. The provider's,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,prompt,**prompt-injection:** Close two input-sanitization bypasses.,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,guard,**web_fetch:** SSRF guard for self-hosted providers. ([#3942]),CHANGELOG.md 2.1.0
+specialized,deerflow,v2.1.0,2026-09-24,guard,**guardrails:** An empty allowlist now denies all tools instead of failing,CHANGELOG.md 2.1.0
+specialized,deerflow,v2.0.0,2026-06-25,guard,**loop-detection:** Make loop detection configurable with per-tool frequency,CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,compaction,**defaults:** Raise default summarization trigger threshold. ([#3174]),CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,guard,**skill:** Add `blocking-io-guard` skill for blocking-IO triage and runtime,CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,reminder,**middleware:** Prevent todo completion reminder IM-message leak. ([#2907]),CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,guard,**subagents:** Raise general-purpose `max_turns` to 150 and default timeout to,CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,retry,**sandbox:** Create a shell session before retrying on a fresh id. ([#3577]),CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,retry,**channels:** Centralize shared channel retry helpers. ([#3583]),CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,guard,**channels:** Add operational guardrails. ([#3584]),CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,retry,**auth:** Replace setup-status 429 rate limit with a cached response.,CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,prompt,**frontend:** Remove the Backspace shortcut for deleting prompt attachments.,CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,prompt,"**replay-e2e:** Match replay by conversation, not the living system prompt.",CHANGELOG.md 2.0.0
+specialized,deerflow,v2.0.0,2026-06-25,reminder,**todo (refactor):** Remove the unused completion reminder counter. ([#3530]),CHANGELOG.md 2.0.0

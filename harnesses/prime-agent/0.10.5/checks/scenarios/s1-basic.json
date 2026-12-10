@@ -1,0 +1,61 @@
+{
+ "name": "s1-basic",
+ "task": "Write hello to out.txt",
+ "replies": [
+  {
+   "reasoning": "Look first.",
+   "calls": [
+    {
+     "id": "call_p1",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('hi')\\nx = 41\"}"
+    },
+    {
+     "id": "call_p2",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"x + 1\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "Shell.",
+   "calls": [
+    {
+     "id": "call_p3",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"r = await bash('echo hi && ls')\\nprint(r.output)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9400,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "Write.",
+   "calls": [
+    {
+     "id": "call_p4",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"open('out.txt','w').write('hello\\\\n')\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9600,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "Done.",
+   "content": "Wrote hello to out.txt.",
+   "usage": {
+    "prompt_tokens": 9800,
+    "completion_tokens": 10
+   }
+  }
+ ]
+}

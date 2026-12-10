@@ -1,0 +1,78 @@
+{
+  "entry": "minimax-code/0.7.10",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/minimax-code/0.7.10/run.ts",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08): harbor-config.yaml top-level `contextManagement.compactionTriggerAt: 28000` (via config-patch.awk; shipped 174,435); replayed 2026-12-09: the count is the copy's port of mcode's measurer (count.ts, gpt-tokenizer 3.4.0 o200k), the trigger set at load from --compaction-trigger-at",
+  "based_on": "2026-11-27-minimax-code-rec1",
+  "batch": 1,
+  "night": 2,
+  "replay_args": [
+    "--compaction-trigger-at",
+    "28000"
+  ],
+  "copy_needs": "a flag or host value for the `when` min (harness.yaml:323); o200k in `lib/`",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse"
+  ],
+  "requests_estimate": 220,
+  "recordings": [
+    {
+      "recording": "fix-git__gZgu9ES",
+      "args": [
+        "--compaction-trigger-at",
+        "28000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 0,
+      "trigger": "none due, none fired",
+      "count_source": "C"
+    },
+    {
+      "recording": "cobol-modernization__yDv3Xfi",
+      "args": [
+        "--compaction-trigger-at",
+        "28000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 3,
+      "trigger": "same request, 3 of 3",
+      "count_source": "C"
+    },
+    {
+      "recording": "make-mips-interpreter__DsNruRE",
+      "args": [
+        "--compaction-trigger-at",
+        "28000"
+      ],
+      "expect": "NOT TOKEN-IDENTICAL",
+      "expect_wire": "NOT WIRE-IDENTICAL",
+      "compactions": 28,
+      "trigger": "same request, 40 of 40 checkpoint requests (28 compactions, 11 empty summaries, 1 unanswered)",
+      "count_source": "C",
+      "why": "from seq 106 the summary appendix of mcode has a Background cadence section from hidden background-task bookkeeping the copy does not rebuild (NOTES.md, Compaction proof); with it removed all 28 summaries are the same"
+    },
+    {
+      "recording": "path-tracing-reverse__Bz3Fh52",
+      "args": [
+        "--compaction-trigger-at",
+        "28000"
+      ],
+      "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED",
+      "compactions": 26,
+      "trigger": "same request, 32 of 32 (26 compactions, 5 empty summaries, 1 unanswered; 9 hall and 1 hmid candidates asked again)",
+      "count_source": "C"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "s06-length-call",
+ "task": "Say hi with a command.\n",
+ "replies": [
+  {
+   "reasoning": "Run it.",
+   "content": "Running.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-f1f1f1f1f1f1f1f1",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"echo hi\"}"
+    }
+   ],
+   "finish": "length"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "task": "Count the lines in notes.txt and report. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, which matters for when the title is made by the harness.",
+ "files": {
+  "notes.txt": "a\nb\n"
+ },
+ "config": {
+  "provider": {
+   "kit": {
+    "npm": "@ai-sdk/openai-compatible",
+    "options": {
+     "baseURL": "http://192.0.2.1:8788/r/SYNTH/v1",
+     "apiKey": "{env:MOUSEION_PROXY_KEY}"
+    },
+    "models": {
+     "kit.glm-5.3-flash": {
+      "reasoning": true,
+      "limit": {
+       "context": 50000,
+       "output": 8000
+      }
+     }
+    }
+   }
+  }
+ },
+ "routes": [
+  {
+   "marker": "You are a context summarization agent",
+   "replies": [
+    {
+     "reasoning": "Summarize.",
+     "text": "## Goal\nCount lines.\n## Progress\nRan wc."
+    }
+   ]
+  }
+ ],
+ "replies": [
+  {
+   "reasoning": "Look.",
+   "usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 45000,
+    "total_tokens": 45050,
+    "completion_tokens_details": {
+     "reasoning_tokens": 20
+    },
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "calls": [
+    {
+     "id": "chatcmpl-tool-c1",
+     "name": "bash",
+     "args": "{\"command\": \"wc -l notes.txt\", \"description\": \"count\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Again.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-c2",
+     "name": "bash",
+     "args": "{\"command\": \"cat notes.txt\", \"description\": \"show\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "text": "2 lines."
+  },
+  {
+   "reasoning": "Done.",
+   "text": "2 lines."
+  }
+ ]
+}

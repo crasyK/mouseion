@@ -1,0 +1,20 @@
+{
+ "note": "AGENTS.md and CLAUDE.md in a git repository; a failing command, a schema failure, an unknown tool, empty and repairable argument text, non-ASCII and escapes; parallel calls.",
+ "task": "Fix the build. Ünïcödé task with \"quotes\" and a\ttab.",
+ "git": true,
+ "files": {"AGENTS.md": "# Project rules\nAlways run tests.\n", "CLAUDE.md": "Claude rules: be brief.", "src/main.c": "int main(){return 0;}\n"},
+ "replies": [
+  {"reasoning": ["Check the tree."],
+   "calls": [{"id": "call_a1", "name": "bash", "args": "{\"description\": \"Run a failing command\", \"command\": \"printf 'out\\\\n'; printf 'err\\\\n' >&2; false\"}"},
+             {"id": "call_a2", "name": "bash", "args": "{\"command\": \"ls\"}"},
+             {"id": "call_a3", "name": "nonexistent_tool", "args": "{\"x\": 1}"},
+             {"id": "call_a4", "name": "job_list", "args": ""}]},
+  {"content": ["Trying a write with odd text: é ✓ \\u00e9."],
+   "calls": [{"id": "call_a5", "name": "write", "args": "{\"file_path\": \"notes/ü.txt\", \"content\": \"line1\nline2 \\u00e9 \\ud83d\\ude00\", \"extra\": 1.50}"},
+             {"id": "call_a6", "name": "read", "args": "{\"file_path\": \"src/main.c\", \"limit\": \"3\"}"}]},
+  {"reasoning": ["Silent command next."],
+   "calls": [{"id": "call_a7", "name": "bash", "args": "{\"description\": \"Silent\", \"command\": \"true\"}"},
+             {"id": "call_a8", "name": "edit", "args": "{\"file_path\": \"src/main.c\", \"old_string\": \"return 0\", \"new_string\": \"return 1\"}"}]},
+  {"content": ["  "], "reasoning": ["Finished."]}
+ ]
+}

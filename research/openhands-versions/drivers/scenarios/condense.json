@@ -1,0 +1,132 @@
+{
+ "task": "Run eight echo commands.",
+ "files": {},
+ "env": {
+  "LLM_REASONING_EFFORT": "high"
+ },
+ "condenser": {
+  "max_size": 10,
+  "keep_first": 2
+ },
+ "replies": {
+  "main": [
+   {
+    "reasoning": "r1",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_01",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"echo step 1\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r2",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_02",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"echo step 2\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r3",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_03",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"echo step 3\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r4",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_04",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"echo step 4\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r5",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_05",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"echo step 5\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r6",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_06",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"echo step 6\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r7",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_07",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"echo step 7\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r8",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_08",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"echo step 8\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   }
+  ],
+  "condense": [
+   {
+    "content": "USER_CONTEXT: run echoes\nCOMPLETED: steps 1-3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2 @@
+{"task": "smoke", "about": "four replies without an action: retry() gives up, the agent returns no action, the episode is truncated",
+ "replies": [{"content": "no tags 1"}, {"content": "<think>x</think>"}, {"content": "<action></action>"}, {"content": "<action>\nclick('1') click('2')\n</action>"}]}

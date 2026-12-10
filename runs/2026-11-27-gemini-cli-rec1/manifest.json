@@ -1,0 +1,79 @@
+{
+ "entry": "gemini-cli/0.71.1",
+ "runner": [
+  "node",
+  "--import",
+  "tsx",
+  "harnesses/gemini-cli/0.71.1/run.ts",
+  "replay"
+ ],
+ "note": "gemini-cli/0.71.1 recording run 1 (2026-11-30): smoke fix-git__qthDtt9, then the 10 tasks (cobol-modernization launches the generalist sub-agent once).",
+ "recordings": [
+  {
+   "recording": "fix-git__qthDtt9",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "cobol-modernization__xmwnsRU",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "constraints-scheduling__6vUHLMq",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "fix-git__Ky23gcR",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "log-summary-date-ranges__UfPrCfz",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "nginx-request-logging__hthL2o5",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openssl-selfsigned-cert__nZJLUpZ",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "overfull-hbox__4kWw2yK",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "polyglot-c-py__AmWykVp",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "regex-log__bEqmP77",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "sqlite-db-truncate__eY3oELM",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Read a file: text, or an image (jpg, png, gif, webp, bmp). Text is cut at 2000 lines or 50KB: use offset and limit for the rest.",
+  "input": {
+    "type": "object",
+    "required": [
+      "path"
+    ],
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path to the file to read (relative or absolute)"
+      },
+      "offset": {
+        "type": "number",
+        "description": "Line number to start reading from (1-indexed)"
+      },
+      "limit": {
+        "type": "number",
+        "description": "Maximum number of lines to read"
+      }
+    }
+  }
+}

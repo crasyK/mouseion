@@ -1,0 +1,57 @@
+{
+  "description": "Ask your owner one question you cannot go on without. Offer two to six options when you can, each a short label with a line on what it means, the one you recommend first; multiSelect when several may be picked. One question per call. It returns at once: then end your turn unless you can go on without the answer, which comes as your owner's next message. Not for permission: that is asked by itself.",
+  "input": {
+    "type": "object",
+    "required": [
+      "question"
+    ],
+    "properties": {
+      "question": {
+        "type": "string",
+        "description": "The question, in one or two sentences"
+      },
+      "header": {
+        "type": "string",
+        "description": "A few words over the question, 12 characters at most, such as \"Database\""
+      },
+      "options": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "label"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "The answer, in a few words"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What it means or costs, in one line"
+                }
+              }
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "description": "Two to six answers to pick from."
+      },
+      "multiSelect": {
+        "type": "boolean",
+        "description": "true."
+      },
+      "choices": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Answers as plain labels, instead of options"
+      }
+    }
+  }
+}

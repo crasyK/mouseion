@@ -1,0 +1,48 @@
+# Stagehand 4.5.0 (npm @browserbasehq/stagehand 4.5.0, tarball sha256 362ce821cf82f42ffd9734c16f38bd7dfa2f33ec065451fbf5b00ad75333aabd;
+# github.com/browserbase/stagehand tag @browserbasehq/stagehand@4.5.0, commit a64ed2a87f4128a918f8ab2dca6f59f0c5aed1a7;
+# its extension runtime 1.4.0, protocol 3.2.0), as a TypeScript user's script drives it: Stagehand.create({browser,
+# model: {generate}}) with the bring-your-own-LLM callback, and act / observe / extract on a local headless Chromium
+# (research/stagehand-versions/). MIT License, Copyright (c) 2024 Browserbase Inc. (notice in NOTES.md). The request texts
+# are texts.yaml, made by Stagehand's own prompt builders (checks/build_texts.ts).
+#
+# Stagehand v4 is not a conversation and has no agent loop: v4 moved its logic into a browser extension, and each
+# primitive makes its own model calls, each ONE system message and ONE user message, a JSON schema as response_format,
+# no tools (research/stagehand-versions/request-assembly.md). How the file maps (NOTES.md has the gap table):
+# - One run per script. Each primitive the script calls (act, observe, extract) is a turn: the host gives it as the
+#   user's message, which never reaches the model (gap 2).
+# - The pre_request hook `call` gives every request its two messages: `replace_context` with the system text and the
+#   user text of `with` that the host names (the call kind: act, step_two, observe, extract, metadata), filled with the
+#   host's values when the hook fires (the instruction, the accessibility tree, the first action, the extraction).
+# - The post_response hook `reply` reads the reply as Stagehand does (the AI SDK's JSON parse, the schema's checks,
+#   the services' rules) and answers `retry` for the primitive's next call (extract's Metadata call after the
+#   Extraction; act's second call after a two-step first action) or `allow`: the turn ends with the primitive.
+# - The accessibility tree and the browser's side (which element an id names, whether an action ran) are the world
+#   (the run's world log); the request's response_format (the call's JSON schema) is the host's (gap 3).
+spec: harness/0.7.7
+name: stagehand-4.5.0
+prompt: ""   # never sent: the hook `call` gives every request its system message
+host_values: [ACTION, PREVIOUS_ACTION, INSTRUCTION, DOM, EXTRACTED]
+request:
+  tools: []
+handlers:
+  stagehand_call:
+    description: >-
+      The request of the primitive's current call (the extension's services: actService, observeService,
+      extractService; inference.ts), as `replace_context` with `system` the kind's system text and one user message,
+      the kind's user text, both from `with`, already filled with the host's values.
+  stagehand_reply:
+    description: >-
+      Stagehand's reading of a reply: the AI SDK parses the text as JSON and checks it against the call's schema, the
+      extension checks it again (inference.ts schemas). Extraction read: `retry` (the Metadata call). Act read with an
+      element the snapshot's xpath map knows and twoStep true: the browser acts (the world), then `retry` (the second
+      call). Everything else, a failed read included: `allow`, the primitive is over.
+hooks:
+  - id: call
+    on: pre_request
+    run: stagehand_call
+    with: {$include: texts.yaml}
+  - id: reply
+    on: post_response
+    run: stagehand_reply
+limits:
+  max_continues: 0   # a turn ends when its primitive ends; nothing asks the model to go on

@@ -1,0 +1,36 @@
+{
+ "name": "s9-wake",
+ "task": "Start a slow job and wait for it.",
+ "replies": [
+  {
+   "reasoning": "Start.",
+   "calls": [
+    {
+     "id": "call_w1",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"r = await bash('sleep 2; echo done-slow')\\nprint(r.running)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "Wait for the notice.",
+   "content": "Waiting for the job.",
+   "usage": {
+    "prompt_tokens": 9400,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "Got it.",
+   "content": "The job finished.",
+   "usage": {
+    "prompt_tokens": 9800,
+    "completion_tokens": 10
+   }
+  }
+ ]
+}

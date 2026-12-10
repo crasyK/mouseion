@@ -1,0 +1,64 @@
+{
+ "task": "Read a file.",
+ "gitInit": false,
+ "files": {
+  "a.txt": "one\ntwo\n"
+ },
+ "titles": [
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-t0002",
+     "name": "StructuredOutput",
+     "args": "{\"title\": \"Greeting\"}"
+    }
+   ]
+  }
+ ],
+ "replies": [
+  {
+   "reasoning": "Read with camelCase.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-r1",
+     "name": "read",
+     "args": "{\"filePath\": \"a.txt\", \"limit\": 5}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Mixed case tool.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-r2",
+     "name": "Read",
+     "args": "{\"file_path\": \"a.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "text": "ok"
+  }
+ ],
+ "config": {
+  "provider": {
+   "kit": {
+    "models": {
+     "kit.glm-5.3-flash": {
+      "variants": {
+       "high": {
+        "reasoningEffort": "high"
+       }
+      }
+     }
+    },
+    "options": {
+     "baseURL": "http://192.0.2.1:8788/r/SYNTH/v1",
+     "apiKey": "{env:OPENAI_API_KEY}"
+    },
+    "npm": "@ai-sdk/openai-compatible"
+   }
+  }
+ }
+}

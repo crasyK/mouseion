@@ -1,0 +1,14 @@
+{
+ "note": "A plain run: reasoning, text and two calls in one reply (run_commands with two commands, read_files); an editor create; a text-only reply (the completion reminder comes back); submit_and_exit.",
+ "task": "Create hello.txt containing the word hello, then show it.",
+ "files": {"notes.txt": "first line\nsecond line\n"},
+ "replies": [
+  {"reasoning": ["I should look ", "at the directory first."], "content": ["Let me look around."],
+   "calls": [{"id": "call_b1", "name": "run_commands", "args": ["{\"commands\": [\"ls -la\", ", "\"cat missing.txt\"]}"]},
+             {"id": "call_r1", "name": "read_files", "args": "{\"files\": [{\"path\": \"@APP@/notes.txt\"}]}"}]},
+  {"reasoning": ["Now write the file."],
+   "calls": [{"id": "call_w1", "name": "editor", "args": "{\"path\": \"@APP@/hello.txt\", \"new_text\": \"hello\\n\"}"}]},
+  {"reasoning": ["Done, I think."], "content": ["Created hello.txt with ", "the word hello."]},
+  {"reasoning": ["Submit."], "calls": [{"id": "call_s1", "name": "submit_and_exit", "args": "{\"summary\": \"Created hello.txt with hello.\", \"verified\": true}"}]}
+ ]
+}

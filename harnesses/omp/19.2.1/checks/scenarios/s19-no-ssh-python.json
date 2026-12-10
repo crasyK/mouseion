@@ -1,0 +1,10 @@
+{
+ "note": "A container without an ssh client and without Python (as most Terminal-Bench tasks): the prompt leaves out the ssh:// line; an eval call in Python finds no interpreter, and from the next request on the eval tool offers JavaScript only.",
+ "task": "Print 1+1 with Python.",
+ "hide": ["python3", "python", "python3.12", "pip3", "ssh"],
+ "replies": [
+  {"reasoning": ["Use eval."], "calls": [{"id": "call_p1", "name": "eval", "args": "{\"language\": \"py\", \"code\": \"print(1+1)\"}"}]},
+  {"reasoning": ["No Python; use bash."], "calls": [{"id": "call_b1", "name": "bash", "args": "{\"command\": \"echo 2\"}"}]},
+  {"reasoning": ["Done."], "content": ["It is 2."]}
+ ]
+}

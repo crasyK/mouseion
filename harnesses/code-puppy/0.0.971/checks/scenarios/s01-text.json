@@ -1,0 +1,12 @@
+{
+ "name": "s01-text",
+ "task": "Line one with 'quotes' and \"double\".\n\n  Line two:\tpath /app/x.py and back\\slash $HOME.\n- item",
+ "replies": [
+  {
+   "reply": {
+    "reasoning": "The user wants a fix.",
+    "content": "Done: nothing to fix."
+   }
+  }
+ ]
+}

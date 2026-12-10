@@ -1,0 +1,48 @@
+recording: recordings/cobol-modernization__AXr86Xq.jsonl
+requests: 41 (main 33, title 1, checkpoint writer 7 in 1 launch(es), other 0)
+host values: {"CWD":"/app","GIT_ROOT":"/","NO_GIT":"","PLATFORM":"linux","XDG_DATA_HOME":"/logs/agent/mimo/xdg-data","PROJECT_ID":"global","SESSION_ID":"ses_ffe5dd450d505ffeMc5vjviobJ","INSTRUCTIONS":""}
+title 1 (seq 1): identical, same bytes
+main 1 (seq 2): identical, same bytes
+main 2 (seq 3): identical, same bytes
+main 3 (seq 4): identical, same bytes
+main 4 (seq 5): identical, same bytes
+main 5 (seq 6): identical, same bytes
+main 6 (seq 7): identical, same bytes
+main 7 (seq 8): identical, same bytes
+main 8 (seq 9): identical, same bytes
+main 9 (seq 10): identical, same bytes
+main 10 (seq 11): identical, same bytes
+main 11 (seq 12): identical, same bytes
+main 12 (seq 13): identical, same bytes
+main 13 (seq 14): identical, same bytes
+writer 1 1 (seq 16): identical, same bytes
+writer 1 2 (seq 17): identical, same bytes
+writer 1 3 (seq 20): identical, same bytes
+writer 1 4 (seq 21): identical, same bytes
+writer 1 5 (seq 25): identical, same bytes
+writer 1 6 (seq 26): identical, same bytes
+writer 1 7 (seq 27): identical, same bytes
+main 14 (seq 15): identical, same bytes
+main 15 (seq 18): identical, same bytes
+main 16 (seq 19): identical, same bytes
+main 17 (seq 22): identical, same bytes
+main 18 (seq 23): identical, same bytes [HTTP 500]
+main 19 (seq 24): identical, same bytes
+main 20 (seq 28): identical, same bytes
+main 21 (seq 29): identical, same bytes
+main 22 (seq 30): identical, same bytes
+main 23 (seq 31): identical, same bytes
+main 24 (seq 32): identical, same bytes
+main 25 (seq 33): identical, same bytes
+main 26 (seq 34): identical, same bytes
+main 27 (seq 35): identical, same bytes
+main 28 (seq 36): identical, same bytes
+main 29 (seq 37): identical, same bytes
+main 30 (seq 38): identical, same bytes
+main 31 (seq 39): identical, same bytes
+main 32 (seq 40): identical, same bytes
+main 33 (seq 41): identical, same bytes
+checkpoint writer 1: launched before main request 14; inherits 19 message(s) as recorded (the copy's estimate: 17)
+title: the title request completed
+TOKEN-IDENTICAL (41 of 41 requests also byte-identical)
+WIRE-IDENTICAL (every recorded request is one the copy sent)

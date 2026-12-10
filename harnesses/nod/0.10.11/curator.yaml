@@ -1,0 +1,14 @@
+# Nod 0.10.11, rebuilt as a Fausth harness: a curator's call, one model call without tools
+# (src/providers/pi/memory-curator.ts: pi's completeSimple with the task's instructions as system prompt and the
+# task's input as JSON in the one user message). Apache-2.0 (c) n8n.
+#
+# Nod's curators share this call: the selected model's check ('check'), the action review before an app call or a
+# send ('review', src/server/trust.ts), the access check of each fetched email ('access'), memory learning and recall,
+# the classifier, image descriptions. Which instructions and which input is Nod's server's, from its state (the cut,
+# NOTES.md): INSTRUCTIONS and the message are the host's, taken from the curator port's log (world.jsonl). The
+# output limit (8192, 2048 for ideas, 512 for the bounded classify, attention and activity tasks) and the effort are
+# the wire's (run.ts).
+spec: harness/0.7.7
+name: nod-0.10.11-curator
+host_values: [INSTRUCTIONS]
+prompt: "${INSTRUCTIONS}"

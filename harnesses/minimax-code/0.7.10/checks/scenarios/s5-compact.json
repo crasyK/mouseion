@@ -1,0 +1,84 @@
+{
+ "note": "Compaction, twice: the checkpoint request (the main request plus the instruction, tools kept), then developer, summary (the reply trimmed, the session folder, the task as JSON with its timestamp), catalog, session-id reminder; a git repository and a long multi-line task with quotes, tabs, backslashes and non-ASCII.",
+ "task": "Fix the \"widget\" in src/w.py — ü ✓\n\nStep 0: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 1: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 2: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 3: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 4: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 5: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 6: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 7: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 8: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 9: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 10: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 11: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 12: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 13: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 14: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 15: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 16: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 17: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 18: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 19: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 20: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 21: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 22: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 23: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 24: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 25: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 26: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 27: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 28: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 29: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 30: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 31: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 32: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 33: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 34: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 35: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 36: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 37: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 38: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 39: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 40: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 41: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 42: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 43: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 44: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 45: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 46: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 47: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 48: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 49: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 50: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 51: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 52: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 53: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 54: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 55: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 56: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 57: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 58: keep 'quotes' and \\backslashes\\ and tabs\there.\nStep 59: keep 'quotes' and \\backslashes\\ and tabs\there.\n\nThat's all.\n",
+ "git": true,
+ "files": {
+  "a.txt": "alpha\n"
+ },
+ "replies": [
+  {
+   "reasoning": [
+    "Read."
+   ],
+   "calls": [
+    {
+     "id": "call_c1",
+     "name": "read",
+     "args": "{\"path\": \"a.txt\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 10000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "calls": [
+    {
+     "id": "call_c2",
+     "name": "bash",
+     "args": "{\"command\": \"echo two #K:c2\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 175000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "calls": [
+    {
+     "id": "call_c3",
+     "name": "bash",
+     "args": "{\"command\": \"echo three #K:c3\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 175000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "content": [
+    "Done."
+   ],
+   "usage": {
+    "prompt_tokens": 12500,
+    "completion_tokens": 40
+   }
+  }
+ ],
+ "compaction": [
+  {
+   "reasoning": [
+    "Summarize."
+   ],
+   "content": [
+    "\n\n## Goal\nfix widget\n\n## Completed Work\nread a.txt\n\n"
+   ],
+   "usage": {
+    "prompt_tokens": 175500,
+    "completion_tokens": 60
+   }
+  },
+  {
+   "content": [
+    "## Goal\nsecond\n"
+   ],
+   "usage": {
+    "prompt_tokens": 175500,
+    "completion_tokens": 60
+   }
+  }
+ ]
+}

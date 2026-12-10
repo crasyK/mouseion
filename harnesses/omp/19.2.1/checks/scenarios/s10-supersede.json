@@ -1,0 +1,48 @@
+{
+ "note": "A 40-line file read twice, then a reasoning-only stop: the turn ends, omp's per-turn pass prunes the older read, and the retry request shows it superseded.",
+ "task": "Inspect big.txt.",
+ "files": {
+  "big.txt": "row 1 of the big file with some padding text to make it longer\nrow 2 of the big file with some padding text to make it longer\nrow 3 of the big file with some padding text to make it longer\nrow 4 of the big file with some padding text to make it longer\nrow 5 of the big file with some padding text to make it longer\nrow 6 of the big file with some padding text to make it longer\nrow 7 of the big file with some padding text to make it longer\nrow 8 of the big file with some padding text to make it longer\nrow 9 of the big file with some padding text to make it longer\nrow 10 of the big file with some padding text to make it longer\nrow 11 of the big file with some padding text to make it longer\nrow 12 of the big file with some padding text to make it longer\nrow 13 of the big file with some padding text to make it longer\nrow 14 of the big file with some padding text to make it longer\nrow 15 of the big file with some padding text to make it longer\nrow 16 of the big file with some padding text to make it longer\nrow 17 of the big file with some padding text to make it longer\nrow 18 of the big file with some padding text to make it longer\nrow 19 of the big file with some padding text to make it longer\nrow 20 of the big file with some padding text to make it longer\nrow 21 of the big file with some padding text to make it longer\nrow 22 of the big file with some padding text to make it longer\nrow 23 of the big file with some padding text to make it longer\nrow 24 of the big file with some padding text to make it longer\nrow 25 of the big file with some padding text to make it longer\nrow 26 of the big file with some padding text to make it longer\nrow 27 of the big file with some padding text to make it longer\nrow 28 of the big file with some padding text to make it longer\nrow 29 of the big file with some padding text to make it longer\nrow 30 of the big file with some padding text to make it longer\nrow 31 of the big file with some padding text to make it longer\nrow 32 of the big file with some padding text to make it longer\nrow 33 of the big file with some padding text to make it longer\nrow 34 of the big file with some padding text to make it longer\nrow 35 of the big file with some padding text to make it longer\nrow 36 of the big file with some padding text to make it longer\nrow 37 of the big file with some padding text to make it longer\nrow 38 of the big file with some padding text to make it longer\nrow 39 of the big file with some padding text to make it longer\nrow 40 of the big file with some padding text to make it longer\n"
+ },
+ "replies": [
+  {
+   "reasoning": [
+    "Read it."
+   ],
+   "calls": [
+    {
+     "id": "call_p1",
+     "name": "read",
+     "args": "{\"path\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Again."
+   ],
+   "calls": [
+    {
+     "id": "call_p2",
+     "name": "read",
+     "args": "{\"path\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "thinking only"
+   ]
+  },
+  {
+   "content": [
+    "Inspected."
+   ]
+  },
+  {
+   "content": [
+    "Inspected again."
+   ]
+  }
+ ]
+}

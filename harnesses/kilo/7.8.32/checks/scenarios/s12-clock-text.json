@@ -1,0 +1,29 @@
+{
+ "name": "s12-clock-text",
+ "task": "Count the lines of a.txt and say how many.",
+ "files": {
+  "a.txt": "one\ntwo\n"
+ },
+ "clock": true,
+ "replies": [
+  {
+   "delay": 3,
+   "deltas": [
+    ["reasoning", "Count with wc."],
+    {"sleep": 3, "clock_back": 5},
+    ["content", "Counting the lines."],
+    {"call": 0, "id": "call_t1", "name": "bash", "arguments": "{\"command\":\"wc -l a.txt\",\"description\":\"Count lines\"}"}
+   ]
+  },
+  {
+   "reasoning": "Two.",
+   "calls": [
+    {"id": "call_t2", "name": "read", "arguments": "{\"filePath\":\"a.txt\"}"}
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "content": "a.txt has 2 lines."
+  }
+ ]
+}

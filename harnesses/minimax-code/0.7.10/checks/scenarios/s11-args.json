@@ -1,0 +1,94 @@
+{
+ "note": "Argument texts: not JSON at all ({}), trailing junk (partial-JSON completion), truncated inside a string and inside a number, non-ASCII and escapes; reasoning streamed as `reasoning`; parallel calls with split deltas; whitespace-only text with a call; text before reasoning in one delta.",
+ "task": "Argument edge cases ü.",
+ "files": {
+  "notes.txt": "x\n"
+ },
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_g1",
+     "name": "bash",
+     "args": "not json at all"
+    },
+    {
+     "id": "call_g2",
+     "name": "bash",
+     "args": "{\"command\": \"echo ok #K:g2\"} trailing"
+    }
+   ]
+  },
+  {
+   "deltas": [
+    {
+     "reasoning": "Use the other field."
+    },
+    {
+     "content": "  "
+    },
+    {
+     "tool_calls": [
+      {
+       "id": "call_p1",
+       "index": 0,
+       "type": "function",
+       "function": {
+        "name": "read",
+        "arguments": "{\"pa"
+       }
+      }
+     ]
+    },
+    {
+     "tool_calls": [
+      {
+       "id": "call_p2",
+       "index": 1,
+       "type": "function",
+       "function": {
+        "name": "bash",
+        "arguments": "{\"command\": \"echo \\u00fc \\\"q\\\" ✓ #K:p2\"}"
+       }
+      }
+     ]
+    },
+    {
+     "tool_calls": [
+      {
+       "index": 0,
+       "function": {
+        "arguments": "th\": \"notes.txt\", \"limit\": 2"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_t1",
+     "name": "bash",
+     "args": "{\"command\": \"echo trunc #K:t1\", \"description\": \"cut her"
+    },
+    {
+     "id": "call_t2",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\", \"offset\": 1"
+    }
+   ]
+  },
+  {
+   "deltas": [
+    {
+     "content": "Both ",
+     "reasoning_content": "Mixed delta."
+    },
+    {
+     "content": "done."
+    }
+   ]
+  }
+ ]
+}

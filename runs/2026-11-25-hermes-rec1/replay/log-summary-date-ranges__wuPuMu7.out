@@ -1,0 +1,13 @@
+recording: recordings/log-summary-date-ranges__wuPuMu7.jsonl
+lines: 21; chat requests: 5 main, 1 title, 0 summary
+model kit.glm-5.3-flash, reasoning_effort high; host values from the recorded prompt: cwd /app, host WSL (Windows Subsystem for Linux), coding posture off
+window 1310720 (compaction trigger 655360); 4 context-length lookups before the first request (warm-up tool listing, context warm-up, session tool listing, compressor)
+main request 1 (seq 15): identical, same bytes
+main request 2 (seq 16): identical, same bytes
+main request 3 (seq 17): identical, same bytes
+main request 4 (seq 18): identical, same bytes
+main request 5 (seq 19): identical, same bytes
+title request 1 (seq 20): identical, same bytes
+title saved by the title run: 'Count log severities by date range'
+TOKEN-IDENTICAL (6 of 6 chat requests also byte-identical)
+WIRE-IDENTICAL (21 requests: 1 GET /api/v1/models, 1 GET /api/tags, 1 GET /v1/props, 1 GET /props, 1 GET /version, 6 GET /v1/models, 4 POST /api/show, 5 main chat, 1 title chat)

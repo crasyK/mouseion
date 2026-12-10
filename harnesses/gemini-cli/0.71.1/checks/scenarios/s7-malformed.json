@@ -1,0 +1,38 @@
+{
+ "task": "Run a command.",
+ "replies": [
+  {
+   "content": "Calling.",
+   "calls": [
+    {
+     "id": "call_m0",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_m1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo fixed\", \"description\": \"Run it.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "x",
+   "calls": [
+    {
+     "id": "call_m2",
+     "name": "run_shell_command",
+     "arguments": "[1, 2]"
+    }
+   ]
+  },
+  {
+   "content": "All good."
+  }
+ ],
+ "name": "s7-malformed"
+}

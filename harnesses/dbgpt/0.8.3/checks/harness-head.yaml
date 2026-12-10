@@ -1,0 +1,28 @@
+# DB-GPT 0.8.3's data agent (github.com/eosphoros-ai/DB-GPT, tag v0.8.3, commit 547882b8; the "agentic data
+# assistant" of the web UI: POST /api/v1/chat/react-agent, chat_mode chat_react_agent, a SQLite datasource selected,
+# locale en, no skill, no file, no knowledge space), its model behind the `proxy/openai` worker with native function
+# calling (research/dbgpt-versions/). MIT License, Copyright (c) 2023 magic.chen (notice in NOTES.md). `prompt` and
+# `tools` are written by checks/build_yaml.py from DB-GPT's first request; everything below `tools` by hand.
+#
+# DB-GPT is not a conversation. Its ToolCallingReActAgent renders every request afresh from its memory: the system
+# prompt, the earlier turns of the dialogue (question, final answer), the last five memory fragments of this turn
+# (each: the question on the first round, an assistant message "Thought: … / Action: … / Action Input: …", the
+# observation with the path of the step's snapshot file) and the question again. The model calls tools natively; the
+# history shows them only as that text. How the file maps (NOTES.md has the gap table):
+# - The post_response hook `reply` takes every reply: it reads the calls DB-GPT's ToolPack runs (the native calls, or
+#   one text ReAct step) and answers `retry` with them as `call` (0.7.7): the engine runs them through the tools'
+#   bindings (their answers come from the world, gap 2) and logs them as calls, not rendered; a name the ToolPack
+#   doesn't know never runs. The engine never runs the reply's own calls.
+# - The pre_request hook `step` fires before every request. It first finishes the last round from its calls' outputs
+#   (the action output, `verify`, the memory fragment), then answers `replace_context` with the messages DB-GPT
+#   renders, from the texts of `with` and the host's memory (the engine's own conversation is never shown); after a
+#   round that ended the turn (terminate, the round limit) it answers `end`.
+# - A second question in the conversation is a run of the same session (0.7.7 §13.3): the earlier questions and
+#   DB-GPT's final answers are the run's history (`session.history`), which `replace_context` keeps by index.
+# - `${DATABASE}` is the database block DB-GPT builds from the connector (table names, schema, indexes).
+spec: harness/0.7.7
+name: dbgpt-0.8.3-react-agent
+host_values: [DATABASE]
+check_arguments: none
+session:
+  history: {}                                          # each earlier question and its final answer, all of them

@@ -1,0 +1,34 @@
+{
+ "task": "Boundary: one token below the ceiling.",
+ "variant": "high",
+ "files": {
+  "notes.txt": "alpha\nbeta é\ngamma 🙂\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Read it.",
+   "text": "Reading.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-c600000000000001",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 169979,
+    "total_tokens": 169984,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "text": "No compaction happened; done."
+  }
+ ]
+}

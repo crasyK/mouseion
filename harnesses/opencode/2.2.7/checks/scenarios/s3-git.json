@@ -1,0 +1,24 @@
+{
+ "task": "Fix the repo.",
+ "variant": "high",
+ "gitInit": true,
+ "subdir": "sub",
+ "files": {
+  "README.md": "hi\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Look.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-f000000000000001",
+     "name": "shell",
+     "args": "{\"command\": \"git status --short\"}"
+    }
+   ]
+  },
+  {
+   "text": "Clean."
+  }
+ ]
+}

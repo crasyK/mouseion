@@ -1,0 +1,180 @@
+{
+ "note": "A 20,000-token window (model_extra): reads of a large file cross the threshold; the summary request (the conversation plus Continue's prompt, tools kept), then [system, assistant(summary)] without the task, the model's next turns, a second compaction, and a final answer that gets the `continue` user message; the answer after it ends the run.",
+ "task": "Read big.txt several times and report.",
+ "files": {
+  "big.txt": "chunk line 0000 with some filler text to use up tokens quickly\nchunk line 0001 with some filler text to use up tokens quickly\nchunk line 0002 with some filler text to use up tokens quickly\nchunk line 0003 with some filler text to use up tokens quickly\nchunk line 0004 with some filler text to use up tokens quickly\nchunk line 0005 with some filler text to use up tokens quickly\nchunk line 0006 with some filler text to use up tokens quickly\nchunk line 0007 with some filler text to use up tokens quickly\nchunk line 0008 with some filler text to use up tokens quickly\nchunk line 0009 with some filler text to use up tokens quickly\nchunk line 0010 with some filler text to use up tokens quickly\nchunk line 0011 with some filler text to use up tokens quickly\nchunk line 0012 with some filler text to use up tokens quickly\nchunk line 0013 with some filler text to use up tokens quickly\nchunk line 0014 with some filler text to use up tokens quickly\nchunk line 0015 with some filler text to use up tokens quickly\nchunk line 0016 with some filler text to use up tokens quickly\nchunk line 0017 with some filler text to use up tokens quickly\nchunk line 0018 with some filler text to use up tokens quickly\nchunk line 0019 with some filler text to use up tokens quickly\nchunk line 0020 with some filler text to use up tokens quickly\nchunk line 0021 with some filler text to use up tokens quickly\nchunk line 0022 with some filler text to use up tokens quickly\nchunk line 0023 with some filler text to use up tokens quickly\nchunk line 0024 with some filler text to use up tokens quickly\nchunk line 0025 with some filler text to use up tokens quickly\nchunk line 0026 with some filler text to use up tokens quickly\nchunk line 0027 with some filler text to use up tokens quickly\nchunk line 0028 with some filler text to use up tokens quickly\nchunk line 0029 with some filler text to use up tokens quickly\nchunk line 0030 with some filler text to use up tokens quickly\nchunk line 0031 with some filler text to use up tokens quickly\nchunk line 0032 with some filler text to use up tokens quickly\nchunk line 0033 with some filler text to use up tokens quickly\nchunk line 0034 with some filler text to use up tokens quickly\nchunk line 0035 with some filler text to use up tokens quickly\nchunk line 0036 with some filler text to use up tokens quickly\nchunk line 0037 with some filler text to use up tokens quickly\nchunk line 0038 with some filler text to use up tokens quickly\nchunk line 0039 with some filler text to use up tokens quickly\nchunk line 0040 with some filler text to use up tokens quickly\nchunk line 0041 with some filler text to use up tokens quickly\nchunk line 0042 with some filler text to use up tokens quickly\nchunk line 0043 with some filler text to use up tokens quickly\nchunk line 0044 with some filler text to use up tokens quickly\nchunk line 0045 with some filler text to use up tokens quickly\nchunk line 0046 with some filler text to use up tokens quickly\nchunk line 0047 with some filler text to use up tokens quickly\nchunk line 0048 with some filler text to use up tokens quickly\nchunk line 0049 with some filler text to use up tokens quickly\nchunk line 0050 with some filler text to use up tokens quickly\nchunk line 0051 with some filler text to use up tokens quickly\nchunk line 0052 with some filler text to use up tokens quickly\nchunk line 0053 with some filler text to use up tokens quickly\nchunk line 0054 with some filler text to use up tokens quickly\nchunk line 0055 with some filler text to use up tokens quickly\nchunk line 0056 with some filler text to use up tokens quickly\nchunk line 0057 with some filler text to use up tokens quickly\nchunk line 0058 with some filler text to use up tokens quickly\nchunk line 0059 with some filler text to use up tokens quickly\nchunk line 0060 with some filler text to use up tokens quickly\nchunk line 0061 with some filler text to use up tokens quickly\nchunk line 0062 with some filler text to use up tokens quickly\nchunk line 0063 with some filler text to use up tokens quickly\nchunk line 0064 with some filler text to use up tokens quickly\nchunk line 0065 with some filler text to use up tokens quickly\nchunk line 0066 with some filler text to use up tokens quickly\nchunk line 0067 with some filler text to use up tokens quickly\nchunk line 0068 with some filler text to use up tokens quickly\nchunk line 0069 with some filler text to use up tokens quickly\nchunk line 0070 with some filler text to use up tokens quickly\nchunk line 0071 with some filler text to use up tokens quickly\nchunk line 0072 with some filler text to use up tokens quickly\nchunk line 0073 with some filler text to use up tokens quickly\nchunk line 0074 with some filler text to use up tokens quickly\nchunk line 0075 with some filler text to use up tokens quickly\nchunk line 0076 with some filler text to use up tokens quickly\nchunk line 0077 with some filler text to use up tokens quickly\nchunk line 0078 with some filler text to use up tokens quickly\nchunk line 0079 with some filler text to use up tokens quickly\nchunk line 0080 with some filler text to use up tokens quickly\nchunk line 0081 with some filler text to use up tokens quickly\nchunk line 0082 with some filler text to use up tokens quickly\nchunk line 0083 with some filler text to use up tokens quickly\nchunk line 0084 with some filler text to use up tokens quickly\nchunk line 0085 with some filler text to use up tokens quickly\nchunk line 0086 with some filler text to use up tokens quickly\nchunk line 0087 with some filler text to use up tokens quickly\nchunk line 0088 with some filler text to use up tokens quickly\nchunk line 0089 with some filler text to use up tokens quickly\nchunk line 0090 with some filler text to use up tokens quickly\nchunk line 0091 with some filler text to use up tokens quickly\nchunk line 0092 with some filler text to use up tokens quickly\nchunk line 0093 with some filler text to use up tokens quickly\nchunk line 0094 with some filler text to use up tokens quickly\nchunk line 0095 with some filler text to use up tokens quickly\nchunk line 0096 with some filler text to use up tokens quickly\nchunk line 0097 with some filler text to use up tokens quickly\nchunk line 0098 with some filler text to use up tokens quickly\nchunk line 0099 with some filler text to use up tokens quickly\nchunk line 0100 with some filler text to use up tokens quickly\nchunk line 0101 with some filler text to use up tokens quickly\nchunk line 0102 with some filler text to use up tokens quickly\nchunk line 0103 with some filler text to use up tokens quickly\nchunk line 0104 with some filler text to use up tokens quickly\nchunk line 0105 with some filler text to use up tokens quickly\nchunk line 0106 with some filler text to use up tokens quickly\nchunk line 0107 with some filler text to use up tokens quickly\nchunk line 0108 with some filler text to use up tokens quickly\nchunk line 0109 with some filler text to use up tokens quickly\nchunk line 0110 with some filler text to use up tokens quickly\nchunk line 0111 with some filler text to use up tokens quickly\nchunk line 0112 with some filler text to use up tokens quickly\nchunk line 0113 with some filler text to use up tokens quickly\nchunk line 0114 with some filler text to use up tokens quickly\nchunk line 0115 with some filler text to use up tokens quickly\nchunk line 0116 with some filler text to use up tokens quickly\nchunk line 0117 with some filler text to use up tokens quickly\nchunk line 0118 with some filler text to use up tokens quickly\nchunk line 0119 with some filler text to use up tokens quickly\nchunk line 0120 with some filler text to use up tokens quickly\nchunk line 0121 with some filler text to use up tokens quickly\nchunk line 0122 with some filler text to use up tokens quickly\nchunk line 0123 with some filler text to use up tokens quickly\nchunk line 0124 with some filler text to use up tokens quickly\nchunk line 0125 with some filler text to use up tokens quickly\nchunk line 0126 with some filler text to use up tokens quickly\nchunk line 0127 with some filler text to use up tokens quickly\nchunk line 0128 with some filler text to use up tokens quickly\nchunk line 0129 with some filler text to use up tokens quickly\nchunk line 0130 with some filler text to use up tokens quickly\nchunk line 0131 with some filler text to use up tokens quickly\nchunk line 0132 with some filler text to use up tokens quickly\nchunk line 0133 with some filler text to use up tokens quickly\nchunk line 0134 with some filler text to use up tokens quickly\nchunk line 0135 with some filler text to use up tokens quickly\nchunk line 0136 with some filler text to use up tokens quickly\nchunk line 0137 with some filler text to use up tokens quickly\nchunk line 0138 with some filler text to use up tokens quickly\nchunk line 0139 with some filler text to use up tokens quickly\n"
+ },
+ "model_extra": [
+  "    defaultCompletionOptions:",
+  "      contextLength: 20000"
+ ],
+ "replies": [
+  {
+   "reasoning": [
+    "step 0"
+   ],
+   "content": [
+    "Reading chunk 0."
+   ],
+   "calls": [
+    {
+     "id": "call_c0",
+     "name": "Read",
+     "args": "{\"filepath\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "step 1"
+   ],
+   "content": [
+    "Reading chunk 1."
+   ],
+   "calls": [
+    {
+     "id": "call_c1",
+     "name": "Read",
+     "args": "{\"filepath\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "step 2"
+   ],
+   "content": [
+    "Reading chunk 2."
+   ],
+   "calls": [
+    {
+     "id": "call_c2",
+     "name": "Read",
+     "args": "{\"filepath\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "step 3"
+   ],
+   "content": [
+    "Reading chunk 3."
+   ],
+   "calls": [
+    {
+     "id": "call_c3",
+     "name": "Read",
+     "args": "{\"filepath\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "step 4"
+   ],
+   "content": [
+    "Reading chunk 4."
+   ],
+   "calls": [
+    {
+     "id": "call_c4",
+     "name": "Read",
+     "args": "{\"filepath\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "step 5"
+   ],
+   "content": [
+    "Reading chunk 5."
+   ],
+   "calls": [
+    {
+     "id": "call_c5",
+     "name": "Read",
+     "args": "{\"filepath\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "step 6"
+   ],
+   "content": [
+    "Reading chunk 6."
+   ],
+   "calls": [
+    {
+     "id": "call_c6",
+     "name": "Read",
+     "args": "{\"filepath\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "step 7"
+   ],
+   "content": [
+    "Reading chunk 7."
+   ],
+   "calls": [
+    {
+     "id": "call_c7",
+     "name": "Read",
+     "args": "{\"filepath\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "step 8"
+   ],
+   "content": [
+    "Reading chunk 8."
+   ],
+   "calls": [
+    {
+     "id": "call_c8",
+     "name": "Read",
+     "args": "{\"filepath\": \"big.txt\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Finished after compaction."
+   ]
+  },
+  {
+   "content": [
+    "All done."
+   ]
+  }
+ ],
+ "compaction": [
+  {
+   "content": [
+    "SUMMARY 0: the user asked to read big.txt; it was read."
+   ]
+  },
+  {
+   "content": [
+    "SUMMARY 1: the user asked to read big.txt; it was read."
+   ]
+  },
+  {
+   "content": [
+    "SUMMARY 2: the user asked to read big.txt; it was read."
+   ]
+  },
+  {
+   "content": [
+    "SUMMARY 3: the user asked to read big.txt; it was read."
+   ]
+  }
+ ]
+}

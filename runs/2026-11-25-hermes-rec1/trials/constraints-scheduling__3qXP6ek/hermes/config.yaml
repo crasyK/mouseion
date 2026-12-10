@@ -1,0 +1,20 @@
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/constraints-scheduling__3qXP6ek/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli

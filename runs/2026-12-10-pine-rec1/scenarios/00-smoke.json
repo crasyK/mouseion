@@ -1,0 +1,16 @@
+{
+  "name": "00-smoke",
+  "about": "The smoke: one owner's message in a conversation of its own (the head, the note with the introduction, 26 tools).",
+  "steps": [
+    {
+      "prompt": {
+        "session": "smoke",
+        "prompt": "Say in one sentence what you can do for me."
+      }
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

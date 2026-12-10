@@ -1,0 +1,42 @@
+{
+ "name": "s05-retry",
+ "task": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\" ${HOME} $${X}\n\nSecond paragraph.",
+ "timeout": 600,
+ "replies": [
+  {
+   "status": 500,
+   "error": "boom"
+  },
+  {
+   "status": 500,
+   "error": "boom"
+  },
+  {
+   "status": 500,
+   "error": "boom"
+  },
+  {
+   "status": 429,
+   "error": "slow down"
+  },
+  {
+   "status": 500,
+   "error": "boom"
+  },
+  {
+   "status": 500,
+   "error": "boom"
+  },
+  {
+   "content": "ok",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-ee01",
+     "name": "bash",
+     "arguments": "{\"command\": \"exit\"}"
+    }
+   ]
+  }
+ ]
+}

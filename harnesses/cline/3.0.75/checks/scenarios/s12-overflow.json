@@ -1,0 +1,71 @@
+{
+ "note": "A context-window overflow the provider reports (HTTP 400): Cline compacts once (basic, no model call) and sends the request again; a second 400 ends the run.",
+ "task": "Look at the files.",
+ "files": {
+  "a.txt": "alpha\n"
+ },
+ "replies": [
+  {
+   "reasoning": [
+    "Look."
+   ],
+   "content": [
+    "Looking first."
+   ],
+   "calls": [
+    {
+     "id": "call_l1",
+     "name": "run_commands",
+     "args": "{\"commands\": [\"ls\", \"cat a.txt\"]}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Edit."
+   ],
+   "calls": [
+    {
+     "id": "call_e1",
+     "name": "editor",
+     "args": "{\"path\": \"@APP@/b.txt\", \"new_text\": \"beta\\n\"}"
+    }
+   ]
+  },
+  {
+   "status": 400,
+   "body": "{\"object\":\"error\",\"message\":\"This model's maximum context length is 524288 tokens. However, you requested 600000 tokens in the messages. Please reduce the length of the messages.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}"
+  },
+  {
+   "reasoning": [
+    "After compaction."
+   ],
+   "content": [
+    "Continuing."
+   ],
+   "calls": [
+    {
+     "id": "call_c1",
+     "name": "run_commands",
+     "args": "{\"commands\": [\"cat b.txt\"]}"
+    }
+   ]
+  },
+  {
+   "status": 400,
+   "body": "{\"object\":\"error\",\"message\":\"This model's maximum context length is 524288 tokens. However, you requested 600000 tokens in the messages. Please reduce the length of the messages.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}"
+  },
+  {
+   "reasoning": [
+    "Never sent."
+   ],
+   "calls": [
+    {
+     "id": "call_z1",
+     "name": "submit_and_exit",
+     "args": "{\"summary\": \"never reached here\", \"verified\": false}"
+    }
+   ]
+  }
+ ]
+}

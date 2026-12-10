@@ -1,0 +1,50 @@
+{
+ "note": "Failures before any output are sent again unchanged (BYOK retry policy): HTTP 500, 429 and 400, an error frame, an empty reply; a length cut with a call runs the call.",
+ "task": "Retry things.",
+ "replies": [
+  {
+   "status": 500,
+   "body": "{\"error\":{\"message\":\"upstream broke\"}}"
+  },
+  {
+   "status": 429,
+   "body": "{\"error\":{\"message\":\"rate limited\"}}"
+  },
+  {
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"invalid tool schema\",\"type\":\"invalid_request_error\"}}"
+  },
+  {
+   "raw": "data: {\"error\":{\"message\":\"boom in stream\"}}\n\n"
+  },
+  {
+   "content": [],
+   "finish": "stop"
+  },
+  {
+   "content": [
+    "Partial "
+   ],
+   "calls": [
+    {
+     "id": "call_l1",
+     "name": "bash",
+     "args": "{\"command\": \"echo cut #K:l1\"}"
+    }
+   ],
+   "finish": "length"
+  },
+  {
+   "content": [],
+   "finish": "stop"
+  },
+  {
+   "reasoning": [
+    "Fine."
+   ],
+   "content": [
+    "All retried."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+recording: recordings/openssl-selfsigned-cert__WQTeDek.jsonl
+calls: 6 (0 failed and retried)
+request 1 (seq 1): identical, same bytes
+request 2 (seq 2): identical, same bytes
+request 3 (seq 3): identical, same bytes
+request 4 (seq 4): identical, same bytes
+request 5 (seq 5): identical, same bytes
+request 6 (seq 6): identical, same bytes
+TOKEN-IDENTICAL (6 of 6 requests also byte-identical)

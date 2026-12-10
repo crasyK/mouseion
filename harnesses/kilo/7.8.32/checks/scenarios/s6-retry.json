@@ -1,0 +1,27 @@
+{
+ "name": "s6-retry",
+ "task": "Say which files are here.",
+ "files": {
+  "x.txt": "x\n"
+ },
+ "replies": [
+  {
+   "status": 500,
+   "error": "upstream overloaded"
+  },
+  {
+   "reasoning": "List.",
+   "calls": [
+    {
+     "id": "call_r1",
+     "name": "glob",
+     "arguments": "{\"pattern\": \"**/*\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "content": "Only x.txt."
+  }
+ ]
+}

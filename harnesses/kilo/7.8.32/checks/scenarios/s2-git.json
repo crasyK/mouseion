@@ -1,0 +1,43 @@
+{
+ "name": "s2-git",
+ "git": true,
+ "env": {
+  "KILO_TELEMETRY_LEVEL": null
+ },
+ "task": "Fix the failing build in this repository and commit nothing.",
+ "files": {
+  "AGENTS.md": "# Project rules\n\nAlways run `make test` before you finish.\nUse tabs.\n",
+  "src/main.c": "int main(void) { return 0; }\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Check the tree.",
+   "calls": [
+    {
+     "id": "call_g1",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls -R\", \"description\": \"List files\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Read it.",
+   "calls": [
+    {
+     "id": "call_g2",
+     "name": "Read",
+     "arguments": "{\"filePath\": \"src/main.c\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Fine.",
+   "content": "The build looks fine; nothing to fix."
+  }
+ ],
+ "title": [
+  {
+   "content": "<think>x</think>\nBuild check"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "note": "No answer at all (no status line): omp gives up at its first-event timeout (900 s in the real trials, X-Stainless-Timeout 900; here PI_OPENAI_STREAM_FIRST_EVENT_TIMEOUT_MS=5000, X-Stainless-Timeout 5) and its retry sends the same bytes again (turn-recovery: a 'timed out' error is transient); at the first request, then twice in a row after a call.",
+ "task": "Print hello with echo, then tell me what it printed.",
+ "env": {"PI_OPENAI_STREAM_FIRST_EVENT_TIMEOUT_MS": "5000"},
+ "replay_args": ["--first-event-timeout-ms", "5000"],
+ "replies": [
+  {"stall": 8},
+  {"reasoning": ["Run echo."], "calls": [{"id": "call_e1", "name": "bash", "args": "{\"command\": \"echo hello\"}"}]},
+  {"stall": 8},
+  {"stall": 8},
+  {"reasoning": ["Done."], "content": ["It printed hello."]}
+ ]
+}

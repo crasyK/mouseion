@@ -1,0 +1,135 @@
+2026-11-25 19:25:44,656 INFO hermes_cli.main: Checkout changed since last launch (unknown -> git:HEAD:f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab): cleared 51 stale __pycache__ directories
+2026-11-25 19:25:44,860 INFO hermes_cli.boot_bootstrap: home maintenance: code changed to f0d94882e89a, running steps
+2026-11-25 19:25:44,871 WARNING hermes_cli.post_update: config migration skipped: This config predates version 12 (~2 years old) and can no longer be auto-migrated. Back up /tmp/hermes/config.yaml and run `hermes setup` to regenerate, or manually set _config_version: 12 after reviewing the changelog.
+2026-11-25 19:25:48,660 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-25 19:25:48,668 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-25 19:25:48,720 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-25 19:25:48,969 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-25 19:25:49,005 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-25 19:25:49,011 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-25 19:25:49,023 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-25 19:25:49,032 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-25 19:25:49,041 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-25 19:25:49,052 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-25 19:25:49,068 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-25 19:25:49,068 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-25 19:25:49,082 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-25 19:25:49,327 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-25 19:25:49,348 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-25 19:25:49,369 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-25 19:25:49,385 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-25 19:25:49,429 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-25 19:25:49,472 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-25 19:25:49,478 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-25 19:25:49,516 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-25 19:25:49,551 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-25 19:25:49,577 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-25 19:25:49,594 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-25 19:25:49,636 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-25 19:25:49,683 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-25 19:25:49,709 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-25 19:25:49,724 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-25 19:25:49,739 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-25 19:25:49,817 INFO hermes_cli.gateway_multiplex_mode: Single-profile install: gateway.multiplex_profiles unset, serving the default profile only.
+2026-11-25 19:25:49,921 WARNING hermes.security_audit: Security posture audit found 2 issue(s) — review your deployment:
+2026-11-25 19:25:49,921 WARNING hermes.security_audit:   [security 1/2] Running as ROOT. The agent's terminal/file tools execute with full root privileges — a single prompt-injection or exposed endpoint is a full host compromise. Run Hermes as an unprivileged user (or in a sandboxed terminal backend / container with a non-root user).
+2026-11-25 19:25:49,921 WARNING hermes.security_audit:   [security 2/2] Running in a container but the data dir (/tmp/hermes) is NOT on a persistent volume mount — sessions, memory, skills, and API keys are ephemeral and lost on container restart. Mount a host volume over the HERMES_HOME data directory.
+2026-11-25 19:25:50,723 INFO gateway.control_socket: Gateway control socket listening at /tmp/hermes/gateway.sock
+2026-11-25 19:25:50,994 INFO gateway.run: Starting Hermes Gateway...
+2026-11-25 19:25:50,995 INFO gateway.run: Session storage: /tmp/hermes/sessions
+2026-11-25 19:25:51,001 INFO gateway.run: Agent budget: max_iterations=unlimited (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-11-25 19:25:51,001 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-11-25 19:25:51,053 WARNING gateway.run: No messaging platforms enabled.
+2026-11-25 19:25:51,053 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-11-25 19:25:51,192 INFO run_agent: No .env file found. Using system environment variables.
+2026-11-25 19:25:51,445 INFO gateway.run: Channel directory built: 0 target(s)
+2026-11-25 19:25:52,235 INFO tools.registry: check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-11-25 19:25:52,237 INFO tools.registry: check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-11-25 19:25:53,073 INFO tools.registry: check_fn check_computer_use_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:25:53,080 INFO tools.registry: check_fn check_image_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:25:53,129 INFO agent.auxiliary_client: Vision auto-detect: using main provider custom:runtime (kit.glm-5.3-flash)
+2026-11-25 19:25:55,701 INFO agent.model_metadata: Could not detect context length for model 'kit.glm-5.3-flash' at http://192.0.2.1:8788/r/overfull-hbox__dMAKWZU/v1 — defaulting to 256,000 tokens (probe-down). Set model.context_length in config.yaml to override.
+2026-11-25 19:25:55,701 INFO agent.model_metadata: Using hardcoded context length 1,310,720 for model 'kit.glm-5.3-flash' (custom endpoint, catalog match on 'glm-5.3-flash')
+2026-11-25 19:25:55,709 INFO tools.tool_search: tool_search activated (tier 1): 17 core/visible tools kept, 5 deferred (~3935 tokens), listing full (budget ~4000 tokens)
+2026-11-25 19:25:57,189 INFO agent.model_metadata: Could not detect context length for model 'kit.glm-5.3-flash' at http://192.0.2.1:8788/r/overfull-hbox__dMAKWZU/v1 — defaulting to 256,000 tokens (probe-down). Set model.context_length in config.yaml to override.
+2026-11-25 19:25:57,189 INFO agent.model_metadata: Using hardcoded context length 1,310,720 for model 'kit.glm-5.3-flash' (custom endpoint, catalog match on 'glm-5.3-flash')
+2026-11-25 19:25:57,189 INFO gateway.run: Model context warmed: kit.glm-5.3-flash -> 1310720 tokens (detected)
+2026-11-25 19:25:57,190 INFO gateway.run: Turn machinery warmed in 6.0s (20 tool schema(s) materialized)
+2026-11-25 19:25:57,224 INFO gateway.run: Press Ctrl+C to stop
+2026-11-25 19:25:57,233 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/tmp/hermes/kanban/.dispatcher.lock)
+2026-11-25 19:25:57,234 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-11-25 19:25:57,243 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-11-25 19:25:57,253 INFO cron.scheduler_provider: In-process cron scheduler started (interval=60s)
+2026-11-25 19:25:57,256 INFO cron.scheduler_provider: Multiplex cron scheduler started for 1 profile(s): ['default'] (re-enumerated every cycle)
+2026-11-25 19:25:57,257 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-11-25 19:25:57,279 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-11-25 19:25:57,983 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=211256->197252 rss_anon_kib=184152->170148 threads=14 duration_ms=12.9
+2026-11-25 19:25:58,442 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:34362
+2026-11-25 19:26:00,474 INFO agent.model_metadata: Could not detect context length for model 'kit.glm-5.3-flash' at http://192.0.2.1:8788/r/overfull-hbox__dMAKWZU/v1 — defaulting to 256,000 tokens (probe-down). Set model.context_length in config.yaml to override.
+2026-11-25 19:26:00,475 INFO agent.model_metadata: Using hardcoded context length 1,310,720 for model 'kit.glm-5.3-flash' (custom endpoint, catalog match on 'glm-5.3-flash')
+2026-11-25 19:26:00,475 INFO tools.tool_search: tool_search activated (tier 1): 16 core/visible tools kept, 5 deferred (~3935 tokens), listing full (budget ~4000 tokens)
+2026-11-25 19:26:00,476 INFO tools.registry: check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-11-25 19:26:00,479 INFO tools.registry: check_fn check_discord_tool_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:26:00,480 INFO tools.registry: check_fn _check_feishu returned False; dependent tools will be unavailable this turn
+2026-11-25 19:26:00,540 INFO tools.registry: check_fn _check_yuanbao returned False; dependent tools will be unavailable this turn
+2026-11-25 19:26:00,551 INFO agent.auxiliary_client: Vision auto-detect: using main provider custom:runtime (kit.glm-5.3-flash)
+2026-11-25 19:26:00,557 INFO agent.credential_pool: credential pool: no available entries (all exhausted or empty)
+2026-11-25 19:26:00,559 INFO tools.registry: check_fn check_video_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:26:00,560 INFO tools.registry: check_fn _check_xai_video_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:26:00,561 INFO agent.credential_pool: credential pool: no available entries (all exhausted or empty)
+2026-11-25 19:26:00,562 INFO tools.registry: check_fn check_x_search_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:26:00,749 INFO gateway.run: inbound message: platform=local user=uid:0 chat=local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b msg='Ensure that the LaTeX document main.tex compiles successfully using the installe' reply_to_id=None reply_to_text=''
+2026-11-25 19:26:01,510 INFO run_agent: OpenAI client created (agent_init, shared=True) thread=hermes-gateway_1:134852426852032 provider=custom base_url=http://192.0.2.1:8788/r/overfull-hbox__dMAKWZU/v1 model=kit.glm-5.3-flash
+2026-11-25 19:26:02,235 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-11-25 19:26:02,298 INFO agent.model_metadata: Could not detect context length for model 'kit.glm-5.3-flash' at http://192.0.2.1:8788/r/overfull-hbox__dMAKWZU/v1 — defaulting to 256,000 tokens (probe-down). Set model.context_length in config.yaml to override.
+2026-11-25 19:26:02,298 INFO agent.model_metadata: Using hardcoded context length 1,310,720 for model 'kit.glm-5.3-flash' (custom endpoint, catalog match on 'glm-5.3-flash')
+2026-11-25 19:26:02,482 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.turn_context: conversation turn: session=local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b model=kit.glm-5.3-flash provider=custom platform=cli history=0 msg='Ensure that the LaTeX document main.tex compiles successfully using the installe...'
+2026-11-25 19:26:02,740 INFO run_agent: OpenAI client created (chat_completion_stream_request, shared=False) thread=Thread-8 (<lambda>):134852203812544 provider=custom base_url=http://192.0.2.1:8788/r/overfull-hbox__dMAKWZU/v1 model=kit.glm-5.3-flash
+2026-11-25 19:26:05,110 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #1: model=kit.glm-5.3-flash provider=custom in=11029 out=34 total=11063 latency=2.5s cache=10954/11029 (99%) id=chatcmpl-e5695c49-048e-4bca-ab58-4af7f1665a23
+2026-11-25 19:26:05,183 INFO tools.terminal_tool: Creating new local environment for task session:...
+2026-11-25 19:26:05,237 INFO tools.environments.base: Session snapshot created (session=3f805b63e27f, cwd=/app)
+2026-11-25 19:26:05,237 INFO tools.terminal_tool: local environment ready for task session:
+2026-11-25 19:26:05,333 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool terminal completed (0.17s, 128 chars)
+2026-11-25 19:26:54,131 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #2: model=kit.glm-5.3-flash provider=custom in=11107 out=40 total=11147 latency=48.8s cache=10954/11107 (99%) id=chatcmpl-e98f4dc2-1b66-493e-aec1-4d3736e7ffd3
+2026-11-25 19:26:54,134 WARNING [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.message_sanitization: Normalized provider-minted parallel tool-call ids for replay compatibility
+2026-11-25 19:26:54,165 INFO agent.tool_executor: tool read_file completed (0.02s, 536 chars)
+2026-11-25 19:26:54,168 INFO agent.tool_executor: tool read_file completed (0.02s, 5383 chars)
+2026-11-25 19:26:54,171 INFO agent.tool_executor: tool read_file completed (0.02s, 6581 chars)
+2026-11-25 19:26:54,740 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=309404->298232 rss_anon_kib=263968->252796 threads=26 duration_ms=1.9
+2026-11-25 19:26:57,459 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #3: model=kit.glm-5.3-flash provider=custom in=14285 out=151 total=14436 latency=3.3s cache=11062/14285 (77%) id=chatcmpl-43c4022a-0aa5-4885-b6d1-4721932ead8f
+2026-11-25 19:26:57,684 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool terminal completed (0.22s, 549 chars)
+2026-11-25 19:27:28,898 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #4: model=kit.glm-5.3-flash provider=custom in=14647 out=242 total=14889 latency=31.2s cache=11146/14647 (76%) id=chatcmpl-1a751b22-0474-4da4-b132-1403ba236d49
+2026-11-25 19:27:28,973 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool terminal completed (0.07s, 1384 chars)
+2026-11-25 19:27:51,442 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=300304->298492 rss_anon_kib=254868->253056 threads=28 duration_ms=0.7
+2026-11-25 19:28:05,061 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #5: model=kit.glm-5.3-flash provider=custom in=15393 out=2715 total=18108 latency=36.1s cache=10954/15393 (71%) id=chatcmpl-fabed202-ab3e-4396-b36c-da9c8db0e6b1
+2026-11-25 19:28:05,281 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool execute_code completed (0.21s, 366 chars)
+2026-11-25 19:28:12,515 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #6: model=kit.glm-5.3-flash provider=custom in=18234 out=669 total=18903 latency=7.2s cache=14888/18234 (82%) id=chatcmpl-81289828-cbd5-4022-94db-e115024cebc1
+2026-11-25 19:28:12,649 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool execute_code completed (0.13s, 429 chars)
+2026-11-25 19:28:15,114 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #7: model=kit.glm-5.3-flash provider=custom in=19050 out=104 total=19154 latency=2.4s cache=18107/19050 (95%) id=chatcmpl-a7fc43fc-dad2-4d12-8dad-55eba194a2a6
+2026-11-25 19:28:15,243 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool execute_code completed (0.12s, 428 chars)
+2026-11-25 19:28:47,962 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=302752->299212 rss_anon_kib=257316->253776 threads=30 duration_ms=1.2
+2026-11-25 19:29:15,660 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #8: model=kit.glm-5.3-flash provider=custom in=19302 out=797 total=20099 latency=60.4s cache=14435/19302 (75%) id=chatcmpl-8eb43587-c193-4390-9210-d2642076b8e3
+2026-11-25 19:29:15,805 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool execute_code completed (0.14s, 488 chars)
+2026-11-25 19:29:32,006 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #9: model=kit.glm-5.3-flash provider=custom in=20271 out=1141 total=21412 latency=16.2s cache=18902/20271 (93%) id=chatcmpl-21cc7eed-8bd0-4882-89fc-2f413b9bf7ec
+2026-11-25 19:29:32,144 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool execute_code completed (0.13s, 432 chars)
+2026-11-25 19:29:44,640 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=301748->299408 rss_anon_kib=256312->253972 threads=31 duration_ms=0.6
+2026-11-25 19:30:02,346 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #10: model=kit.glm-5.3-flash provider=custom in=21565 out=2467 total=24032 latency=30.2s cache=19302/21565 (90%) id=chatcmpl-bd77588a-532e-4c67-aee3-5cfbaeef39e2
+2026-11-25 19:30:03,698 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool execute_code completed (1.34s, 920 chars)
+2026-11-25 19:30:25,690 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #11: model=kit.glm-5.3-flash provider=custom in=24343 out=888 total=25231 latency=22.0s cache=24031/24343 (99%) id=chatcmpl-541537b4-321b-4b8e-913c-eb5be8434447
+2026-11-25 19:30:25,951 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool execute_code completed (0.25s, 1101 chars)
+2026-11-25 19:30:42,949 INFO tui_gateway.server: Reclaimed 1 orphaned active-session lease(s)
+2026-11-25 19:30:42,975 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=302232->298804 rss_anon_kib=256796->253368 threads=31 duration_ms=0.8
+2026-11-25 19:30:58,482 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #12: model=kit.glm-5.3-flash provider=custom in=25524 out=61 total=25585 latency=32.5s cache=19153/25524 (75%) id=chatcmpl-402bdc8c-3b7f-4bfd-9d04-97b57c8e5791
+2026-11-25 19:31:00,008 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.tool_executor: tool terminal completed (0.07s, 348 chars)
+2026-11-25 19:31:20,162 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: API call #13: model=kit.glm-5.3-flash provider=custom in=25758 out=247 total=26005 latency=20.1s cache=21411/25758 (83%) id=chatcmpl-dc3d9ec1-a2af-49b5-931f-b1a5c0c141f0
+2026-11-25 19:31:20,182 INFO agent.auxiliary_client: Auxiliary auto-detect: using main provider custom (kit.glm-5.3-flash)
+2026-11-25 19:31:20,182 INFO agent.auxiliary_client: Auxiliary title_generation: using custom (kit.glm-5.3-flash) at http://192.0.2.1:8788/r/overfull-hbox__dMAKWZU/v1/
+2026-11-25 19:31:20,193 INFO [local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=kit.glm-5.3-flash api_calls=13/9223372036854775807 budget=6/9223372036854775807 tool_turns=12 last_msg_role=assistant response_len=941 session=local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b
+2026-11-25 19:31:22,238 INFO gateway.run: response ready: platform=local chat=local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b session=agent:main:local:dm:local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b time=321.5s api_calls=13 response=941 chars
+2026-11-25 19:31:22,304 INFO gateway.platforms.base: [Local] Sending response (941 chars) to local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b
+2026-11-25 19:31:22,458 INFO run_agent: Shared OpenAI client retired (cache_evict, tcp_shutdown=0, fd_release=deferred_to_gc) thread=agent-evict-agent:main:local:dm:loca:134852180739776 provider=custom base_url=http://192.0.2.1:8788/r/overfull-hbox__dMAKWZU/v1 model=kit.glm-5.3-flash
+2026-11-25 19:31:22,459 INFO run_agent: OpenAI client closed (cache_evict, shared=False, tcp_force_closed=0) thread=agent-evict-agent:main:local:dm:loca:134852180739776 provider=custom base_url=http://192.0.2.1:8788/r/overfull-hbox__dMAKWZU/v1 model=kit.glm-5.3-flash
+2026-11-25 19:31:22,462 INFO cli: CLI cleanup calling memory shutdown for session local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b with 28 message(s)
+2026-11-25 19:31:22,496 INFO cli: CLI cleanup calling memory shutdown for session local-f336c6efa3441331fed219d26aa8226ee59403aa72a7463840b878f5326c3d4b with 28 message(s)
+2026-11-25 19:31:22,736 INFO tui_gateway.ws: ws closed peer=127.0.0.1:34362 reason=client_disconnect(code=1005,reason=) messages=21 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=0 detached_sessions=0
+2026-11-25 19:31:39,457 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=303468->299660 rss_anon_kib=258032->254224 threads=32 duration_ms=1.4

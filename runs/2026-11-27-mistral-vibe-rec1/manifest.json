@@ -1,0 +1,77 @@
+{
+ "entry": "mistral-vibe/3.1.5",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/mistral-vibe/3.1.5/run.py",
+  "replay"
+ ],
+ "note": "mistral-vibe/3.1.5 recording run 1 (overnight 2026-11-26/27): smoke, then the 10 tasks; written by the chain when every recording replayed token-identical.",
+ "recordings": [
+  {
+   "recording": "fix-git__H8oBuEP",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "cobol-modernization__fWpxVrx",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+   "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+  },
+  {
+   "recording": "constraints-scheduling__LnaHULG",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "fix-git__xKgx8NF",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "log-summary-date-ranges__67qiKix",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "nginx-request-logging__y7DqxoJ",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openssl-selfsigned-cert__3sALo6w",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "overfull-hbox__GDkZky8",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "polyglot-c-py__uhVMqfD",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "regex-log__YiZgPKy",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "sqlite-db-truncate__a2yFWWC",
+   "args": [],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "name": "s10-steer",
+ "task": "Start a job, then work.",
+ "replies": [
+  {
+   "reasoning": "Start.",
+   "calls": [
+    {
+     "id": "call_t1",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"h = bash('sleep 1; echo bg-done')\\nprint('started')\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "Work.",
+   "calls": [
+    {
+     "id": "call_t2",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"import time; time.sleep(3); print('worked')\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9400,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "Done.",
+   "content": "Both done.",
+   "usage": {
+    "prompt_tokens": 9800,
+    "completion_tokens": 10
+   }
+  }
+ ]
+}

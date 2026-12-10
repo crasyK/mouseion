@@ -1,0 +1,11 @@
+{
+  "task": "A long task that compacts.",
+  "replies": [
+    {"reasoning": ["Step one."], "content": ["Working."],
+     "calls": [{"id": "chatcmpl-tool-c000000000000001", "name": "Bash", "args": "{\"command\": \"echo one #K:c1\"}"}],
+     "usage": {"prompt_tokens": 215000, "completion_tokens": 40}},
+    {"reasoning": ["Summarize."], "content": ["## Summary\nRan echo one; it printed one."], "usage": {"prompt_tokens": 215100, "completion_tokens": 30}},
+    {"reasoning": ["Continue."], "content": ["Finished after compaction."], "usage": {"prompt_tokens": 22000, "completion_tokens": 10}}
+  ],
+  "bash": {"c1": {"stdout": "one\n", "code": 0}}
+}

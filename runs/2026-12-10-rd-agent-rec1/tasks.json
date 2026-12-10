@@ -1,0 +1,101 @@
+[
+ {
+  "name": "iris",
+  "files": {
+   "description.md": "97b838a17d8a9faf1c3b16c6bdbcb845cd6810fe575b33461739b58d268656a8",
+   "sample_submission.csv": "f51e95f10d7e7a4cf714777821789f89a353da65f9224ed1995a8ee62319a1f4",
+   "test.csv": "08e90a1f55b7ee289a077894d0e90ee0687b5ac1f0ae3d2f45060ad5b76ebecd",
+   "train.csv": "68e1fabcd352c0729fc44bc70ae70e3e4e897000a585dac74bb106fa47383ec7"
+  }
+ },
+ {
+  "name": "wine",
+  "files": {
+   "description.md": "0ed601aa2ba7f848fcc49e5f717fa5c33202dd187c733bf27ff86077e44a2df8",
+   "sample_submission.csv": "66e1e45a44a4836b412c5828d851fe51dc2c0d2b3b542862aee7dc80f650aab9",
+   "test.csv": "932a03eec100ded80732991a74d358d0cbb331180d705e4a658f85858c593ba8",
+   "train.csv": "93daab379bfaedaa3fe0e9264a7529cefe743e8c471311847a01a4e7a209038a"
+  }
+ },
+ {
+  "name": "breast_cancer",
+  "files": {
+   "description.md": "14309ce8c59b7042f3080c170c4c84a0770d47d1f1d10077abe0d1e7408ab77f",
+   "sample_submission.csv": "e95e0599349219e7a8ed013c025eb203383b55f42fdbbc9520e4c07659eba993",
+   "test.csv": "1c29acd2e38e47392b273561c6efe8ddf4cf0f5ddbec91058be340d8b32f38c7",
+   "train.csv": "4a9ba168ad7e29885440b7449fdeddc8fffd5ce5c3e4f81b1dc4301df3771062"
+  }
+ },
+ {
+  "name": "digits",
+  "files": {
+   "description.md": "c5be5a529292d4dbd1cc4a8bec8318fd4958378510a39c1b3455838633a210ff",
+   "sample_submission.csv": "7762c28732f532cb2b78675e01bf897c5de75dcbf9cb52af99f7789fd8d25b6f",
+   "test.csv": "71f823ce99107d6aa47a9b7e923931d9c7b292e66ab86df9f5c60515c90df0b1",
+   "train.csv": "53610aa2b8f6e523950212ea60149d94b99a999202bb6e3115e13b13b29a70e0"
+  }
+ },
+ {
+  "name": "diabetes",
+  "files": {
+   "description.md": "2c42f9cc0b2432d76e373422aff80dca35a7ddc03a6256b664e17178b67ad839",
+   "sample_submission.csv": "5fc5ef04748a8cda70e91119f881bc51e4214b9a494bd9890545326f48f67a28",
+   "test.csv": "6799fcd7f2a16bb50a07c9e203d8981e921f48817a31e15b49331a6ed35ed8cf",
+   "train.csv": "cd27775b19942d512590d6d09affe500f6a75bdcdd90ff9c30e8f95a7551d96a"
+  }
+ },
+ {
+  "name": "linnerud",
+  "files": {
+   "description.md": "c09a40caae71cba904be29844f6eeeea4c560a330e7fc312063dac817ede2525",
+   "sample_submission.csv": "f2d4be1b0ffb8e940ef2a56b6d055d6432441caa9af8fb09d863246748d35f4d",
+   "test.csv": "fd01f069bb19c356bdfceb4e7cc3a9291bc151f6107bdfeb5a5bd2c526b34fd9",
+   "train.csv": "0d15e35318d26a688679d8f86829e2c6c83789419be5e222a8e04d2cfcfbc184"
+  }
+ },
+ {
+  "name": "friedman1",
+  "files": {
+   "description.md": "107106d4892f566c2bd9f7bff21afdc04facc16e5f0191e2e1f9e7f9a9440cf0",
+   "sample_submission.csv": "24586817ecd8563bf576651d7573128be12335b45d5271394ecc15d6aff13a49",
+   "test.csv": "0be8b4f3784be2d89446c8056fba5e7499715c0b83eeeeef3c6040ebdce5ad30",
+   "train.csv": "0aacd3585f32d1ff5cb86c92b726fe7b4438ee88f90edfa07d0b971a6831b5cc"
+  }
+ },
+ {
+  "name": "imbalanced",
+  "files": {
+   "description.md": "05d5cfbca47d28c9d66beff09daa95957ac944101a166f2069631beeb66f4a48",
+   "sample_submission.csv": "162d41da7dbf4048cdbac82d2b608224c995a8023c9b68210d6a1adb4fece288",
+   "test.csv": "1754a28ab796f92afdd34ff847989c1a1b18350be7276d211206045e715b6c32",
+   "train.csv": "59d2de6be45f7a07750e9bdd63d129a894789d55be84ba0fee44cfce6a93cd62"
+  }
+ },
+ {
+  "name": "hastie",
+  "files": {
+   "description.md": "62eb75027dd76a55e8e32899455fb6479dd3359c238819f1431c0ea9b2bcf46a",
+   "sample_submission.csv": "b76522a5f5fc90744b99137d230611d2dbcf2a4a27d5533ebe739f9275e23774",
+   "test.csv": "f0a4f91a25e1736172227e8216e4bac864e4246000efdf4a721a5fa91c35d34a",
+   "train.csv": "58ed6f0bc396530af8f0c9c4f819229368aeca40cfab52c2a7317b51960a3728"
+  }
+ },
+ {
+  "name": "moons",
+  "files": {
+   "description.md": "9f310640f419d4b3707b5dcd077c920f862139968033dd7230cb880f1ac5c446",
+   "sample_submission.csv": "6d67e7a9ee56a5badf771260a165cb4a4e4ac2221c9ecefffe4aad592a0736e1",
+   "test.csv": "fa12b77d4ae0e2deaf16051c9a92ea75079b97b94936914e2617972a01952684",
+   "train.csv": "5f3946c627a2c6b8b98ec73fea9e2e85911e9242607a9440ae9344f05f4e7f29"
+  }
+ },
+ {
+  "name": "sparse_regression",
+  "files": {
+   "description.md": "3bebd0eef9622b5f8918d529511293cec3fff98f39162c858d44a4f67a1b42cd",
+   "sample_submission.csv": "5ddf8d7a0c85081b0cd303571050ae0c81204cb3ac889aa5bdb43f24940dfd8c",
+   "test.csv": "9e2336e4bfa0205a6a5c9b6e2d02dea0da5ddd6ee7635858b50a32cf5294efa7",
+   "train.csv": "c934e5415df8a88aec097ce60abcbc09f1599f3142fccd7b917219ac40f32d0d"
+  }
+ }
+]

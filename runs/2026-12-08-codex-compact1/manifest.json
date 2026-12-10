@@ -1,0 +1,81 @@
+{
+  "entry": "codex/0.162.1",
+  "runner": [
+    "cargo",
+    "run",
+    "--release",
+    "-q",
+    "--manifest-path",
+    "harnesses/codex/0.162.1/Cargo.toml",
+    "--",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08): config.toml `model_auto_compact_token_limit = 20000` through Harbor's `--ak config=` (record script's CONFIG); recorded 2026-12-08 night (smoke + 3). cobol-modernization and make-mips-interpreter end where Harbor's time limit cut Codex's last request (client_disconnected), so they are identical as far as recorded.",
+  "based_on": "2026-11-26-codex-rec1",
+  "batch": 1,
+  "night": 1,
+  "setting_in": "record script",
+  "replay_args": [
+    "--auto-compact-limit",
+    "20000"
+  ],
+  "copy_needs": "an absolute threshold flag (`when` is `{window: 0.9}`, harness.yaml:342)",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "overfull-hbox"
+  ],
+  "requests_estimate": 220,
+  "recordings": [
+    {
+      "recording": "fix-git__syZABq7",
+      "args": [
+        "--auto-compact-limit",
+        "20000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 0,
+      "trigger": "none due, none fired",
+      "count_source": "C"
+    },
+    {
+      "recording": "cobol-modernization__PsE9ywo",
+      "args": [
+        "--auto-compact-limit",
+        "20000"
+      ],
+      "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED",
+      "compactions": 13,
+      "trigger": "same request, 13 of 13",
+      "count_source": "C"
+    },
+    {
+      "recording": "make-mips-interpreter__aiZ6fef",
+      "args": [
+        "--auto-compact-limit",
+        "20000"
+      ],
+      "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED",
+      "compactions": 25,
+      "trigger": "same request, 25 of 25",
+      "count_source": "C"
+    },
+    {
+      "recording": "overfull-hbox__Pw2DKMw",
+      "args": [
+        "--auto-compact-limit",
+        "20000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 3,
+      "trigger": "same request, 3 of 3",
+      "count_source": "C"
+    }
+  ]
+}

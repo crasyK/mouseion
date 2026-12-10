@@ -1,0 +1,9 @@
+{"name": "s11-goal-open",
+ "task": "Set a goal and stop early.",
+ "replies": [
+  {"calls": [{"id": "call_o1", "name": "create_goal", "arguments": "{\"objective\":\"Keep working\"}"}]},
+  {"content": "I stop here although the goal is open."},
+  {"content": "Continuing as asked."},
+  {"content": "Still here."},
+  {"content": "And again."}
+ ], "timeout": 60}

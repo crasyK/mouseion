@@ -1,0 +1,65 @@
+# AgentLab 0.4.2's GenericAgent (PyPI agentlab-0.4.2-py3-none-any.whl, sha256 82de01c9c53ec0a842b4a19913e386e3111c
+# eaefe768724e97ad3af0fcb1c845; github.com/ServiceNow/AgentLab, tag v0.4.2) with AGENT_4o's flags as a Study on
+# BrowserGym's `miniwob` benchmark sets them (set_benchmark: HTML on, the miniwob_all action set, one action per
+# step), its model behind AgentLab's self-hosted "vllm" backend (research/agentlab-versions/). Apache License 2.0,
+# Copyright 2024 ServiceNow (notice in NOTES.md). The texts are AgentLab's: `prompt` is dp.SystemPrompt, step.yaml
+# MainPrompt's five content parts (made by checks/build_yaml.py from AgentLab's own code).
+#
+# GenericAgent is not a conversation. Each step of the episode sends one request built afresh, a system message and
+# one user message of five text parts (instructions, the goal, the observation with the history of actions and the
+# action space, an abstract and a concrete example of the answer); no tools: the reply's <action> is a BrowserGym
+# action, executed by the environment (the world). How the file maps (NOTES.md has the gap table):
+# - The pre_request hook `step` fires before every request. At a step's first request its handler answers
+#   `replace_context` with the step's message: five parts (`join: parts`), the texts of `with` filled with the host's
+#   values of this step (the observation as AgentLab's preprocessor serializes it, the focused element, the last
+#   action's error, the history). The task the engine is given as the user's message is never shown. Within a step
+#   (a parse retry) it answers `allow`.
+# - The post_response hook `reply` parses the reply as MainPrompt._parse_answer does. A ParseError: `retry` keeping
+#   the reply (`keep_reply`) and adding the error as a user message of its own (`wrap: false`), as retry() appends
+#   both, up to `max_retry` requests per step; the request after the last one isn't sent and the episode ends (the
+#   agent returns no action). A valid action: `retry` with `call` to the tool `act` (not offered), which hands it to
+#   the environment (the world log); the call is logged, not rendered (the next step's message replaces the context).
+#   The next step's `step` hook answers `end` once the episode is done.
+spec: harness/0.7.7
+name: agentlab-0.4.2-generic-agent
+prompt: |-
+  You are an agent trying to solve a web task based on the content of the page and
+  user instructions. You can interact with the page and explore, and send messages to the user. Each time you
+  submit an action it will be sent to the browser and you will receive a new page.
+host_values: [GOAL, HTML, AXTREE, FOCUSED, ERROR, HISTORY]
+tools:
+  act:
+    description: The environment's step (BrowserGym env.step) with the action the reply's <action> gives.
+    input: {type: object, required: [action], properties: {action: {type: string}}}
+    offered: false
+handlers:
+  al_step:
+    description: >-
+      GenericAgent.get_action up to the request: at the first request of a step, `replace_context` with one user
+      message whose parts are the texts of `with` in the order instructions, goal, main, abstract, concrete (filled
+      with this step's host values; the prompt fits AgentLab's 40,000-token budget without shrinking, else the host
+      ends the run as not rebuilt); within a step `allow`; after the episode's end `end`.
+  al_reply:
+    description: >-
+      retry() and MainPrompt._parse_answer: a reply whose text doesn't parse gets `retry` with `keep_reply: true` and
+      the ParseError's text as an unwrapped user message, while the step has made fewer than `max_retry` requests;
+      at the `max_retry`-th failure `end` (the agent returns no action and the episode is truncated). A parsed
+      action goes to the environment as a `call` of `act` on `retry`; the next `al_step` ends the run once the
+      episode is done. A reply AgentLab's
+      parser can't read at all (no text) ends the run: AgentLab's step raises.
+hooks:
+  - id: step
+    on: pre_request
+    run: al_step
+    with: {$include: step.yaml}   # MainPrompt's five content parts
+  - id: reply
+    on: post_response
+    run: al_reply
+    with:
+      max_retry: 4       # GenericAgentArgs.max_retry (retry(n_retry=4))
+texts:
+  tool_error: "{error}"
+limits:
+  # The episode ends by the environment (MiniWoB's reward, max_steps 10) or the agent; the hooks say so.
+  max_steps: 1000000
+  max_tool_calls: 1000000

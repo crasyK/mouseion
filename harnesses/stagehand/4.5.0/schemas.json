@@ -1,0 +1,147 @@
+{
+ "Act": {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+   "action": {
+    "anyOf": [
+     {
+      "type": "object",
+      "properties": {
+       "elementId": {
+        "type": "string",
+        "pattern": "^\\d+-\\d+$",
+        "description": "The complete frame ordinal and backend node ID copied from the accessibility tree, without square brackets."
+       },
+       "description": {
+        "type": "string",
+        "description": "A description of the element and its purpose."
+       },
+       "method": {
+        "type": "string",
+        "enum": [
+         "click",
+         "fill",
+         "type",
+         "press",
+         "scrollTo",
+         "nextChunk",
+         "prevChunk",
+         "selectOptionFromDropdown",
+         "hover",
+         "doubleClick",
+         "dragAndDrop"
+        ],
+        "description": "The supported browser interaction method to execute."
+       },
+       "arguments": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "The arguments to pass to the selected interaction method."
+       }
+      },
+      "required": [
+       "elementId",
+       "description",
+       "method",
+       "arguments"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "description": "The element to act on, or null when no matching element exists."
+   },
+   "twoStep": {
+    "type": "boolean",
+    "description": "Whether the selected interaction requires a second action to finish the request."
+   }
+  },
+  "required": [
+   "action",
+   "twoStep"
+  ],
+  "additionalProperties": false
+ },
+ "Observation": {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+   "elements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "elementId": {
+       "type": "string",
+       "pattern": "^\\d+-\\d+$",
+       "description": "The complete frame ordinal and backend node ID copied from the accessibility tree, without square brackets."
+      },
+      "description": {
+       "type": "string",
+       "description": "A description of the accessible element and its purpose."
+      },
+      "method": {
+       "type": "string",
+       "enum": [
+        "click",
+        "fill",
+        "type",
+        "press",
+        "scrollTo",
+        "nextChunk",
+        "prevChunk",
+        "selectOptionFromDropdown",
+        "hover",
+        "doubleClick",
+        "dragAndDrop"
+       ],
+       "description": "The supported browser interaction method for this element."
+      },
+      "arguments": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "The arguments to pass to the selected interaction method."
+      }
+     },
+     "required": [
+      "elementId",
+      "description",
+      "method",
+      "arguments"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "required": [
+   "elements"
+  ],
+  "additionalProperties": false
+ },
+ "Metadata": {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+   "progress": {
+    "type": "string",
+    "description": "progress of what has been extracted so far, as concise as possible"
+   },
+   "completed": {
+    "type": "boolean",
+    "description": "true if the goal is now accomplished. Use this conservatively, only when sure that the goal has been completed."
+   }
+  },
+  "required": [
+   "progress",
+   "completed"
+  ],
+  "additionalProperties": false
+ }
+}

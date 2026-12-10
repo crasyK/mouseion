@@ -1,0 +1,77 @@
+{
+  "entry": "continue-cli/1.5.47",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/continue-cli/1.5.47/run.ts",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08): cn-config.yaml `defaultCompletionOptions.contextLength: 40000` (shipped 200,000 → 121,000; now 12,000 o200k); recorded 2026-12-08 night. make-mips-interpreter thrashes: from about seq 90 the system message, tools and summary alone pass 12,000, so cn compacts before nearly every request (406 requests, 112 summaries), which the copy reproduces with its own count.",
+  "based_on": "2026-11-27-continue-cli-rec1",
+  "batch": 1,
+  "night": 2,
+  "replay_args": [
+    "--context-window",
+    "40000"
+  ],
+  "copy_needs": "`--context-window` and the piecewise threshold (the `when` W − 79,000 is wrong below 182,857); o200k in `lib/`",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "overfull-hbox"
+  ],
+  "requests_estimate": 220,
+  "recordings": [
+    {
+      "recording": "fix-git__hcwwufF",
+      "args": [
+        "--context-window",
+        "40000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 0,
+      "trigger": "none due, none fired (peak 2,670 of 12,000)",
+      "count_source": "C"
+    },
+    {
+      "recording": "cobol-modernization__jcxeVkX",
+      "args": [
+        "--context-window",
+        "40000"
+      ],
+      "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED",
+      "compactions": 9,
+      "trigger": "same request, 9 of 9 (the 9th summary request unanswered at the time limit)",
+      "count_source": "C"
+    },
+    {
+      "recording": "overfull-hbox__wsoYbjp",
+      "args": [
+        "--context-window",
+        "40000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 0,
+      "trigger": "none due, none fired (peak 11,509 of 12,000)",
+      "count_source": "C"
+    },
+    {
+      "recording": "make-mips-interpreter__aZDuyrW",
+      "args": [
+        "--context-window",
+        "40000"
+      ],
+      "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED",
+      "compactions": 112,
+      "trigger": "same request, 112 of 112 (110 computed; seq 82 and 117 read: the results that pushed them over were never sent; the 112th unanswered)",
+      "count_source": "C (2 compaction and 2 prune decisions R: tool results cn never sent)"
+    }
+  ]
+}

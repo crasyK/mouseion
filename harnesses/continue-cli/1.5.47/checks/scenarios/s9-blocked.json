@@ -1,0 +1,47 @@
+{
+ "note": "Commands Continue's terminal-security policy disables (sudo, chmod 777, cp -rf into /usr/…) are answered `Command blocked by security policy` (never run); the other call of the reply runs; the headless run then ends without another request.",
+ "task": "Set the permissions.",
+ "files": {
+  "x.sh": "echo x\n"
+ },
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_p1",
+     "name": "Bash",
+     "args": "{\"command\": \"echo allowed #K:p1\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_p2",
+     "name": "Bash",
+     "args": "{\"command\": \"sudo echo never-runs\"}"
+    },
+    {
+     "id": "call_p3",
+     "name": "Bash",
+     "args": "{\"command\": \"echo runs-anyway #K:p3\"}"
+    },
+    {
+     "id": "call_p4",
+     "name": "Bash",
+     "args": "{\"command\": \"chmod 777 x.sh\"}"
+    },
+    {
+     "id": "call_p5",
+     "name": "Bash",
+     "args": "{\"command\": \"cp -rf no-such-dir /usr/local/mouseion-never\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "never requested"
+   ]
+  }
+ ]
+}

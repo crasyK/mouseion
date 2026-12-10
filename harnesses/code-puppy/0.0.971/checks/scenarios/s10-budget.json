@@ -1,0 +1,64 @@
+{
+ "name": "s10-budget",
+ "task": "Read a file.",
+ "files": {
+  "notes.txt": "hello world\nsecond line\n"
+ },
+ "replies": [
+  {
+   "reply": {
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-r1",
+      "name": "read_file",
+      "arguments": "{\"start_line\": 1}"
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-r2",
+      "name": "read_file",
+      "arguments": "{\"start_line\": 2}"
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-r3",
+      "name": "read_file",
+      "arguments": "{\"start_line\": 3}"
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-r4",
+      "name": "read_file",
+      "arguments": "{\"start_line\": 4}"
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-r5",
+      "name": "read_file",
+      "arguments": "{\"start_line\": 5}"
+     }
+    ]
+   }
+  }
+ ]
+}

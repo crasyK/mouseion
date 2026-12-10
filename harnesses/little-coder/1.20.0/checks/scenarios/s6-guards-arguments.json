@@ -1,0 +1,116 @@
+{
+ "prompts": [
+  "You are solving a Terminal-Bench 2.0 task inside a Linux container.\nThe ONLY way to interact with the container is the ShellSession tool; its cwd persists between calls (tracked by the adapter).\nDefault working directory is /app.\nFile tools like Read/Write/Edit are NOT available \u2014 use shell commands (cat, sed -i, heredoc 'cat > file <<EOF') through ShellSession instead.\n\nTASK:\nFix the bug in /app/main.py so that `python3 /app/main.py` prints 42.\n\n\nWhen the task is complete, stop calling tools and say 'done'."
+ ],
+ "answers": [
+  {
+   "reasoning": "Overwrite a system file.",
+   "tool_calls": [
+    {
+     "name": "ShellSession",
+     "args": {
+      "command": "echo hi > /etc/passwd"
+     }
+    }
+   ]
+  },
+  {
+   "reasoning": "Heredoc into a new file, append, tee to an existing file.",
+   "tool_calls": [
+    {
+     "name": "ShellSession",
+     "args": {
+      "command": "cat > /app/new.py <<'EOF'\nif a > b:\n    print(1)\nEOF"
+     }
+    },
+    {
+     "name": "ShellSession",
+     "args": {
+      "command": "echo x >> /etc/passwd; echo y 2>&1 >/dev/null"
+     }
+    },
+    {
+     "name": "ShellSession",
+     "args": {
+      "command": "echo z | tee -a /tmp/../etc/hosts"
+     }
+    }
+   ]
+  },
+  {
+   "reasoning": "Bad arguments.",
+   "tool_calls": [
+    {
+     "name": "ShellSession",
+     "args": {
+      "command": "ls",
+      "timeout": "60"
+     }
+    },
+    {
+     "name": "ShellSession",
+     "args": {
+      "timeout": 5
+     }
+    },
+    {
+     "name": "ShellSession",
+     "args": {
+      "command": "   "
+     }
+    },
+    {
+     "name": "ShellSession",
+     "raw": "{\"command\": \"ls -la /app\", \"timeout\": 1"
+    }
+   ]
+  },
+  {
+   "reasoning": "Cut off.",
+   "finish": "length",
+   "tool_calls": [
+    {
+     "name": "ShellSession",
+     "args": {
+      "command": "make"
+     }
+    }
+   ]
+  },
+  {
+   "reasoning": "Reset, then cwd.",
+   "tool_calls": [
+    {
+     "name": "ShellSessionReset",
+     "args": {}
+    },
+    {
+     "name": "ShellSessionCwd",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "reasoning": "Unknown tool and a repeat.",
+   "tool_calls": [
+    {
+     "name": "Bash",
+     "args": {
+      "command": "ls"
+     }
+    },
+    {
+     "name": "ShellSessionCwd",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "content": "done",
+   "reasoning": "Finished."
+  }
+ ],
+ "shell": [
+  "hi\n[exit=0 cwd=/app timed_out=false backend=harbor-env]"
+ ]
+}

@@ -1,0 +1,1 @@
+[{"match": null, "reply": {"status": 500, "error": "boom"}}, {"match": null, "reply": {"status": 429, "error": "slow down"}}, {"match": null, "reply": {"status": 400, "error": "bad request"}}, {"match": null, "reply": {"content": "ok after errors", "usage": {"prompt_tokens": 9000, "completion_tokens": 50, "total_tokens": 9050}}}]

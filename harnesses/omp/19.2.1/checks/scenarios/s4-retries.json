@@ -1,0 +1,13 @@
+{
+ "note": "A reasoning-only stop, an empty stop, a reasoning-only length stop, a length stop with text, then a final answer.",
+ "task": "Say hello.",
+ "replies": [
+  {"reasoning": ["thinking only"], "content": []},
+  {"content": []},
+  {"reasoning": ["long thought"], "finish": "length"},
+  {"reasoning": ["more"], "content": ["Partial answ"], "finish": "length"},
+  {"reasoning": ["ok"], "content": ["Hello."]},
+  {"content": ["Hello again."]},
+  {"content": ["Hello thrice."]}
+ ]
+}

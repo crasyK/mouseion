@@ -1,0 +1,31 @@
+{
+ "note": "Retry caps: four reasoning-only stops (the fourth ends the turn), then a new turn is not possible (one-shot); separately four empty stops end the run.",
+ "task": "Say hello.",
+ "replies": [
+  {
+   "reasoning": [
+    "thinking 1"
+   ]
+  },
+  {
+   "reasoning": [
+    "thinking 2"
+   ]
+  },
+  {
+   "reasoning": [
+    "thinking 3"
+   ]
+  },
+  {
+   "reasoning": [
+    "thinking 4"
+   ]
+  },
+  {
+   "content": [
+    "unused"
+   ]
+  }
+ ]
+}

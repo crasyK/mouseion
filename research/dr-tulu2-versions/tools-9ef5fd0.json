@@ -1,0 +1,48 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "search",
+   "description": "Find candidate web sources for a query.\n\nUse this for discovery. The returned titles and snippets help select\ncandidate URLs, but must not be treated as verified source evidence.",
+   "parameters": {
+    "properties": {
+     "query": {
+      "description": "Focused web search query.",
+      "title": "Query",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "title": "search_args",
+    "type": "object",
+    "additionalProperties": false
+   },
+   "strict": true
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "webterminal",
+   "description": "Open a source URL and inspect its page contents with a terminal pipeline.\n\nUse this after search: a search snippet is only a lead. Inspect the\nsource itself with commands such as `browse <url> | rg -n -i pattern`.",
+   "parameters": {
+    "properties": {
+     "command": {
+      "description": "A `browse <url>` command, optionally followed by a pipeline.",
+      "title": "Command",
+      "type": "string"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "title": "webterminal_args",
+    "type": "object",
+    "additionalProperties": false
+   },
+   "strict": true
+  }
+ }
+]

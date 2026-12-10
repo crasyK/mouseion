@@ -1,0 +1,7 @@
+{
+  "task": "Get cut off inside a call.",
+  "replies": [
+    {"content": ["Partial"], "calls": [{"id": "chatcmpl-tool-l000000000000001", "name": "exec", "args": "{\"command\": \"echo"}], "finish": "length"},
+    {"content": ["After length."]}
+  ]
+}

@@ -1,0 +1,9 @@
+{"name": "s10-notes", "task": "Plan then compact.\n",
+ "replies": [
+  {"reasoning": "Plan.", "calls": [{"id": "call_n1", "name": "todo__todo_write", "arguments": "{\"content\": \"- [ ] one <&>\"}"}]},
+  {"reasoning": "Work.", "calls": [{"id": "call_n2", "name": "shell", "arguments": "{\"command\": \"echo w\"}"}, {"id": "call_n3", "name": "todo__todo_write", "arguments": "{\"content\": \"- [x] one\"}"}],
+   "usage": {"prompt_tokens": 239000, "completion_tokens": 100, "total_tokens": 239100}},
+  {"reasoning": "After.", "calls": [{"id": "call_n4", "name": "shell", "arguments": "{\"command\": \"echo after\"}"}], "usage": {"prompt_tokens": 9000, "completion_tokens": 10, "total_tokens": 9010}},
+  {"content": "All done."}
+ ],
+ "compact": [{"content": "Plain prose summary, no JSON at all.\n"}]}

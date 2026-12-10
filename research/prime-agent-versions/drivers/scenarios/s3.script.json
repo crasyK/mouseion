@@ -1,0 +1,10 @@
+[
+ {"label":"m1","reply":{"reasoning":"Run it.","content":"","tool_calls":[{"id":"call_c1","name":"python_repl","arguments":"{\"code\": \"print('y'*120000)\"}"}],"usage":{"prompt_tokens":9000,"completion_tokens":40,"total_tokens":9040}}},
+ {"label":"m2","reply":{"reasoning":"Run more.","content":"","tool_calls":[{"id":"call_c2","name":"python_repl","arguments":"{\"code\": \"print('compact-me')\"}"}],"usage":{"prompt_tokens":40000,"completion_tokens":40,"total_tokens":40040}}},
+ {"label":"m3","reply":{"reasoning":"r","content":"All done (final answer).","usage":{"prompt_tokens":40500,"completion_tokens":20,"total_tokens":40520}}},
+ {"label":"x4","reply":{"reasoning":"r","content":"## Goal\nStub summary four.","usage":{"prompt_tokens":9000,"completion_tokens":20,"total_tokens":9020}}},
+ {"label":"x5","reply":{"reasoning":"r","content":"## Goal\nStub summary five.","usage":{"prompt_tokens":9000,"completion_tokens":20,"total_tokens":9020}}},
+ {"label":"x6","reply":{"reasoning":"r","content":"{\"refine\": false, \"reason\": \"stub\"}","usage":{"prompt_tokens":9000,"completion_tokens":20,"total_tokens":9020}}},
+ {"label":"x7","reply":{"reasoning":"r","content":"Done seven.","usage":{"prompt_tokens":9000,"completion_tokens":20,"total_tokens":9020}}},
+ {"label":"x8","reply":{"reasoning":"r","content":"Done eight.","usage":{"prompt_tokens":9000,"completion_tokens":20,"total_tokens":9020}}}
+]

@@ -1,0 +1,43 @@
+{
+ "name": "s3-truncate",
+ "task": "Print a lot.",
+ "window": 64000,
+ "replies": [
+  {
+   "reasoning": "Run it.",
+   "calls": [
+    {
+     "id": "call_c1",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('y'*120000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "Run more.",
+   "calls": [
+    {
+     "id": "call_c2",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('compact-me')\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 40000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "r",
+   "content": "All done (final answer).",
+   "usage": {
+    "prompt_tokens": 40500,
+    "completion_tokens": 20
+   }
+  }
+ ]
+}

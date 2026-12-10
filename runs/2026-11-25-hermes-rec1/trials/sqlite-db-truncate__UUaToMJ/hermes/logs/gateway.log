@@ -1,0 +1,22 @@
+2026-11-25 19:36:19,454 INFO gateway.control_socket: Gateway control socket listening at /tmp/hermes/gateway.sock
+2026-11-25 19:36:19,716 INFO gateway.run: Starting Hermes Gateway...
+2026-11-25 19:36:19,717 INFO gateway.run: Session storage: /tmp/hermes/sessions
+2026-11-25 19:36:19,722 INFO gateway.run: Agent budget: max_iterations=unlimited (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-11-25 19:36:19,723 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-11-25 19:36:19,771 WARNING gateway.run: No messaging platforms enabled.
+2026-11-25 19:36:19,772 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-11-25 19:36:20,159 INFO gateway.run: Channel directory built: 0 target(s)
+2026-11-25 19:36:22,618 INFO gateway.run: Model context warmed: kit.glm-5.3-flash -> 1310720 tokens (detected)
+2026-11-25 19:36:22,618 INFO gateway.run: Turn machinery warmed in 4.6s (20 tool schema(s) materialized)
+2026-11-25 19:36:22,651 INFO gateway.run: Press Ctrl+C to stop
+2026-11-25 19:36:22,658 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/tmp/hermes/kanban/.dispatcher.lock)
+2026-11-25 19:36:22,659 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-11-25 19:36:22,666 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-11-25 19:36:22,680 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-11-25 19:36:22,688 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-11-25 19:36:25,991 INFO gateway.run: inbound message: platform=local user=uid:0 chat=local-663e6cbc547ff675e36bd4cdbd65c68246ee465169b47a6759caebb0e877c91d msg='I have a sqlite database in /app/trunc.db that was corrupted through binary trun' reply_to_id=None reply_to_text=''
+2026-11-25 19:36:27,660 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-11-25 19:39:30,565 INFO gateway.run: response ready: platform=local chat=local-663e6cbc547ff675e36bd4cdbd65c68246ee465169b47a6759caebb0e877c91d session=agent:main:local:dm:local-663e6cbc547ff675e36bd4cdbd65c68246ee465169b47a6759caebb0e877c91d time=184.6s api_calls=6 response=678 chars
+2026-11-25 19:39:30,619 INFO gateway.platforms.base: [Local] extract_local_files found 1 file(s) in response
+2026-11-25 19:39:30,619 INFO gateway.platforms.base: [Local] Sending response (661 chars) to local-663e6cbc547ff675e36bd4cdbd65c68246ee465169b47a6759caebb0e877c91d
+2026-11-25 19:39:30,620 WARNING gateway.platforms.base: [Local] send_document fallback: native file send unavailable for /app/recover.json

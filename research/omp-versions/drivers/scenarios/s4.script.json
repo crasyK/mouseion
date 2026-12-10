@@ -1,0 +1,8 @@
+[
+ {"label":"title","match":"You name coding-agent sessions","repeat":true,"reply":{"content":"<title>Stub title</title>"}},
+ {"label":"m1-empty","reply":{"reasoning":"thinking only","content":"","usage":{"prompt_tokens":9000,"completion_tokens":40,"total_tokens":9040}}},
+ {"label":"m2-length","reply":{"reasoning":"long thought","content":"","finish":"length","usage":{"prompt_tokens":9100,"completion_tokens":16384,"total_tokens":25484}}},
+ {"label":"m3","reply":{"reasoning":"ok","content":"Done.","usage":{"prompt_tokens":9200,"completion_tokens":5,"total_tokens":9205}}},
+ {"label":"m4","reply":{"content":"Done 4."}},
+ {"label":"m5","reply":{"content":"Done 5."}}
+]

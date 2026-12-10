@@ -1,0 +1,7 @@
+{
+  "task": "Send a broken call.",
+  "replies": [
+    {"reasoning": ["x"], "content": ["Calling."], "calls": [{"id": "chatcmpl-tool-m000000000000001", "name": "exec", "args": "{\"command\": \"broken"}]},
+    {"content": ["Recovered."]}
+  ]
+}

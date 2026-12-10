@@ -1,0 +1,66 @@
+{
+ "name": "quirks",
+ "task": "Count to three.",
+ "files": {},
+ "replies": [
+  {
+   "reasoning": "cut",
+   "content": "partial answ",
+   "finish": "length"
+  },
+  {
+   "reasoning": "again",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-q001",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo 1; echo 2\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "long",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-q002",
+     "name": "write_file",
+     "arguments": "{\"path\": \"x.txt\", \"content\": \"aaaa"
+    }
+   ],
+   "finish": "length"
+  },
+  {
+   "reasoning": "think only",
+   "finish": "length"
+  },
+  {
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-q003",
+     "arguments": "{\"command\": \"echo n\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "x",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-q004",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo 3\"}"
+    },
+    {
+     "id": null,
+     "name": "bash",
+     "arguments": "{\"command\":\"echo 4\"}"
+    },
+    {
+     "id": "chatcmpl-tool-q006",
+     "name": "bash",
+     "arguments": ""
+    }
+   ]
+  },
+  {}
+ ]
+}

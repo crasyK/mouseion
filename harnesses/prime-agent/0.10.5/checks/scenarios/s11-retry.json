@@ -1,0 +1,22 @@
+{
+ "name": "s11-retry",
+ "task": "Say hi.",
+ "replies": [
+  {
+   "status": 500,
+   "error": "upstream hiccup"
+  },
+  {
+   "status": 503,
+   "error": "busy"
+  },
+  {
+   "reasoning": "hi",
+   "content": "Hi.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 40
+   }
+  }
+ ]
+}

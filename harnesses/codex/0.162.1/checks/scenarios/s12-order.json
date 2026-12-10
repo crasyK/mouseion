@@ -1,0 +1,10 @@
+{"name": "s12-order",
+ "task": "Mix good and bad calls.",
+ "replies": [
+  {"content": "Three calls.", "calls": [
+     {"id": "call_m1", "name": "exec_command", "arguments": "{\"cmd\":\"echo A\"}"},
+     {"id": "call_m2", "name": "bash", "arguments": "{\"cmd\":\"echo B\"}"},
+     {"id": "call_m3", "name": "exec_command", "arguments": "{\"cmd\": oops}"},
+     {"id": "call_m4", "name": "exec_command", "arguments": "{\"cmd\":\"echo D\"}"}]},
+  {"content": "Done."}
+ ]}

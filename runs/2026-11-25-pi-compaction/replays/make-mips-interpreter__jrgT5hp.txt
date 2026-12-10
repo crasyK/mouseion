@@ -1,0 +1,150 @@
+recording: recordings/make-mips-interpreter__jrgT5hp.jsonl
+calls: 134 (11 summary requests; 0 failed and retried)
+context window 56000, max tokens 16384
+seq 134: the answer broke off (pi never got it)
+request 1 (seq 1): identical, same bytes
+request 2 (seq 2): identical, same bytes
+request 3 (seq 3): identical, same bytes
+request 4 (seq 4): identical, same bytes
+request 5 (seq 5): identical, same bytes
+request 6 (seq 6): identical, same bytes
+request 7 (seq 7): identical, same bytes
+request 8 (seq 8): identical, same bytes
+request 9 (seq 9): identical, same bytes
+request 10 (seq 10): identical, same bytes
+request 11 (seq 11): identical, same bytes
+request 12 (seq 12): identical, same bytes
+request 13 (seq 13): identical, same bytes
+request 14 (seq 14): identical, same bytes
+request 15 (seq 15): identical, same bytes
+request 16 (seq 16): identical, same bytes
+request 17 (seq 17): identical, same bytes
+request 18 (seq 18): identical, same bytes
+request 19 (seq 19): identical, same bytes
+request 20 (seq 20): identical, same bytes
+request 21 (seq 21): identical, same bytes
+request 22 (seq 22): identical, same bytes
+request 23 (seq 23): identical, same bytes
+request 24 (seq 24): identical, same bytes
+request 25 (seq 25): identical, same bytes
+request 26 (seq 26): identical, same bytes
+request 27 (seq 27): identical, same bytes
+request 28 (seq 28): identical, same bytes
+request 29 (seq 29): identical, same bytes
+request 30 (seq 30): identical, same bytes
+request 31 (seq 31): identical, same bytes
+request 32 (seq 32): identical, same bytes
+request 33 (seq 33): identical, same bytes
+request 34 (seq 34): identical, same bytes
+request 35 (seq 35): identical, same bytes
+request 36 (seq 36): identical, same bytes
+request 37 (seq 37) [summary: turn-prefix]: identical, same bytes
+compaction (threshold) before main request 37: 49457 tokens before, kept from engine message 27, summary 3880 chars, files read 0, modified 0
+request 38 (seq 38): identical, same bytes
+request 39 (seq 39) [summary: history]: identical, same bytes
+compaction (threshold) before main request 38: 44324 tokens before, kept from engine message 77, summary 7287 chars, files read 0, modified 0
+request 40 (seq 40): identical, same bytes
+request 41 (seq 41): identical, same bytes
+request 42 (seq 42): identical, same bytes
+request 43 (seq 43): identical, same bytes
+request 44 (seq 44): identical, same bytes
+request 45 (seq 45): identical, same bytes
+request 46 (seq 46): identical, same bytes
+request 47 (seq 47): identical, same bytes
+request 48 (seq 48): identical, same bytes
+request 49 (seq 49): identical, same bytes
+request 50 (seq 50): identical, same bytes
+request 51 (seq 51): identical, same bytes
+request 52 (seq 52): identical, same bytes
+request 53 (seq 53): identical, same bytes
+request 54 (seq 54) [summary: history]: identical, same bytes
+compaction (threshold) before main request 52: 40449 tokens before, kept from engine message 79, summary 7779 chars, files read 0, modified 0
+request 55 (seq 55): identical, same bytes
+request 56 (seq 56): identical, same bytes
+request 57 (seq 57): identical, same bytes
+request 58 (seq 58): identical, same bytes
+request 59 (seq 59): identical, same bytes
+request 60 (seq 60): identical, same bytes
+request 61 (seq 61): identical, same bytes
+request 62 (seq 62): identical, same bytes
+request 63 (seq 63) [summary: history]: identical, same bytes
+compaction (threshold) before main request 60: 44542 tokens before, kept from engine message 81, summary 8659 chars, files read 0, modified 0
+request 64 (seq 64): identical, same bytes
+request 65 (seq 65): identical, same bytes
+request 66 (seq 66): identical, same bytes
+request 67 (seq 67): identical, same bytes
+request 68 (seq 68): identical, same bytes
+request 69 (seq 69): identical, same bytes
+request 70 (seq 70): identical, same bytes
+request 71 (seq 71) [summary: history]: identical, same bytes
+compaction (threshold) before main request 67: 46002 tokens before, kept from engine message 89, summary 5893 chars, files read 0, modified 1
+request 72 (seq 72): identical, same bytes
+request 73 (seq 73): identical, same bytes
+request 74 (seq 74): identical, same bytes
+request 75 (seq 75): identical, same bytes
+request 76 (seq 76): identical, same bytes
+request 77 (seq 77): identical, same bytes
+request 78 (seq 78) [summary: history]: identical, same bytes
+compaction (threshold) before main request 73: 40248 tokens before, kept from engine message 110, summary 5890 chars, files read 1, modified 1
+request 79 (seq 79): identical, same bytes
+request 80 (seq 80): identical, same bytes
+request 81 (seq 81): identical, same bytes
+request 82 (seq 82): identical, same bytes
+request 83 (seq 83): identical, same bytes
+request 84 (seq 84): identical, same bytes
+request 85 (seq 85): identical, same bytes
+request 86 (seq 86): identical, same bytes
+request 87 (seq 87): identical, same bytes
+request 88 (seq 88): identical, same bytes
+request 89 (seq 89): identical, same bytes
+request 90 (seq 90): identical, same bytes
+request 91 (seq 91) [summary: history]: identical, same bytes
+compaction (threshold) before main request 85: 39765 tokens before, kept from engine message 126, summary 7705 chars, files read 1, modified 1
+request 92 (seq 92): identical, same bytes
+request 93 (seq 93): identical, same bytes
+request 94 (seq 94): identical, same bytes
+request 95 (seq 95) [summary: history]: identical, same bytes
+compaction (threshold) before main request 88: 39760 tokens before, kept from engine message 132, summary 8426 chars, files read 1, modified 1
+request 96 (seq 96): identical, same bytes
+request 97 (seq 97): identical, same bytes
+request 98 (seq 98): identical, same bytes
+request 99 (seq 99): identical, same bytes
+request 100 (seq 100): identical, same bytes
+request 101 (seq 101) [summary: history]: identical, same bytes
+compaction (threshold) before main request 93: 41682 tokens before, kept from engine message 140, summary 8709 chars, files read 1, modified 1
+request 102 (seq 102): identical, same bytes
+request 103 (seq 103): identical, same bytes
+request 104 (seq 104): identical, same bytes
+request 105 (seq 105): identical, same bytes
+request 106 (seq 106): identical, same bytes
+request 107 (seq 107): identical, same bytes
+request 108 (seq 108): identical, same bytes
+request 109 (seq 109): identical, same bytes
+request 110 (seq 110): identical, same bytes
+request 111 (seq 111): identical, same bytes
+request 112 (seq 112): identical, same bytes
+request 113 (seq 113): identical, same bytes
+request 114 (seq 114): identical, same bytes
+request 115 (seq 115): identical, same bytes
+request 116 (seq 116): identical, same bytes
+request 117 (seq 117): identical, same bytes
+request 118 (seq 118): identical, same bytes
+request 119 (seq 119): identical, same bytes
+request 120 (seq 120): identical, same bytes
+request 121 (seq 121) [summary: history]: identical, same bytes
+compaction (threshold) before main request 112: 39892 tokens before, kept from engine message 146, summary 10617 chars, files read 1, modified 1
+request 122 (seq 122): identical, same bytes
+request 123 (seq 123): identical, same bytes
+request 124 (seq 124): identical, same bytes
+request 125 (seq 125): identical, same bytes
+request 126 (seq 126): identical, same bytes
+request 127 (seq 127): identical, same bytes
+request 128 (seq 128): identical, same bytes
+request 129 (seq 129): identical, same bytes
+request 130 (seq 130): identical, same bytes
+request 131 (seq 131): identical, same bytes
+request 132 (seq 132): identical, same bytes
+request 133 (seq 133): identical, same bytes
+the copy ends where the recording does (host_end): the recording has no tool result for chatcmpl-tool-abbc92157883c95f: pi's run ended before its next request (1 later request(s) can't be rebuilt without it; --session <pi's session file> supplies it)
+not comparable: seq 134 (summary request(s) of a compaction pi was stopped in; they serialise a tool result no later request or file holds)
+TOKEN-IDENTICAL AS FAR AS RECORDED (133 of 133 compared requests also byte-identical; 1 not comparable; 10 compactions)

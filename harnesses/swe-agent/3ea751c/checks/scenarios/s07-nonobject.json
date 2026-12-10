@@ -1,0 +1,17 @@
+{
+ "name": "s07-nonobject",
+ "task": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\" ${HOME} $${X}\n\nSecond paragraph.",
+ "replies": [
+  {
+   "content": "list",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-ff01",
+     "name": "bash",
+     "arguments": "[1, 2]"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "entry": "open-deep-research/1b7d2e8",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/open-deep-research/1b7d2e8/run.py",
+  "replay"
+ ],
+ "note": "open-deep-research/1b7d2e8 recording run 1 (specialized pilot, decisions 33-34, recorded 2026-12-09/10 on the gaming PC): smoke, then the tasks; expectations are the first replay's verdicts (README: The run).",
+ "recordings": [
+  {
+   "recording": "smoke__6JHCRvZ",
+   "args": [
+    "--world",
+    "recordings/smoke__6JHCRvZ.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-1089__TiUTm4G",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-1089__TiUTm4G.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-244__4DYdUXd",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-244__4DYdUXd.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-413__pA8odgC",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-413__pA8odgC.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-481__qhiW2Bv",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-481__qhiW2Bv.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-502__eb1s38f",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-502__eb1s38f.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-513__Fr0hdT0",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-513__Fr0hdT0.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-673__S9y7GGl",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-673__S9y7GGl.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-747__qMEi8Im",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-747__qMEi8Im.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-769__ydpsTl1",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-769__ydpsTl1.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-876__5xMlATc",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-876__5xMlATc.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-1089__NFqyDIn",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-1089__NFqyDIn.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-413__JDKBkeO",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-413__JDKBkeO.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-481__eW7rGof",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-481__eW7rGof.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-513__3fVppYt",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-513__3fVppYt.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-747__MM1kJ81",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-747__MM1kJ81.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-769__4KhLOzs",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-769__4KhLOzs.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-876__RLKoeFm",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-876__RLKoeFm.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

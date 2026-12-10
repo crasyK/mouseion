@@ -1,0 +1,128 @@
+{
+ "note": "Todo lists: a todowrite without priorities fails mcode's validator (its words); a valid one; ten assistant iterations later mcode adds its todo reminder (text parts) with the list as JSON lines.",
+ "task": "Work through a todo list.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_tdx",
+     "name": "todowrite",
+     "args": "{\"todos\": [{\"content\": \"Look around\", \"status\": \"in_progress\"}, {\"content\": \"Finish \\\"it\\\" \\u00fc\", \"status\": \"pending\"}]}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_td",
+     "name": "todowrite",
+     "args": "{\"todos\": [{\"content\": \"Look around\", \"status\": \"in_progress\", \"priority\": \"high\"}, {\"content\": \"Finish \\\"it\\\" \\u00fc\", \"status\": \"pending\", \"priority\": \"low\"}]}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s0",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 0 #K:s0\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s1",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 1 #K:s1\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s2",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 2 #K:s2\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s3",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 3 #K:s3\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s4",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 4 #K:s4\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s5",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 5 #K:s5\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s6",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 6 #K:s6\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s7",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 7 #K:s7\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s8",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 8 #K:s8\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s9",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 9 #K:s9\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s10",
+     "name": "bash",
+     "args": "{\"command\": \"echo step 10 #K:s10\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Done with the steps."
+   ]
+  }
+ ]
+}

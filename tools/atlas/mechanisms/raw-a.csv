@@ -1,0 +1,261 @@
+entry,family,mechanism,status,evidence,note
+aider,compaction-trigger,CT-turn-boundary,exercised,run.py Chat.summarize_start (move_back); NOTES gap 6,history over a token threshold when the turn moves into history
+aider,compaction-cut,CC-keep-recent-tokens,exercised,run.py Chat.summarize_real / Replay.split,token split point; tail kept if it fits; recursive
+aider,compaction-method,CM-summary-side-request,exercised,summary.yaml; run.py Chat.summarize_all,summary from a background thread; applied only if race allows
+aider,side-request,SR-commit-message,exercised,commit.yaml; run.py Chat.auto_commit; SPEC-DIFF A2,after every applied edit with the diff
+aider,reply-retry,RR-empty-reply,exercised,run.py Chat.auto_commit / summarize_all,empty side answer asks the next model (same model): resend
+aider,reply-retry,RR-format-reask,exercised,harness.yaml hook reply; run.py Chat.apply_updates,edit-format error text sent back as a reflection
+aider,end-rule,NEW-end-rule-continue-cap,exercised,harness.yaml hook reply max_reflections; limits.max_continues,a cap on host follow-up messages per turn ends the turn
+aider,end-rule,NEW-end-rule-length-cutoff,exercised,run.py Chat.reply (r.length),reply cut at max tokens ends the turn without applying it
+aider,end-rule,NEW-end-rule-endpoint-error,exercised,run.py GaveUp; SPEC-DIFF A5,a non-retryable endpoint error ends the turn/run
+aider,transport-retry,TR-status-backoff,exercised,run.py Replay.exchange; NOTES gap 10,SDK retries inside Aider's loop
+aider,other,NEW-other-edit-feedback,exercised,run.py Chat.reply (lint),host lint check after an applied edit sent back as user message
+aider,other,NEW-other-file-mention,exercised,run.py Chat.reply (reply_mentions) / Chat.message,repo files named by task or reply are added to the context
+aider,prompt-assembly,NEW-prompt-assembly-rerender,exercised,harness.yaml hook chunks; run.py Chat.render; SPEC-DIFF A1,every request rebuilt from harness state rather than a transcript
+aider,prompt-assembly,NEW-prompt-assembly-fewshot,exercised,harness.yaml hook chunks (example_user/assistant),scripted example exchange and canned assistant replies in every request
+aider,prompt-assembly,NEW-prompt-assembly-file-contents,exercised,run.py Chat.render (ordered_files); NOTES gap 4,files in the chat re-read and inlined each request
+aider,prompt-assembly,PA-repo-map,exercised,run.py Replay.repo_map; NOTES gap 3,token-budgeted repo map (from recording in replay)
+aider,prompt-assembly,NEW-prompt-assembly-url-fetch,exercised,harness.yaml hook message; run.py Chat.message,URLs in the task fetched and their page added to the message
+aider,reminder,RM-periodic,exercised,harness.yaml hook chunks (reminder); SPEC-DIFF A6,every request; appended to last user message; not stored
+aider,other,NEW-other-adaptive-fence,exercised,harness.yaml host_values FENCE_OPEN/FENCE_CLOSE,code fence chosen per request from file contents
+aider,prompt-assembly,NEW-prompt-assembly-locale-language,exercised,harness.yaml host_values FINAL_REMINDERS; commit.yaml COMMIT_LANGUAGE,reply language line from the system locale
+aider,other,OT-reasoning-policy,exercised,wire.py parse_stream; NOTES gap 8,reasoning cut from kept text; reasoning-only reply kept as text
+cline,compaction-trigger,CT-overflow,exercised,harness.yaml hook cline-reply; NOTES gap 3,after a provider overflow once per run; replay from recording
+cline,compaction-trigger,NEW-compaction-trigger-length-cutoff,exercised,harness.yaml hook cline-reply; NOTES gap 3,compaction at the first text-only reply cut at the output limit
+cline,compaction-trigger,CT-tokens,documented,NOTES research corrections 1; gap 14,auto compaction for known models only; never runs on this route
+cline,compaction-method,NEW-compaction-method-rule-summary,exercised,SPEC-DIFF CL4; NOTES gap 3,programmatic notice summarising dropped tool activity; no model call
+cline,compaction-method,CM-summary-side-request,documented,NOTES research corrections 1,agentic summary request for known models; not on this route
+cline,compaction-cut,CC-keep-head,exercised,SPEC-DIFF CL4; NOTES gap 3,task kept as first user message
+cline,compaction-cut,CC-keep-recent-messages,exercised,NOTES gap 3,last three assistant texts kept
+cline,reminder,RM-completion,exercised,harness.yaml hooks cline-completion-reminder / -again,after the task and after every reply without calls; no limit
+cline,end-rule,ER-completion-tool,exercised,harness.yaml post_tool cline-after-tool; SPEC-DIFF CL1,run ends after the turn submit_and_exit succeeded
+cline,reply-retry,RR-length-cutoff-continue,exercised,harness.yaml hook cline-reply nudge,cut-off reply kept plus nudge; 3 in a row at most
+cline,reply-retry,RR-empty-reply,exercised,NOTES gap 7 / research corrections 4,empty reply resent unchanged (3 attempts)
+cline,transport-retry,TR-status-backoff,exercised,NOTES gap 7,AI SDK retries inside runtime retries
+cline,transport-retry,TR-broken-stream,exercised,NOTES gap 7,stream without a finish reason resent
+cline,end-rule,NEW-end-rule-endpoint-error,exercised,harness.yaml hook cline-reply; NOTES mapping,a failed reply after retries ends the run
+cline,repeat-guard,RG-same-call-end,exercised,harness.yaml hook cline-loop-guard,Nth identical call in a row ends the run
+cline,repeat-guard,RG-failed-streak,exercised,harness.yaml hook cline-mistakes; SPEC-DIFF CL2,3 turns whose calls all fail end the run
+cline,arguments,AR-json-repair,exercised,harness.yaml hook cline-arguments; SPEC-DIFF CL3,jsonrepair; repaired text shown back
+cline,arguments,AR-aliases,exercised,NOTES gap 6,schema unions accept alias member names
+cline,arguments,AR-type-coercion,exercised,NOTES gap 6,strings for lists/numbers accepted; extra keys stripped
+cline,arguments,AR-drop-malformed,exercised,NOTES gap 5 / research corrections 5,unrepairable text shown as {} and answered with parse error
+cline,arguments,AR-own-wording,exercised,harness.yaml texts unknown_tool; NOTES gap 6,Zod prettified errors and SDK no-such-tool wording
+cline,tool-output,TO-head-tail,exercised,wire.ts; SPEC-DIFF CL5,every request cuts result strings in the middle
+cline,tool-output,TO-prune-old,documented,SPEC-DIFF CL5; NOTES gap 8,superseded full-file reads replaced at request time; not ported
+cline,tool-output,TO-exit-code-meta,documented,NOTES research corrections 5,failing command record carries exit code; tools stubbed
+cline,prompt-assembly,PA-env-block,exercised,harness.yaml prompt env block,OS shell cwd
+cline,prompt-assembly,PA-date,exercised,harness.yaml host_values CLINE_DATE,locale date
+cline,prompt-assembly,PA-project-files,exercised,harness.yaml host_values CLINE_RULES; NOTES gap 4,AGENTS.md and rules files
+cline,other,NEW-other-file-mention,documented,NOTES gap 16,@/path in the task inlined as file parts; not ported
+cline,other,OT-reasoning-policy,exercised,NOTES gap 13,reasoning_content sent back only when non-empty
+code-puppy,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction when tokens; NOTES gap 6,token estimate at a fraction of the window; count read from recording
+code-puppy,compaction-cut,CC-keep-recent-tokens,exercised,harness.yaml hook compaction protected_tokens,protected token tail kept
+code-puppy,compaction-cut,CC-keep-head,exercised,NOTES how it maps (keep 0),first message kept before the summary
+code-puppy,compaction-method,CM-summary-side-request,exercised,compaction.py; NOTES how it maps,host-built summary request over a transcript
+code-puppy,reply-retry,RR-empty-reply,exercised,harness.yaml hook reply no_output; SPEC-DIFF PU2,no text and no calls: re-ask as a system message
+code-puppy,end-rule,ER-format-error-streak,exercised,harness.yaml hook reply output_retries; NOTES gap 10,the 4th no-output reply ends the run
+code-puppy,repeat-guard,RG-failed-streak,exercised,harness.yaml hook reply tool_retries; NOTES gap 10,consecutive failing steps per tool name end the run
+code-puppy,arguments,AR-json-repair,exercised,NOTES gap 2,json_repair; replay from recording; live partial
+code-puppy,arguments,AR-type-coercion,exercised,NOTES gap 3,pydantic lax coercion
+code-puppy,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none; NOTES gap 3,nested objects accepted as any object
+code-puppy,arguments,AR-own-wording,exercised,harness.yaml hook reject; NOTES gap 3 / gap 13,pydantic error list; repr-quoted unknown tool name
+code-puppy,arguments,NEW-arguments-input-normalize,exercised,harness.yaml hook args; SPEC-DIFF PU1,history shows validated arguments (order defaults coercions)
+code-puppy,other,NEW-other-reply-text-filter,exercised,wire.py; SPEC-DIFF PU3,reply text altered (emoji stripped) before entering history
+code-puppy,prompt-assembly,NEW-prompt-assembly-task-flatten,exercised,harness.yaml hook task; NOTES gap 8,task text tokenised and flattened to one line
+code-puppy,prompt-assembly,PA-project-files,exercised,harness.yaml host_values PUPPY_RULES,global and project AGENTS.md
+code-puppy,side-request,SR-subagent,exercised,agents/*.yaml; SPEC-DIFF PU6,model picks one of several agents by name
+code-puppy,other,OT-reasoning-policy,exercised,SPEC-DIFF PU4,sent back under its field; empty back-fill on current turn
+code-puppy,transport-retry,TR-status-backoff,exercised,NOTES gap 14,transport and SDK retries incl. read timeouts
+code-puppy,tool-output,TO-save-to-file,documented,NOTES gap 16,results past a size limit spilled to a handle tool
+codex,compaction-trigger,CT-tokens,exercised,harness.yaml hook codex-compaction when tokens; NOTES compaction proof,last total_tokens plus bytes/4 of later items
+codex,compaction-cut,NEW-compaction-cut-user-messages,exercised,harness.yaml hook codex-compaction user_message_max_tokens; SPEC-DIFF X6,keeps only user messages (newest first) within a token budget
+codex,compaction-cut,CC-keep-head,exercised,NOTES gap 1 / gap 6,initial context messages re-sent after compaction
+codex,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook codex-compaction prompt; SPEC-DIFF X6,history plus prompt without tools; summary prefixed
+codex,compaction-method,CM-summary-check,exercised,NOTES gap 6,overflowing summary request drops oldest item and retries; not provoked
+codex,end-rule,NEW-end-rule-endpoint-error,exercised,harness.yaml hook codex-stream; NOTES gap 7 / for the user 1,4xx or Nth failed attempt ends the run; failed compaction too
+codex,transport-retry,TR-broken-stream,exercised,harness.yaml hook codex-stream max_retries; NOTES gap 7,items before a broken stream kept; asked again
+codex,transport-retry,TR-status-backoff,exercised,NOTES how it maps (stream failures),5xx and item-less broken streams retried unchanged by host
+codex,reminder,RM-date-env-change,documented,NOTES gap 10,environment context re-sent when the date changes; not built
+codex,reply-retry,NEW-reply-retry-content-filter,documented,NOTES gap 11,content-filter stop gets a guidance message then re-ask; not built
+codex,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none; SPEC-DIFF X4,no schema check; serde parse into handler structs
+codex,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 4,serde parse messages
+codex,arguments,AR-drop-malformed,exercised,harness.yaml texts malformed_arguments; NOTES gap 5,unparsable text answered with parse error; sent back as is
+codex,tool-output,TO-exit-code-meta,documented,NOTES gap 9,exec header with wall time exit code token count; from recording
+codex,other,NEW-other-aborted-outputs,documented,NOTES gap 13,calls without outputs get placeholder outputs; not built
+codex,prompt-assembly,PA-env-block,exercised,harness.yaml hook codex-environment,cwd shell timezone
+codex,prompt-assembly,PA-date,exercised,harness.yaml hook codex-environment DATE,date in environment context
+codex,prompt-assembly,PA-project-files,exercised,harness.yaml hook codex-agents-md,AGENTS.md
+codex,prompt-assembly,PA-skills,exercised,harness.yaml hook codex-skills,skills list
+codex,prompt-assembly,PA-sandbox-permissions,exercised,harness.yaml hook codex-permissions,sandbox permissions
+codex,other,OT-reasoning-policy,exercised,NOTES how it maps (reasoning),every reasoning item re-sent
+continue-cli,compaction-trigger,CT-tokens,exercised,harness.yaml hook cn-compact when tokens; count.ts; NOTES gap 8,o200k count before a request and after tool results
+continue-cli,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook cn-compact prompt; NOTES gap 8,conversation plus prompt (tools kept); summary alone remains as assistant message
+continue-cli,compaction-method,NEW-compaction-method-transient-prune,exercised,wire.ts prune; SPEC-DIFF CN4; NOTES gap 9,newest history dropped for one request only when it does not fit
+continue-cli,reminder,RM-no-tool-nudge,exercised,harness.yaml hook cn-continue; NOTES gap 10,reply without calls after a compaction gets continue; once per compaction
+continue-cli,end-rule,ER-completion-tool,exercised,harness.yaml hook cn-after; SPEC-DIFF CN6,Exit or AskQuestion ends the run after the batch
+continue-cli,end-rule,NEW-end-rule-policy-block,exercised,harness.yaml hook cn-after; NOTES research corrections 1,a policy-blocked command ends the run after the batch
+continue-cli,end-rule,NEW-end-rule-endpoint-error,exercised,harness.yaml hook cn-reply,failed request not retried ends the run
+continue-cli,other,NEW-other-command-policy,exercised,tools.ts; NOTES gap 13,dangerous commands refused by policy without running
+continue-cli,other,NEW-other-dynamic-toolset,exercised,harness-rg.yaml; SPEC-DIFF CN1; NOTES gap 3,tool set and prompt values recomputed before every request
+continue-cli,prompt-assembly,PA-project-files,exercised,harness.yaml host_values USER_RULES; NOTES gap 3,AGENTS.md/CLAUDE.md and rules re-read before every request
+continue-cli,prompt-assembly,PA-env-block,exercised,harness.yaml prompt CWD,cwd in prompt and Bash description
+continue-cli,prompt-assembly,PA-git,exercised,harness.yaml host_values GIT_REPO/GIT_STATUS,git flag and status
+continue-cli,prompt-assembly,PA-date,exercised,harness.yaml host_values DATE_UTC; SPEC-DIFF CN8,UTC date
+continue-cli,prompt-assembly,PA-skills,exercised,harness.yaml host_values SKILLS,skills in a tool description
+continue-cli,arguments,AR-lenient-check,exercised,harness.yaml check_arguments required; SPEC-DIFF CN3,only required parameters checked
+continue-cli,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 7,required-parameter and tool preprocess errors
+continue-cli,tool-output,TO-truncate-lines,documented,tools.ts header; SPEC-DIFF CN5,Bash tail truncation by lines and characters; tools stubbed
+continue-cli,tool-output,NEW-tool-output-shared-budget,documented,SPEC-DIFF CN5; NOTES research corrections 4,output limits divided by the reply's number of calls
+continue-cli,transport-retry,TR-status-backoff,exercised,NOTES gap 14 / research corrections 6,SDK retries inside cn's backoff incl. header timeout
+continue-cli,transport-retry,TR-broken-stream,exercised,NOTES gap 14 / research corrections 3,stream retried into the same reply; text concatenated
+continue-cli,other,OT-reasoning-policy,exercised,NOTES gap 5,reasoning never stored or sent back
+dsh,compaction-trigger,CT-overflow,exercised,harness.yaml hook dsh-reply; NOTES gap 7,after a context overflow; one per reply
+dsh,compaction-trigger,CT-tokens,documented,NOTES gap 7,pressure trigger before a step at a window fraction; not ported
+dsh,compaction-cut,CC-keep-recent-messages,exercised,NOTES gap 7 / research corrections 2,newest message kept
+dsh,compaction-cut,CC-call-result-intact,exercised,NOTES gap 7,cut moved back to keep a call with its results
+dsh,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook dsh-reply instruction/preamble,span summarised into a framed checkpoint; tools sent
+dsh,compaction-method,CM-prune-old-results,exercised,harness.yaml hook dsh-reply prune; dsh-prune; SPEC-DIFF DS3,large results pruned in place (head and tail) on compaction
+dsh,compaction-method,CM-summary-check,exercised,NOTES gap 7,a summary not smaller than the span or empty ends the run
+dsh,compaction-method,CM-restore-after,exercised,SPEC-DIFF DS2; NOTES gap 7,runtime snapshot sent again if compacted away
+dsh,repeat-guard,RG-same-call-nudge,exercised,harness.yaml hooks dsh-context-k; tools.ts; NOTES gap 10,reminders at the 3rd 5th and 8th identical consecutive call
+dsh,reminder,RM-background-notice,exercised,harness.yaml hooks dsh-context-k; NOTES gap 11,background job completion notices; replay from recording
+dsh,reminder,RM-date-env-change,exercised,SPEC-DIFF DS2; NOTES gap 11,changed working directory note and new snapshot
+dsh,reminder,NEW-reminder-file-changed,exercised,NOTES gap 4 / gap 11,changed instruction file adds a new reminder; replay from recording
+dsh,end-rule,NEW-end-rule-length-cutoff,exercised,harness.yaml hook dsh-reply; NOTES how it maps,length stop drops the reply's calls and ends the turn
+dsh,end-rule,NEW-end-rule-malformed-call,exercised,harness.yaml hook dsh-reply; NOTES gap 8,arguments unparseable even repaired end the run
+dsh,end-rule,NEW-end-rule-endpoint-error,exercised,NOTES gap 6 / gap 15,non-retryable failure or idle stream ends the run
+dsh,reply-retry,RR-empty-reply,exercised,run.ts; NOTES gap 6,empty reply re-sent identically within the retry budget
+dsh,transport-retry,TR-status-backoff,exercised,run.ts; SPEC-DIFF DS6,429/5xx/timeout re-sent with backoff
+dsh,transport-retry,TR-broken-stream,exercised,NOTES gap 6,stream without finish_reason re-sent
+dsh,arguments,AR-json-repair,exercised,NOTES gap 8,pi-ai repair; repaired arguments shown
+dsh,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES how it maps (engine texts),dsh validator reasons
+dsh,side-request,SR-title,exercised,title.yaml; harness.yaml hook dsh-title; NOTES gap 5,concurrent; skipped when input too large
+dsh,side-request,SR-subagent,documented,SPEC-DIFF DS9; NOTES gap 12,subagent/fork/workflow tools; not built
+dsh,prompt-assembly,PA-project-files,exercised,harness.yaml hook dsh-instructions; NOTES gap 4,AGENTS.md/CLAUDE.md reminder with a byte budget
+dsh,prompt-assembly,PA-env-block,exercised,harness.yaml hook dsh-runtime-context; SPEC-DIFF DS2,runtime snapshot with cwd; re-sent when changed
+dsh,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt MODEL,model name in prompt
+dsh,tool-output,TO-empty-placeholder,exercised,wire.ts; NOTES gap 13,fixed text for empty output
+dsh,tool-output,TO-exit-code-meta,documented,NOTES gap 9,bash exit markers; tools stubbed
+dsh,tool-output,NEW-tool-output-auto-background,documented,NOTES gap 9,long-running command promoted to a background job
+dsh,other,OT-reasoning-policy,exercised,NOTES gap 13,reasoning sent back under the field it streamed in
+fx,reply-retry,RR-empty-reply,exercised,harness.yaml hook fx-reply silent_steps; NOTES gap 8,textless reply after N silent tool steps asked to summarise
+fx,end-rule,ER-format-error-streak,exercised,harness.yaml hook fx-malformed-stop,third batch in a row of malformed arguments ends the turn
+fx,repeat-guard,RG-same-call-end,exercised,harness.yaml hook fx-loop-stop; SPEC-DIFF F5,shell call failing again with last batch arguments ends the turn
+fx,repeat-guard,RG-same-call-nudge,documented,SPEC-DIFF F4; NOTES gap 6,identical failed call gets a suffix on its result; recording only
+fx,repeat-guard,RG-failed-streak,documented,NOTES gap 10,repeated shell validation correction ends the turn; not built
+fx,end-rule,NEW-end-rule-endpoint-error,exercised,NOTES gap 9 / how it maps (run end),other 4xx or rejected stream ends the run
+fx,end-rule,NEW-end-rule-length-cutoff,exercised,NOTES gap 9 / research corrections,length finish ends the run
+fx,transport-retry,TR-status-backoff,exercised,NOTES gap 9,429/5xx and abandoned calls re-sent unchanged
+fx,transport-retry,TR-broken-stream,exercised,SPEC-DIFF F6; NOTES gap 9,broken stream re-sent once with a recovery prompt for that request only
+fx,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none; NOTES gap 4,each tool decodes its own arguments
+fx,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 4,tool's own errors and failure JSON
+fx,arguments,NEW-arguments-structure-repair,exercised,harness.yaml hook fx-args; NOTES gap 5,missing discriminator inferred or wrapper unwrapped; shown repaired
+fx,arguments,AR-drop-malformed,exercised,harness.yaml texts malformed_arguments; NOTES how it maps (argument text),non-object text answered with failure; sent back as {}
+fx,reminder,RM-date-env-change,documented,SPEC-DIFF F4; NOTES gap 6,context update appended to a result when cwd/date/permissions change; not built live
+fx,reminder,NEW-reminder-scoped-rules,documented,SPEC-DIFF F4; NOTES gap 6,instruction file first reached by a tool appended to its result
+fx,tool-output,TO-save-to-file,documented,NOTES gap 7,full output handle readable by a tool; from recording
+fx,tool-output,TO-exit-code-meta,documented,NOTES gap 7,shell envelope with measured duration; from recording
+fx,side-request,SR-subagent,exercised,subagent-run.yaml; NOTES gap 11,child with parent's first context messages
+fx,reminder,RM-background-notice,documented,NOTES gap 11,persistent children's results arrive later as messages; not built
+fx,compaction-trigger,CT-overflow,documented,NOTES gap 14,after a provider overflow; not built
+fx,compaction-trigger,CT-tokens,documented,NOTES gap 14,only with a known window; not built
+fx,compaction-cut,NEW-compaction-cut-user-messages,documented,NOTES gap 14,checkpoint keeps exact user messages and final replies; not built
+fx,prompt-assembly,PA-env-block,exercised,harness.yaml hook fx-turn-context; host_values KERNEL_RELEASE/SHELL_PATH,workspace cwd OS kernel shell home
+fx,prompt-assembly,PA-date,exercised,harness.yaml host_values DATE_UTC,UTC date in turn context
+fx,prompt-assembly,PA-git,exercised,harness.yaml host_values GIT_BRANCH/GIT_STATE,branch and worktree state
+fx,prompt-assembly,PA-sandbox-permissions,exercised,harness.yaml hook fx-permissions,permission mode note
+fx,other,OT-reasoning-policy,exercised,SPEC-DIFF F3; NOTES gap 3,provider reasoning fields sent back as received
+gemini-cli,reply-retry,RR-empty-reply,exercised,harness.yaml hook gemini-reply thinking_only/no_response; SPEC-DIFF GC3,thoughts-only or empty reply re-sent with a nudge in that request only
+gemini-cli,reply-retry,RR-malformed-call,exercised,harness.yaml hook gemini-reply max_attempts; NOTES what it sends,malformed call or empty text at MAX_TOKENS re-sent; attempts per turn
+gemini-cli,transport-retry,TR-status-backoff,exercised,NOTES what it sends / gap 17,429/5xx and header timeouts re-sent unchanged
+gemini-cli,end-rule,NEW-end-rule-endpoint-error,exercised,harness.yaml hook gemini-reply; NOTES what it sends,any other error ends the run
+gemini-cli,compaction-trigger,CT-tokens,exercised,run.ts Gemini.turnStart; NOTES gap 3,masking past estimated-token thresholds; collapsing past a history size
+gemini-cli,compaction-method,CM-prune-old-results,exercised,wire.ts mask; SPEC-DIFF GC2; NOTES gap 3,old tool outputs masked or collapsed persistently at turn start
+gemini-cli,tool-output,TO-save-to-file,exercised,wire.ts mask; NOTES gap 3,masked output saved to a file named in its place
+gemini-cli,compaction-method,CM-summary-side-request,documented,NOTES gap 15,compression summary request; unreachable through KIT
+gemini-cli,compaction-method,CM-summary-check,documented,NOTES gap 15,compression verify request; not modelled
+gemini-cli,compaction-cut,CC-keep-recent-messages,documented,NOTES gap 15,environment plus summary plus ack plus tail; not modelled
+gemini-cli,repeat-guard,RG-same-call-nudge,exercised,harness.yaml hook gemini-reply feedback; loop.ts,identical calls in a row: reply dropped and loop feedback added
+gemini-cli,repeat-guard,NEW-repeat-guard-text-repetition-nudge,exercised,loop.ts; NOTES what it sends,repeating (chanting) reply text dropped with loop feedback
+gemini-cli,repeat-guard,RG-same-call-end,exercised,harness.yaml hook gemini-reply; NOTES how it maps,second loop detection ends the run
+gemini-cli,repeat-guard,RG-llm-loop-check,exercised,harness.yaml hook gemini-turn after_turns/interval; NOTES gap 10 / gap 13,side request judges looping from a turn count; fails at KIT
+gemini-cli,side-request,SR-web-search,exercised,NOTES gap 10,google_web_search asks a model; fails at KIT
+gemini-cli,side-request,NEW-side-request-fetch-extract,exercised,NOTES gap 10 / gap 11,web_fetch asks a model; fallback summary not rebuilt
+gemini-cli,side-request,SR-subagent,exercised,generalist.yaml; SPEC-DIFF GC9,generalist sub-agent; other agents not built
+gemini-cli,end-rule,ER-completion-tool,exercised,generalist.yaml hook complete-task,sub-agent ends on a successful complete_task
+gemini-cli,end-rule,ER-step-limit,documented,NOTES gap 16,sub-agent turn limit and deadline; not modelled
+gemini-cli,reminder,RM-step-budget,documented,NOTES gap 16,sub-agent final warning turn at its limit; not modelled
+gemini-cli,arguments,AR-own-wording,exercised,harness.yaml texts invalid_arguments; NOTES gap 5,ajv first-error message
+gemini-cli,arguments,NEW-arguments-unknown-tool-suggest,exercised,wire.ts toolSuggestion; NOTES gap 6,Levenshtein suggestions after unknown tool
+gemini-cli,prompt-assembly,PA-env-block,exercised,harness.yaml hook gemini-session-context; host_values PLATFORM/PROJECT_TEMP_DIR,platform workspace temp dir
+gemini-cli,prompt-assembly,PA-date,exercised,harness.yaml host_values LOCALE_DATE,locale date
+gemini-cli,prompt-assembly,PA-dir-listing,exercised,harness.yaml host_values FOLDER_STRUCTURE; NOTES gap 12,workspace tree up to an item limit
+gemini-cli,prompt-assembly,PA-git,exercised,harness.yaml prompt ${if GIT_REPO},git section when in a repository
+gemini-cli,prompt-assembly,PA-memory,exercised,harness.yaml host_values SESSION_MEMORY; run.ts,session memory after the tree; from recording
+gemini-cli,prompt-assembly,PA-skills,exercised,harness.yaml prompt PKG,built-in skill locations
+gemini-cli,other,NEW-other-file-mention,documented,NOTES gap 16,@path in the task included before the first request; not modelled
+gemini-cli,other,OT-reasoning-policy,exercised,NOTES how it maps (thoughts),thoughts never sent back
+goose,compaction-trigger,CT-tokens,exercised,harness.yaml hook goose-compact threshold/token_limit; NOTES gap 8,reported total plus local estimate above min of fraction and cap
+goose,compaction-trigger,CT-overflow,documented,NOTES gap 7,standalone compaction after a context-length error; not built
+goose,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook goose-compact request,same request plus instruction; JSON summary rendered by template
+goose,compaction-method,CM-summary-side-request,documented,NOTES gap 7,standalone summary over history as text; also after a bad in-thread summary
+goose,compaction-method,CM-summary-check,documented,NOTES gap 7,"summary without text, with calls or cut falls back to standalone"
+goose,compaction-cut,CC-keep-head,exercised,harness.yaml hook goose-compact continuation; NOTES how it maps,summary plus continuation line plus the task kept
+goose,compaction-method,CM-restore-after,exercised,NOTES research corrections (compaction),current turn context re-added after the summary
+goose,prompt-assembly,PA-todo-state,exercised,harness.yaml hook goose-turn-context GOOSE_NOTES,turn context with todo notes; re-sent when it changes
+goose,prompt-assembly,PA-date,exercised,harness.yaml host_values GOOSE_TIME,current time in turn context
+goose,prompt-assembly,PA-env-block,exercised,harness.yaml hook goose-turn-context CWD,cwd in turn context
+goose,prompt-assembly,PA-project-files,exercised,harness.yaml host_values GOOSE_HINTS,AGENTS.md project hints
+goose,reminder,NEW-reminder-scoped-rules,exercised,harness.yaml hook goose-hints; SPEC-DIFF GO6,subfolder AGENTS.md joins the system prompt after a call reaches it
+goose,end-rule,NEW-end-rule-endpoint-error,exercised,harness.yaml hook goose-reply,request given up after retries or stream error ends the run
+goose,reply-retry,RR-empty-reply,exercised,harness.yaml hook goose-empty empty/thinking/max_attempts,empty or thinking-only reply nudged; ends run after successful results
+goose,arguments,AR-name-repair,exercised,harness.yaml hook goose-names; NOTES gap 5,mangled prefixed names recovered; unknown names sanitised later
+goose,arguments,AR-json-repair,exercised,harness.yaml hook goose-args; NOTES research corrections,fences tags double encoding control characters repaired
+goose,arguments,AR-type-coercion,exercised,harness.yaml hook goose-args,arguments coerced by the schema; shown modified
+goose,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none; SPEC-DIFF GO5,tools deserialise with serde
+goose,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES how it maps (texts),Goose and serde error wording
+goose,arguments,AR-drop-malformed,exercised,SPEC-DIFF GO4; NOTES gap 4,"unusable calls, incl. a length reply, shown as fixed name with {}"
+goose,transport-retry,TR-status-backoff,exercised,SPEC-DIFF GO7; NOTES gap 11,same body re-sent after HTTP errors
+goose,transport-retry,TR-broken-stream,exercised,NOTES gap 11,stream failing before its first item retried
+goose,other,OT-parallel-tools,exercised,SPEC-DIFF GO2; NOTES gap 2,results in completion order
+goose,other,OT-reasoning-policy,exercised,NOTES gap 1,thinking-only replies dropped by the formatter
+goose,side-request,SR-probe,exercised,src/main.rs (probe); NOTES research corrections,GET models probe at start without a context limit
+goose,tool-output,TO-save-to-file,documented,NOTES gap 14,oversized results and long shell output spilled to files; from recording
+goose,reminder,RM-step-budget,documented,NOTES gap 12,turn budget shown once half the turn limit is used; not built
+goose,end-rule,ER-step-limit,documented,NOTES gap 12,Goose's own turn limit; not built
+hermes,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction; run.py Compactor; NOTES gap 7,last usage plus rough count against window share; compaction not built
+hermes,compaction-trigger,CT-overflow,documented,NOTES gap 10,context overflow recovery; not covered
+hermes,compaction-method,CM-summary-side-request,documented,NOTES gap 7; SPEC-DIFF D4,summary request without system or tools; not built
+hermes,compaction-cut,CC-keep-head,documented,NOTES gap 7; SPEC-DIFF D4,first three messages kept as one-line summaries
+hermes,compaction-cut,CC-keep-recent-tokens,documented,NOTES gap 7,token-budgeted tail kept
+hermes,compaction-method,CM-prune-old-results,documented,NOTES gap 7,old tool output demoted in the kept tail
+hermes,compaction-method,CM-restore-after,documented,NOTES gap 7,system prompt rebuilt after compaction
+hermes,reminder,RM-goal,documented,NOTES gap 7; SPEC-DIFF D4,task restated after the kept tail
+hermes,arguments,AR-name-repair,exercised,harness.yaml hook reply_check; run.py ReplyCheck; SPEC-DIFF D3,mistyped tool names repaired
+hermes,arguments,AR-dedupe-calls,exercised,run.py ReplyCheck; NOTES gap 5,duplicate calls removed before running
+hermes,reply-retry,RR-malformed-call,exercised,run.py ReplyCheck; NOTES on Fausth 0.7,invalid JSON re-sent twice then other calls skipped
+hermes,repeat-guard,RG-failed-streak,exercised,run.py ReplyCheck; NOTES on Fausth 0.7,three replies with only unknown tool names end the run
+hermes,end-rule,NEW-end-rule-length-cutoff,exercised,run.py ReplyCheck; NOTES on Fausth 0.7,arguments cut off mid-stream end the run
+hermes,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none; SPEC-DIFF D1,no schema check; tools answer in own words
+hermes,arguments,AR-type-coercion,documented,NOTES gap 4,string numbers coerced before tools; tools stubbed
+hermes,arguments,AR-json-repair,documented,NOTES gap 3; SPEC-DIFF D2,repaired argument text for unparseable calls; not rebuilt
+hermes,arguments,AR-own-wording,exercised,harness.yaml texts,unknown-tool list and CPython JSON error wording
+hermes,other,NEW-other-unanswered-call-prune,exercised,wire.py main_body; SPEC-DIFF D8,id-less calls and their results left out of later requests
+hermes,reply-retry,RR-empty-reply,documented,NOTES gap 10,empty or thinking-only replies re-sent; not covered
+hermes,reply-retry,RR-length-cutoff-continue,documented,NOTES gap 10,length cut gets continuation nudges; not covered
+hermes,reply-retry,NEW-reply-retry-dropped-call,documented,NOTES gap 10,tool_calls finish with no call left gets a nudge asking for it
+hermes,transport-retry,TR-broken-stream,documented,NOTES gap 10,dropped stream re-sent with a nudge; not covered
+hermes,transport-retry,TR-status-backoff,documented,NOTES gap 10,API errors retried with backoff; not covered
+hermes,side-request,SR-title,exercised,title.yaml; harness.yaml hook title,after the turn; unstreamed with its own parameters
+hermes,side-request,SR-probe,exercised,run.py Replay.start; NOTES probes,model metadata waterfall and models lookups with caches
+hermes,side-request,SR-subagent,documented,NOTES gap table footer,delegate_task; not in scope
+hermes,prompt-assembly,PA-date,exercised,harness.yaml host_values LONG_DATE/ZONE_NAME,long date and zone
+hermes,prompt-assembly,PA-model-identity,exercised,SPEC-DIFF D6; NOTES gap 6,model name in prompt
+hermes,prompt-assembly,PA-env-block,exercised,harness.yaml host_values HOST/WSL/TOOLCHAIN,host OS home cwd WSL toolchain paths
+hermes,prompt-assembly,PA-git,exercised,NOTES gap 6,git snapshot in code workspaces
+hermes,prompt-assembly,PA-project-files,exercised,harness.yaml host_values PROJECT_CONTEXT/PROJECT_CONTEXT_EARLY,project context files placed by workspace kind
+hermes,prompt-assembly,NEW-prompt-assembly-workspace-variant,exercised,harness.yaml host_values CODING/WORKSPACE; NOTES gap 6,coding brief included only for code workspaces
+hermes,prompt-assembly,PA-memory,documented,NOTES gap table footer,memory and skills between trials; not in scope
+hermes,other,NEW-other-file-mention,documented,NOTES not verified,@ references in the task expanded; live not built
+hermes,other,OT-reasoning-policy,exercised,NOTES gap 8,reasoning sent back under two keys; thinking-only turns dropped

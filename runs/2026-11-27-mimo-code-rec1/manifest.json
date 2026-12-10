@@ -1,0 +1,79 @@
+{
+  "entry": "mimo-code/0.1.17",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/mimo-code/0.1.17/run.ts",
+    "replay"
+  ],
+  "note": "MiMo Code run 1 (+ the fix-git smoke recording fix-git__9WN6dHS), recorded 2026-11-30; local only (USE_RESTRICTIONS.md); wire verdict: every recorded request is one the copy sent (title and checkpoint writer included)",
+  "recordings": [
+    {
+      "recording": "cobol-modernization__AXr86Xq",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "constraints-scheduling__a2DuHLB",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "fix-git__9WN6dHS",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "fix-git__asUTKCN",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "log-summary-date-ranges__BrTkXqA",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "nginx-request-logging__xSVstUn",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "openssl-selfsigned-cert__QpCwHMQ",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "overfull-hbox__aUkgukP",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "polyglot-c-py__2LX5NNV",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "regex-log__z26FhgS",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "sqlite-db-truncate__GxWavUx",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "task": "Create /app/hello.txt containing the word hello.\nThen print it.",
+  "replies": [
+    {"reasoning": ["Let me", " create the file."], "content": ["I'll write it."],
+     "calls": [{"id": "chatcmpl-tool-a000000000000001", "name": "exec", "args": ["{\"command\": \"printf 'hello\\\\n' > hello.txt", " && cat hello.txt\"}"]}]},
+    {"reasoning": ["Done."], "content": ["Created hello.txt with the word hello."]}
+  ]
+}

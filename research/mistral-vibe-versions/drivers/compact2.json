@@ -1,0 +1,133 @@
+{
+ "config_toml": "active_model = \"kit.glm-5.3-flash\"\nenable_telemetry = false\nenable_update_checks = false\nenable_auto_update = false\nenable_notifications = false\n\n[[providers]]\nname = \"runtime-openai\"\napi_base = \"http://192.0.2.1:8788/r/fix-git__AbCdEfG/v1\"\napi_key_env_var = \"MOUSEION_PROXY_KEY\"\nbackend = \"generic\"\napi_style = \"openai\"\n\n[[models]]\nname = \"kit.glm-5.3-flash\"\nprovider = \"runtime-openai\"\nalias = \"kit.glm-5.3-flash\"\ntemperature = 0.2\nthinking = \"high\"\nmax_context_length = 40000\n\n",
+ "base_url": "http://192.0.2.1:8788/r/fix-git__AbCdEfG/v1",
+ "instruction": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\"\n\nSecond paragraph.",
+ "files": {
+  "a.txt": "hello\n"
+ },
+ "answers": [
+  {
+   "reasoning_pieces": [
+    "r1"
+   ],
+   "content_pieces": [
+    "Step 1."
+   ],
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c001",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 10000 12400\"}"
+    }
+   ]
+  },
+  {
+   "reasoning_pieces": [
+    "r2"
+   ],
+   "content_pieces": [],
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c002",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 20000 22400\"}"
+    }
+   ]
+  },
+  {
+   "reasoning_pieces": [
+    "r3"
+   ],
+   "content_pieces": [],
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c003",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 30000 32400\"}"
+    }
+   ]
+  },
+  {
+   "reasoning_pieces": [
+    "r4"
+   ],
+   "content_pieces": [],
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c004",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 40000 42400\"}"
+    }
+   ]
+  },
+  {
+   "reasoning_pieces": [
+    "r5"
+   ],
+   "content_pieces": [],
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c005",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 50000 52400\"}"
+    }
+   ]
+  },
+  {
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c099",
+     "name": "bash",
+     "arguments": "{\"command\":\"echo no\"}"
+    }
+   ]
+  },
+  {
+   "content_pieces": [
+    "<summary>\nStandalone summary.\n</summary>"
+   ]
+  },
+  {
+   "reasoning_pieces": [
+    "after"
+   ],
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c020",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo after\"}"
+    }
+   ]
+  },
+  {
+   "content_pieces": [
+    "Done."
+   ]
+  },
+  {
+   "content_pieces": [
+    "extra0"
+   ]
+  },
+  {
+   "content_pieces": [
+    "extra1"
+   ]
+  },
+  {
+   "content_pieces": [
+    "extra2"
+   ]
+  },
+  {
+   "content_pieces": [
+    "extra3"
+   ]
+  },
+  {
+   "content_pieces": [
+    "extra4"
+   ]
+  }
+ ]
+}

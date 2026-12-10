@@ -1,0 +1,21 @@
+{
+ "note": "A reply with reasoning only (no text, no call): not retried, no further request (mcode's run fails: no final response).",
+ "task": "Think only.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_a",
+     "name": "bash",
+     "args": "{\"command\": \"echo a #K:a\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "thinking only"
+   ],
+   "finish": "stop"
+  }
+ ]
+}

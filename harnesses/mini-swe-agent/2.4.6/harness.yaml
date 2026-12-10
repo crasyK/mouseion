@@ -1,0 +1,217 @@
+# mini-swe-agent 2.4.6 (github.com/SWE-agent/mini-swe-agent, tag v2.4.6, commit a83fcae82d2a08f0ee0c688f9d137b3566c097f8;
+# PyPI wheel sha256 a35463c553ac825c7773b03cfa69cd44958e3af20155dcc5711fdf9e4c67cd54), as Harbor 0.27.0 runs it:
+# `mini-swe-agent --yolo --exit-immediately --cost-limit 0 -c mini -c ...` with LiteLLM's `openai/` client (NOTES.md).
+# Its texts are mini.yaml's, copied by checks/build_yaml.py. MIT License, Copyright (c) 2025 Kilian A. Lieret and
+# Carlos E. Jimenez (full notice in NOTES.md).
+#
+# How the file maps (NOTES.md has the gap table):
+# - prompt: mini.yaml's system_template, rendered (Jinja drops its final newline).
+# - The user's message is mini.yaml's instance_template, rendered with the task and the machine's uname: the
+#   user_prompt hook `instance` carries the template and its handler answers `replace` with the rendered message
+#   (Fausth 0.7 §5.4; gap 2).
+# - A reply that isn't a valid set of bash calls (no call, unparseable arguments, another tool, no `command`) is
+#   dropped and answered with format_error_template as a plain user message; the third in a row ends the run: the
+#   post_response hook `format_error` answers `retry` with the error (`wrap: false`) or, the third time, `end`
+#   (Fausth 0.7 §5.4; gap 3).
+# - A command whose output's first line is COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT (exit 0) ends the run: the
+#   post_tool hook `submitted` answers `end`, and the run ends with `harness_end` (gap 4).
+spec: harness/0.7.7
+name: mini-swe-agent-2.4.6
+prompt: You are a helpful assistant that can interact with a computer.
+argument_text: as_sent   # LiteLLM sends the model's own argument text back, byte for byte (gap 5)
+# Only `command`'s presence is checked (Fausth 0.7.3 §8; gap 6, SPEC-DIFF M5): a `command` that isn't a string
+# reaches the tool (Popen fails, returncode -1), and the format_error hook answers a missing one first (gap 3).
+check_arguments: required
+tools:
+  bash:
+    # LocalEnvironment (environments/local.py): `subprocess.Popen(command, shell=True)` in a fresh /bin/sh, cwd the
+    # process's, env os.environ plus mini.yaml's environment.env (PAGER=cat, MANPAGER=cat, LESS=-R,
+    # PIP_PROGRESS_BAR=off, TQDM_DISABLE=1), stdout and stderr merged, decoded as UTF-8 with errors=replace.
+    # Timeout 30 s (LocalEnvironmentConfig's default; mini.yaml sets none): the process group is killed, the partial
+    # output kept, returncode -1, exception_info "An error occurred while executing the command: Command '<command>'
+    # timed out after 30 seconds". Any other exception: returncode -1, the same prefix and the exception's text.
+    # Only `command` is read; other members of the arguments are ignored. Several calls in one reply run one after
+    # another, each in its own shell. No state carries over (cd, exports), except files.
+    # The tool message is mini.yaml's observation_template (Jinja; `tojson` escapes < > & ' as \u003c \u003e
+    # \u0026 \u0027 and every non-ASCII character as \uXXXX). Under 10,000 characters of output the whole output,
+    # else the first and last 5,000 with the count of the rest (tools.py renders it):
+    #   {%- if output.output | length < 10000 -%}
+    #   {
+    #     "returncode": {{ output.returncode }},
+    #     "output": {{ output.output | tojson }}
+    #     {%- if output.exception_info %}, "exception_info": {{ output.exception_info | tojson }}{% endif %}
+    #   }
+    #   {%- else -%}
+    #   {
+    #     "returncode": {{ output.returncode }},
+    #     "output_head": {{ output.output[:5000] | tojson }},
+    #     "output_tail": {{ output.output[-5000:] | tojson }},
+    #     "elided_chars": {{ output.output | length - 10000 }},
+    #     "warning": "Output too long."
+    #     {%- if output.exception_info %}, "exception_info": {{ output.exception_info | tojson }}{% endif %}
+    #   }
+    #   {%- endif -%}
+    description: Execute a bash command
+    input:
+      type: object
+      properties:
+        command:
+          type: string
+          description: The bash command to execute
+      required: [command]
+handlers:
+  mini_instance:
+    description: >-
+      Renders the user's first message from `instance_template` (Jinja, StrictUndefined) with `task` (the
+      user's message) and the machine's `system`, `release`, `version`, `machine` (platform.uname), and answers
+      `replace` with it (gap 2).
+  mini_format_error:
+    description: >-
+      mini-swe-agent's check of every reply (parse_toolcall_actions): a reply without a valid bash call is
+      answered with `retry`, the reply dropped and `format_error_template` (with `error`, `has_tool_calls`,
+      `finish_reason`) sent as a plain user message (`wrap: false`); the `max_consecutive`-th in a row is answered
+      with `end` (RepeatedFormatError); a valid reply with `allow` (gap 3).
+  mini_submit:
+    description: >-
+      Answers `end` when a command's output starts with the `line` (after leading whitespace) and it exited 0: the
+      run ends and the reply's remaining calls never run (LocalEnvironment._check_finished, raised as Submitted).
+hooks:
+  - id: instance
+    on: user_prompt
+    run: mini_instance
+    with:
+      instance_template: |
+        Please solve this issue: {{task}}
+
+        You can execute bash commands and edit files to implement the necessary changes.
+
+        ## Recommended Workflow
+
+        This workflow should be done step-by-step so that you can iterate on your changes and any possible problems.
+
+        1. Analyze the codebase by finding and reading relevant files
+        2. Create a script to reproduce the issue
+        3. Edit the source code to resolve the issue
+        4. Verify your fix works by running your script again
+        5. Test edge cases to ensure your fix is robust
+        6. Submit your changes and finish your work by issuing the following command: `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`.
+           Do not combine it with any other command. <important>After this command, you cannot continue working on this task.</important>
+
+        ## Command Execution Rules
+
+        You are operating in an environment where
+
+        1. You issue at least one command
+        2. The system executes the command(s) in a subshell
+        3. You see the result(s)
+        4. You write your next command(s)
+
+        Each response should include:
+
+        1. **Reasoning text** where you explain your analysis and plan
+        2. At least one tool call with your command
+
+        **CRITICAL REQUIREMENTS:**
+
+        - Your response SHOULD include reasoning text explaining what you're doing
+        - Your response MUST include AT LEAST ONE bash tool call
+        - Directory or environment variable changes are not persistent. Every action is executed in a new subshell.
+        - However, you can prefix any action with `MY_ENV_VAR=MY_VALUE cd /path/to/working/dir && ...` or write/load environment variables from files
+        - Submit your changes and finish your work by issuing the following command: `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`.
+          Do not combine it with any other command. <important>After this command, you cannot continue working on this task.</important>
+
+        Example of a CORRECT response:
+        <example_response>
+        I need to understand the structure of the repository first. Let me check what files are in the current directory to get a better understanding of the codebase.
+
+        [Makes bash tool call with {"command": "ls -la"} as arguments]
+        </example_response>
+
+        <system_information>
+        {{system}} {{release}} {{version}} {{machine}}
+        </system_information>
+
+        ## Useful command examples
+
+        ### Create a new file:
+
+        ```bash
+        cat <<'EOF' > newfile.py
+        import numpy as np
+        hello = "world"
+        print(hello)
+        EOF
+        ```
+
+        ### Edit files with sed:
+
+        {%- if system == "Darwin" -%}
+        <important>
+        You are on MacOS. For all the below examples, you need to use `sed -i ''` instead of `sed -i`.
+        </important>
+        {%- endif -%}
+
+        ```bash
+        # Replace all occurrences
+        sed -i 's/old_string/new_string/g' filename.py
+
+        # Replace only first occurrence
+        sed -i 's/old_string/new_string/' filename.py
+
+        # Replace first occurrence on line 1
+        sed -i '1s/old_string/new_string/' filename.py
+
+        # Replace all occurrences in lines 1-10
+        sed -i '1,10s/old_string/new_string/g' filename.py
+        ```
+
+        ### View file content:
+
+        ```bash
+        # View specific lines with numbers
+        nl -ba filename.py | sed -n '10,20p'
+        ```
+
+        ### Any other command you want to run
+
+        ```bash
+        anything
+        ```
+  - id: format_error
+    on: post_response
+    run: mini_format_error
+    with:
+      max_consecutive: 3
+      format_error_template: |
+        {% if finish_reason is defined and (finish_reason == "length" or (finish_reason == "tool_calls" and not has_tool_calls)) -%}
+        Your previous response reached the output token limit (finish_reason={{ finish_reason }}) before you produced a tool call, so it was cut off. Respond more concisely and finish with exactly one bash tool call. If you need to think more, do so briefly.
+        {%- else -%}
+        Tool call error:
+
+        <error>
+        {{error}}
+        </error>
+
+        Here is general guidance on how to submit correct toolcalls:
+
+        Every response needs to use the 'bash' tool at least once to execute commands.
+
+        Call the bash tool with your command as the argument:
+        - Tool: bash
+        - Arguments: {"command": "your_command_here"}
+
+        If you want to end the task, please issue the following command: `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`
+        without any other command.
+        {%- endif %}
+  - id: submitted
+    on: post_tool
+    match: bash
+    run: mini_submit
+    with:
+      line: COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
+texts:
+  tool_error: "{error}"
+limits:
+  # mini-swe-agent under Harbor: no step limit (step_limit 0), no cost limit (--cost-limit 0), no wall-clock limit.
+  max_steps: 1000000
+  max_tool_calls: 1000000

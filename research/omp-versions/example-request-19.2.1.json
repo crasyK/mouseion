@@ -1,0 +1,641 @@
+{
+  "_note": "Captured offline from the release binary omp-linux-x64 19.2.1 (sha256 e8b937f9…ca94feca) under netjail with a scripted stub (drivers/); host values as ${…}; the main system prompt and the 11 tools elided where unchanged (see the files). Key order as sent; the wire is compact JSON (no spaces).",
+  "headers_s1_1": [
+    [
+      "Accept",
+      "text/event-stream"
+    ],
+    [
+      "Authorization",
+      "Bearer <key>"
+    ],
+    [
+      "Content-Type",
+      "application/json"
+    ],
+    [
+      "User-Agent",
+      "omp/19.2.1"
+    ],
+    [
+      "x-session-id",
+      "<uuidv7 session id>"
+    ],
+    [
+      "Connection",
+      "keep-alive"
+    ],
+    [
+      "Host",
+      "<host:port>"
+    ],
+    [
+      "Accept-Encoding",
+      "gzip, deflate, br, zstd"
+    ],
+    [
+      "Content-Length",
+      "32285"
+    ]
+  ],
+  "first_request_s1_1": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-19.2.1.txt>"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "<system-reminder>\nToday: ${DATE}; current working directory: '${CWD}'. Do not repeat this information in your reply.\n</system-reminder>"
+          },
+          {
+            "type": "text",
+            "text": "Write hello to out.txt"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "tools": "<tools-19.2.1.json: 11 tools>",
+    "max_completion_tokens": 16384,
+    "reasoning_effort": "high"
+  },
+  "third_request_s1_3": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-19.2.1.txt>"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "<system-reminder>\nToday: ${DATE}; current working directory: '${CWD}'. Do not repeat this information in your reply.\n</system-reminder>"
+          },
+          {
+            "type": "text",
+            "text": "Write hello to out.txt"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "I will look at the file and run a command.",
+        "tool_calls": [
+          {
+            "id": "call_aaa111",
+            "type": "function",
+            "function": {
+              "name": "bash",
+              "arguments": "{\"command\":\"echo hi && ls\"}"
+            }
+          },
+          {
+            "id": "call_bbb222",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"notes.txt\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "hi\na.txt\nnotes.txt\n",
+        "tool_call_id": "call_aaa111"
+      },
+      {
+        "role": "tool",
+        "content": "[notes.txt#6C9A]\n1:some notes",
+        "tool_call_id": "call_bbb222"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "Now write the file.",
+        "tool_calls": [
+          {
+            "id": "call_ccc333",
+            "type": "function",
+            "function": {
+              "name": "write",
+              "arguments": "{\"path\":\"out.txt\",\"content\":\"hello\\n\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "[out.txt#5BF9]\nSuccessfully wrote 6 bytes to out.txt",
+        "tool_call_id": "call_ccc333"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "tools": "<tools-19.2.1.json: 11 tools>",
+    "max_completion_tokens": 16384,
+    "reasoning_effort": "high"
+  },
+  "quirks_request_s2_7": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-19.2.1.txt>"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "<system-reminder>\nToday: ${DATE}; current working directory: '${CWD}'. Do not repeat this information in your reply.\n</system-reminder>"
+          },
+          {
+            "type": "text",
+            "text": "Write hello to out.txt"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "Checking.",
+        "reasoning_content": "Try several calls.",
+        "tool_calls": [
+          {
+            "id": "call_q1",
+            "type": "function",
+            "function": {
+              "name": "nosuchtool",
+              "arguments": "{\"x\":1}"
+            }
+          },
+          {
+            "id": "call_q2",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"__parseError\":\"Expected ',' or '}' in object\",\"__rawJson\":\"{\\\"path\\\": \\\"a.txt\\\"\"}"
+            }
+          },
+          {
+            "id": "call_q3",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":5}"
+            }
+          },
+          {
+            "id": "call_q4",
+            "type": "function",
+            "function": {
+              "name": "bash",
+              "arguments": "{\"command\":\"echo out; echo err 1>&2; exit 3\"}"
+            }
+          },
+          {
+            "id": "call_q5",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"missing.txt\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Tool nosuchtool not found",
+        "tool_call_id": "call_q1"
+      },
+      {
+        "role": "tool",
+        "content": "Validation failed for tool \"read\": Tool call arguments are not valid JSON.\nParse Error: Expected ',' or '}' in object\nRaw JSON:\n{\"path\": \"a.txt\"",
+        "tool_call_id": "call_q2"
+      },
+      {
+        "role": "tool",
+        "content": "Path '5' not found",
+        "tool_call_id": "call_q3"
+      },
+      {
+        "role": "tool",
+        "content": "out\nerr\n\n\nCommand exited with code 3",
+        "tool_call_id": "call_q4"
+      },
+      {
+        "role": "tool",
+        "content": "Path 'missing.txt' not found",
+        "tool_call_id": "call_q5"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "More.",
+        "tool_calls": [
+          {
+            "id": "call_q6",
+            "type": "function",
+            "function": {
+              "name": "bash",
+              "arguments": "{\"command\":\"seq 1 3000\"}"
+            }
+          },
+          {
+            "id": "call_q7",
+            "type": "function",
+            "function": {
+              "name": "todo",
+              "arguments": "{\"op\":\"init\",\"list\":[{\"phase\":\"Work\",\"items\":[\"Read file\",\"Edit file\"]}]}"
+            }
+          },
+          {
+            "id": "call_q8",
+            "type": "function",
+            "function": {
+              "name": "bash",
+              "arguments": "{\"command\":\"true\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n1…(13,893 chars, untruncated)…2997\n2998\n2999\n3000\n",
+        "tool_call_id": "call_q6"
+      },
+      {
+        "role": "tool",
+        "content": "Remaining items (2):\n  - Read file [in_progress] (Work)\n  - Edit file [pending] (Work)\nOverall: 0/2 done, 2 open.\nActive phase 1/1 \"Work\" (0/2).\n  Work:\n    - [ ] Read file (in progress)\n    - [ ] Edit file",
+        "tool_call_id": "call_q7"
+      },
+      {
+        "role": "tool",
+        "content": "(no output, exit code 0)",
+        "tool_call_id": "call_q8"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "Edit.",
+        "tool_calls": [
+          {
+            "id": "call_q9",
+            "type": "function",
+            "function": {
+              "name": "edit",
+              "arguments": "{\"input\":\"[a.txt#ZZZZ]\\nPUT 2.=2:\\n+line TWO\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Edit rejected for a.txt: the header needs this file's current tag, #2172.\nThe current file hashes to #2172. If the rows below are the ones you mean, resend the edit under #2172; otherwise re-read the file with `read` and copy its [path#tag] header verbatim.\n\n 1:line one\n*2:line two\n 3:line three\n 4:",
+        "tool_call_id": "call_q9"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "Read again.",
+        "tool_calls": [
+          {
+            "id": "call_q10",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"a.txt\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "[a.txt#2172]\n1:line one\n2:line two\n3:line three",
+        "tool_call_id": "call_q10"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "tools": "<tools-19.2.1.json: 11 tools>",
+    "max_completion_tokens": 16384,
+    "reasoning_effort": "high"
+  },
+  "title_side_call_s2_3": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You name coding-agent sessions. Write a 3-6 word title for the task in the next message.\n\nOutput exactly one line: the title inside `<title>` tags, or `<title/>` when there is no task to name.\n\nRules:\n- Name the user's goal as a short imperative phrase built from the user's own key words (the feature, component, or error they name). Avoid vague filler like \"logic\", \"issues\", \"functionality\".\n- `[Image #N, WxH]` marks an image you cannot see. Never mention it or guess what it shows; title the task the surrounding words name.\n- Answer `<title/>` for greetings, acknowledgements, gibberish, or requests too vague to name without context you cannot see (\"help\", \"fix this\", \"what's wrong?\").\n- A `<chat>` block summarizes a longer session: its first `<user>` turn is the opening request, followed by recent turns (often the assistant's working notes). Title the goal the session is working on, using the opening request unless later turns clearly moved to a new task; never title the current micro-step, and ignore file names and symbols unless they are the subject.\n- No quotes, trailing punctuation, or explanations.\n\nExamples:\n- \"the retry queue drops jobs when redis restarts, can u look\" → `<title>Fix retry queue dropping jobs</title>`\n- \"can we get rid of the npm run build warning about peer deps\" → `<title>Remove peer dependency build warning</title>`\n- `<chat>` with only assistant notes like \"adding a backoff field to RetryPolicy… now wiring jitter into schedule()\" → `<title>Add retry backoff with jitter</title>`"
+      },
+      {
+        "role": "user",
+        "content": "<chat>\n<user>\nWrite hello to out.txt\n</user>\n\n<assistant>\nChecking.\n\n<think>\nTry several calls.\n</think>\n</assistant>\n\n<assistant>\n<think>\nMore.\n</think>\n</assistant>\n</chat>"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "reasoning_effort": "minimal"
+  },
+  "title_card_side_call_s2_6": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You head coding-agent session titles with a small card. Pick the card for the session title in the next message.\n\n- emoji: the most specific emoji picture of this session's subject, one that tells it apart from the user's other sessions in the same project: the concrete object or feature the title names (🌲 for a directory walker, 🔕 for muting notifications); a mascot or symbol whenever the session is about that language, tool or service (🐳 for Docker builds), never just because the project is written in it; 🐛, 🧪 or ⚡ only when the session is about that very thing, never as a stand-in for the kind of work (any fix, test or speedup); never a generic ✨, 🚀, 🔧, ⚙️ or 🧩.\n- code: 1-6 capital letters or digits, never more, that name the subject at a glance, made from one word or name in the title: the whole word when it has 6 letters or fewer (SEED, SCOPE, FREEZE, Z3, 404), else cut to its first syllable or leading consonants (PROV for provider, FLBK for fallback). Never initials of several words unless the title writes them so (CTA, SDK).\n- Never repeat the title, quote, or explain.\n\nOutput exactly one line: `<title>🅿️ PARK</title>` (your own emoji and code).\n\nExamples:\n- \"Fix flaky park tests\" → `<title>🅿️ PARK</title>`\n- \"Speed up Docker image builds\" → `<title>🐳 DOCKER</title>`\n- \"Add provider model fallback\" → `<title>🛟 FLBK</title>`\n\nOutput only the title wrapped in `<title>` and `</title>` tags, with nothing before or after. When the message carries no concrete task yet (a bare greeting, acknowledgement, small talk, or a request too vague to title without context you cannot see, e.g. \"help\" or \"fix this\"), output exactly `<title>none</title>`."
+      },
+      {
+        "role": "user",
+        "content": "<user>\nStub title\n</user>"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "reasoning_effort": "minimal"
+  },
+  "session_ids_s2": [
+    [
+      1,
+      "m1",
+      "main"
+    ],
+    [
+      2,
+      "m2",
+      "main"
+    ],
+    [
+      3,
+      "title",
+      "other (title session)"
+    ],
+    [
+      4,
+      "m3",
+      "main"
+    ],
+    [
+      5,
+      "m4",
+      "main"
+    ],
+    [
+      6,
+      "m5",
+      "other (title session)"
+    ],
+    [
+      7,
+      "m6",
+      "main"
+    ]
+  ],
+  "handoff_compaction_request_s3_2": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-19.2.1.txt>"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "<system-reminder>\nToday: ${DATE}; current working directory: '${CWD}'. Do not repeat this information in your reply.\n</system-reminder>"
+          },
+          {
+            "type": "text",
+            "text": "Write hello to out.txt"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "Run it.",
+        "tool_calls": [
+          {
+            "id": "call_c1",
+            "type": "function",
+            "function": {
+              "name": "bash",
+              "arguments": "{\"command\":\"echo compact-me\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "compact-me\n",
+        "tool_call_id": "call_c1"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "<critical>\nWrite a handoff document for another instance of yourself.\nThe handoff MUST be sufficient for seamless continuation without access to this conversation.\nOutput ONLY the handoff document. No preamble, no commentary, no wrapper text.\n</critical>\n\n<instruction>\nCapture exact technical state, not abstractions.\n- File paths, symbol names, commands run\n- Test results, observed failures\n- Decisions made\n- Partial work affecting the next step\nRegister: address the successor directly in the imperative (\"Fix X\", \"Run Y\") — never first person (\"I need to…\", \"my attempt…\").\nThe handoff mechanism is invisible to the document: NEVER list writing, generating, or delivering a handoff/summary/context document as progress or a next step. Progress and Next Steps cover the user's task only.\n</instruction>\n\n<output>\nUse exactly this structure:\n\n## Goal\n[What the user is trying to accomplish]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks with specifics]\n\n### In Progress\n- [ ] [Current work if any]\n\n### Pending\n- [ ] [Tasks mentioned but not started]\n\n## Key Decisions\n- **[Decision]**: [Rationale]\n\n## Critical Context\n- Code snippets, file paths, function/type names, error messages, data essential to continue\n- Repository state if relevant\n\n## Next Steps\n1. [What should happen next]\n</output>\n\n<instruction>\nAdditional focus: Threshold-triggered maintenance: preserve critical implementation state and immediate next actions.\n</instruction>"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "tools": "<tools-19.2.1.json: 11 tools>",
+    "tool_choice": "none",
+    "max_completion_tokens": 5499,
+    "reasoning_effort": "high"
+  },
+  "after_handoff_s3_3": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-19.2.1.txt>"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "<system-reminder>\nToday: ${DATE}; current working directory: '${CWD}'. Do not repeat this information in your reply.\n</system-reminder>"
+          },
+          {
+            "type": "text",
+            "text": "Context replaced. The <handoff> below is a handoff document a prior instance of you wrote from the full conversation. It is your own working memory, not user input.\n- First person inside it refers to you (the prior instance).\n- \"Next Steps\" is your own resumed plan; re-check it against the latest user message before acting.\n- The handoff already exists and is complete: NEVER write another handoff document unless the user explicitly asks.\nMUST build on prior work; NEVER duplicate prior work.\n\n<handoff>\n## Goal\nStub summary two.\n</handoff>"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "Run it.",
+        "tool_calls": [
+          {
+            "id": "call_c1",
+            "type": "function",
+            "function": {
+              "name": "bash",
+              "arguments": "{\"command\":\"echo compact-me\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "compact-me\n",
+        "tool_call_id": "call_c1"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "tools": "<tools-19.2.1.json: 11 tools>",
+    "max_completion_tokens": 16384,
+    "reasoning_effort": "high"
+  },
+  "retry_injections_s4_3": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-19.2.1.txt>"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "<system-reminder>\nToday: ${DATE}; current working directory: '${CWD}'. Do not repeat this information in your reply.\n</system-reminder>"
+          },
+          {
+            "type": "text",
+            "text": "Write hello to out.txt"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "thinking only"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "<system-injection>\nYou said you would continue with a tool call or action but stopped. Task incomplete: MUST call the next concrete tool now; NEVER repeat prior analysis. No tool needed? Give the final answer now.\nAttempt #1/3\n</system-injection>"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "<system-injection>\nPrevious response hit the 16384-token output limit while still reasoning; it was discarded unseen, with every tool call it planned. Re-planning the whole task in reasoning fails the same way.\n- Reason only about the next step, then call the tool.\n- Large deliverable (file, document, long answer): write a minimal working version now, extend it with further edits over later turns.\nAttempt #1/3\n</system-injection>"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "tools": "<tools-19.2.1.json: 11 tools>",
+    "max_completion_tokens": 16384,
+    "reasoning_effort": "high"
+  },
+  "speculative_handoffs_s5": [
+    [
+      1,
+      "m1",
+      "main"
+    ],
+    [
+      2,
+      "handoff",
+      "main:side:<16 hex>"
+    ],
+    [
+      3,
+      "m2",
+      "main"
+    ],
+    [
+      4,
+      "handoff",
+      "main:side:<16 hex>"
+    ],
+    [
+      5,
+      "m3",
+      "main"
+    ],
+    [
+      6,
+      "m4",
+      "main"
+    ],
+    [
+      7,
+      "handoff",
+      "main:side:<16 hex>"
+    ],
+    [
+      8,
+      "m5",
+      "main"
+    ],
+    [
+      9,
+      "handoff",
+      "main:side:<16 hex>"
+    ],
+    [
+      10,
+      "m6",
+      "main"
+    ],
+    [
+      11,
+      "m7",
+      "main"
+    ]
+  ]
+}

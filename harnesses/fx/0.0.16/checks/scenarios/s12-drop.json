@@ -1,0 +1,49 @@
+{
+ "name": "s12-drop",
+ "task": "Count the files.\n",
+ "files": {
+  "x.txt": "x\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Thinking about it.",
+   "content": "I will count",
+   "cut": true,
+   "drop": true
+  },
+  {
+   "deltas": [
+    [
+     "reasoning",
+     "Use ls."
+    ],
+    {
+     "call": 0,
+     "id": "chatcmpl-tool-e1e1e1e1e1e1e1e1",
+     "name": "shell",
+     "arguments": "{\"action\": \"ru"
+    }
+   ],
+   "cut": true,
+   "drop": true
+  },
+  {
+   "reasoning": "Use ls.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-e2e2e2e2e2e2e2e2",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"ls | wc -l\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Only reasoning so far.",
+   "cut": true,
+   "drop": true
+  },
+  {
+   "content": "There is 1 file."
+  }
+ ]
+}

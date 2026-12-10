@@ -1,0 +1,93 @@
+{
+ "note": "omp's thinking-loop guard: a reply whose reasoning repeats itself is cut and dropped, and a <system-interrupt> notice is sent; then the same call five times (the tool-call loop guard).",
+ "task": "Count files.",
+ "replies": [
+  {
+   "reasoning": [
+    "I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. I will list the files now. "
+   ]
+  },
+  {
+   "reasoning": [
+    "List."
+   ],
+   "calls": [
+    {
+     "id": "call_r1",
+     "name": "bash",
+     "args": "{\"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "List."
+   ],
+   "calls": [
+    {
+     "id": "call_r2",
+     "name": "bash",
+     "args": "{\"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "List."
+   ],
+   "calls": [
+    {
+     "id": "call_r3",
+     "name": "bash",
+     "args": "{\"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "List."
+   ],
+   "calls": [
+    {
+     "id": "call_r4",
+     "name": "bash",
+     "args": "{\"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "List."
+   ],
+   "calls": [
+    {
+     "id": "call_r5",
+     "name": "bash",
+     "args": "{\"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "List."
+   ],
+   "calls": [
+    {
+     "id": "call_r6",
+     "name": "bash",
+     "args": "{\"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Counted."
+   ]
+  },
+  {
+   "content": [
+    "Counted again."
+   ]
+  }
+ ]
+}

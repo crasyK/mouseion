@@ -1,0 +1,15 @@
+{
+ "task": "Test task.",
+ "files": {
+  "AGENTS.md": "# Repo notes\nUse tabs.\n",
+  ".openhands/microagents/repo.md": "Legacy repo note.\n"
+ },
+ "home_files": {
+  ".agents/skills/demo/SKILL.md": "---\nname: demo\ndescription: A demo skill.\n---\nDo the demo thing.\n",
+  ".openhands/SOUL.md": "You are a test soul."
+ },
+ "env": {
+  "LLM_REASONING_EFFORT": "high"
+ },
+ "replies": {}
+}

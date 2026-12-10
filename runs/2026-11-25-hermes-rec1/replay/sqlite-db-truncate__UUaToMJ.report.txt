@@ -1,0 +1,15 @@
+recording: recordings/sqlite-db-truncate__UUaToMJ.jsonl
+lines: 21; chat requests: 6 main, 1 title, 0 summary
+model kit.glm-5.3-flash, reasoning_effort high; host values from the recorded prompt: cwd /app, host WSL (Windows Subsystem for Linux), coding posture off
+window 1310720 (compaction trigger 655360); 4 context-length lookups before the first request (warm-up tool listing, context warm-up, session tool listing, compressor)
+main request 1 (seq 15): identical, same bytes
+main request 2 (seq 16): identical, same bytes
+main request 3 (seq 17): identical, same bytes
+main request 4 (seq 18): identical, same bytes
+main request 5 (seq 19): identical, same bytes
+main request 6 (seq 20): identical, same bytes
+title request 1 (seq 21): identical, same bytes
+title saved by the title run: 'Recover rows from truncated sqlite.db'
+TOKEN-IDENTICAL (7 of 7 chat requests also byte-identical)
+the recording ends with the title answer: the trial was torn down before Hermes priced it (the copy's last request, a /models lookup, is not in the recording)
+WIRE-IDENTICAL AS FAR AS RECORDED (21 requests: 1 GET /api/v1/models, 1 GET /api/tags, 1 GET /v1/props, 1 GET /props, 1 GET /version, 5 GET /v1/models, 4 POST /api/show, 6 main chat, 1 title chat)

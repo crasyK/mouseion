@@ -1,0 +1,9 @@
+modelRoles:
+  default: kit/kit.glm-5.3-flash
+telemetry:
+  otlpExportEnabled: false
+startup:
+  checkUpdate: false
+model:
+  toolCallLoopGuard:
+    threshold: 3

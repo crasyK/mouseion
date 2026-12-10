@@ -1,0 +1,9 @@
+{
+  "task": "Delegate a search.",
+  "replies": [
+    {"reasoning": ["Delegate."], "content": ["Asking a subagent."],
+     "calls": [{"id": "chatcmpl-tool-g000000000000001", "name": "Agent", "args": "{\"description\": \"find files\", \"prompt\": \"List the files in the project and report.\"}"}]},
+    {"reasoning": ["Sub thinks."], "content": ["There are no files."]},
+    {"reasoning": ["Parent ends."], "content": ["The subagent found no files."]}
+  ]
+}

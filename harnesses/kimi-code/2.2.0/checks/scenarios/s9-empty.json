@@ -1,0 +1,10 @@
+{
+  "task": "Empty and thinking-only replies.",
+  "replies": [
+    {"reasoning": ["Thinking only, then cut off"], "finish": "length"},
+    {"deltas": [], "finish": "stop"},
+    {"reasoning": ["Now act."], "content": [" \n "], "calls": [{"id": "chatcmpl-tool-z000000000000001", "name": "Bash", "args": "{\"command\": \"echo z #K:z1\"}"}]},
+    {"reasoning": ["Answer."], "content": ["Finished."]}
+  ],
+  "bash": {"z1": {"stdout": "z\n", "code": 0}}
+}

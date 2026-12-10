@@ -1,0 +1,378 @@
+entry,category,kind,destination,lines
+Aider,compaction,harness,entry,91
+Aider,compaction,harness,spec,13
+Aider,glue,mechanics,entry,68
+Aider,glue,mechanics,library,19
+Aider,host,harness,entry,43
+Aider,host,harness,library,3
+Aider,live,mechanics,library,106
+Aider,loop,harness,entry,137
+Aider,replay,mechanics,entry,10
+Aider,replay,mechanics,library,347
+Aider,retry,harness,library,17
+Aider,side,harness,entry,58
+Aider,stream,harness,entry,62
+Aider,stream,mechanics,library,24
+Aider,tools,harness,entry,93
+Aider,wire,harness,entry,22
+Cline,compaction,harness,spec,29
+Cline,glue,mechanics,entry,70
+Cline,host,harness,entry,9
+Cline,host,harness,library,7
+Cline,live,mechanics,library,45
+Cline,loop,harness,entry,15
+Cline,loop,harness,spec,34
+Cline,replay,mechanics,library,117
+Cline,retry,harness,library,17
+Cline,retry,mechanics,library,7
+Cline,stream,harness,entry,65
+Cline,tools,harness,entry,223
+Cline,tools,harness,library,47
+Cline,tools,mechanics,library,3
+Cline,wire,harness,entry,101
+Code Puppy,compaction,harness,entry,114
+Code Puppy,compaction,harness,spec,67
+Code Puppy,glue,mechanics,entry,159
+Code Puppy,glue,mechanics,library,34
+Code Puppy,host,harness,entry,44
+Code Puppy,host,harness,library,51
+Code Puppy,live,mechanics,library,66
+Code Puppy,loop,harness,entry,36
+Code Puppy,replay,mechanics,entry,25
+Code Puppy,replay,mechanics,library,187
+Code Puppy,report,mechanics,library,4
+Code Puppy,retry,harness,library,4
+Code Puppy,stream,harness,entry,101
+Code Puppy,tools,harness,entry,239
+Code Puppy,tools,harness,library,86
+Code Puppy,tools,mechanics,library,4
+Code Puppy,wire,harness,entry,104
+Codex,compaction,harness,entry,31
+Codex,compaction,harness,spec,188
+Codex,glue,mechanics,entry,58
+Codex,glue,mechanics,library,2
+Codex,host,harness,library,63
+Codex,live,mechanics,library,102
+Codex,loop,harness,entry,96
+Codex,replay,mechanics,library,108
+Codex,retry,harness,library,62
+Codex,stream,harness,entry,188
+Codex,tools,harness,entry,6
+Codex,wire,harness,entry,539
+Continue CLI,compaction,harness,spec,171
+Continue CLI,glue,mechanics,entry,58
+Continue CLI,glue,mechanics,library,5
+Continue CLI,host,harness,entry,45
+Continue CLI,host,harness,library,16
+Continue CLI,live,mechanics,library,68
+Continue CLI,loop,harness,entry,1
+Continue CLI,loop,harness,spec,18
+Continue CLI,replay,mechanics,library,253
+Continue CLI,retry,harness,library,43
+Continue CLI,stream,harness,entry,82
+Continue CLI,stream,mechanics,library,22
+Continue CLI,tools,harness,entry,127
+Continue CLI,tools,mechanics,library,23
+Continue CLI,wire,harness,entry,117
+Gemini CLI,compaction,harness,entry,143
+Gemini CLI,compaction,harness,spec,17
+Gemini CLI,glue,mechanics,entry,58
+Gemini CLI,glue,mechanics,library,24
+Gemini CLI,host,harness,entry,19
+Gemini CLI,live,mechanics,library,54
+Gemini CLI,loop,harness,entry,65
+Gemini CLI,loop,harness,spec,143
+Gemini CLI,replay,mechanics,entry,121
+Gemini CLI,replay,mechanics,library,97
+Gemini CLI,retry,harness,library,83
+Gemini CLI,side,harness,entry,27
+Gemini CLI,stream,harness,entry,57
+Gemini CLI,tools,harness,entry,36
+Gemini CLI,tools,harness,library,47
+Gemini CLI,tools,mechanics,library,32
+Gemini CLI,wire,harness,entry,171
+Goose,compaction,harness,entry,208
+Goose,compaction,harness,spec,70
+Goose,glue,mechanics,entry,56
+Goose,glue,mechanics,library,38
+Goose,host,harness,entry,51
+Goose,host,harness,library,7
+Goose,live,mechanics,library,99
+Goose,loop,harness,entry,113
+Goose,loop,harness,spec,74
+Goose,replay,mechanics,library,188
+Goose,retry,harness,library,71
+Goose,stream,harness,entry,139
+Goose,tools,harness,entry,359
+Goose,tools,harness,library,67
+Goose,wire,harness,entry,226
+Hermes,compaction,harness,spec,34
+Hermes,glue,mechanics,entry,86
+Hermes,glue,mechanics,library,20
+Hermes,host,harness,entry,68
+Hermes,host,harness,library,46
+Hermes,live,mechanics,library,59
+Hermes,loop,harness,entry,173
+Hermes,loop,harness,spec,14
+Hermes,replay,mechanics,library,212
+Hermes,report,mechanics,library,7
+Hermes,side,harness,entry,45
+Hermes,side,harness,library,75
+Hermes,stream,harness,entry,208
+Hermes,tools,harness,entry,9
+Hermes,wire,harness,entry,131
+Kilo,glue,mechanics,entry,65
+Kilo,glue,mechanics,library,7
+Kilo,host,harness,entry,28
+Kilo,host,harness,library,20
+Kilo,live,mechanics,library,72
+Kilo,loop,harness,entry,7
+Kilo,replay,mechanics,entry,147
+Kilo,replay,mechanics,library,139
+Kilo,side,harness,entry,66
+Kilo,stream,harness,entry,88
+Kilo,stream,mechanics,library,29
+Kilo,tools,harness,entry,56
+Kilo,tools,harness,library,33
+Kilo,tools,mechanics,library,4
+Kilo,wire,harness,entry,117
+Kimi Code,compaction,harness,entry,35
+Kimi Code,compaction,harness,spec,182
+Kimi Code,glue,mechanics,entry,75
+Kimi Code,glue,mechanics,library,22
+Kimi Code,host,harness,entry,23
+Kimi Code,host,harness,library,2
+Kimi Code,live,mechanics,library,51
+Kimi Code,loop,harness,entry,28
+Kimi Code,loop,harness,spec,71
+Kimi Code,replay,mechanics,entry,80
+Kimi Code,replay,mechanics,library,40
+Kimi Code,retry,harness,library,9
+Kimi Code,stream,harness,entry,166
+Kimi Code,stream,mechanics,library,25
+Kimi Code,tools,harness,entry,11
+Kimi Code,tools,mechanics,library,4
+Kimi Code,wire,harness,entry,163
+MiMo Code,compaction,harness,spec,19
+MiMo Code,glue,mechanics,entry,80
+MiMo Code,glue,mechanics,library,11
+MiMo Code,host,harness,entry,20
+MiMo Code,host,harness,library,22
+MiMo Code,live,mechanics,library,97
+MiMo Code,loop,harness,entry,16
+MiMo Code,loop,harness,spec,12
+MiMo Code,replay,mechanics,entry,121
+MiMo Code,replay,mechanics,library,208
+MiMo Code,side,harness,entry,23
+MiMo Code,side,harness,spec,75
+MiMo Code,stream,harness,entry,90
+MiMo Code,stream,mechanics,library,28
+MiMo Code,tools,harness,entry,110
+MiMo Code,tools,harness,library,34
+MiMo Code,tools,mechanics,library,4
+MiMo Code,wire,harness,entry,158
+MiniMax Code,compaction,harness,entry,16
+MiniMax Code,compaction,harness,spec,178
+MiniMax Code,glue,mechanics,entry,76
+MiniMax Code,glue,mechanics,library,1
+MiniMax Code,host,harness,entry,38
+MiniMax Code,host,harness,library,5
+MiniMax Code,live,mechanics,library,109
+MiniMax Code,loop,harness,entry,43
+MiniMax Code,loop,harness,spec,87
+MiniMax Code,replay,mechanics,library,190
+MiniMax Code,retry,harness,library,13
+MiniMax Code,side,harness,entry,3
+MiniMax Code,side,harness,library,5
+MiniMax Code,stream,harness,entry,144
+MiniMax Code,stream,mechanics,library,25
+MiniMax Code,tools,harness,entry,50
+MiniMax Code,tools,harness,library,190
+MiniMax Code,tools,mechanics,library,5
+MiniMax Code,wire,harness,entry,82
+Mistral Vibe,compaction,harness,entry,509
+Mistral Vibe,compaction,harness,spec,413
+Mistral Vibe,glue,mechanics,entry,142
+Mistral Vibe,glue,mechanics,library,23
+Mistral Vibe,host,harness,library,105
+Mistral Vibe,live,mechanics,library,67
+Mistral Vibe,loop,harness,entry,25
+Mistral Vibe,replay,mechanics,library,184
+Mistral Vibe,retry,harness,library,12
+Mistral Vibe,stream,harness,entry,99
+Mistral Vibe,tools,harness,entry,24
+Mistral Vibe,tools,harness,library,51
+Mistral Vibe,wire,harness,entry,88
+OpenClaw,glue,mechanics,entry,87
+OpenClaw,glue,mechanics,library,35
+OpenClaw,host,harness,entry,33
+OpenClaw,host,harness,library,86
+OpenClaw,live,mechanics,library,56
+OpenClaw,loop,harness,entry,2
+OpenClaw,loop,harness,spec,209
+OpenClaw,replay,mechanics,entry,64
+OpenClaw,replay,mechanics,library,59
+OpenClaw,retry,harness,library,4
+OpenClaw,side,harness,entry,125
+OpenClaw,stream,harness,entry,185
+OpenClaw,stream,mechanics,library,23
+OpenClaw,tools,harness,entry,187
+OpenClaw,tools,mechanics,library,3
+OpenClaw,wire,harness,entry,183
+OpenCode,compaction,harness,entry,3
+OpenCode,compaction,harness,spec,104
+OpenCode,glue,mechanics,entry,95
+OpenCode,glue,mechanics,library,1
+OpenCode,host,harness,entry,8
+OpenCode,host,harness,library,9
+OpenCode,live,mechanics,library,77
+OpenCode,replay,mechanics,library,152
+OpenCode,side,harness,entry,15
+OpenCode,stream,harness,entry,113
+OpenCode,stream,mechanics,library,30
+OpenCode,tools,harness,entry,132
+OpenCode,tools,harness,library,10
+OpenCode,tools,mechanics,library,4
+OpenCode,wire,harness,entry,64
+OpenHands SDK,glue,mechanics,entry,84
+OpenHands SDK,glue,mechanics,library,31
+OpenHands SDK,host,harness,library,1
+OpenHands SDK,live,mechanics,library,33
+OpenHands SDK,loop,harness,entry,90
+OpenHands SDK,loop,harness,spec,156
+OpenHands SDK,replay,mechanics,library,156
+OpenHands SDK,retry,harness,library,1
+OpenHands SDK,stream,harness,entry,55
+OpenHands SDK,tools,harness,entry,413
+OpenHands SDK,tools,harness,library,11
+OpenHands SDK,tools,mechanics,library,4
+OpenHands SDK,wire,harness,entry,133
+Prime Agent,compaction,harness,entry,284
+Prime Agent,compaction,harness,spec,188
+Prime Agent,glue,mechanics,entry,78
+Prime Agent,glue,mechanics,library,33
+Prime Agent,host,harness,library,43
+Prime Agent,live,mechanics,library,91
+Prime Agent,loop,harness,entry,85
+Prime Agent,loop,harness,spec,19
+Prime Agent,replay,mechanics,entry,79
+Prime Agent,replay,mechanics,library,185
+Prime Agent,report,mechanics,library,34
+Prime Agent,retry,harness,library,15
+Prime Agent,side,harness,entry,4
+Prime Agent,side,harness,spec,97
+Prime Agent,stream,harness,entry,194
+Prime Agent,stream,mechanics,library,22
+Prime Agent,tools,harness,entry,122
+Prime Agent,tools,harness,library,763
+Prime Agent,wire,harness,entry,182
+Qwen Code,compaction,harness,entry,62
+Qwen Code,compaction,harness,spec,114
+Qwen Code,glue,mechanics,entry,79
+Qwen Code,host,harness,entry,60
+Qwen Code,host,harness,library,13
+Qwen Code,live,mechanics,library,76
+Qwen Code,loop,harness,entry,90
+Qwen Code,replay,mechanics,entry,11
+Qwen Code,replay,mechanics,library,194
+Qwen Code,retry,harness,library,2
+Qwen Code,side,harness,entry,13
+Qwen Code,side,harness,spec,100
+Qwen Code,stream,harness,entry,334
+Qwen Code,stream,mechanics,library,23
+Qwen Code,tools,harness,entry,39
+Qwen Code,tools,harness,library,34
+Qwen Code,tools,mechanics,library,4
+Qwen Code,wire,harness,entry,292
+SWE-agent,glue,mechanics,entry,79
+SWE-agent,glue,mechanics,library,24
+SWE-agent,host,harness,library,11
+SWE-agent,live,mechanics,library,28
+SWE-agent,loop,harness,entry,51
+SWE-agent,loop,harness,spec,24
+SWE-agent,replay,mechanics,library,119
+SWE-agent,stream,harness,entry,50
+SWE-agent,tools,harness,entry,90
+SWE-agent,tools,harness,library,9
+SWE-agent,wire,harness,entry,95
+Trae Agent,glue,mechanics,entry,63
+Trae Agent,glue,mechanics,library,13
+Trae Agent,live,mechanics,library,41
+Trae Agent,loop,harness,entry,39
+Trae Agent,replay,mechanics,library,83
+Trae Agent,retry,harness,library,52
+Trae Agent,stream,harness,entry,39
+Trae Agent,tools,harness,entry,37
+Trae Agent,wire,harness,entry,103
+dsh,compaction,harness,entry,44
+dsh,compaction,harness,spec,92
+dsh,glue,mechanics,entry,77
+dsh,glue,mechanics,library,12
+dsh,live,mechanics,library,95
+dsh,loop,harness,entry,22
+dsh,loop,harness,spec,23
+dsh,replay,mechanics,library,195
+dsh,retry,harness,library,38
+dsh,side,harness,entry,7
+dsh,stream,harness,entry,136
+dsh,stream,mechanics,library,25
+dsh,tools,harness,entry,71
+dsh,tools,harness,library,62
+dsh,tools,mechanics,library,4
+dsh,wire,harness,entry,130
+fx,glue,mechanics,entry,67
+fx,glue,mechanics,library,14
+fx,host,harness,entry,13
+fx,host,harness,library,22
+fx,live,mechanics,library,43
+fx,loop,harness,entry,12
+fx,loop,harness,spec,83
+fx,replay,mechanics,entry,5
+fx,replay,mechanics,library,139
+fx,report,mechanics,library,5
+fx,retry,harness,library,55
+fx,stream,harness,entry,183
+fx,stream,mechanics,library,19
+fx,tools,harness,entry,97
+fx,tools,mechanics,library,3
+fx,wire,harness,entry,128
+mini-swe-agent,glue,mechanics,entry,68
+mini-swe-agent,glue,mechanics,library,6
+mini-swe-agent,host,harness,library,9
+mini-swe-agent,live,mechanics,library,30
+mini-swe-agent,loop,harness,entry,67
+mini-swe-agent,replay,mechanics,library,101
+mini-swe-agent,stream,harness,entry,55
+mini-swe-agent,tools,harness,entry,56
+mini-swe-agent,tools,harness,library,19
+mini-swe-agent,wire,harness,entry,125
+omp,compaction,harness,entry,19
+omp,compaction,harness,spec,39
+omp,glue,mechanics,entry,68
+omp,glue,mechanics,library,9
+omp,host,harness,entry,11
+omp,host,harness,library,14
+omp,live,mechanics,library,181
+omp,loop,harness,entry,52
+omp,loop,harness,spec,23
+omp,replay,mechanics,entry,9
+omp,replay,mechanics,library,224
+omp,report,mechanics,library,5
+omp,retry,harness,library,17
+omp,side,harness,entry,136
+omp,side,harness,library,4
+omp,stream,harness,entry,86
+omp,tools,harness,entry,77
+omp,tools,harness,library,20
+omp,tools,mechanics,library,4
+omp,wire,harness,entry,161
+pi,compaction,harness,entry,158
+pi,compaction,harness,spec,240
+pi,glue,mechanics,entry,68
+pi,host,harness,library,4
+pi,live,mechanics,library,51
+pi,replay,mechanics,library,152
+pi,retry,harness,library,4
+pi,stream,harness,entry,49
+pi,tools,harness,entry,275
+pi,wire,harness,entry,112

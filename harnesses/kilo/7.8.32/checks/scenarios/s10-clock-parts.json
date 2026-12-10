@@ -1,0 +1,31 @@
+{
+ "name": "s10-clock-parts",
+ "task": "Look at the files here and count the lines of a.txt.",
+ "files": {
+  "a.txt": "one\ntwo\n",
+  "b.txt": "three\n"
+ },
+ "clock": true,
+ "replies": [
+  {
+   "delay": 3,
+   "deltas": [
+    ["reasoning", "Read both, list, count."],
+    {"call": 0, "id": "call_p1", "name": "read", "arguments": "{\"filePath\":\"a.txt\"}"},
+    {"call": 1, "id": "call_p2", "name": "glob", "arguments": "{\"pattern\":\"*.txt\"}"},
+    {"sleep": 3, "clock_back": 5},
+    {"call": 2, "id": "call_p3", "name": "bash", "arguments": "{\"command\":\"wc -l a.txt\",\"description\":\"Count lines\"}"}
+   ]
+  },
+  {
+   "reasoning": "Two lines.",
+   "calls": [
+    {"id": "call_p4", "name": "bash", "arguments": "{\"command\":\"ls\",\"description\":\"List\"}"}
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "content": "a.txt has 2 lines."
+  }
+ ]
+}

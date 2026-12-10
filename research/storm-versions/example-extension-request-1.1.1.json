@@ -1,0 +1,13 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": "You need to select a group of Wikipedia editors who will work together to create a comprehensive article on the topic. Each of them represents a different perspective, role, or affiliation related to this topic. You can use other Wikipedia pages of related topics for inspiration. For each editor, add a description of what they will focus on.\n    Give your answer in the following format: 1. short summary of editor 1: description\n2. short summary of editor 2: description\n...\n\n---\n\nFollow the following format.\n\nTopic of interest: ${topic}\n\nWiki page outlines of related topics for inspiration:\n${examples}\n\nReasoning: Let's think step by step in order to ${produce the personas}. We ...\n\nPersonas: ${personas}\n\n---\n\nTopic of interest: Luttra Woman\n\nWiki page outlines of related topics for inspiration:\nN/A\n\nReasoning: Let's think step by step in order to think about the editors we need\n\nPersonas:"
+  }
+ ],
+ "model": "z-ai/glm-5.3-flash",
+ "max_tokens": 2000,
+ "n": 1,
+ "temperature": 0.0,
+ "top_p": 0.9
+}

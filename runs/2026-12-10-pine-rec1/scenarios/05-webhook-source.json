@@ -1,0 +1,37 @@
+{
+  "name": "05-webhook-source",
+  "about": "A webhook source (open, local) the agent subscribes to: POST /hook/door with a JSON body (event source/door/received {body, headers}).",
+  "pine": {
+    "sources": {
+      "door": {
+        "type": "webhook",
+        "open": true,
+        "description": "the front door sensor"
+      }
+    }
+  },
+  "agent": {
+    "subscribe": [
+      {
+        "source": "door",
+        "note": "Tell me who came, in one line."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "sleep": 3000
+    },
+    {
+      "hook": "door",
+      "body": {
+        "text": "Front door opened",
+        "who": "courier"
+      }
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

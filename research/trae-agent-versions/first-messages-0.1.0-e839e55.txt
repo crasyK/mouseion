@@ -1,0 +1,6 @@
+===== message 2 of 2: role "user" (the task inside Trae's template; ${CWD} = --working-dir made absolute) =====
+[Project root path]:
+${CWD}
+
+[Problem statement]: We're currently solving the following issue within our repository. Here's the issue text:
+${TASK}

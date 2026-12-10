@@ -1,0 +1,113 @@
+{
+  "entry": "pi/1.5.2",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/pi/1.5.2/run.ts",
+    "replay"
+  ],
+  "note": "pi run 1: models.json contextWindow 200000, maxTokens 16384",
+  "recordings": [
+    {
+      "recording": "cobol-modernization__qx68BSx",
+      "args": [
+        "--context-window",
+        "200000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "constraints-scheduling__j5Z4qy2",
+      "args": [
+        "--context-window",
+        "200000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "fix-git__4SoSRF7",
+      "args": [
+        "--context-window",
+        "200000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "log-summary-date-ranges__bqzeErT",
+      "args": [
+        "--context-window",
+        "200000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "nginx-request-logging__9oi4332",
+      "args": [
+        "--context-window",
+        "200000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "openssl-selfsigned-cert__WQTeDek",
+      "args": [
+        "--context-window",
+        "200000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "overfull-hbox__YU8zMnU",
+      "args": [
+        "--context-window",
+        "200000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "polyglot-c-py__zkBZtBU",
+      "args": [
+        "--context-window",
+        "200000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "regex-log__dn5zMkM",
+      "args": [
+        "--context-window",
+        "200000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "sqlite-db-truncate__8EpdUHV",
+      "args": [
+        "--context-window",
+        "200000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    }
+  ]
+}

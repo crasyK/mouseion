@@ -1,0 +1,88 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "response_format": {
+  "type": "json_schema",
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "action": {
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "elementId": {
+          "type": "string",
+          "pattern": "^\\d+-\\d+$",
+          "description": "The complete frame ordinal and backend node ID copied from the accessibility tree, without square brackets."
+         },
+         "description": {
+          "type": "string",
+          "description": "A description of the element and its purpose."
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "click",
+           "fill",
+           "type",
+           "press",
+           "scrollTo",
+           "nextChunk",
+           "prevChunk",
+           "selectOptionFromDropdown",
+           "hover",
+           "doubleClick",
+           "dragAndDrop"
+          ],
+          "description": "The supported browser interaction method to execute."
+         },
+         "arguments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "The arguments to pass to the selected interaction method."
+         }
+        },
+        "required": [
+         "elementId",
+         "description",
+         "method",
+         "arguments"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The element to act on, or null when no matching element exists."
+     },
+     "twoStep": {
+      "type": "boolean",
+      "description": "Whether the selected interaction requires a second action to finish the request."
+     }
+    },
+    "required": [
+     "action",
+     "twoStep"
+    ],
+    "additionalProperties": false
+   },
+   "strict": true,
+   "name": "Act"
+  }
+ },
+ "messages": [
+  {
+   "role": "system",
+   "content": " You are helping the user automate the browser by finding elements based on what action the user wants to take on the page You will be given: 1. a user defined instruction about what action to take 2. a hierarchical accessibility tree showing the semantic structure of the page. The tree is a hybrid of the DOM and the accessibility tree. Return the element that matches the instruction if it exists. If no element on the page matches the instruction, set `action` to null. Do not fabricate or guess an element — empty strings or placeholder values for elementId/description/method are not acceptable."
+  },
+  {
+   "role": "user",
+   "content": "instruction: Find the most relevant element to perform an action on given the following action: choose 6 servings in the servings dropdown.  \n  IF AND ONLY IF the action EXPLICITLY includes the word 'dropdown' and implies choosing/selecting an option from a dropdown, ignore the 'General Instructions' section, and follow the 'Dropdown Specific Instructions' section carefully.\n  \n  General Instructions: \n    Provide an action for this element such as click, fill, type, press, scrollTo, nextChunk, prevChunk, selectOptionFromDropdown, hover, doubleClick, dragAndDrop. Remember that to users, buttons and links look the same in most cases.\n    When choosing non-left click actions, provide right or middle as the argument\n    If the action is completely unrelated to a potential action to be taken on the page, or no matching element exists, set `action` to null. Do not fabricate or guess an element.\n    ONLY return one action. If multiple actions are relevant, return the most relevant one.\n    If the user is asking to scroll to a position on the page, e.g., 'halfway' or 0.75, etc, you must return the argument formatted as the correct percentage, e.g., '50%' or '75%', etc.\n    If the user is asking to scroll to the next chunk/previous chunk, choose the nextChunk/prevChunk method. No arguments are required here.\n    If the action implies a key press, e.g., 'press enter', 'press a', 'press space', etc., always choose the press method with the appropriate key as argument — e.g. 'a', 'Enter', 'Space'. Do not choose a click action on an on-screen keyboard. Capitalize the first character like 'Enter', 'Tab', 'Escape' only for special keys. \n  \n  Dropdown Specific Instructions:\n    For interacting with dropdowns, there are two specific cases that you need to handle. \n    \n    CASE 1: the element is a 'select' element. \n      - choose the selectOptionFromDropdown method,\n      - set the argument to the exact text of the option that should be selected,\n      - set twoStep to false.\n    CASE 2: the element is NOT a 'select' element:\n      - do not attempt to directly choose the element from the dropdown. You will need to click to expand the dropdown first. You will achieve this by following these instructions:\n        - choose the node that most closely corresponds to the given instruction EVEN if it is a 'StaticText' element, or otherwise does not appear to be interactable.  \n        - choose the 'click' method\n        - set twoStep to true.\n  \nAccessibility Tree: \n[0-2] RootWebArea: Weeknight recipes\n  [0-4] scrollable, html\n    [0-11] body\n      [0-12] heading: Weeknight recipes\n      [0-14] paragraph\n        [0-15] StaticText: Lentil soup, serves 4. Ready in 40 minutes.\n      [0-16] div\n        [0-18] StaticText: Servings:\n        [0-19] button: 4 servings\n      [0-30] heading: Ingredients\n      [0-32] list\n        [0-33] listitem\n          [0-34] ListMarker: •\n          [0-36] StaticText: 200\n          [0-37] StaticText: g red lentils\n        [0-38] listitem\n          [0-39] ListMarker: •\n          [0-41] StaticText: 1\n          [0-42] StaticText: onion\n        [0-43] listitem\n          [0-44] ListMarker: •\n          [0-46] StaticText: 1000\n          [0-47] StaticText: ml vegetable stock\n      [0-48] paragraph\n        [0-49] StaticText: Showing amounts for 4 servings.\n"
+  }
+ ]
+}

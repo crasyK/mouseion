@@ -1,0 +1,136 @@
+{
+ "note": "The 18 deferred tools' schemas, as tool_search returns them (for harness.yaml's deferred tools); then an answer.",
+ "task": "Show me the deferred tools.",
+ "settings": {
+  "model": {
+   "generationConfig": {
+    "samplingParams": {
+     "reasoning_effort": "high"
+    }
+   }
+  },
+  "privacy": {
+   "usageStatisticsEnabled": false
+  }
+ },
+ "replies": [
+  {
+   "reasoning": "Search all.",
+   "calls": [
+    {
+     "id": "call_ts00",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:agent\"}"
+    },
+    {
+     "id": "call_ts01",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:cron_create\"}"
+    },
+    {
+     "id": "call_ts02",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:cron_delete\"}"
+    },
+    {
+     "id": "call_ts03",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:cron_list\"}"
+    },
+    {
+     "id": "call_ts04",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:enter_worktree\"}"
+    },
+    {
+     "id": "call_ts05",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:exit_worktree\"}"
+    },
+    {
+     "id": "call_ts06",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:get_goal\"}"
+    },
+    {
+     "id": "call_ts07",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:list_agents\"}"
+    },
+    {
+     "id": "call_ts08",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:loop_wakeup\"}"
+    },
+    {
+     "id": "call_ts09",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:monitor\"}"
+    },
+    {
+     "id": "call_ts10",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:read_mcp_resource\"}"
+    },
+    {
+     "id": "call_ts11",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:record_artifact\"}"
+    },
+    {
+     "id": "call_ts12",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:report_findings\"}"
+    },
+    {
+     "id": "call_ts13",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:send_message\"}"
+    },
+    {
+     "id": "call_ts14",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:task_stop\"}"
+    },
+    {
+     "id": "call_ts15",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:update_goal\"}"
+    },
+    {
+     "id": "call_ts16",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:web_fetch\"}"
+    },
+    {
+     "id": "call_ts17",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:zoom_image\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16000,
+    "total_tokens": 16020
+   }
+  },
+  {
+   "text": "Done.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 30000,
+    "total_tokens": 30020
+   }
+  }
+ ],
+ "extraction": [
+  {
+   "text": "Nothing.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 5000,
+    "total_tokens": 5020
+   }
+  }
+ ]
+}

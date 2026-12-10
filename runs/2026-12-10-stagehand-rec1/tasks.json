@@ -1,0 +1,257 @@
+[
+ {
+  "name": "smoke",
+  "url": "http://127.0.0.1:8000/smoke.html",
+  "steps": [
+   {
+    "op": "extract",
+    "instruction": "the code word shown on the page",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "code_word": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "code_word"
+     ]
+    }
+   },
+   {
+    "op": "observe",
+    "instruction": "find the link to the page's second part"
+   },
+   {
+    "op": "act",
+    "instruction": "click the link to the page's second part"
+   }
+  ]
+ },
+ {
+  "name": "click-button",
+  "url": "http://127.0.0.1:8000/miniwob/click-button.html",
+  "query_selector": "#query",
+  "steps": [
+   {
+    "op": "act",
+    "instruction": "{query}",
+    "until_reward": 4
+   }
+  ]
+ },
+ {
+  "name": "click-link",
+  "url": "http://127.0.0.1:8000/miniwob/click-link.html",
+  "query_selector": "#query",
+  "steps": [
+   {
+    "op": "act",
+    "instruction": "{query}",
+    "until_reward": 4
+   }
+  ]
+ },
+ {
+  "name": "enter-text",
+  "url": "http://127.0.0.1:8000/miniwob/enter-text.html",
+  "query_selector": "#query",
+  "steps": [
+   {
+    "op": "act",
+    "instruction": "{query}",
+    "until_reward": 4
+   }
+  ]
+ },
+ {
+  "name": "click-checkboxes",
+  "url": "http://127.0.0.1:8000/miniwob/click-checkboxes.html",
+  "query_selector": "#query",
+  "steps": [
+   {
+    "op": "observe",
+    "instruction": "{query}",
+    "then": "act_all",
+    "until_reward": 2
+   }
+  ]
+ },
+ {
+  "name": "choose-list",
+  "url": "http://127.0.0.1:8000/miniwob/choose-list.html",
+  "query_selector": "#query",
+  "steps": [
+   {
+    "op": "act",
+    "instruction": "{query}",
+    "until_reward": 4
+   }
+  ]
+ },
+ {
+  "name": "login-user",
+  "url": "http://127.0.0.1:8000/miniwob/login-user.html",
+  "query_selector": "#query",
+  "steps": [
+   {
+    "op": "observe",
+    "instruction": "{query}",
+    "then": "act_all",
+    "until_reward": 2
+   }
+  ]
+ },
+ {
+  "name": "click-tab-2",
+  "url": "http://127.0.0.1:8000/miniwob/click-tab-2.html",
+  "query_selector": "#query",
+  "steps": [
+   {
+    "op": "act",
+    "instruction": "{query}",
+    "until_reward": 4
+   }
+  ]
+ },
+ {
+  "name": "shop-extract",
+  "url": "http://127.0.0.1:8000/pages/shop.html",
+  "steps": [
+   {
+    "op": "extract",
+    "instruction": "every mug in the product table with its colour, price in dollars, rating and whether it is in stock",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "mugs": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "colour": {
+          "type": "string"
+         },
+         "price": {
+          "type": "number"
+         },
+         "rating": {
+          "type": "number"
+         },
+         "in_stock": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "name",
+         "colour",
+         "price",
+         "rating",
+         "in_stock"
+        ]
+       }
+      }
+     },
+     "required": [
+      "mugs"
+     ]
+    }
+   },
+   {
+    "op": "extract",
+    "instruction": "the order value above which delivery is free",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "threshold_dollars": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "threshold_dollars"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "recipe-dropdown",
+  "url": "http://127.0.0.1:8000/pages/recipe.html",
+  "steps": [
+   {
+    "op": "act",
+    "instruction": "choose 6 servings in the servings dropdown"
+   },
+   {
+    "op": "extract",
+    "instruction": "the amount of red lentils in grams and the number of servings shown",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "lentils_grams": {
+       "type": "number"
+      },
+      "servings": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "lentils_grams",
+      "servings"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "search-flow",
+  "url": "http://127.0.0.1:8000/pages/search.html",
+  "steps": [
+   {
+    "op": "act",
+    "instruction": "type 'blue' into the search box"
+   },
+   {
+    "op": "act",
+    "instruction": "press the Search button"
+   },
+   {
+    "op": "observe",
+    "instruction": "find the search results"
+   },
+   {
+    "op": "extract",
+    "instruction": "the names and prices of the search results",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "price": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "name",
+         "price"
+        ]
+       }
+      }
+     },
+     "required": [
+      "results"
+     ]
+    }
+   }
+  ]
+ }
+]

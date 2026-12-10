@@ -1,0 +1,29 @@
+{
+ "name": "s08-shellfail",
+ "task": "Show the missing folder.\n",
+ "replies": [
+  {
+   "reasoning": "List it.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-g1g1g1g1g1g1g1g1",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"ls /nonexistent-mouseion-dir\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Again.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-g2g2g2g2g2g2g2g2",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"ls /nonexistent-mouseion-dir\"}"
+    }
+   ]
+  },
+  {
+   "content": "never requested"
+  }
+ ]
+}

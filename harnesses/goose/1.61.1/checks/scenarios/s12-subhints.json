@@ -1,0 +1,6 @@
+{"name": "s12-subhints", "task": "Look in sub.\n", "files": {"sub/AGENTS.md": "Sub hint: be brief.\n", "sub/x.txt": "x\n"},
+ "replies": [
+  {"calls": [{"id": "call_s1", "name": "shell", "arguments": "{\"command\": \"cat sub/x.txt\"}"}]},
+  {"calls": [{"id": "call_s2", "name": "tree", "arguments": "{\"path\": \"sub\"}"}]},
+  {"content": "ok"}
+ ]}

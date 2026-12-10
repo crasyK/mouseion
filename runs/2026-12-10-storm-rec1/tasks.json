@@ -1,0 +1,50 @@
+{
+ "source": "stanford-oval/storm@7f6f5df264704c7568e052e2af75688ef79958ca:FreshWiki",
+ "corpus_sha256": "53e7f3bcdbc0e00a685908993b44a58174dfb16c626b79cac899ba33f40e7aec",
+ "tasks": [
+  {
+   "name": "smoke",
+   "topic": "Luttra Woman"
+  },
+  {
+   "name": "t01",
+   "topic": "Fantastic Beasts: The Secrets of Dumbledore"
+  },
+  {
+   "name": "t02",
+   "topic": "John Harrison Stonehouse"
+  },
+  {
+   "name": "t03",
+   "topic": "Takeoff (rapper)"
+  },
+  {
+   "name": "t04",
+   "topic": "2022 Welsh Open (snooker)"
+  },
+  {
+   "name": "t05",
+   "topic": "2023 Emilia-Romagna floods"
+  },
+  {
+   "name": "t06",
+   "topic": "Cyclone Batsirai"
+  },
+  {
+   "name": "t07",
+   "topic": "Illegal operation (euphemism)"
+  },
+  {
+   "name": "t08",
+   "topic": "Pishdadian dynasty"
+  },
+  {
+   "name": "t09",
+   "topic": "Dumas Malone"
+  },
+  {
+   "name": "t10",
+   "topic": "Speak Now (Taylor's Version)"
+  }
+ ]
+}

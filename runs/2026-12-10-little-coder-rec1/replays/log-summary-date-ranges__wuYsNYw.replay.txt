@@ -1,0 +1,10 @@
+recording: recordings/openrouter/log-summary-date-ranges__wuYsNYw.jsonl
+calls: 3 (0 failed and sent again)
+context window 32768, max tokens 4096, cwd /work
+not compared: seq 1 GET /props (HTTP 401)
+not compared: seq 2 GET /v1/models (HTTP 401)
+request 1 (seq 3): identical, same bytes
+request 2 (seq 4): identical, same bytes
+request 3 (seq 5): identical, same bytes
+world: 2 tool result(s) rebuilt from the recorded execs
+TOKEN-IDENTICAL (3 of 3 requests also byte-identical)

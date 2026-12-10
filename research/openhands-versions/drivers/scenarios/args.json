@@ -1,0 +1,87 @@
+{
+ "task": "Test task.",
+ "files": {
+  "hello.py": "def greet(name):\n    return f\"Hello, {name}!\"\n"
+ },
+ "env": {
+  "LLM_REASONING_EFFORT": "high"
+ },
+ "replies": {
+  "main": [
+   {
+    "reasoning": "r1",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_01",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"security_risk\":\"LOW\",\"command\":\"echo  \\u00fc \u00fc\",\"summary\":\"Echo\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r2",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_02",
+      "type": "function",
+      "function": {
+       "name": "file_editor",
+       "arguments": "{\"command\":\"view\",\"path\":\"{APP}/hello.py\",\"view_range\":\"[1, 2]\",\"security_risk\":\"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r3",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_03",
+      "type": "function",
+      "function": {
+       "name": "python",
+       "arguments": "{\"code\":\"print(1)\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r4 only reasoning",
+    "content": null
+   },
+   {
+    "reasoning": "r5",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_05",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\":\"echo x\",\"is_input\":\"false\",\"timeout\":\"5\",\"security_risk\":\"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "r6",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_06",
+      "type": "function",
+      "function": {
+       "name": "str_replace_editor",
+       "arguments": "{\"path\":\"{APP}/hello.py\",\"old_str\":\"Hello\",\"new_str\":\"Hey\"}"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

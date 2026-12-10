@@ -1,0 +1,9 @@
+{"name": "s11-numbers", "task": "Numbers and text: é ✓ \u0001 tab\there.\n",
+ "replies": [
+  {"reasoning": "Numbers é.", "content": "Ünïcode ✓ text.", "calls": [
+    {"id": "call_u1", "name": "shell", "arguments": "{\"timeout_secs\": 1e2, \"command\": \"echo \\u00e9\\t\\u0001 \\\"q\\\" \\/\"}"},
+    {"id": "call_u2", "name": "tree", "arguments": "{\"depth\": 2.0, \"path\": \".\", \"extra\": [1.5, -0.0, 12345678901234567890, 1e21, 0.1, true, null]}"},
+    {"id": "call_u3", "name": "analyze", "arguments": "{\"path\": \".\", \"max_depth\": \"2.5\", \"focus\": \"x\", \"path\": \"dup\"}"}
+  ]},
+  {"content": "Done ✓."}
+ ]}

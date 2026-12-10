@@ -1,0 +1,116 @@
+{
+ "entry": "pine/0.85.0",
+ "runner": [
+  "node",
+  "--import",
+  "tsx",
+  "harnesses/pine/0.85.0/run.ts",
+  "replay"
+ ],
+ "note": "pine/0.85.0 recording run 1 (specialized pilot, decisions 33-34, recorded 2026-12-09/10 on the gaming PC): smoke, then the tasks; expectations are the first replay's verdicts (README: The run).",
+ "recordings": [
+  {
+   "recording": "pine-00-smoke__MdVSjt4",
+   "args": [
+    "--world",
+    "recordings/pine-00-smoke__MdVSjt4.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-01-schedule-start__Y8G09Zb",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-01-schedule-start__Y8G09Zb.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-02-folder__aefD6jM",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-02-folder__aefD6jM.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-03-folder-debounce__OFCgZkV",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-03-folder-debounce__OFCgZkV.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-04-throttle__gGmv0hQ",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-04-throttle__gGmv0hQ.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-05-webhook-source__skNkPrL",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-05-webhook-source__skNkPrL.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-06-route-call__ExvJ9X6",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-06-route-call__ExvJ9X6.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-08-route-wake-untrusted__sTVY4jN",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-08-route-wake-untrusted__sTVY4jN.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-09-route-wake-owner__esTWuFX",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-09-route-wake-owner__esTWuFX.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-10-goal__zMXWru6",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-10-goal__zMXWru6.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-11-feed__YudvFB6",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-11-feed__YudvFB6.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/pine-12-owner-chat__7erAkWq",
+   "args": [
+    "--world",
+    "recordings/openrouter/pine-12-owner-chat__7erAkWq.world.json"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  }
+ ],
+ "unrecorded": [
+  {
+   "trial": "pine-07-route-ask__ZgRDS2C",
+   "job": "pine-0.85.0-rec1",
+   "exit": "0"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "compact",
+ "task": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\"\n\nSecond paragraph.",
+ "files": {
+  "a.txt": "hello\n"
+ },
+ "replies": [
+  {
+   "reasoning": "r1",
+   "content": "Step 1.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c001",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 10000 10100\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r2",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c002",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 20000 20100\"}"
+    }
+   ],
+   "prompt_tokens": 202000
+  },
+  {
+   "reasoning": "summarising",
+   "content": "<summary>\nGoal: fix /app. Printed two number ranges.\n</summary>"
+  },
+  {
+   "reasoning": "after",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c020",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo after\"}"
+    }
+   ]
+  },
+  {
+   "content": "Done."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "note": "HTTP 500, 503 and 429, a stream cut before finish_reason, then answers: omp's HTTP retries re-send the same body.",
+ "task": "Say hello.",
+ "replies": [
+  {"status": 500, "body": "{\"error\":{\"message\":\"upstream failed\",\"type\":\"server_error\"}}"},
+  {"status": 503, "body": "Service Unavailable", "ctype": "text/plain"},
+  {"status": 429, "body": "{\"error\":{\"message\":\"rate limited\",\"type\":\"rate_limit\"}}"},
+  {"reasoning": ["half"], "content": ["Hel"], "finish": null, "usage": false, "done": false},
+  {"reasoning": ["ok"], "content": ["Hello."]},
+  {"content": ["Hello again."]}
+ ]
+}

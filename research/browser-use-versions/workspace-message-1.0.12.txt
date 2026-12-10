@@ -1,0 +1,1 @@
+Workspace directory (JSON string): "/out/workspace". The REPL working directory starts here. Save deliverables inside this directory; files outside it are not delivered. Use relative paths or the exact workspace value, not a guessed parent directory.

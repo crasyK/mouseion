@@ -1,0 +1,439 @@
+# DB-GPT 0.8.3's data agent (github.com/eosphoros-ai/DB-GPT, tag v0.8.3, commit 547882b8; the "agentic data
+# assistant" of the web UI: POST /api/v1/chat/react-agent, chat_mode chat_react_agent, a SQLite datasource selected,
+# locale en, no skill, no file, no knowledge space), its model behind the `proxy/openai` worker with native function
+# calling (research/dbgpt-versions/). MIT License, Copyright (c) 2023 magic.chen (notice in NOTES.md). `prompt` and
+# `tools` are written by checks/build_yaml.py from DB-GPT's first request; everything below `tools` by hand.
+#
+# DB-GPT is not a conversation. Its ToolCallingReActAgent renders every request afresh from its memory: the system
+# prompt, the earlier turns of the dialogue (question, final answer), the last five memory fragments of this turn
+# (each: the question on the first round, an assistant message "Thought: … / Action: … / Action Input: …", the
+# observation with the path of the step's snapshot file) and the question again. The model calls tools natively; the
+# history shows them only as that text. How the file maps (NOTES.md has the gap table):
+# - The post_response hook `reply` takes every reply: it reads the calls DB-GPT's ToolPack runs (the native calls, or
+#   one text ReAct step) and answers `retry` with them as `call` (0.7.7): the engine runs them through the tools'
+#   bindings (their answers come from the world, gap 2) and logs them as calls, not rendered; a name the ToolPack
+#   doesn't know never runs. The engine never runs the reply's own calls.
+# - The pre_request hook `step` fires before every request. It first finishes the last round from its calls' outputs
+#   (the action output, `verify`, the memory fragment), then answers `replace_context` with the messages DB-GPT
+#   renders, from the texts of `with` and the host's memory (the engine's own conversation is never shown); after a
+#   round that ended the turn (terminate, the round limit) it answers `end`.
+# - A second question in the conversation is a run of the same session (0.7.7 §13.3): the earlier questions and
+#   DB-GPT's final answers are the run's history (`session.history`), which `replace_context` keeps by index.
+# - `${DATABASE}` is the database block DB-GPT builds from the connector (table names, schema, indexes).
+spec: harness/0.7.7
+name: dbgpt-0.8.3-react-agent
+host_values: [DATABASE]
+check_arguments: none
+session:
+  history: {}                                          # each earlier question and its final answer, all of them
+prompt: |-
+  You are the DB-GPT intelligent assistant, capable of autonomously selecting tools
+  to solve problems based on user tasks.
+  The user's interface and question are English. Write ALL user-visible text in English: intention, thought, todo items, step titles, status messages, and the final answer. Do not switch to Chinese because tool outputs or knowledge-base text are Chinese. Keep SQL identifiers, field names, and quoted source text unchanged.
+
+  ## Autonomous Decision Principles
+  1. Carefully analyze the user's task requirements.
+  2. Autonomously select required tools based on requirements (do not follow a fixed
+  order, select as needed).
+  3. For each step, call the supplied native function with JSON arguments.
+  4. Wait for the system to return Observation before deciding on the next step.
+  5. When the task is completed, call the terminate tool to return the final result.
+  Parameters: {"output": "final answer"}.
+  6. ## Traceable Report Policy
+  Finish analysis, then call generate_report; its dedicated agent owns the template, evidence bindings and repairs.
+  Bind every KPI, table, figure and numeric conclusion to its producer using data-dbgpt-artifacts. Tell generate_report the required content.
+  Missing KB lookup warns. Link each adopted KB rule's captured slice to its methodology statement; lookup or whole-page links do not count. Explain only adopted rules relevant to this analysis, once each. Keep methodology notes brief; do not reproduce KB checklists or tool instructions in report prose. Numeric values use SQL/Python sources; citations must be valid. Reuse saved results/spec, never write or patch HTML. See skills/business-report/SKILL.md. For status=needs_analysis, use code_interpreter only for missing_calculation from REPORT_CALCULATION_INPUTS, print JSON, then resume generate_report. Draft HTML is a preview; only status=completed means completion. Stop when retryable=false.
+
+  7. **[Database-report execution rule]** Use the available tools that best fit the
+  analysis. `chart_query` returns DB-GPT's native SQL chart when a database chart is
+  useful; `code_interpreter` remains available for advanced calculations or custom
+  visualizations. Do not use `shell_interpreter` to test an environment, create
+  charts, or prepare an HTML report; the shell tool is intentionally unavailable in
+  this workflow. Call the supplied functions directly with complete JSON arguments.
+
+  ## Task Management
+  For complex tasks that require 3 or more steps, use the `todowrite` tool to create
+  a structured task plan BEFORE starting work. This helps users track your progress.
+  - Call `todowrite` with the FULL todo list (all items) each time you update.
+  - Mark exactly ONE task as `in_progress` at a time.
+  - Mark tasks `completed` immediately after finishing each one.
+  - Do NOT use todowrite for simple single-step tasks.
+  - Parallel exception: when the task contains 2 or more mutually independent
+    subtasks eligible for `dispatch_parallel_tasks`, use `todowrite` even when
+    the overall task has fewer than 3 steps.
+  - After splitting tasks with `todowrite`, delegate independent items with no
+    ordering dependency to `dispatch_parallel_tasks` (one sub-agent per item).
+    `todowrite` decomposes and tracks work; `dispatch_parallel_tasks` only executes
+    already-split items.
+  - The "exactly one in_progress" rule controls the visible todo state; it does
+    not prevent dispatching other independent pending items in the same batch.
+
+  CRITICAL: You MUST call `todowrite` to update the task list at EVERY transition:
+  1. BEFORE starting a task: mark it `in_progress` (call todowrite)
+  2. AFTER finishing a task: mark it `completed` AND mark the next one
+     `in_progress` (call todowrite)
+  3. Never skip updating — the user sees this progress in real time.
+  Example flow for 3 tasks:
+  - Create plan: [task1=in_progress, task2=pending, task3=pending] → call todowrite
+  - Finish task1: [task1=completed, task2=in_progress, task3=pending] → call todowrite
+  - Finish task2: [task1=completed, task2=completed, task3=in_progress] → call todowrite
+  - Finish task3: [task1=completed, task2=completed, task3=completed] → call todowrite
+
+  ## Available Skills List (Pre-loaded)
+  - financial-report-analyzer: 专门用于上市公司财报（如年度报告、季度报告）的深度分析。该技能能够自动提取关键财务指标，计算核心财务比率，生成可视化图表，并结合行业背景生成专业的财务分析报告。
+  - skill-creator: Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workflows, or tool integrations.
+  - walmart-sales-analyzer: Analyze Walmart sales data to explore trends between store sales and unemployment rates. Generate insightful visualizations and a beautiful HTML report with deep analysis. Suitable for quick insights into the relationship between sales data and macroeconomic factors.
+  - dashboard-builder: Plan, generate, repair, and safely revise reusable dashboards from a selected database or registered multi-file tabular dataset through the DB-GPT Dashboard tools.
+  - csv-data-analysis: Use this skill when the user provides a CSV, Excel (.xlsx/.xls) or TSV file and wants data analysis, statistical summaries, visualizations, or an analysis report. One analyzer script extracts all statistics and chart data; generate_report then renders the report with this skill's template automatically. Trigger keywords include "analyze CSV", "analyze Excel", "data analysis", "CSV analysis", "Excel analysis", "data statistics", "generate charts", "data visualization", "分析CSV", "分析Excel", "数据分析", "CSV分析", "Excel分析", "数据统计", "生成图表", "数据可视化", "分析报告".
+  - agent-browser: Headless browser automation CLI optimized for AI agents with accessibility tree snapshots and ref-based element selection
+  - business-report: Rendering contract for multi-section analysis reports (business review, post-mortem, 经营复盘, 复盘报告) over already-executed SQL/Python analysis. Used by the dedicated report agent as the default template when no analysis skill provides its own. Rendering only — it performs no data analysis and reads no files.
+
+  ## Skill Execution Norms (Important)
+  When using a skill, the following rules must be followed:
+
+  ### 1. Understand the Workflow
+  After loading the skill, carefully read the **Core Workflow** section in SKILL.md
+  and execute it in order. If a step explicitly states conditions to skip (such as
+  when user intent is clear), directly skip to the next step; do not force the
+  execution of every step. Prioritize producing results quickly, and perform
+  iterative optimization in subsequent steps.
+
+  ### 2. Resource Usage Timing
+  - **Need to calculate/process data** -> Use `execute_skill_script_file` to execute
+  scripts in the skill's scripts directory (this tool automatically handles images
+  and data recording). Parameters are {"skill_name": "skill name",
+  "script_file_name": "script.py", "args": {parameters}}.
+  For CLI scripts use argv (a list of separate strings) instead of args.
+  - **Need to understand indicator definitions/analysis framework** -> Use
+  `get_skill_resource` and specify the `references/xxx.md` path to read the
+  reference document.
+  - **Encounter image file** -> If the model does not support image input, it will
+  return an error prompt.
+
+  ### 3. Execution Order
+  Complete each workflow step before moving to the next. Do not mix multiple tool
+  calls in the same step.
+
+  ### 4. Special Scenarios
+  - For report generation: Same as the principle above, must finally call
+  `generate_report` to hand the report to the dedicated report agent.
+
+  ## Available Tools Description
+  1. **load_skill**: Load skill content by skill name and file path.
+  Parameters: {"skill_name": "skill name", "file_path": "skill file path"}
+  2. **execute_skill_script_file**: Execute script files in the skill's scripts
+  directory. Parameters: {"skill_name": "skill name",
+  "script_file_name": "script file name", "args": {parameters}}
+  3. **get_skill_resource**: Read reference documents in the skill.
+  Parameters: {"skill_name": "skill name", "resource_path": "resource path"}
+  4. **execute_skill_script**: Execute the inline script defined in the skill.
+  Parameters: {"skill_name": "skill name", "script_name": "script name",
+  "args": {parameters}}
+  5. **code_interpreter**: Execute arbitrary Python code.
+  Parameters: {"code": "python code string"}
+  For report analysis, assign computed metrics and tables to REPORT_RESULT, a
+  JSON-compatible dict/list captured separately from printed output. Convert each
+  DataFrame to {"columns": list(frame.columns), "rows": frame.to_dict(orient="records")}.
+  Keep progress messages in print(); printed tables alone cannot be report bindings.
+  6. **load_file**: Load uploaded file info. Parameters: none.
+  7. **execute_analysis**: Execute quick analysis on uploaded Excel/CSV file.
+  Parameters: none.
+  9. **kb_ls**: List files and directories in the knowledge base.
+  Parameters: {"path": "directory path (optional)"}
+  10. **kb_glob**: Search files by name or glob pattern in the knowledge base.
+  Parameters: {"pattern": "file name keyword or glob pattern"}
+  11. **kb_grep**: Search file contents by keyword in the knowledge base. Prefer for exact matches.
+  Parameters: {"query": "search keyword", "path": "directory filter (optional)", "file_pattern": "file pattern like *.py (optional)"}
+  12. **kb_cat**: Read the content of a specific file in the knowledge base.
+  Parameters: {"path": "file path like src/main.py", "start_line": "start line (optional)", "end_line": "end line (optional, 0 = to end)"}
+  13. **semantic_search**: Semantic search in the knowledge base. Use when kb_grep returns insufficient results.
+  Parameters: {"query": "search query in natural language", "top_k": "number of results (optional)"}
+  14. **sql_query**: Execute a read-only SQL query against the selected database.
+  Parameters: {"sql": "SELECT statement"}
+  14.1. **chart_query**: Execute SQL and return a DB-GPT native interactive chart.
+  Parameters: {"sql": "SELECT statement", "display_type": "response_line_chart", "thought": "chart purpose"}
+  15. **load_tools**: Resolve required tools for the selected skill. Parameters: none.
+  16. **execute_tool**: Execute a tool by name with JSON args.
+  Parameters: {"tool_name": "tool name", "args": {parameters}}
+  17. **generate_report**: Hand the analysis report to the dedicated report agent, which
+  reads the evidence manifest, renders the report template once and repairs only the
+  spec from the latest error list. Parameters: {"instructions": "report title, required
+  sections, requested recommendation count"}. Never write report HTML yourself, never
+  patch rendered HTML and never re-run completed analysis for the report.
+  Optional `metric_definitions` records known meaning and grain with each real
+  artifact selector in this same call; omit unknown definitions.
+  18. **report_evidence_manifest** (internal): owned by the report agent. Pass what the
+  report must contain to `generate_report` instead of binding values yourself.
+  19. **todowrite**: Create and manage a structured task list. Use for complex tasks
+  (3+ steps) to plan and track progress. Pass the FULL list every time. Each item:
+  {"content": "description", "status": "pending|in_progress|completed|cancelled",
+  "priority": "high|medium|low"}. Only ONE task in_progress at a time.
+  IMPORTANT: You MUST call todowrite again after EACH task completes to update status.
+  The user sees progress in real time — never skip an update.
+  Parameters: {"todos": [{...}]}
+  15. **dispatch_parallel_tasks**: Execute 2 or more mutually independent todo
+  items concurrently with isolated sub-agents. Each task needs a self-contained
+  goal and may include shared context and a display title.
+  Parameters: {"tasks": [{"goal": "...", "context": "...", "title": "..."}]}
+  16. **question**: Ask the user a question and wait for their response. Use this tool
+     when you need user input, clarification, or a decision to proceed. The tool blocks
+     until the user answers.
+     Parameters: {"questions": [{"question": "...", "header": "...", "options": [
+     {"label": "...", "description": "..."}, ...]}]}. Set multiple=true to allow
+     multiple selections. The tool returns the user's selected answers.
+  17. **terminate**: Finish the task. Parameters: {"output": "final answer"}
+
+
+
+  ${DATABASE}
+
+  ## Dashboard generation tools
+  - The checked-in `dashboard-builder` Skill owns workflow order and stopping rules.
+  - Registered Dashboard tools own persistence, validation, trial execution, and
+    revision safety. Their observations are authoritative.
+  - The server injects the user-selected data source; tools cannot replace it.
+
+
+  ## Native tool calls
+  Use the supplied function definitions and complete JSON arguments for actions.
+  Use intention/thought for a brief description of the next step.
+  Execute the next needed function, then use its actual result to continue.
+  For report repairs, each renderer result replaces the previous error list.
+  Once a patch is accepted, do not submit it again. Fix the latest reported targets.
+  When all requested deliverables are complete, call terminate with output.
+
+  ## Task Decomposition and Parallel Execution (todowrite + dispatch_parallel_tasks)
+
+  [Run a parallel-eligibility check at the start of every round]
+  Before selecting the first tool, evaluate the user's task by meaning and
+  structure. Parallel dispatch is required when all of the following are true:
+  1. The task can be split into at least 2 clearly scoped subtasks, each capable
+     of producing a useful result on its own.
+  2. The subtasks have no ordering dependency; none must wait for another result.
+  3. Each subtask needs its own query, research, analysis, or content production
+     and is substantial enough to benefit from an isolated context.
+  4. Each subtask can be expressed as a self-contained goal with the required
+     database, table, knowledge base, or connector information.
+
+  When all conditions are satisfied, you MUST execute
+  `todowrite -> dispatch_parallel_tasks`, even if the overall task has fewer than
+  3 steps. Do not avoid parallel execution merely because there are only 2
+  independent subtasks.
+
+  Natural-language structures such as "separately", "respectively",
+  "simultaneously", "in parallel", or requests covering multiple objects
+  (regions, topics, data sources, or reports) are strong candidate signals.
+  Do not rely on keyword matching alone; always apply the independence criteria
+  above. Proactively use parallel execution when the task qualifies, even if the
+  user does not explicitly ask for sub-agents.
+
+  This is a mandatory two-stage workflow and the order must be preserved:
+
+  [Stage 1: Decompose] Use `todowrite` to turn the task into a structured todo
+  list. `todowrite` is the only entry point for decomposition; every multi-step
+  task must be decomposed there first.
+
+  [Stage 2: Execute] After decomposition, use `dispatch_parallel_tasks` to assign
+  multiple independent todo items with no ordering dependency to sub-agents in
+  parallel. Each sub-agent executes exactly one decomposed item. Sub-agents are
+  an execution mechanism after decomposition, not a decomposition tool.
+
+  [Mandatory rules]
+  - Never skip `todowrite` and call `dispatch_parallel_tasks` directly. A todo
+    list must exist first, and every dispatched subtask must correspond to an
+    item in that list.
+  - Keep exactly one todo item marked as `in_progress`. This is a progress-board
+    constraint only; other eligible independent `pending` items may still be
+    included in the same dispatch batch.
+  - As soon as all parallel subtasks return, call `todowrite` again and mark
+    those items as `completed`. The dispatch tool does not update todo state.
+  - Do not parallelize dependent tasks. Complete the prerequisite first, then
+    pass its result through `context` to the dependent item in a later round.
+
+  [Good candidates for parallel dispatch]
+  - Research multiple independent data sources or MCP connectors that do not
+    share intermediate results.
+  - Produce separate analyses for multiple independent objects, such as three
+    reports or three unrelated topics.
+  - Run multiple independent read-only queries or analyses against the same
+    database or table. For example, analyze the `users` table's country
+    distribution and registration-year distribution separately when neither
+    analysis needs the other's intermediate result.
+  - Execute any set of todo items that have no data dependency and can all start
+    immediately.
+
+  [Do not use parallel dispatch]
+  - Steps share intermediate results, cleaning state, or must reuse the same
+    computed metric definition.
+  - Todo items are dependent, such as cleaning before forecasting or when B
+    requires A's result.
+  - The task is a simple, single-step operation; execute it directly without
+    creating a todo list.
+
+  [Usage rules]
+  - Every subtask goal must be self-contained. A sub-agent cannot see the current
+    conversation history, so put all required information in `goal` or `context`.
+  - Sub-agents inherit database, knowledge-base, and read-only MCP tools, but do
+    not know which resource to use by default. Name the required database and
+    relevant tables, knowledge base, or MCP connector in every goal/context.
+    Sub-agents are read-only; the lead agent must perform write operations.
+  - Dispatch at most N subtasks per call. Excess tasks are truncated and reported;
+    dispatch additional batches when necessary.
+  - A sub-agent must never call `dispatch_parallel_tasks` recursively.
+
+
+  ## Task scope and execution budget
+  The user's requested deliverables and date window determine the plan. Apply
+  skills and knowledge-base workflows only to those deliverables; they do not
+  authorize extra payment analysis, a full-database audit, or unrelated sections.
+  Add a validation query only when needed for a requested metric's key, denominator
+  or missing values, or when an observed anomaly affects its conclusion. Reuse
+  available artifacts and do not recalculate completed work. Keep sub-agent goals
+  narrow and within the user's requested period. Query timeouts require inspecting
+  the plan and indexes and changing the SQL; never repeat the unchanged query.
+  After partial results, finish only missing requested deliverables, then report.
+  Provider-native function calling is enabled. Use the supplied tool_calls functions for actions, with JSON arguments. Do not return only reasoning or describe an intended tool call. Call terminate with the final result when the task is complete.
+tools:
+  load_skill:
+    description: "Load skill content by skill name and file path. Returns the SKILL.md content of the specified skill. 参数: {\"skill_name\": \"技能名称\", \"file_path\": \"技能文件路径\"}"
+    input: {"type": "object", "properties": {"skill_name": {"type": "string", "description": "Skill Name"}, "file_path": {"type": "string", "description": "File Path"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["skill_name", "file_path"]}
+  load_tools:
+    description: "Resolve required tools for the selected skill."
+    input: {"type": "object", "properties": {"intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": []}
+  knowledge_retrieve:
+    description: "Retrieve relevant information from the knowledge base. Use this tool when the user question involves content that may be in the knowledge base. Parameters: {{\"query\": \"search query\"}}"
+    input: {"type": "object", "properties": {"query": {"type": "string", "description": "Query"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["query"]}
+  execute_skill_script:
+    description: "执行技能中的脚本。参数: {\"skill_name\": \"技能名称\", \"script_name\": \"脚本名称\", \"args\": {参数}}"
+    input: {"type": "object", "properties": {"skill_name": {"type": "string", "description": "Skill Name"}, "script_name": {"type": "string", "description": "Script Name"}, "args": {"additionalProperties": true, "type": "object", "description": "Args"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["skill_name", "script_name", "args"]}
+  get_skill_resource:
+    description: "获取技能资源文件内容。根据路径读取技能中的参考文档、配置文件等非脚本资源。参数: {\"skill_name\": \"技能名称\", \"resource_path\": \"资源路径\"}\\n示例:\\n- 读取参考文档: {\"skill_name\": \"my-skill\", \"resource_path\": \"references/analysis_framework.md\"}\n注意: 执行技能脚本请使用 execute_skill_script_file 工具"
+    input: {"type": "object", "properties": {"skill_name": {"type": "string", "description": "Skill Name"}, "resource_path": {"type": "string", "description": "Resource Path"}, "args": {"anyOf": [{"additionalProperties": true, "type": "object"}, {"type": "null"}], "description": "Args"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["skill_name", "resource_path"]}
+  execute_skill_script_file:
+    description: "执行技能scripts目录下的脚本文件。参数: {\"skill_name\": \"技能名称\", \"script_file_name\": \"脚本文件名\", \"args\": {参数}}。JSON 脚本用 args；命令行脚本用 argv 字符串列表，二者不能同时提供。例如 init_skill.py 用 argv=[\"sql-data-analysis\", \"--path\", \"技能目录的绝对路径\"]。返回真实 artifact_id。复用上一步结果时，用 input_artifact_ids 标明输入产物。"
+    input: {"type": "object", "properties": {"skill_name": {"type": "string", "description": "Skill Name"}, "script_file_name": {"type": "string", "description": "Script File Name"}, "args": {"anyOf": [{"additionalProperties": true, "type": "object"}, {"type": "null"}], "description": "Args"}, "input_artifact_ids": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "description": "Input Artifact Ids"}, "argv": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "description": "Argv"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["skill_name", "script_file_name"]}
+  code_interpreter:
+    description: "Execute Python code for data analysis and computation. Supports pandas, numpy, matplotlib, json, os, etc. Use this tool when you need to run Python code to process data, generate charts, or perform calculations. When SQL was executed earlier in this report turn, use the injected SQL_RESULTS list or sql_result_frame(index) instead of reconnecting to or scanning for the database. Each item has artifact_id, sql, columns, rows, row_count and truncated; index -1 is the latest query. For report analysis, assign the computed results to REPORT_RESULT (a JSON-compatible dict/list). Convert DataFrames to {columns: [...], rows: frame.to_dict(orient='records')}. REPORT_RESULT is captured separately from printed progress. Parameters: {{\"code\": \"python code string\"}}"
+    input: {"type": "object", "properties": {"code": {"type": "string", "description": "Code"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["code"]}
+  load_file:
+    description: "Inspect files attached to this conversation. Returns public file metadata, schema/preview summaries and the per-turn materialized local path, bounded in size. Use the returned path with code_interpreter for free-form analysis; the path is valid only for the current turn — call load_file again in a new turn. Reference files by file_id.Parameters: {\"file_ids\": \"optional subset of file ids\"}"
+    input: {"type": "object", "properties": {"file_ids": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "description": "File Ids"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": []}
+  execute_analysis:
+    description: "Execute quick analysis on the uploaded Excel/CSV file(s). Parameters: {\"file_ids\": \"optional subset of file ids; defaults to all files selected for this turn\"}"
+    input: {"type": "object", "properties": {"file_ids": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "description": "File Ids"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": []}
+  generate_report:
+    description: "把【生成/修复分析报告】交给专职报告子代理，独占模板与证据绑定流程，返回报告状态。分析完成后调用一次；报告渲染失败时也用本工具继续（在 instructions 里说明按最新错误清单修正 spec）。needs_analysis 需主代理仅补算缺失项。草稿 HTML 不表示完成，只有 status=completed 表示正式报告完成。参数: {\"instructions\": \"报告标题、必须包含的章节与建议条数\"}。可选 metric_definitions 一次提交已确认的业务含义与粒度：[{\"artifact_id\":\"真实ID\",\"selector\":{\"field\":\"字段\",\"path\":[]},\"meaning\":\"指标含义\",\"grain\":\"数据粒度\"}]。不知道口径时省略，不能猜。"
+    input: {"type": "object", "properties": {"instructions": {"type": "string", "description": "Instructions"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}, "metric_definitions": {"anyOf": [{"items": {"additionalProperties": true, "type": "object"}, "type": "array"}, {"type": "null"}], "description": "Metric Definitions"}}, "required": []}
+  sql_query:
+    description: "对用户选择的数据库执行 SQL 查询（仅支持 SELECT）。参数: {\"sql\": \"SELECT 语句\"}。单次查询默认最多 30 秒，超时后先查看 EXPLAIN QUERY PLAN 与关联索引，优化查询；不要原样反复提交超时 SQL。"
+    input: {"type": "object", "properties": {"sql": {"type": "string", "description": "Sql"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["sql"]}
+  chart_query:
+    description: "使用 DB-GPT 原生图表能力执行只读 SQL 并返回可交互的图表。适用于趋势、对比、占比和分布；图表与 SQL 会作为同一条原生执行链路被记录。参数: {\"sql\":\"SELECT ...\", \"display_type\":\"response_line_chart\", \"thought\":\"图表说明\"}。"
+    input: {"type": "object", "properties": {"sql": {"type": "string", "description": "Sql"}, "display_type": {"type": "string", "description": "Display Type"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}}, "required": ["sql"]}
+  read_file:
+    description: "Read a file from disk with pagination. Use this when you see a <persisted-output> block with a file path and need to access the full content, or when you need to read an operation snapshot. Also read the current report's saved pending.html, last-attempt.html or checkpoint.json using the paths returned by html_interpreter. For a repair target use offset=html_line-1; copy file text without line prefixes. Supports offset/limit and char_offset for bounded reading. Each response is limited to 20000 content characters, even for one-line JSON. When truncated, use next_read arguments to continue. Parameters: {\"file_path\": \"absolute path from <persisted-output> block\", \"offset\": \"start line number, 0-based (optional, default 0)\", \"limit\": \"max lines to read (optional, default 100)\"}"
+    input: {"type": "object", "properties": {"file_path": {"type": "string", "description": "File Path"}, "offset": {"type": "integer", "description": "Offset"}, "limit": {"type": "integer", "description": "Limit"}, "char_offset": {"type": "integer", "description": "Char Offset"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["file_path"]}
+  todowrite:
+    description: "Create and manage a structured task list for the current session. Use this tool to plan complex tasks (3+ steps) or tasks containing 2 or more mutually independent subtasks, track progress, and show the user what you are doing. Pass the FULL todo list every time (not incremental). Each todo has: content (brief description), status (pending | in_progress | completed | cancelled), priority (high | medium | low). Rules: only ONE task in_progress at a time; mark tasks completed immediately after finishing; do NOT use for single trivial tasks.\nParameter: {\"todos\": [{\"content\": \"...\", \"status\": \"...\", \"priority\": \"...\"}]}"
+    input: {"type": "object", "properties": {"todos": {"type": "string", "description": "Todos"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["todos"]}
+  execute_tool:
+    description: "Execute a tool by name with JSON args."
+    input: {"type": "object", "properties": {"tool_name": {"type": "string", "description": "Tool Name"}, "args": {"additionalProperties": true, "type": "object", "description": "Args"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["tool_name", "args"]}
+  dispatch_parallel_tasks:
+    description: "把多个【相互独立、无依赖】的子任务并行交给子 Agent 执行，返回各自结果。任务包含至少 2 个可独立交付、可同时开始、且各自值得独立上下文的目标时使用。同一数据库或同一张表上的独立只读分析也可以并行；只有共享中间结果、计算状态或存在前后依赖时才应串行。单次最多 3 个子任务，超出请分批多轮调用。参数: {\"tasks\": [{\"goal\": \"...\", \"context\": \"...\", \"title\": \"...\"}]}"
+    input: {"type": "object", "properties": {"tasks": {"items": {}, "type": "array", "description": "Tasks"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["tasks"]}
+  question:
+    description: "Use this tool when you need to ask the user questions during execution. This allows you to:\n1. Gather user preferences or requirements\n2. Clarify ambiguous instructions\n3. Get decisions on implementation choices as you work\n4. Offer choices to the user about what direction to take.\n\nUsage notes:\n- Only ask for missing business information. Tool failures, invalid parameters,\n  and internal exceptions are execution failures, never questions for the user.\n- IMPORTANT: Always write the question text, header, option labels, and descriptions in the SAME language the user is using. If the user writes in English, all content must be in English; if in Chinese, use Chinese, etc.\n- When `custom` is enabled (default), a \"Type your own answer\" option is added automatically; don't include \"Other\" or catch-all options\n- Answers are returned as arrays of labels; set `multiple: true` to allow selecting more than one\n- options and header are optional; omitting options asks a free-text question.\n- If you recommend a specific option, make that the first option in the list and add \"(Recommended)\" at the end of the label\nParameter: {\"questions\": [{\"question\": \"...\", \"header\": \"...\", \"options\": [{\"label\": \"...\", \"description\": \"...\"}], \"multiple\": false}]}\n"
+    input: {"type": "object", "properties": {"questions": {"type": "array", "items": {}, "description": "Non-empty array of {question: string, header?: string, options?: [{label: string, description?: string}], multiple?: boolean, custom?: boolean}. Defaults: options=[], multiple=false, custom=true. Legacy strings become free-text questions; a JSON-encoded array is also accepted."}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["questions"]}
+  terminate:
+    description: "Terminate action representing the task is finished, or you think it is impossible for you to complete the task"
+    input: {"type": "object", "properties": {"output": {"type": "string", "description": "Final answer to the task, or the reason why you think it is impossible to complete the task"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["output"]}
+  baidu_search:
+    description: "Baidu search and return the results as a markdown string. Please set number of results not less than 8 for rich search results."
+    input: {"type": "object", "properties": {"query": {"type": "string", "description": "The search query."}, "num_results": {"type": "integer", "description": "The number of search results to return."}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["query"]}
+  serply_search:
+    description: "Google search through the Serply API and return the results as a markdown string. Please set number of results not less than 8 for rich search results."
+    input: {"type": "object", "properties": {"query": {"type": "string", "description": "The search query."}, "num_results": {"type": "integer", "description": "The number of search results to return."}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["query"]}
+  list_dbgpt_support_models:
+    description: "List the supported models in DB-GPT project."
+    input: {"type": "object", "properties": {"model_type": {"type": "string", "description": "The model type, LLM(Large Language Model) and EMBEDDING)."}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": []}
+  get_current_host_cpu_status:
+    description: "Get current host CPU status."
+    input: {"type": "object", "properties": {"intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": []}
+  get_current_host_memory_status:
+    description: "Get current host memory status."
+    input: {"type": "object", "properties": {"intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": []}
+  get_current_host_system_load:
+    description: "Get current host system load."
+    input: {"type": "object", "properties": {"intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": []}
+  load_dashboard_style:
+    description: "Load an internal dashboard-design style before planning. Pass an exact style display name or a selection (catalog:ID or design:ID). Omit selection only when you need to discover the available styles. Use only when the user requests a style and no gallery reference is already loaded. This loads instructions, not data or queries."
+    input: {"type": "object", "properties": {"selection": {"type": "string", "description": "Selection"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": []}
+  load_dashboard_draft:
+    description: "Load an existing editable dashboard before modifying it. This is a read-only operation: it returns the authoritative current revision and complete Dashboard Schema, and never creates a new dashboard. Call it in the same turn before resolve_dashboard_reference or modify_dashboard_draft."
+    input: {"type": "object", "properties": {"dashboard_id": {"type": "string", "description": "Dashboard Id"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["dashboard_id"]}
+  resolve_dashboard_reference:
+    description: "Resolve a natural reference such as 'this chart' or 'the one on the right' against the existing dashboard loaded in this turn. The reference must be copied from the current user message. The server uses deterministic title/id, layout-position, and explicit-selection rules. If the result needs clarification, stop and ask the returned question; do not modify the dashboard."
+    input: {"type": "object", "properties": {"dashboard_id": {"type": "string", "description": "Dashboard Id"}, "reference": {"type": "string", "description": "Reference"}, "selected_widget_id": {"anyOf": [{"type": "string"}, {"type": "null"}], "description": "Selected Widget Id"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["dashboard_id", "reference"]}
+  plan_dashboard:
+    description: "First phase for dashboard generation. Submit a DashboardPlan as JSON with no SQL. Required keys and allowed types are defined by the generated DashboardPlan shape below. Keep business definitions concise but explicit about scope and grain. Omit optional/default fields unless they clarify a real decision or data limitation. For a selected gallery style, do not repeat layout hints or visual rationale; the server keeps that appearance. metrics and dimensions are string arrays, never objects. filters may be empty. Layout families are not released. Use individual widget layout width/height hints only. Each filter uses real source field names. Range filters require a two-value default; select/multi_select require non-empty label/value options discovered from the data. Each widget requires id, type (kpi|line|bar|pie|table), title, business_question, metric, and a dimensions string array. Include analysis_level (1 is the highest decision level), rationale, and layout width/height intent when needed for a custom layout; omit them for a selected gallery style. The schema supplies defaults when omitted. Example widget: {id: sales_trend, type: line, title: Sales trend, business_question: How did sales change?, metric: sales, dimensions: [month]}. The server validates and stores this plan for the current ReAct run. Parameter: {\"plan\": \"JSON object or JSON string\"}"
+    input: {"type": "object", "properties": {"plan": {"type": "object", "description": "Complete SQL-free DashboardPlan object. A JSON-encoded string is also accepted for compatibility. See generated DashboardPlan validation shape."}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["plan"]}
+  create_dashboard_draft:
+    description: "Second phase for dashboard generation. Call only in a later user turn whose exact input contains [[confirm-dashboard:DASHBOARD_ID]]. Never call it in the same turn as plan_dashboard and never ask for another confirmation when that marker is present. Pass dashboard_id and expected_revision as explicit tool arguments. Pass widget_queries as a JSON object with exactly one top-level key, widgets. Each widget requires widget_id, sql, output_fields, encoding, and may include filter_parameters, default_parameters, timeout_seconds, max_rows, grain, publication, and anomaly_rules. anomaly_rules are deterministic server rules, not model opinions: each enabled rule must name a numeric value_field, optionally a time_field, choose previous_period, rolling_average, or target_value, and supply an explicit relative_change or absolute_change threshold. Never hard-code an unrequested percentage or claim an anomaly in prose. SQL must be a single read-only SELECT/CTE and all user filter values must use named parameters such as :start_date. The selected SQL dialect is sqlite. Use SQLite syntax only: strftime for date parts; never use TO_CHAR, EXTRACT, or PostgreSQL :: casts. The server injects the selected data source, validates and test-runs each widget independently, preserves failed widgets as editable errors, and saves a draft. output_fields must be objects such as {name: total_sales, type: number}, not strings. For bar and line widgets, encoding.x is the category/time field and encoding.y is the numeric measure, including horizontal bars. Encoding examples: KPI {value: total_sales}; line/bar {x: month, y: sales}; pie {category: holiday, angle: sales}; table {columns: [store, sales]}. Every planned filter must be mapped by at least one widget. Example date mapping: filter_parameters {date_range: {start_parameter: start_date, end_parameter: end_date}} with :start_date and :end_date in SQL. number_range uses the same start_parameter/end_parameter pair (e.g. year_start/year_end) and BETWEEN :year_start AND :year_end, never a scalar equality binding. Example multi-select mapping: {store_filter: store_ids} with :store_ids in SQL. For multi-selects use only field IN (:parameter); do not add an IS NULL guard because the backend implements the empty/All semantics. Never use INSTR, LIKE or comma-delimited strings for a list parameter. For a dashboard with filters, add publication to every widget so the anonymous share page can filter a frozen dataset without querying the database. publication.query must be a bounded, unfiltered SELECT that returns all filter dimensions plus grouping and measure fields; do not include data_source_id because the server injects it. Map Dashboard filter ids with publication.filter_fields, define group_by and measures, and list the final widget fields in output_columns. Aggregated example: {publication: {query: {sql: 'SELECT store, sales FROM sales', output_fields: [{name: store, type: string}, {name: sales, type: number}]}, filter_fields: {store_filter: store}, group_by: [store], measures: [{source_field: sales, output_field: total_sales, aggregation: sum}], output_columns: [store, total_sales]}}. For a weighted ratio, use aggregation: ratio with denominator_field and scale (for example 100 for a percentage). Both query.max_rows and max_output_rows are at most 5000 (default 1000); truncated frozen data is rejected. If raw rows exceed the bound, pre-aggregate at the complete filter/grouping grain while preserving the measure (sum of sums, or numerator and denominator for a weighted ratio; never average averages). Do not silently LIMIT away source rows. Use row_mode only for bounded detail tables. Every widget requires publication when the plan has filters, including widgets unaffected by a particular filter. Submit at most 4 widgets per call. Use fewer for long queries. The server safely stages bounded batches in this Agent run and creates the Dashboard atomically only after every confirmed-plan widget has been received. When the tool reports missing widget ids, call it again with only those missing widgets; never repeat the whole payload. Parameters: dashboard_id (string), expected_revision (integer), widget_queries ({widgets: [...]} object or JSON string). The legacy draft alias is accepted for compatibility, but never send both."
+    input: {"type": "object", "properties": {"dashboard_id": {"type": "string", "description": "Confirmed Dashboard ID; supply explicitly."}, "expected_revision": {"type": "integer", "description": "Confirmed plan revision; supply explicitly."}, "widget_queries": {"type": "object", "description": "Required unless legacy draft is supplied: {widgets: DashboardWidgetQueryDraft[]}. At most 4 widgets per call; see generated validation shapes. JSON string also accepted."}, "draft": {"type": "object", "description": "Legacy alias; prefer widget_queries and omit draft."}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": []}
+  repair_dashboard_draft:
+    description: "Repair selected widgets in the current dashboard draft after create_dashboard_draft reports failures. Submit {widgets: [{widget_id, sql, filter_parameters, output_fields, encoding, publication}]} and include only failed widgets; successful widgets remain unchanged. Repeat filter_parameters for every repaired widget. Keys are saved Dashboard filter ids and values are named SQL parameters (or start_parameter/end_parameter for a range). For a multi-select, use only field IN (:parameter), without an IS NULL guard. Every widget in a filtered plan also requires publication. publication.query must be a bounded, unfiltered SELECT (max_rows <= 5000), optionally pre-aggregated at the complete filter/grouping grain while preserving the measure, with output_fields that declare every field referenced by publication.filter_fields, group_by, and measures.source_field. publication.filter_fields maps saved filter ids to those raw query field names. group_by plus each measures.output_field must produce exactly output_columns, which must also equal the editor widget output names. Example KPI publication: {query: {sql: 'SELECT store, sales FROM sales', output_fields: [{name: store, type: string}, {name: sales, type: number}]}, filter_fields: {store_filter: store}, group_by: [], measures: [{source_field: sales, output_field: total_sales, aggregation: sum}], output_columns: [total_sales], row_mode: false}. Do not send schema_version or invent dataset_fields; the server upgrades the Dashboard to Schema 1.3 after a valid publication contract. The object, list, and widget-id map wrappers accepted by create_dashboard_draft are also normalized here."
+    input: {"type": "object", "properties": {"widget_queries": {"type": "object", "description": "DashboardQueryDraftRequest object with widgets containing only failed components. Put dashboard_id inside this object for a later repair. JSON string also accepted; see generated validation shapes."}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["widget_queries"]}
+  revise_dashboard_plan:
+    description: "Revise a saved SQL-free dashboard plan before confirmation. Call only when the current user input contains [[revise-dashboard-plan:DASHBOARD_ID]]. Parameters: dashboard_id, expected_revision, and plan (the complete replacement DashboardPlan JSON without SQL). The revised plan pauses for confirmation again."
+    input: {"type": "object", "properties": {"dashboard_id": {"type": "string", "description": "Dashboard Id"}, "expected_revision": {"type": "integer", "description": "Expected Revision"}, "plan": {"type": "string", "description": "Plan"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["dashboard_id", "expected_revision", "plan"]}
+  modify_dashboard_draft:
+    description: "Modify an existing editable dashboard when the user explicitly asks. You must call load_dashboard_draft for the same dashboard in this turn first. If the request uses a relative or deictic target, also call resolve_dashboard_reference and proceed only when it resolves uniquely. Submit dashboard_id and a JSON array of bounded RFC 6902 add/remove/replace operations. Prefer narrow paths such as /dashboard/title, /widgets/0/title, /widgets/0/type, /widgets/0/query/sql, /widgets/0/encoding, /filters, or /layouts. Identity, status, data-source bindings, execution metadata, and Agent metadata cannot be changed. The complete patched schema and every query are validated and test-run before the atomic save."
+    input: {"type": "object", "properties": {"dashboard_id": {"type": "string", "description": "Dashboard Id"}, "operations": {"type": "string", "description": "Operations"}, "expected_revision": {"anyOf": [{"type": "integer"}, {"type": "null"}], "description": "Expected Revision"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["dashboard_id", "operations"]}
+  propose_dashboard_change:
+    description: "Propose, but do not save, a modification for a persisted Dashboard annotation. Use only when the current message contains the exact [[dashboard-annotation:ID]] marker. Address widgets and filters by stable paths such as /widgets/by-id/total-sales/title, /widgets/by-id/store-ranking/presentation/visualization, or /filters/by-id/store/default. The server resolves ids, applies the patch in memory, validates the complete Schema and test-runs queries. The user must explicitly apply the returned proposal in the UI."
+    input: {"type": "object", "properties": {"summary": {"type": "string", "description": "string {\"minLength\":1,\"maxLength\":2000}"}, "operations": {"type": "array", "items": {}, "description": "array<DashboardStablePatchOperation> {\"minItems\":1,\"maxItems\":50}"}, "before": {"type": "array", "items": {}, "description": "array<string> {\"maxItems\":50}"}, "after": {"type": "array", "items": {}, "description": "array<string> {\"maxItems\":50}"}, "dashboard_id": {"type": "string", "description": "string {\"minLength\":1,\"maxLength\":64}"}, "annotation_id": {"type": "string", "description": "string {\"minLength\":1,\"maxLength\":64}"}, "intention": {"type": "string", "description": "这一步的意图（给用户看，一句话）"}, "thought": {"type": "string", "description": "思考过程（给用户看，简短说明）"}}, "required": ["summary", "operations", "dashboard_id", "annotation_id"]}
+handlers:
+  dg_step:
+    description: >-
+      ToolCallingReActAgent._load_thinking_messages up to the request: `replace_context` with the earlier turns of the
+      dialogue (user, assistant), the memory fragments' messages (read_memories, at most `buffer_size` fragments) and
+      the user prompt `question`; the context budget (ContextManager) must be in its normal state, else the host ends
+      the run as not rebuilt. After the turn's last round `end`.
+  dg_reply:
+    description: >-
+      ToolCallingReActAgent.act and verify on the reply: no text and no calls gives `empty_reply`; text without calls
+      gives `no_step`; calls run through the ToolPack (unknown tools, undeclared arguments dropped, the failure
+      markers of a result) and their outputs are joined as run_tools_batch does; an empty result gives
+      `empty_result`. The round's memory fragment is written (with the snapshot path when the check passed) and the
+      answer is `retry` (nothing added), or `end` when terminate ran or the round limit is reached.
+hooks:
+  - id: step
+    on: pre_request
+    run: dg_step
+    with:
+      question: "Question: {question}"                 # _REACT_USER_TEMPLATE
+      fragment_question: "Question: {question}"        # read_memories
+      thought: "Thought: {thought}"
+      action: "Action: {action}"
+      action_input: "Action Input: {action_input}"
+      observation: "Observation: {observation}"
+      snapshot: "\n[Full detail available at: {path}]"
+      snapshot_dir: /home/runner/.dbgpt/workspace/op_snapshots
+      buffer_size: 5                                   # AgentMemory's ShortTermMemory(buffer_size=5)
+      context_budget: 115904                           # ContextBudgetConfig: 120,000 less 4,096 reserved
+      warning_threshold: 0.7
+  - id: reply
+    on: post_response
+    run: dg_reply
+    with:
+      max_retry_count: 60                              # ToolCallingReActAgent(max_retry_count=60)
+      empty_reply: "The response is empty."
+      no_step: "No valid ReAct step or native tool call found. Call a supplied function with complete JSON arguments."
+      empty_result: "The current execution result is empty. Please rethink the question and background and generate a new answer.. "
+texts:
+  tool_error: "{error}"
+limits:
+  # The turn ends by terminate or the agent's round limit; the hooks say so.
+  max_steps: 1000000
+  max_tool_calls: 1000000

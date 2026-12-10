@@ -1,0 +1,35 @@
+{
+ "name": "s11-subagent",
+ "task": "Ask a helper to list the folder.\n",
+ "files": {
+  "x.txt": "x\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Delegate.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-i1i1i1i1i1i1i1i1",
+     "name": "subagent",
+     "arguments": "{\"action\": \"run\", \"task\": \"List the files in the current folder.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Child: list.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-i2i2i2i2i2i2i2i2",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "content": "The folder holds x.txt."
+  },
+  {
+   "content": "The helper says: x.txt."
+  }
+ ]
+}

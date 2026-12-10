@@ -1,0 +1,24 @@
+{
+  "description": "Everything about an action of one of your tools: what each argument takes, the limits, examples. For when the line in the tool's description is not enough. \"names\": actions (\"add_source\", \"click\") or a whole tool (\"browser\").",
+  "input": {
+    "type": "object",
+    "required": [
+      "names"
+    ],
+    "properties": {
+      "names": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

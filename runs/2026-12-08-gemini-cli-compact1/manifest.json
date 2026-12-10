@@ -1,0 +1,29 @@
+{
+  "entry": "gemini-cli/0.71.1",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/gemini-cli/0.71.1/run.ts",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08), not recorded yet: settings.json `model.compressionThreshold: 0.03` (shipped 0.5 of 1,048,576; now 31,458) and `modelConfigs.customAliases[\"chat-compression-default\"] = {modelConfig: {model: \"kit.glm-5.3-flash\"}}` (this run only; rec1 keeps the shipped alias)",
+  "based_on": "2026-11-27-gemini-cli-rec1",
+  "batch": 2,
+  "night": 3,
+  "replay_args": [
+    "--compression-threshold",
+    "0.03"
+  ],
+  "copy_needs": "compaction not modelled (gap 15): a hook, the split rule, two side requests, a threshold flag",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse",
+    "qemu-startup"
+  ],
+  "requests_estimate": 260,
+  "recordings": []
+}

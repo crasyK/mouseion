@@ -1,0 +1,29 @@
+{
+  "description": "Extensions: programs installed into pine that give agents more tools or change what they are told (pi extensions and pi packages, also called plugins). Install, update and remove them. Give \"action\" and the arguments of that action (? marks an optional one). Two actions are two calls, which can go in one answer:\n- add_extension(source, scripts?): install an extension or pi package: `source` is \"npm:name\", \"git:github.com/owner/repo\" or a file or folder in your workspace; for all agents, or with `agent` for one. Your owner confirms it\n- update_extension(source): bring an installed extension to its newest version; your owner confirms it\n- remove_extension(source): remove an installed extension\nTo do one of these for another agent (your owner wants agent X to watch, to be woken, to have a skill), give \"agent\": X.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "add_extension",
+          "update_extension",
+          "remove_extension"
+        ]
+      },
+      "source": {
+        "type": "string"
+      },
+      "agent": {
+        "type": "string",
+        "description": "another agent's id: do it for that agent, not for yourself"
+      },
+      "scripts": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

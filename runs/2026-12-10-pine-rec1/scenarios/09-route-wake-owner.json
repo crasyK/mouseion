@@ -1,0 +1,33 @@
+{
+  "name": "09-route-wake-owner",
+  "about": "An owner-trusted event (POST /events, as pine emit) woken into a conversation through a route with a prompt template.",
+  "pine": {
+    "routes": [
+      {
+        "name": "report",
+        "on": "report/daily",
+        "agent": "main",
+        "session": "reports",
+        "prompt": "Daily report from the office: {{payload.text}}"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "sleep": 2000
+    },
+    {
+      "emit": {
+        "topic": "report/daily",
+        "payload": {
+          "text": "Two parcels came, one for accounting."
+        },
+        "trust": "owner"
+      }
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

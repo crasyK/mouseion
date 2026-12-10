@@ -1,0 +1,104 @@
+# GenericAgent's step message (agentlab/agents/generic_agent/generic_agent_prompt.py MainPrompt with
+# AGENT_4o's flags after set_benchmark(miniwob)): its five content parts, in this order. Made by checks/build_yaml.py
+# from AgentLab 0.4.2's own code (Apache License 2.0, Copyright 2024 ServiceNow). Do not edit.
+"instructions": |
+  # Instructions
+  Review the current state of the page and all other information to find the best
+  possible next action to accomplish your goal. Your answer will be interpreted
+  and executed by a program, make sure to follow the formatting instructions.
+
+  ## Goal:
+"goal": |-
+  ${GOAL}
+"main": |2
+
+  # Observation of current step:
+
+  ## HTML:
+  ${HTML}
+
+  ## AXTree:
+  Note: [bid] is the unique alpha-numeric identifier at the beginning of lines for each element in the AXTree. Always use bid to refer to elements in your actions.
+
+  Note: You can only interact with visible elements. If the "visible" tag is not
+  present, the element is not visible on the page.
+
+  ${AXTREE:keep}
+
+  ## Focused element:
+  ${FOCUSED}
+  ${if ERROR}
+
+  ## Error from previous action:
+  ${ERROR}
+  ${end}
+
+
+  # History of interaction with the task:
+  ${HISTORY}
+  # Action space:
+  Note: This action set allows you to interact with your environment. Most of them
+  are python function executing playwright code. The primary way of referring to
+  elements in the page is through bid which are specified in your observations.
+
+
+  11 different types of actions are available.
+
+  noop(wait_ms: float = 1000)
+  mouse_move(x: float, y: float)
+  mouse_click(x: float, y: float, button: Literal['left', 'middle', 'right'] = 'left')
+  mouse_dblclick(x: float, y: float, button: Literal['left', 'middle', 'right'] = 'left')
+  mouse_down(x: float, y: float, button: Literal['left', 'middle', 'right'] = 'left')
+  mouse_up(x: float, y: float, button: Literal['left', 'middle', 'right'] = 'left')
+  scroll(delta_x: float, delta_y: float)
+  click(bid: str, button: Literal['left', 'middle', 'right'] = 'left', modifiers: list[typing.Literal['Alt', 'Control', 'ControlOrMeta', 'Meta', 'Shift']] = [])
+  keyboard_press(key: str)
+  keyboard_type(text: str)
+  fill(bid: str, value: str, enable_autocomplete_menu: bool = False)
+  Only a single action can be provided at once. Example:
+  click('48', button='middle', modifiers=['Shift'])
+
+  Note:
+  * Some tasks may be game like and may require to interact with the mouse position
+  in x, y coordinates.
+  * Some text field might have auto completion. To see it, you have to type a few
+  characters and wait until next step.
+  * If you have to cut and paste, don't forget to select the text first.
+  * Coordinate inside an SVG are relative to it's top left corner.
+  * Make sure to use bid to identify elements when using commands.
+  * Interacting with combobox, dropdowns and auto-complete fields can be tricky,
+  sometimes you need to use select_option, while other times you need to use fill
+  or click and wait for the reaction of the page.
+"abstract": |2
+
+  # Abstract Example
+
+  Here is an abstract version of the answer with description of the content of
+  each tag. Make sure you follow this structure, but replace the content with your
+  answer:
+
+  <think>
+  Think step by step. If you need to make calculations such as coordinates, write them here. Describe the effect
+  that your previous action had on the current content of the page.
+  </think>
+
+  <action>
+  One single action to be executed. You can only use one action at a time.
+  </action>
+"concrete": |2
+
+  # Concrete Example
+
+  Here is a concrete example of how to format your answer.
+  Make sure to follow the template with proper tags:
+
+  <think>
+  From previous action I tried to set the value of year to "2022",
+  using select_option, but it doesn't appear to be in the form. It may be a
+  dynamic dropdown, I will try using click with the bid "a324" and look at the
+  response from the page.
+  </think>
+
+  <action>
+  click('a324')
+  </action>

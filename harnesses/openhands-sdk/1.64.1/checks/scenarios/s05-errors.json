@@ -1,0 +1,95 @@
+{
+ "name": "s05-errors",
+ "task": "Edit things.\n",
+ "files": {
+  "hello.py": "print('hello')\n",
+  "d/x.txt": "x\n"
+ },
+ "replies": [
+  {
+   "reasoning": "e1",
+   "calls": [
+    {
+     "id": "call_e1",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"str_replace\",\"path\":\"{APP}/hello.py\",\"old_str\":\"nope\",\"new_str\":\"x\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "e2",
+   "calls": [
+    {
+     "id": "call_e2",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"create\",\"path\":\"{APP}/hello.py\",\"file_text\":\"y\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "e3",
+   "calls": [
+    {
+     "id": "call_e3",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"path\":\"hello.py\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "e4",
+   "calls": [
+    {
+     "id": "call_e4",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"path\":\"{APP}/d\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "e5",
+   "calls": [
+    {
+     "id": "call_e5",
+     "name": "task_tracker",
+     "arguments": "{\"command\":\"view\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "e6",
+   "calls": [
+    {
+     "id": "call_e6",
+     "name": "terminal",
+     "arguments": "{\"command\":\"false\",\"security_risk\":\"LOW\"}"
+    },
+    {
+     "id": "call_e7",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\"}"
+    },
+    {
+     "id": "call_e8",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo after\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "e7",
+   "calls": [
+    {
+     "id": "call_e9",
+     "name": "finish",
+     "arguments": "{\"message\":\"Done.\",\"summary\":\"Finish\"}"
+    },
+    {
+     "id": "call_e10",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo never\"}"
+    }
+   ]
+  }
+ ]
+}

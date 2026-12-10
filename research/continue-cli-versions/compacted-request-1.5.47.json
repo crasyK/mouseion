@@ -1,0 +1,26 @@
+{
+ "model": "kit.glm-5.3-flash",
+ "messages": [
+  {
+   "role": "system",
+   "content": "(system prompt as in system-prompt-1.5.47.txt)"
+  },
+  {
+   "role": "assistant",
+   "content": "SUMMARY 1: the user asked to read big.txt; it was read."
+  },
+  {
+   "role": "assistant",
+   "content": "Finished after compaction."
+  },
+  {
+   "role": "user",
+   "content": "continue"
+  }
+ ],
+ "stream": true,
+ "tools": "(11 tools)",
+ "stream_options": {
+  "include_usage": true
+ }
+}

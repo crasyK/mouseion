@@ -1,0 +1,29 @@
+recording: recordings/polyglot-c-py__QqEfj7z.jsonl
+lines: 23; chat requests: 23
+model kit.glm-5.3-flash, reasoning_effort high; host values from the recorded message: Linux 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64
+request 1 (seq 1): identical, same bytes
+request 2 (seq 2): identical, same bytes
+request 3 (seq 3): identical, same bytes
+request 4 (seq 4): identical, same bytes
+request 5 (seq 5): identical, same bytes
+request 6 (seq 6): identical, same bytes
+request 7 (seq 7): identical, same bytes
+request 8 (seq 8): identical, same bytes
+request 9 (seq 9): identical, same bytes
+request 10 (seq 10): identical, same bytes
+request 11 (seq 11): identical, same bytes
+request 12 (seq 12): identical, same bytes
+request 13 (seq 13): identical, same bytes
+request 14 (seq 14): identical, same bytes
+request 15 (seq 15): identical, same bytes
+request 16 (seq 16): identical, same bytes
+request 17 (seq 17): identical, same bytes
+request 18 (seq 18): identical, same bytes
+request 19 (seq 19): identical, same bytes
+request 20 (seq 20): identical, same bytes
+request 21 (seq 21): identical, same bytes
+request 22 (seq 22): identical, same bytes
+request 23 (seq 23): identical, same bytes
+the copy ends where the recording does: the recording has no result for call chatcmpl-tool-aaee68f182d31b18 ('echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT'): mini's run ended after this reply (the last reply's call is the submit command)
+TOKEN-IDENTICAL (23 of 23 chat requests also byte-identical)
+WIRE-IDENTICAL (23 requests)

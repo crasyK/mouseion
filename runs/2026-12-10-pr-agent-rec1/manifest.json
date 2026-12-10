@@ -1,0 +1,110 @@
+{
+ "entry": "pr-agent/0.51.0",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/pr-agent/0.51.0/run.py",
+  "replay"
+ ],
+ "note": "pr-agent/0.51.0 recording run 1 (specialized round 2, decision 35; recorded 2026-12-10 on the gaming PC through the OpenRouter proxy): smoke, then 10 SWE-PRBench tasks; expectations are the first replay's verdicts (README: Results).",
+ "recordings": [
+  {
+   "recording": "openrouter/spyder__25481__EWlNV5X",
+   "args": [
+    "--world",
+    "recordings/openrouter/spyder__25481__EWlNV5X.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/agents__3608__TpBxsHt",
+   "args": [
+    "--world",
+    "recordings/openrouter/agents__3608__TpBxsHt.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/coreos-assembler__4394__cImvItC",
+   "args": [
+    "--world",
+    "recordings/openrouter/coreos-assembler__4394__cImvItC.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/dask__12119__nEpSrLn",
+   "args": [
+    "--world",
+    "recordings/openrouter/dask__12119__nEpSrLn.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/effect__6021__Q2ijrL2",
+   "args": [
+    "--world",
+    "recordings/openrouter/effect__6021__Q2ijrL2.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/firebase-android-sdk__7698__vHY7Oon",
+   "args": [
+    "--world",
+    "recordings/openrouter/firebase-android-sdk__7698__vHY7Oon.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/kedro__5352__tQzibaD",
+   "args": [
+    "--world",
+    "recordings/openrouter/kedro__5352__tQzibaD.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/numba__10390__TfmxzJd",
+   "args": [
+    "--world",
+    "recordings/openrouter/numba__10390__TfmxzJd.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/protocompile__569__BRwOW0O",
+   "args": [
+    "--world",
+    "recordings/openrouter/protocompile__569__BRwOW0O.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/redis-py__3899__L1bbhWu",
+   "args": [
+    "--world",
+    "recordings/openrouter/redis-py__3899__L1bbhWu.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/stylelint__9026__UaodgNX",
+   "args": [
+    "--world",
+    "recordings/openrouter/stylelint__9026__UaodgNX.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

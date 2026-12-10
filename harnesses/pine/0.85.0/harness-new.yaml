@@ -1,0 +1,56 @@
+# pine 0.85.0 (github.com/pmndre/pine, tag v0.85.0, commit 5bf50edec2fb350e133752bf2c25d5d0a7c6673a), rebuilt as a
+# Fausth harness: an owner's one-off conversation (session "new": "_t<task>"), whose subagent tool has no `wait`.
+# MIT license (c) pine's authors; the prompt, tool and note texts are pine's, the error texts pi 1.8.0's.
+#
+# Scope (NOTES.md): pine's main agent, run by `pine start` in a container without bubblewrap (no sandbox: mode
+# "auto", the tools reach the whole account), on one OpenAI-compatible model server (openai-completions), with the
+# example home's agent tools and no MCP servers. What wakes the agent (events, routes, subscriptions, schedules, a
+# goal's rounds) is the host's: run.ts and events.ts make the messages this file is handed.
+#
+# Host values (spec 0.7 §2.1), all the runner's (run.ts):
+#   AGENT, PINE_HOME, WORKSPACE    the agent's id, pine's home folder, the agent's workspace
+#   PROJECT_FILES                  pine's <project_instructions> blocks for the instruction files that have text
+#   CLOCK, DAY                     "15:04" and "2026-12-09 (Wednesday, UTC)" when the task began
+#   SOURCES, TAINTED, MODEL_NAME, INTRODUCE   the note's lines (empty: the line is left out)
+spec: harness/0.7.7
+name: pine-0.85.0-new
+host_values: [AGENT, PINE_HOME, WORKSPACE, PROJECT_FILES, CLOCK, DAY, SOURCES, TAINTED, MODEL_NAME, INTRODUCE]
+texts: {$include: parts/texts.yaml}
+handlers:
+  pine_introduce:
+    description: >-
+      The introduction as a note of its own (hatch.ts INTRODUCE) when the `note` hook doesn't fire: `with.text`
+      (empty unless introducing), `add_context` in front of the message (`wrap: false`, `lead`, joined with "\n\n"),
+      when `with.key` is what the conversation was last told (the handler keeps the last key it saw); else allow.
+hooks: {$include: parts/hooks-owner.yaml}
+prompt: {$include: parts/prompt-owner.yaml}
+# The 26 tool families pine's main agent is offered, in pine's order (agents.ts; the example home's agent.json and
+# pine's catalogue.ts). Their texts and schemas: tools/*.json, taken from pine's own request with research/pine-versions'
+# offline driver.
+tools:
+  read: {$include: tools/read.json}
+  bash: {$include: tools/bash.json}
+  edit: {$include: tools/edit.json}
+  write: {$include: tools/write.json}
+  grep: {$include: tools/grep.json}
+  find: {$include: tools/find.json}
+  ls: {$include: tools/ls.json}
+  download: {$include: tools/download.json}
+  manual: {$include: tools/manual.json}
+  question: {$include: tools/question.json}
+  todo: {$include: tools/todo.json}
+  design: {$include: tools/design.json}
+  find_tools: {$include: tools/find_tools.json}
+  pine_list: {$include: tools/pine_list.json}
+  pine_other: {$include: tools/pine_other.json}
+  pine_mcp: {$include: tools/pine_mcp.json}
+  pine_skills: {$include: tools/pine_skills.json}
+  pine_extensions: {$include: tools/pine_extensions.json}
+  pine_sources: {$include: tools/pine_sources.json}
+  pine_schedules: {$include: tools/pine_schedules.json}
+  pine_board: {$include: tools/pine_board.json}
+  subagent: {$include: tools/subagent-new.json}
+  delegate: {$include: tools/delegate.json}
+  pine_agents: {$include: tools/pine_agents.json}
+  pine_settings: {$include: tools/pine_settings.json}
+  pine_conversations: {$include: tools/pine_conversations.json}

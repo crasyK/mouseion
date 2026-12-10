@@ -1,0 +1,194 @@
+{
+ "note": "Memory written during the main loop (catalog and extraction task change), a deferred tool called directly and through tool_search/tool_call; the extraction agent stops at 5 turns.",
+ "task": "Remember that I like tests, then list the agents.",
+ "settings": {
+  "model": {
+   "generationConfig": {
+    "samplingParams": {
+     "reasoning_effort": "high"
+    }
+   }
+  },
+  "privacy": {
+   "usageStatisticsEnabled": false
+  }
+ },
+ "replies": [
+  {
+   "reasoning": "Save memory.",
+   "calls": [
+    {
+     "id": "call_s8w1",
+     "name": "write_file",
+     "args": "{\"file_path\": \"__HOME__/.qwen/memories/user/likes-tests.md\", \"content\": \"---\\nname: likes-tests\\ndescription: The user likes tests\\ntype: user\\n---\\n\\nThe user likes tests.\\n\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16000,
+    "total_tokens": 16020
+   }
+  },
+  {
+   "reasoning": "Index.",
+   "calls": [
+    {
+     "id": "call_s8w2",
+     "name": "write_file",
+     "args": "{\"file_path\": \"__HOME__/.qwen/memories/MEMORY.md\", \"content\": \"- [Likes tests](user/likes-tests.md) \\u2014 the user likes tests\\n\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16200,
+    "total_tokens": 16220
+   }
+  },
+  {
+   "reasoning": "Direct deferred.",
+   "calls": [
+    {
+     "id": "call_s8d1",
+     "name": "list_agents",
+     "args": "{}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16400,
+    "total_tokens": 16420
+   }
+  },
+  {
+   "reasoning": "Search.",
+   "calls": [
+    {
+     "id": "call_s8s1",
+     "name": "tool_search",
+     "args": "{\"query\": \"select:list_agents\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16600,
+    "total_tokens": 16620
+   }
+  },
+  {
+   "reasoning": "Bridge.",
+   "calls": [
+    {
+     "id": "call_s8b1",
+     "name": "tool_call",
+     "args": "{\"name\": \"list_agents\", \"arguments\": {}}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16800,
+    "total_tokens": 16820
+   }
+  },
+  {
+   "reasoning": "Done.",
+   "text": "Saved and listed.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 17000,
+    "total_tokens": 17020
+   }
+  }
+ ],
+ "extraction": [
+  {
+   "reasoning": "Look 0.",
+   "calls": [
+    {
+     "id": "call_s8x0",
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.md\", \"path\": \"__HOME__/.qwen/memories\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6000,
+    "total_tokens": 6020
+   }
+  },
+  {
+   "reasoning": "Look 1.",
+   "calls": [
+    {
+     "id": "call_s8x1",
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.md\", \"path\": \"__HOME__/.qwen/memories\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6100,
+    "total_tokens": 6120
+   }
+  },
+  {
+   "reasoning": "Look 2.",
+   "calls": [
+    {
+     "id": "call_s8x2",
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.md\", \"path\": \"__HOME__/.qwen/memories\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6200,
+    "total_tokens": 6220
+   }
+  },
+  {
+   "reasoning": "Look 3.",
+   "calls": [
+    {
+     "id": "call_s8x3",
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.md\", \"path\": \"__HOME__/.qwen/memories\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6300,
+    "total_tokens": 6320
+   }
+  },
+  {
+   "reasoning": "Look 4.",
+   "calls": [
+    {
+     "id": "call_s8x4",
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.md\", \"path\": \"__HOME__/.qwen/memories\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6400,
+    "total_tokens": 6420
+   }
+  },
+  {
+   "reasoning": "Look 5.",
+   "calls": [
+    {
+     "id": "call_s8x5",
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.md\", \"path\": \"__HOME__/.qwen/memories\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 6500,
+    "total_tokens": 6520
+   }
+  }
+ ]
+}

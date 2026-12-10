@@ -1,0 +1,13 @@
+[package]
+name = "mouseion-lib"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Mouseion's shared runner library (Rust): the twin of lib/py and lib/ts (the user's decision 20)"
+publish = false
+
+[dependencies]
+# Fausth's Rust engine, read-only from the sibling checkout, as the entries depend on it.
+fausth = { path = "../../fausth/engines/rs" }
+# o200k_base's pre-tokenizer pattern (look-ahead, Unicode classes), as Copilot CLI's copy uses it.
+fancy-regex = "0.16"

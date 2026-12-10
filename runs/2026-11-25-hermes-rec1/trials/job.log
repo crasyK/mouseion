@@ -1,0 +1,342 @@
+Inference credentials: 1 mappings across 10 trials
+hermes / openai (10 trials): MOUSEION_PROXY_KEY → OPENAI_API_KEY; base URL=http://192.0.2.1:8788/r/__TRIAL__/v1 (configured/default); API format=openai_chat_completions (cli_flag_override)
+Running command: apt-get update && apt-get install -y curl git ripgrep xz-utils
+Running command: apt-get update && apt-get install -y curl git ripgrep xz-utils
+Running command: apt-get update && apt-get install -y curl git ripgrep xz-utils
+Running command: apt-get update && apt-get install -y curl ripgrep xz-utils
+Command outputs captured
+Running command: set -euo pipefail; curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup --branch v0.22.6 && export PATH="$HOME/.local/bin:$PATH" && export HERMES_HOME="${HERMES_HOME:-/tmp/hermes}" && mkdir -p "$HERMES_HOME" "$HERMES_HOME/sessions" "$HERMES_HOME/skills" "$HERMES_HOME/memories" && hermes pm repair && hermes --version
+Command outputs captured
+Running command: set -euo pipefail; curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup --branch v0.22.6 && export PATH="$HOME/.local/bin:$PATH" && export HERMES_HOME="${HERMES_HOME:-/tmp/hermes}" && mkdir -p "$HERMES_HOME" "$HERMES_HOME/sessions" "$HERMES_HOME/skills" "$HERMES_HOME/memories" && hermes pm repair && hermes --version
+Command outputs captured
+Running command: set -euo pipefail; curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup --branch v0.22.6 && export PATH="$HOME/.local/bin:$PATH" && export HERMES_HOME="${HERMES_HOME:-/tmp/hermes}" && mkdir -p "$HERMES_HOME" "$HERMES_HOME/sessions" "$HERMES_HOME/skills" "$HERMES_HOME/memories" && hermes pm repair && hermes --version
+Command outputs captured
+Running command: set -euo pipefail; curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup --branch v0.22.6 && export PATH="$HOME/.local/bin:$PATH" && export HERMES_HOME="${HERMES_HOME:-/tmp/hermes}" && mkdir -p "$HERMES_HOME" "$HERMES_HOME/sessions" "$HERMES_HOME/skills" "$HERMES_HOME/memories" && hermes pm repair && hermes --version
+Command outputs captured
+Running command: mkdir -p /tmp/hermes && cat > /tmp/hermes/config.yaml << 'EOF'
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/fix-git__7i3tVid/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli
+EOF
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && hermes --yolo chat -q "$HERMES_INSTRUCTION" -Q --model kit.glm-5.3-flash --provider custom:runtime --reasoning high 2>&1 | stdbuf -oL tee /logs/agent/hermes.txt; sleep 20
+Command outputs captured
+Running command: mkdir -p /tmp/hermes && cat > /tmp/hermes/config.yaml << 'EOF'
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/log-summary-date-ranges__wuPuMu7/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli
+EOF
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && hermes --yolo chat -q "$HERMES_INSTRUCTION" -Q --model kit.glm-5.3-flash --provider custom:runtime --reasoning high 2>&1 | stdbuf -oL tee /logs/agent/hermes.txt; sleep 20
+Command outputs captured
+Running command: mkdir -p /tmp/hermes && cat > /tmp/hermes/config.yaml << 'EOF'
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/constraints-scheduling__3qXP6ek/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli
+EOF
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && hermes --yolo chat -q "$HERMES_INSTRUCTION" -Q --model kit.glm-5.3-flash --provider custom:runtime --reasoning high 2>&1 | stdbuf -oL tee /logs/agent/hermes.txt; sleep 20
+Command outputs captured
+Running command: mkdir -p /tmp/hermes && cat > /tmp/hermes/config.yaml << 'EOF'
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/cobol-modernization__7xtNokU/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli
+EOF
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && hermes --yolo chat -q "$HERMES_INSTRUCTION" -Q --model kit.glm-5.3-flash --provider custom:runtime --reasoning high 2>&1 | stdbuf -oL tee /logs/agent/hermes.txt; sleep 20
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && (hermes sessions export /logs/agent/hermes-session.jsonl --source oneshot 2>/dev/null; [ -s /logs/agent/hermes-session.jsonl ] || hermes sessions export /logs/agent/hermes-session.jsonl --source cli 2>/dev/null) && head -n 1 /logs/agent/hermes-session.jsonl || true
+Command outputs captured
+Running command: (git -C "$HOME/.hermes/hermes-agent" describe --tags --always; git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD) > /logs/agent/hermes-install.txt 2>&1; tar -C /tmp -czf /logs/agent/hermes-home.tgz hermes 2>/dev/null; true
+Command outputs captured
+Collecting main service artifacts
+Running command: apt-get update && apt-get install -y git ripgrep xz-utils
+Command outputs captured
+Running command: set -euo pipefail; curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup --branch v0.22.6 && export PATH="$HOME/.local/bin:$PATH" && export HERMES_HOME="${HERMES_HOME:-/tmp/hermes}" && mkdir -p "$HERMES_HOME" "$HERMES_HOME/sessions" "$HERMES_HOME/skills" "$HERMES_HOME/memories" && hermes pm repair && hermes --version
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && (hermes sessions export /logs/agent/hermes-session.jsonl --source oneshot 2>/dev/null; [ -s /logs/agent/hermes-session.jsonl ] || hermes sessions export /logs/agent/hermes-session.jsonl --source cli 2>/dev/null) && head -n 1 /logs/agent/hermes-session.jsonl || true
+Command outputs captured
+Running command: (git -C "$HOME/.hermes/hermes-agent" describe --tags --always; git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD) > /logs/agent/hermes-install.txt 2>&1; tar -C /tmp -czf /logs/agent/hermes-home.tgz hermes 2>/dev/null; true
+Command outputs captured
+Collecting main service artifacts
+Running command: apt-get update && apt-get install -y curl git ripgrep xz-utils
+Command outputs captured
+Running command: set -euo pipefail; curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup --branch v0.22.6 && export PATH="$HOME/.local/bin:$PATH" && export HERMES_HOME="${HERMES_HOME:-/tmp/hermes}" && mkdir -p "$HERMES_HOME" "$HERMES_HOME/sessions" "$HERMES_HOME/skills" "$HERMES_HOME/memories" && hermes pm repair && hermes --version
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && (hermes sessions export /logs/agent/hermes-session.jsonl --source oneshot 2>/dev/null; [ -s /logs/agent/hermes-session.jsonl ] || hermes sessions export /logs/agent/hermes-session.jsonl --source cli 2>/dev/null) && head -n 1 /logs/agent/hermes-session.jsonl || true
+Command outputs captured
+Running command: (git -C "$HOME/.hermes/hermes-agent" describe --tags --always; git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD) > /logs/agent/hermes-install.txt 2>&1; tar -C /tmp -czf /logs/agent/hermes-home.tgz hermes 2>/dev/null; true
+Command outputs captured
+Collecting main service artifacts
+Running command: apt-get update && apt-get install -y curl git ripgrep xz-utils
+Command outputs captured
+Running command: set -euo pipefail; curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup --branch v0.22.6 && export PATH="$HOME/.local/bin:$PATH" && export HERMES_HOME="${HERMES_HOME:-/tmp/hermes}" && mkdir -p "$HERMES_HOME" "$HERMES_HOME/sessions" "$HERMES_HOME/skills" "$HERMES_HOME/memories" && hermes pm repair && hermes --version
+Command outputs captured
+Running command: mkdir -p /tmp/hermes && cat > /tmp/hermes/config.yaml << 'EOF'
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/nginx-request-logging__No23nnQ/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli
+EOF
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && hermes --yolo chat -q "$HERMES_INSTRUCTION" -Q --model kit.glm-5.3-flash --provider custom:runtime --reasoning high 2>&1 | stdbuf -oL tee /logs/agent/hermes.txt; sleep 20
+Command outputs captured
+Running command: mkdir -p /tmp/hermes && cat > /tmp/hermes/config.yaml << 'EOF'
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/openssl-selfsigned-cert__chZWiDX/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli
+EOF
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && hermes --yolo chat -q "$HERMES_INSTRUCTION" -Q --model kit.glm-5.3-flash --provider custom:runtime --reasoning high 2>&1 | stdbuf -oL tee /logs/agent/hermes.txt; sleep 20
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && (hermes sessions export /logs/agent/hermes-session.jsonl --source oneshot 2>/dev/null; [ -s /logs/agent/hermes-session.jsonl ] || hermes sessions export /logs/agent/hermes-session.jsonl --source cli 2>/dev/null) && head -n 1 /logs/agent/hermes-session.jsonl || true
+Command outputs captured
+Running command: (git -C "$HOME/.hermes/hermes-agent" describe --tags --always; git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD) > /logs/agent/hermes-install.txt 2>&1; tar -C /tmp -czf /logs/agent/hermes-home.tgz hermes 2>/dev/null; true
+Command outputs captured
+Collecting main service artifacts
+Command outputs captured
+Running command: mkdir -p /tmp/hermes && cat > /tmp/hermes/config.yaml << 'EOF'
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/overfull-hbox__dMAKWZU/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli
+EOF
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && hermes --yolo chat -q "$HERMES_INSTRUCTION" -Q --model kit.glm-5.3-flash --provider custom:runtime --reasoning high 2>&1 | stdbuf -oL tee /logs/agent/hermes.txt; sleep 20
+Running command: apt-get update && apt-get install -y curl git ripgrep xz-utils
+Command outputs captured
+Running command: set -euo pipefail; curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup --branch v0.22.6 && export PATH="$HOME/.local/bin:$PATH" && export HERMES_HOME="${HERMES_HOME:-/tmp/hermes}" && mkdir -p "$HERMES_HOME" "$HERMES_HOME/sessions" "$HERMES_HOME/skills" "$HERMES_HOME/memories" && hermes pm repair && hermes --version
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && (hermes sessions export /logs/agent/hermes-session.jsonl --source oneshot 2>/dev/null; [ -s /logs/agent/hermes-session.jsonl ] || hermes sessions export /logs/agent/hermes-session.jsonl --source cli 2>/dev/null) && head -n 1 /logs/agent/hermes-session.jsonl || true
+Command outputs captured
+Running command: (git -C "$HOME/.hermes/hermes-agent" describe --tags --always; git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD) > /logs/agent/hermes-install.txt 2>&1; tar -C /tmp -czf /logs/agent/hermes-home.tgz hermes 2>/dev/null; true
+Command outputs captured
+Collecting main service artifacts
+Running command: apt-get update && apt-get install -y curl git ripgrep xz-utils
+Command outputs captured
+Running command: set -euo pipefail; curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup --branch v0.22.6 && export PATH="$HOME/.local/bin:$PATH" && export HERMES_HOME="${HERMES_HOME:-/tmp/hermes}" && mkdir -p "$HERMES_HOME" "$HERMES_HOME/sessions" "$HERMES_HOME/skills" "$HERMES_HOME/memories" && hermes pm repair && hermes --version
+Command outputs captured
+Running command: mkdir -p /tmp/hermes && cat > /tmp/hermes/config.yaml << 'EOF'
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/polyglot-c-py__mZCqPVh/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli
+EOF
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && hermes --yolo chat -q "$HERMES_INSTRUCTION" -Q --model kit.glm-5.3-flash --provider custom:runtime --reasoning high 2>&1 | stdbuf -oL tee /logs/agent/hermes.txt; sleep 20
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && (hermes sessions export /logs/agent/hermes-session.jsonl --source oneshot 2>/dev/null; [ -s /logs/agent/hermes-session.jsonl ] || hermes sessions export /logs/agent/hermes-session.jsonl --source cli 2>/dev/null) && head -n 1 /logs/agent/hermes-session.jsonl || true
+Command outputs captured
+Running command: (git -C "$HOME/.hermes/hermes-agent" describe --tags --always; git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD) > /logs/agent/hermes-install.txt 2>&1; tar -C /tmp -czf /logs/agent/hermes-home.tgz hermes 2>/dev/null; true
+Command outputs captured
+Collecting main service artifacts
+Running command: apt-get update && apt-get install -y curl git ripgrep xz-utils
+Command outputs captured
+Running command: set -euo pipefail; curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup --branch v0.22.6 && export PATH="$HOME/.local/bin:$PATH" && export HERMES_HOME="${HERMES_HOME:-/tmp/hermes}" && mkdir -p "$HERMES_HOME" "$HERMES_HOME/sessions" "$HERMES_HOME/skills" "$HERMES_HOME/memories" && hermes pm repair && hermes --version
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && (hermes sessions export /logs/agent/hermes-session.jsonl --source oneshot 2>/dev/null; [ -s /logs/agent/hermes-session.jsonl ] || hermes sessions export /logs/agent/hermes-session.jsonl --source cli 2>/dev/null) && head -n 1 /logs/agent/hermes-session.jsonl || true
+Command outputs captured
+Running command: (git -C "$HOME/.hermes/hermes-agent" describe --tags --always; git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD) > /logs/agent/hermes-install.txt 2>&1; tar -C /tmp -czf /logs/agent/hermes-home.tgz hermes 2>/dev/null; true
+Command outputs captured
+Collecting main service artifacts
+Command outputs captured
+Running command: mkdir -p /tmp/hermes && cat > /tmp/hermes/config.yaml << 'EOF'
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/regex-log__Wx7ioFy/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli
+EOF
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && hermes --yolo chat -q "$HERMES_INSTRUCTION" -Q --model kit.glm-5.3-flash --provider custom:runtime --reasoning high 2>&1 | stdbuf -oL tee /logs/agent/hermes.txt; sleep 20
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && (hermes sessions export /logs/agent/hermes-session.jsonl --source oneshot 2>/dev/null; [ -s /logs/agent/hermes-session.jsonl ] || hermes sessions export /logs/agent/hermes-session.jsonl --source cli 2>/dev/null) && head -n 1 /logs/agent/hermes-session.jsonl || true
+Command outputs captured
+Running command: (git -C "$HOME/.hermes/hermes-agent" describe --tags --always; git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD) > /logs/agent/hermes-install.txt 2>&1; tar -C /tmp -czf /logs/agent/hermes-home.tgz hermes 2>/dev/null; true
+Command outputs captured
+Collecting main service artifacts
+Command outputs captured
+Running command: mkdir -p /tmp/hermes && cat > /tmp/hermes/config.yaml << 'EOF'
+checkpoints:
+  enabled: false
+custom_providers:
+- api_mode: chat_completions
+  base_url: http://192.0.2.1:8788/r/sqlite-db-truncate__UUaToMJ/v1
+  key_env: OPENAI_API_KEY
+  model: kit.glm-5.3-flash
+  name: runtime
+delegation:
+  max_iterations: 50
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+model: kit.glm-5.3-flash
+provider: custom:runtime
+terminal:
+  backend: local
+  timeout: 180
+toolsets:
+- hermes-cli
+EOF
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && hermes --yolo chat -q "$HERMES_INSTRUCTION" -Q --model kit.glm-5.3-flash --provider custom:runtime --reasoning high 2>&1 | stdbuf -oL tee /logs/agent/hermes.txt; sleep 20
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && (hermes sessions export /logs/agent/hermes-session.jsonl --source oneshot 2>/dev/null; [ -s /logs/agent/hermes-session.jsonl ] || hermes sessions export /logs/agent/hermes-session.jsonl --source cli 2>/dev/null) && head -n 1 /logs/agent/hermes-session.jsonl || true
+Command outputs captured
+Running command: (git -C "$HOME/.hermes/hermes-agent" describe --tags --always; git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD) > /logs/agent/hermes-install.txt 2>&1; tar -C /tmp -czf /logs/agent/hermes-home.tgz hermes 2>/dev/null; true
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH" && (hermes sessions export /logs/agent/hermes-session.jsonl --source oneshot 2>/dev/null; [ -s /logs/agent/hermes-session.jsonl ] || hermes sessions export /logs/agent/hermes-session.jsonl --source cli 2>/dev/null) && head -n 1 /logs/agent/hermes-session.jsonl || true
+Command outputs captured
+Running command: (git -C "$HOME/.hermes/hermes-agent" describe --tags --always; git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD) > /logs/agent/hermes-install.txt 2>&1; tar -C /tmp -czf /logs/agent/hermes-home.tgz hermes 2>/dev/null; true
+Command outputs captured
+Collecting main service artifacts
+Command outputs captured
+Collecting main service artifacts

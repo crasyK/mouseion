@@ -1,0 +1,17 @@
+{
+  "task": "Parallel calls.",
+  "files": {"a.txt": "alpha\nbeta\n"},
+  "replies": [
+    {"reasoning": ["Two in parallel."],
+     "calls": [
+       {"id": "chatcmpl-tool-p000000000000001", "name": "Bash", "args": "{\"command\": \"sleep 1 #K:slow\"}"},
+       {"id": "chatcmpl-tool-p000000000000002", "name": "Read", "args": "{\"path\": \"a.txt\"}"},
+       {"id": "chatcmpl-tool-p000000000000003", "name": "Bash", "args": "{\"command\": \"echo fast #K:fast\"}"}
+     ]},
+    {"content": ["Before the call. "], "calls": [{"id": "chatcmpl-tool-p000000000000004", "name": "Glob", "args": "{\"pattern\": \"*.txt\"}"}],
+     "deltas_after": true},
+    {"reasoning": ["ok"], "content": ["Done."], "finish": "length"},
+    {"reasoning": ["ok2"], "content": ["Done again."]}
+  ],
+  "bash": {"slow": {"stdout": "slow\n", "code": 0, "delay": 400}, "fast": {"stdout": "fast\n", "code": 0, "delay": 5}}
+}

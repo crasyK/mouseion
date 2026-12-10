@@ -1,0 +1,32 @@
+{
+ "task": "Survive errors.",
+ "replies": [
+  {
+   "status": 500,
+   "error": "upstream boom"
+  },
+  {
+   "status": 429,
+   "error": "slow down"
+  },
+  {
+   "calls": [
+    {
+     "id": "call_h1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo ok\", \"description\": \"Run it.\"}"
+    }
+   ]
+  },
+  {
+   "status": 503,
+   "error": "unavailable"
+  },
+  {
+   "status": 400,
+   "error": "bad request text"
+  }
+ ],
+ "timeout": 120,
+ "name": "s8-http"
+}

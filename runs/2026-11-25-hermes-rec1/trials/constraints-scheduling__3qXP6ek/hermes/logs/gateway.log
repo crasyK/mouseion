@@ -1,0 +1,20 @@
+2026-11-25 19:16:38,716 INFO gateway.control_socket: Gateway control socket listening at /tmp/hermes/gateway.sock
+2026-11-25 19:16:38,987 INFO gateway.run: Starting Hermes Gateway...
+2026-11-25 19:16:38,988 INFO gateway.run: Session storage: /tmp/hermes/sessions
+2026-11-25 19:16:38,994 INFO gateway.run: Agent budget: max_iterations=unlimited (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-11-25 19:16:38,994 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-11-25 19:16:39,044 WARNING gateway.run: No messaging platforms enabled.
+2026-11-25 19:16:39,045 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-11-25 19:16:39,451 INFO gateway.run: Channel directory built: 0 target(s)
+2026-11-25 19:16:42,971 INFO gateway.run: Model context warmed: kit.glm-5.3-flash -> 1310720 tokens (detected)
+2026-11-25 19:16:42,972 INFO gateway.run: Turn machinery warmed in 3.8s (20 tool schema(s) materialized)
+2026-11-25 19:16:43,006 INFO gateway.run: Press Ctrl+C to stop
+2026-11-25 19:16:43,014 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/tmp/hermes/kanban/.dispatcher.lock)
+2026-11-25 19:16:43,015 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-11-25 19:16:43,023 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-11-25 19:16:43,038 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-11-25 19:16:43,045 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-11-25 19:16:45,962 INFO gateway.run: inbound message: platform=local user=uid:0 chat=local-05fc2ec095e960e929d31b81e6b97c1845d4c93e0a167cdf8d365f608f258a73 msg='Find a 1-hour meeting slot for Alice, Bob, and Carol during January 15-19, 2024 ' reply_to_id=None reply_to_text=''
+2026-11-25 19:16:48,016 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-11-25 19:19:59,773 INFO gateway.run: response ready: platform=local chat=local-05fc2ec095e960e929d31b81e6b97c1845d4c93e0a167cdf8d365f608f258a73 session=agent:main:local:dm:local-05fc2ec095e960e929d31b81e6b97c1845d4c93e0a167cdf8d365f608f258a73 time=193.8s api_calls=5 response=1178 chars
+2026-11-25 19:19:59,812 INFO gateway.platforms.base: [Local] Sending response (1178 chars) to local-05fc2ec095e960e929d31b81e6b97c1845d4c93e0a167cdf8d365f608f258a73

@@ -1,0 +1,12 @@
+{
+ "note": "A plain run: reasoning, text and parallel bash + read; a write; a final answer.",
+ "task": "Write hello to out.txt",
+ "files": {"notes.txt": "some notes\n"},
+ "replies": [
+  {"reasoning": ["I should look ", "around first."], "content": ["Let me look."],
+   "calls": [{"id": "call_b1", "name": "bash", "args": ["{\"command\": ", "\"echo hi && ls\"}"]},
+             {"id": "call_r1", "name": "read", "args": "{\"path\": \"notes.txt\"}"}]},
+  {"reasoning": ["Now write."], "calls": [{"id": "call_w1", "name": "write", "args": "{\"path\": \"out.txt\", \"content\": \"hello\\n\"}"}]},
+  {"reasoning": ["Done."], "content": ["Wrote hello ", "to out.txt."]}
+ ]
+}

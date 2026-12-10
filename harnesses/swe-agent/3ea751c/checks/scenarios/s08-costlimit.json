@@ -1,0 +1,37 @@
+{
+ "name": "s08-costlimit",
+ "task": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\" ${HOME} $${X}\n\nSecond paragraph.",
+ "drop_args": [
+  "--agent.model.per_instance_cost_limit"
+ ],
+ "replies": [
+  {
+   "content": "Let me look.",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-gg01",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls -la /app\"}"
+    }
+   ]
+  },
+  {
+   "content": "again",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-gg02",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\"}"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "cmd": "ls -la /app",
+   "stdout": "total 0\n"
+  }
+ ]
+}

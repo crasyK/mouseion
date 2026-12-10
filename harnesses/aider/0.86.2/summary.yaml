@@ -1,0 +1,25 @@
+# Aider 0.86.2 (https://github.com/Aider-AI/aider, tag v0.86.2, wheel sha256 64f6a0c6…2416e), Apache-2.0,
+# Copyright Paul Gauthier. Written by checks/build_yaml.py from Aider's own prompt sources (texts unchanged; Aider's
+# format fields as Fausth host values). Mouseion rebuild: NOTES.md.
+#
+# The chat-history summary (ChatSummary.summarize_all, prompts.summarize), launched from Aider's summarizer thread
+# after a commit when the history is over 1,024 tokens. Its only user message is the messages summarised, as
+# "# USER\n<text>\n# ASSISTANT\n<text>\n…". Not streamed. The answer becomes a user message
+# summary_prefix + answer and an assistant "Ok." (kept only if the history did not change meanwhile, NOTES.md gap 6).
+spec: "harness/0.7.7"
+name: "aider-0.86.2-summary"
+prompt: |
+  *Briefly* summarize this partial conversation about programming.
+  Include less detail about older parts and more detail about the most recent messages.
+  Start a new paragraph every time the topic changes!
+
+  This is only part of a longer conversation so *DO NOT* conclude the summary with language like "Finally, ...". Because the conversation continues after the summary.
+  The summary *MUST* include the function names, libraries, packages that are being discussed.
+  The summary *MUST* include the filenames that are being referenced by the assistant inside the ```...``` fenced code blocks!
+  The summaries *MUST NOT* include ```...``` fenced code blocks!
+
+  Phrase the summary with the USER in first person, telling the ASSISTANT about the conversation.
+  Write *as* the user.
+  The user should refer to the assistant as *you*.
+  Start the summary with "I asked you...".
+limits: { max_steps: 1, max_continues: 0 }

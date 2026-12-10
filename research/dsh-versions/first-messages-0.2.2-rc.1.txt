@@ -1,0 +1,25 @@
+# dsh 0.2.2-rc.1: the user messages of the first request (headless profile, --permission-mode danger-full-access).
+# Each block is one Chat Completions user message (content a plain string), in request order. Placeholders: ${TASK}, ${CWD}.
+
+=== messages[1]: the task, verbatim ===
+${TASK}
+
+=== messages[2], only when AGENTS.md or CLAUDE.md is found (example file: "# Project rules\nAlways run tests.\n") ===
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Project rules
+Always run tests.
+
+</system-reminder>
+
+=== last of the first user messages: the runtime-context snapshot (always; re-sent only when it changes) ===
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current working directory: "${CWD}".
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).

@@ -1,0 +1,18 @@
+{
+  "task": "Recovery paths and a second compaction.",
+  "replies": [
+    {"status": 500},
+    {"status": 429},
+    {"reasoning": ["Plan."], "calls": [{"id": "chatcmpl-tool-r000000000000001", "name": "TodoList", "args": "{\"todos\": [{\"title\": \"Read logs\", \"status\": \"done\"}, {\"title\": \"Fix bug\", \"status\": \"in_progress\"}]}"}],
+     "usage": {"prompt_tokens": 30000, "completion_tokens": 20}},
+    {"reasoning": ["Long call, cut off."], "content": ["Writing."], "calls": [{"id": "chatcmpl-tool-r000000000000002", "name": "Write", "args": "{\"path\": \"big.txt\", \"content\": \"aaaa"}],
+     "finish": "length", "usage": {"prompt_tokens": 213000, "completion_tokens": 8000}},
+    {"content": ["First summary."], "usage": {"prompt_tokens": 214000, "completion_tokens": 10}},
+    {"reasoning": ["After one."], "calls": [{"id": "chatcmpl-tool-r000000000000003", "name": "Bash", "args": "{\"command\": \"ls #K:r1\"}"}],
+     "usage": {"prompt_tokens": 240000, "completion_tokens": 30}},
+    {"content": [""], "reasoning": ["empty summary?"], "usage": {"prompt_tokens": 240100, "completion_tokens": 5}},
+    {"content": ["Second summary text."], "usage": {"prompt_tokens": 240100, "completion_tokens": 5}},
+    {"reasoning": ["Wrap up."], "content": ["Done after two compactions."], "usage": {"prompt_tokens": 25000, "completion_tokens": 5}}
+  ],
+  "bash": {"r1": {"stdout": "big.txt\n", "code": 0}}
+}

@@ -1,0 +1,16 @@
+{
+  "name": "10-goal",
+  "about": "/goal: the owner sets a goal in a conversation; after each round the judge (a tool-less call) says MET, CONTINUE or BLOCKED; pine calls the agent again until met (at most 20 rounds).",
+  "steps": [
+    {
+      "goal": {
+        "session": "goaltest",
+        "objective": "Write the word ready into a file ready.txt in your workspace, then read it back to check."
+      }
+    },
+    {
+      "idle": 900000,
+      "quiet": 30000
+    }
+  ]
+}

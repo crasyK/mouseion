@@ -1,0 +1,14 @@
+{
+ "name": "agents-user",
+ "task": "Read the rules.",
+ "git": true,
+ "home_agents_md": "  Home only.  \n",
+ "files": {
+  "a.txt": "x\n"
+ },
+ "replies": [
+  {
+   "content": "OK."
+  }
+ ]
+}

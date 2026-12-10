@@ -1,0 +1,17 @@
+{
+ "name": "s4-empty",
+ "task": "Think only.",
+ "replies": [
+  {
+   "reasoning": "thinking only",
+   "content": "",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "content": "never asked"
+  }
+ ]
+}

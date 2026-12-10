@@ -1,0 +1,29 @@
+# pine 0.85.0, rebuilt as a Fausth harness: a goal's judge (goals.ts ask(): pi's completeSimple, sessionId
+# "pine-goal", no tools), asked after each round of a conversation's goal whether it is met. MIT (c) pine's authors.
+#
+# The question is goals.ts judgePrompt(): the user message is replaced by `with.text` (core_replace) filled with the
+# host's values (run.ts): GOAL, the owner's objective, and ANSWER, the round's last answer (excerpted: 1,500 characters from the
+# start and 4,500 from the end; "<goal>" and "<answer>" tags in either written "<goal_>", "<answer_>"; "(no answer)"
+# when empty), TOOLS, how many tools the round used. The verdict is read by the host (parseJudgement): MET, CONTINUE or
+# BLOCKED on the last line that starts with one of them.
+spec: harness/0.7.7
+name: pine-0.85.0-judge
+host_values: [GOAL, ANSWER, TOOLS]
+hooks:
+  - id: question
+    on: user_prompt
+    run: core_replace
+    with:
+      text: |-
+        The owner's goal:
+        <goal>
+        ${GOAL}
+        </goal>
+
+        The agent's last answer (tool calls it made in this turn: ${TOOLS}):
+        <answer>
+        ${ANSWER}
+        </answer>
+
+        MET, CONTINUE or BLOCKED?
+prompt: {$include: parts/judge-system.yaml}

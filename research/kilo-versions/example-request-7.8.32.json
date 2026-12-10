@@ -1,0 +1,108 @@
+{
+  "note": "Requests as Kilo CLI 7.8.32 builds them (offline driver, scenario Fks1), pretty-printed here; the wire is compact JSON in this key order. The driver scratch paths are mapped to container paths: the task dir to /app, XDG data to /logs/agent/xdg-data, HOME to /root (Message time and ids come from the driver run). System prompt: see system-prompt-7.8.32.txt. Tools: see tools-7.8.32.json.",
+  "first_request_bytes": 65369,
+  "first_request": {
+    "model": "kit.glm-5.3-flash",
+    "max_tokens": 32000,
+    "reasoning_effort": "high",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-7.8.32.txt, host values filled>"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Count the lines in notes.txt — then write the count to count.txt.\nUse “quotes” if needed. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, which matters for when the title is made."
+          },
+          {
+            "type": "text",
+            "text": "\n\n<environment_details>\nMessage time: 2026-11-26T01:44:48Z\nWorking directory: /app\nWorkspace root folder: /\n</environment_details>"
+          }
+        ]
+      }
+    ],
+    "tools": "<23 tools, tools-7.8.32.json>",
+    "tool_choice": "auto",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "third_request_messages_after_the_first_user": [
+    {
+      "role": "assistant",
+      "content": "Let me look.",
+      "reasoning_content": "I should look at the file first.",
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-aaaa0000000000001",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": "{\"timeout\":30000,\"command\":\"wc -l notes.txt\",\"description\":\"Count lines — é 🙂\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-aaaa0000000000001",
+      "content": "3 notes.txt\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "reasoning_content": "Now read and glob in parallel.",
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-bbbb0000000000002",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": "{\"limit\":20,\"filePath\":\"notes.txt\",\"offset\":1}"
+          }
+        },
+        {
+          "id": "chatcmpl-tool-cccc0000000000003",
+          "type": "function",
+          "function": {
+            "name": "glob",
+            "arguments": "{\"pattern\":\"*.txt\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-bbbb0000000000002",
+      "content": "<path>/app/notes.txt</path>\n<type>file</type>\n<content>\n1: alpha\n2: beta é\n3: gamma 🙂\n\n(End of file - total 3 lines)\n</content>"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-cccc0000000000003",
+      "content": "/app/notes.txt"
+    }
+  ],
+  "title_request": {
+    "model": "kit.glm-5.3-flash",
+    "max_tokens": 32000,
+    "reasoning_effort": "none",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a title generator. You output ONLY a thread title. Nothing else.\n\n<task>\nGenerate a brief title that would help the user find this conversation later.\n\nFollow all rules in <rules>\nUse the <examples> so you know what a good title looks like.\nYour output must be:\n- A single line\n- ≤50 characters\n- No explanations\n</task>\n\n<rules>\n- you MUST use the same language as the user message you are summarizing\n- Title must be grammatically correct and read naturally - no word salad\n- Never include tool names in the title (e.g. \"read tool\", \"bash tool\", \"edit tool\")\n- Focus on the main topic or question the user needs to retrieve\n- Vary your phrasing - avoid repetitive patterns like always starting with \"Analyzing\"\n- When a file is mentioned, focus on WHAT the user wants to do WITH the file, not just that they shared it\n- Keep exact: technical terms, numbers, filenames, HTTP codes\n- Remove: the, this, my, a, an\n- Never assume tech stack\n- Never use tools\n- NEVER respond to questions, just generate a title for the conversation\n- The title should NEVER include \"summarizing\" or \"generating\" when generating a title\n- DO NOT SAY YOU CANNOT GENERATE A TITLE OR COMPLAIN ABOUT THE INPUT\n- Always output something meaningful, even if the input is minimal.\n- If the user message is short or conversational (e.g. \"hello\", \"lol\", \"what's up\", \"hey\"):\n  → create a title that reflects the user's tone or intent (such as Greeting, Quick check-in, Light chat, Intro message, etc.)\n</rules>\n\n<examples>\n\"debug 500 errors in production\" → Debugging production 500 errors\n\"refactor user service\" → Refactoring user service\n\"why is app.js failing\" → app.js failure investigation\n\"implement rate limiting\" → Rate limiting implementation\n\"how do I connect postgres to my API\" → Postgres API connection\n\"best practices for React hooks\" → React hooks best practices\n\"@src/auth.ts can you add refresh token support\" → Auth refresh token support\n\"@utils/parser.ts this is broken\" → Parser bug fix\n\"look at @config.json\" → Config review\n\"@App.tsx add dark mode toggle\" → Dark mode toggle in App\n</examples>\n"
+      },
+      {
+        "role": "user",
+        "content": "Generate a title for this conversation:\n\nTitle the task, not the reference. When the context is only a link, an issue or ticket number, or a filename, describe the work in general terms instead of restating the reference. Use issue numbers, URLs, or tracker IDs only when the task is specifically about them.\n\nUser messages, oldest to newest:\n1. Count the lines in notes.txt — then write the count to count.txt.\nUse “quotes” if needed. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, which matters for when the title is made.\n\nWork done so far:\n- bash: Count lines — é 🙂\n3 notes.txt\n- read: app/notes.txt\n<path>/app/notes.txt</path>\n<type>file</type>\n<content>\n1: alpha\n2: beta é\n3: gamma 🙂\n\n(End of file - total 3 lines)\n</content>"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  }
+}

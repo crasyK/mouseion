@@ -1,0 +1,23 @@
+{
+  "stamp": "[{weekday} {date} {time} {tz}] ",
+  "runtime": "Runtime: agent=main | session=agent:main:main | host={host} | repo={repo} | os={os} {kernel} ({arch}) | node={node} | active_node=unknown | active_node_identity=unknown | model={model} | default_model={model} | shell={shell}",
+  "context_header": "OpenClaw runtime context:",
+  "context_blocks": [
+    "Active exec sessions:\n{exec_sessions}",
+    "## Active Subagents\nnone",
+    "## Media Generation Tasks\n- tool=image_generate; none",
+    "## Interrupted inputs\nnone in the latest retained-input page",
+    "## Temporal Context\nCurrent date: {date}\nTime zone: {timezone}\nFor the exact current time, use `session_status`."
+  ],
+  "context_footer": "End OpenClaw runtime context.",
+  "instructions": {
+    "continue": "Continue the current task from the existing transcript, preserving completed work and the user's constraints. Use recorded tool results to determine what completed. Before retrying an action with an unknown outcome, inspect its state. If the recorded results already satisfy the remaining request, report them without additional tool calls. Do not restart the task or repeat completed actions.",
+    "reasoning_only": "Your turn ended without a final reply. Continue from the current conversation and answer the user's request now. Do not repeat completed actions or restart the task. Do not restate your reasoning.",
+    "empty": "The previous attempt did not produce a user-visible answer. Continue from the current state and produce the visible answer now. Do not restart from scratch.",
+    "text_tool_call": "You wrote a tool call as text, so nothing ran for that call. Continue from the current state and call the tool natively through the tool interface. Do not print tool-call JSON or markup as your answer.",
+    "tool_use_without_call": "The previous assistant turn stopped for tool use but contained no tool call, so nothing ran. Continue from the current state: call the tool you need through the tool interface instead of writing the call as text, or produce the visible answer now. Do not restart from scratch.",
+    "rejected_tool_call": "The previous assistant turn's tool call was rejected before it ran because the provider returned incomplete or malformed tool-call arguments, so nothing ran for that call. Continue from the current state: re-issue the call you need through the tool interface with complete, valid JSON arguments, or produce the visible answer now. Do not repeat completed tool calls or restart from scratch.",
+    "settled_finalization": "The previous assistant turn completed its tool calls but did not produce a user-visible answer. Continue from the current transcript and produce the final user-visible answer now. Do not repeat completed tool calls or restart from scratch. Tools are unavailable in this step: it is a text-only pass, so reply with plain text and do not attempt any tool call.",
+    "tool_failure": "If a tool failed, say so; never claim completion or success."
+  }
+}

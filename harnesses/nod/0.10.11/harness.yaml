@@ -1,0 +1,95 @@
+# Nod 0.10.11 (github.com/n8n-io/nod, tag nod-v0.10.11, commit 11ace5a96be7979a4b62e2db326939078dca6b9f), rebuilt as
+# a Fausth harness: the owner's conversation in chat, the agent Nod runs for each of the owner's messages
+# (src/runtime/index.ts runTurn() -> src/providers/pi/index.ts createPiAgent(), on pi 1.7.0's agent session).
+# Apache-2.0 (c) n8n; the prompt, guideline and tool texts are Nod's and its pi extensions' (pi-web-access, codemode,
+# tool search), as Nod sends them.
+#
+# Scope (NOTES.md): one conversation in chat (mode "conversation", not a task's or background work's run), on one
+# OpenAI-compatible model server, with Nod's built-in tools, without MCP servers or learned skills. Nod's server
+# builds what enters the agent from its database (the cut, NOTES.md): each request message (prompt.ts
+# firstInstruction and its steering variants: the time, the request data as JSON, the guides) and the owner context
+# are the host's (run.ts takes them from the agent port's log, world.jsonl).
+#
+# Host values (spec 0.7 §2.1), the runner's (run.ts):
+#   WORKSPACE        the conversation's workspace folder (/workspace/<thread id>)
+#   OWNER_CONTEXT    prompt.ts ownerContext(): the account, channels, connected apps, the saved-memory index
+#   LOADED_<TOOL>    refreshed before every request: "1" once nod_tool_search (or a companion: nod_browser's sign_in and pay) loaded that deferred tool
+spec: harness/0.7.7
+name: nod-0.10.11
+host_values:
+  - WORKSPACE
+  - OWNER_CONTEXT
+  - {name: LOADED_FLIGHTS, refresh: request}
+  - {name: LOADED_SIGN_IN, refresh: request}
+  - {name: LOADED_PAY, refresh: request}
+  - {name: LOADED_NOD, refresh: request}
+  - {name: LOADED_CREATE_AUDIO, refresh: request}
+  - {name: LOADED_GET_SEARCH_CONTENT, refresh: request}
+  - {name: LOADED_WEB_SEARCH, refresh: request}
+  - {name: LOADED_SOURCE_CHECK, refresh: request}
+  - {name: LOADED_FETCH_CONTENT, refresh: request}
+texts: {$include: parts/texts.yaml}
+prompt: {$include: parts/prompt-chat.yaml}
+handlers:
+  nod_card_aside:
+    description: >-
+      send_message's prepareArguments (setCardAside): `presentation` is set aside as `nodCard` before pi checks the
+      arguments (modify, shown: model); Nod's send_message restores and checks it itself.
+hooks:
+  # The owner context (src/providers/pi/index.ts prompt(), ownerContextCopies): a pi custom message, sent as a user
+  # message of its own (text parts) that stays in the conversation. At the first turn it follows the request
+  # message; at a later turn a changed owner context (`when: {changed: text}` against the last copy either hook
+  # gave) is added again, in front of the turn's request message (`before`, Fausth 0.7.6; gap N3).
+  - id: owner_context
+    on: user_prompt
+    run: core_context
+    when: {count: fired, max: 0}
+    with:
+      wrap: false
+      text: "${OWNER_CONTEXT}"
+  - id: owner_context_update
+    on: user_prompt
+    run: core_context
+    when: {changed: text, of: owner_context}
+    with:
+      wrap: false
+      before: true
+      text: "${OWNER_CONTEXT}"
+  - id: card_aside
+    on: pre_check
+    match: [send_message]
+    run: nod_card_aside
+# The tools as Nod's agent declares them (createPiAgent): pi's sandbox tools, Nod's tools (src/runtime/tools/), then
+# the extensions' (codemode, pi-web-access, tool search). The direct ones are offered from the start; a deferred one
+# (`offered`) once it is loaded. pi offers them in the order it activates them: the direct ones in this order, a tool
+# loaded during a turn after them in loading order, and at a new turn all active tools in this order (wire.ts; gap N2).
+# The texts and schemas are the ones Nod sends (pi's normalizeToolSchemas and toolSchema applied), taken from its
+# requests (research/nod-versions/, checks/collect-tools.py).
+tools:
+  read: {$include: tools/read.json}
+  bash: {$include: tools/bash.json}
+  edit: {$include: tools/edit.json}
+  write: {$include: tools/write.json}
+  flights: {$include: tools/flights.json}
+  skills: {$include: tools/skills.json}
+  send_message: {$include: tools/send_message.json}
+  delegate: {$include: tools/delegate.json}
+  ask_user: {$include: tools/ask_user.json}
+  react_to_message: {$include: tools/react_to_message.json}
+  nod_browser: {$include: tools/nod_browser.json}
+  browser_run: {$include: tools/browser_run.json}
+  sign_in: {$include: tools/sign_in.json}
+  pay: {$include: tools/pay.json}
+  apps: {$include: tools/apps.json}
+  manage_apps: {$include: tools/manage_apps.json}
+  memory: {$include: tools/memory.json}
+  nod: {$include: tools/nod.json}
+  task: {$include: tools/task.json}
+  share_file: {$include: tools/share_file.json}
+  create_audio: {$include: tools/create_audio.json}
+  codemode: {$include: tools/codemode.json}
+  get_search_content: {$include: tools/get_search_content.json}
+  web_search: {$include: tools/web_search.json}
+  source_check: {$include: tools/source_check.json}
+  fetch_content: {$include: tools/fetch_content.json}
+  nod_tool_search: {$include: tools/nod_tool_search.json}

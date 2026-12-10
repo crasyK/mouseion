@@ -1,0 +1,29 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "."
+    }
+  },
+  "gateway": {
+    "mode": "local"
+  },
+  "models": {
+    "providers": {
+      "openai": {
+        "baseUrl": "http://192.0.2.1:8788/r/TRIAL/v1",
+        "apiKey": "${OPENAI_API_KEY}",
+        "models": [
+          {
+            "id": "kit.glm-5.3-flash",
+            "name": "kit.glm-5.3-flash"
+          }
+        ]
+      }
+    }
+  },
+  "tools": {
+    "deny": [
+      "message"
+    ]
+  }
+}

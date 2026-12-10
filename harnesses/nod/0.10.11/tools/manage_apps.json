@@ -1,0 +1,40 @@
+{
+  "description": "list {query?} reads accounts and paths; use a service query for exact-origin saved logins. discover {query?} finds integrations; connect {service} uses a returned slug and pauses for private sign-in. Reconnect only with the saved connectionId and canReconnect:true. For canReconnect:false managed accounts, direct the owner to Apps, that app, Add account for the saved identity; explain it adds a separate connection. Ask if identity is unclear. Do not use this fallback for not_configured, disconnectPending, browser or Vault entries. newAccount:true requires an explicit request for another account. propose {service,proposal} offers an official path through private setup; proposal is {service,name,connectionId?,setupUrl?,setupText?,paths:[{kind:\"http\",endpoint,auth?:\"bearer\"|\"x-api-key\",testPath} | {kind:\"mcp\",endpoint,auth?:\"bearer\"|\"x-api-key\"|\"oauth\",scope?,clientIdRequired?} | {kind:\"cli\",command,auth?:\"env\",env:[names],source:{npm}|{pypi}|{url,sha256?}}]}. A CLI needs its declared npm, pypi or HTTPS release source and actual credential env names; Nod installs and runs its own copy, never from your workspace. Never request keys in chat. Deliver completed work before a required sign-in.\n\nCodemode: `tools.manage_apps(args)` resolves to a string.",
+  "input": {
+    "type": "object",
+    "required": [
+      "action"
+    ],
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "list",
+          "discover",
+          "connect",
+          "propose"
+        ]
+      },
+      "service": {
+        "type": "string"
+      },
+      "query": {
+        "type": "string"
+      },
+      "connectionId": {
+        "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+        "type": "string"
+      },
+      "newAccount": {
+        "description": "Only for connect, when the user wants an additional account.",
+        "type": "boolean"
+      },
+      "proposal": {
+        "type": "object",
+        "patternProperties": {
+          "^(.*)$": {}
+        }
+      }
+    }
+  }
+}

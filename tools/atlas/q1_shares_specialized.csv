@@ -1,0 +1,19 @@
+set,entry,fausth_lines,runner_lines,own_behaviour_b,harness_spec,harness_library,mechanics_c,share_b,share_all_harness,fausth_structure_lines,fausth_text_lines,share_b_vs_structure,fausth_included_lines,share_b_with_included
+specialized,AIDE,204,890,425,0,32,433,0.676,0.691,93,111,0.82,0,0.676
+specialized,browser-use,139,1360,740,58,115,447,0.842,0.868,86,53,0.896,0,0.842
+specialized,pine,185,866,494,0,19,353,0.728,0.735,164,21,0.751,1827,0.197
+specialized,Open Deep Research,208,765,281,14,23,447,0.575,0.605,191,17,0.595,0,0.575
+specialized,Nod,109,360,73,10,18,259,0.401,0.481,107,2,0.406,3712,0.019
+specialized,PR-Agent,2121,801,548,0,44,209,0.205,0.218,1411,710,0.28,0,0.205
+specialized,little-coder,176,1415,1086,2,57,270,0.861,0.867,106,70,0.911,0,0.861
+specialized,Vanna,66,625,299,0,92,234,0.819,0.856,43,23,0.874,0,0.819
+specialized,AgentLab,141,901,494,0,15,392,0.778,0.783,55,86,0.9,0,0.778
+specialized,Stagehand,60,365,148,0,0,217,0.712,0.712,53,7,0.736,0,0.712
+specialized,GPT-Researcher,135,762,273,2,150,337,0.669,0.759,120,15,0.695,0,0.669
+specialized,STORM,369,1127,636,0,123,368,0.633,0.673,354,15,0.642,0,0.633
+specialized,DR Tulu 2,57,654,333,0,45,276,0.854,0.869,57,0,0.854,0,0.854
+specialized,ChatDev,1013,1481,977,0,2,502,0.491,0.491,885,128,0.525,0,0.491
+specialized,Prospero,143,1343,772,234,11,326,0.844,0.877,127,16,0.859,0,0.844
+specialized,R&D-Agent,616,2216,1780,0,44,392,0.743,0.748,608,8,0.745,0,0.743
+specialized,DeerFlow,130,1849,1429,63,0,357,0.917,0.92,130,0,0.917,0,0.917
+specialized,DB-GPT,404,972,601,2,0,369,0.598,0.599,159,245,0.791,0,0.598

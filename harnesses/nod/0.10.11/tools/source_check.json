@@ -1,0 +1,145 @@
+{
+  "offered": "${LOADED_SOURCE_CHECK}",
+  "description": "Gather web sources for a claim and return a bounded machine-readable research artifact with exact passage citations for manual review.\n\nCodemode: `tools.source_check(args)` resolves to a string.",
+  "input": {
+    "type": "object",
+    "required": [
+      "claim"
+    ],
+    "properties": {
+      "claim": {
+        "type": "string",
+        "description": "The assertion to gather web sources for."
+      },
+      "queries": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Search queries (default: the claim)."
+      },
+      "numResults": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "description": "Results per query (default: 5, max: 20)."
+      },
+      "fetchContent": {
+        "type": "boolean",
+        "description": "Fetch up to 5 result pages for exact passage extraction."
+      },
+      "recencyFilter": {
+        "type": "string",
+        "enum": [
+          "day",
+          "week",
+          "month",
+          "year"
+        ],
+        "description": "Filter by recency."
+      },
+      "domainFilter": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Limit to domains; prefix with - to exclude."
+      },
+      "provider": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "auto",
+              "all",
+              "openai",
+              "brave",
+              "parallel",
+              "parallel-mcp",
+              "tinyfish",
+              "search1api",
+              "searchinfinity",
+              "querit",
+              "tavily",
+              "you",
+              "firecrawl",
+              "jina",
+              "searxng",
+              "degoog",
+              "duckduckgo",
+              "perplexity",
+              "gemini",
+              "kimi",
+              "exa",
+              "serpdive",
+              "kagi",
+              "ollama",
+              "anysearch",
+              "xai",
+              "mistral",
+              "brightdata",
+              "serpbase",
+              "serpapi",
+              "serper",
+              "serply",
+              "valyu",
+              "bocha",
+              "xcrawl",
+              "baizhi",
+              "zai",
+              "keenable",
+              "ceramic"
+            ]
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "openai",
+                "brave",
+                "parallel",
+                "parallel-mcp",
+                "tinyfish",
+                "search1api",
+                "searchinfinity",
+                "querit",
+                "tavily",
+                "you",
+                "firecrawl",
+                "jina",
+                "searxng",
+                "degoog",
+                "duckduckgo",
+                "perplexity",
+                "gemini",
+                "kimi",
+                "exa",
+                "serpdive",
+                "kagi",
+                "ollama",
+                "anysearch",
+                "xai",
+                "mistral",
+                "brightdata",
+                "serpbase",
+                "serpapi",
+                "serper",
+                "serply",
+                "valyu",
+                "bocha",
+                "xcrawl",
+                "baizhi",
+                "zai",
+                "keenable",
+                "ceramic"
+              ]
+            },
+            "minItems": 1
+          }
+        ],
+        "description": "Search provider or non-empty list of allowed providers to search simultaneously; all searches eligible allowed providers (OpenAI, Brave, Parallel, TinyFish, Search1API, Searchinfinity, Querit, Tavily, Firecrawl, Jina, SearXNG, Perplexity, Gemini, Exa, SERPdive, Kagi, Ollama, Bocha); explicit-only allowed providers (Parallel MCP, You.com, degoog, DuckDuckGo, Kimi, Anysearch, xAI, Mistral, Bright Data, SerpBase, SerpApi, Serper, Serply, Valyu, XCrawl, Baizhi, Z.ai, Keenable, Ceramic) remain excluded"
+      }
+    }
+  }
+}

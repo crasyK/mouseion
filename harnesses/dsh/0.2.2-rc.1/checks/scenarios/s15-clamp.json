@@ -1,0 +1,45 @@
+{
+ "note": "A declared window of 40,000 and max of 30,000 (not the recording run's setting): pi-ai's clamp of max_completion_tokens against its chars/3.5 estimate of the whole context bites from the first request and shrinks as a long result arrives.",
+ "task": "Clamp.",
+ "patch": "# dsh 0.2.2-rc.1 profile patch for Mouseion's recording run (the board's patch with our route; research/dsh-versions/harbor.md).\n# __BASE_URL__ is replaced by the wrapper with the trial's proxy URL (http://192.0.2.1:8788/r/<trial>/v1).\n# The user's decisions (docs/overnight-2026-11-26.md item 16, plan-automation.md decision 11): limits as shipped (no\n# contextWindow or maxTokens: dsh assumes 1,000,000 and 128,000), effort high through reasoningEfforts (without them dsh\n# treats the model as non-reasoning and refuses a route effort), compat.supportsDeveloperRole false (bodies match across\n# pi-ai 1.5.0-1.6.1 only with it), web search off (it needs a DeepSeek key).\n- id: llm-pi-ai\n  config:\n    providers:\n      mouseion:\n        apiKeyEnv: MOUSEION_PROXY_KEY\n        api: openai-completions\n        baseURL: __BASE_URL__\n        reasoning: high\n        compat:\n          supportsDeveloperRole: false\n        models:\n        - id: kit.glm-5.3-flash\n          contextWindow: 40000\n          maxTokens: 30000\n          reasoningEfforts:\n            low: low\n            medium: medium\n            high: high\n            xhigh: xhigh\n            max: max\n- id: agent-default-model\n  config:\n    provider: mouseion\n    model: kit.glm-5.3-flash\n- id: tool-web\n  config:\n    search: false\n    fetch: true\n    searchTimeoutMs: 60000\n",
+ "replay": [
+  "--window",
+  "40000",
+  "--max-tokens",
+  "30000"
+ ],
+ "replies": [
+  {
+   "reasoning": [
+    "Print."
+   ],
+   "calls": [
+    {
+     "id": "call_k1",
+     "name": "bash",
+     "args": "{\"description\": \"Numbers\", \"command\": \"seq 1 3000\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "More."
+   ],
+   "content": [
+    "Again with ünïcode."
+   ],
+   "calls": [
+    {
+     "id": "call_k2",
+     "name": "bash",
+     "args": "{\"description\": \"Numbers\", \"command\": \"seq 1 4000\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Done."
+   ]
+  }
+ ]
+}

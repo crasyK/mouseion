@@ -1,0 +1,10 @@
+{
+ "note": "A git repository with AGENTS.md (repo-rules in the system prompt); one call, then a final answer.",
+ "task": "Show the notes, then stop.",
+ "git": true,
+ "files": {"AGENTS.md": "Use tabs.\nRun the tests with make test.\n", "notes.txt": "some notes\n"},
+ "replies": [
+  {"reasoning": ["Read the notes."], "calls": [{"id": "call_r1", "name": "read", "args": "{\"path\": \"notes.txt\"}"}]},
+  {"content": ["The notes say: some notes."]}
+ ]
+}

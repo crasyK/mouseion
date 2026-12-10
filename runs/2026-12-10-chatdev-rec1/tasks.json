@@ -1,0 +1,46 @@
+[
+ {
+  "name": "smoke",
+  "prompt": "Develop a command-line program that prints the first 20 Fibonacci numbers, one per line."
+ },
+ {
+  "name": "bmi",
+  "prompt": "Please help me design and develop a command-line BMI calculator that takes weight in kilograms and height in meters as arguments and prints the BMI and its category."
+ },
+ {
+  "name": "password",
+  "prompt": "Please help me design and develop a command-line password generator with options for the length and for including digits and symbols."
+ },
+ {
+  "name": "units",
+  "prompt": "Please help me design and develop a command-line unit converter for length, weight and temperature."
+ },
+ {
+  "name": "wordfreq",
+  "prompt": "Please help me design and develop a command-line tool that reads a text file and prints its ten most frequent words with their counts."
+ },
+ {
+  "name": "todo",
+  "prompt": "Please help me design and develop a command-line todo list manager that adds, lists and completes tasks stored in a JSON file."
+ },
+ {
+  "name": "caesar",
+  "prompt": "Please help me design and develop a command-line Caesar cipher tool that encrypts and decrypts text with a given shift."
+ },
+ {
+  "name": "primes",
+  "prompt": "Please help me design and develop a command-line tool that checks whether a number is prime and lists all primes up to a limit."
+ },
+ {
+  "name": "guess",
+  "prompt": "Please help me design and develop a text-based number guessing game played in the terminal."
+ },
+ {
+  "name": "calculator",
+  "prompt": "Please help me design and develop a command-line calculator that safely evaluates arithmetic expressions with +, -, *, / and parentheses."
+ },
+ {
+  "name": "roman",
+  "prompt": "Please help me design and develop a command-line converter between Arabic numbers and Roman numerals in both directions."
+ }
+]

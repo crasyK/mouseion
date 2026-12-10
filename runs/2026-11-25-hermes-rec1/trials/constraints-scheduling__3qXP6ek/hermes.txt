@@ -1,0 +1,35 @@
+│ meeting_scheduled.ics
+│ @@ -0,0 +1,17 @@
+│ +BEGIN:VCALENDAR
+│ +VERSION:2.0
+│ +PRODID:-//MeetingScheduler//Team Planning//EN
+│ +CALSCALE:GREGORIAN
+│ +METHOD:PUBLISH
+│ +BEGIN:VEVENT
+│ +UID:team-planning-20240117T110000Z@example.com
+│ +DTSTAMP:20240115T000000Z
+│ +DTSTART:20240117T110000Z
+│ +DTEND:20240117T120000Z
+│ +SUMMARY:Team Planning Meeting
+│ +ORGANIZER:mailto:alice@example.com
+│ +ATTENDEE:mailto:alice@example.com
+│ +ATTENDEE:mailto:bob@example.com
+│ +ATTENDEE:mailto:carol@example.com
+│ +END:VEVENT
+│ +END:VCALENDAR
+Done. Created `/app/meeting_scheduled.ics` with the Team Planning Meeting on **Wednesday, Jan 17, 2024, 11:00–12:00 UTC**.
+
+Why this slot (earliest valid, verified by a minute-granularity scan of all five days):
+
+- **Mon 15**: Bob/Carol busy 11–12, Bob busy 13–15, Carol lunch 12–12:30 — the only gaps (12:30–13:00) are too short for 1 hour.
+- **Tue 16**: Alice/Carol busy 10–12 and 13–14 — morning window blocked, no 1-hour gap elsewhere within Alice's 2 PM cutoff.
+- **Wed 17, 11:00–12:00**: fits between existing meetings (10–11 and 12–14), and it's the earliest slot of the week.
+
+Constraint check for the chosen slot:
+- Alice: ends before 2 PM, no calendar clash, falls in her preferred morning window ✓
+- Bob: starts at/after 10 AM, no clash; the Wed/Thu 4:30 PM leave-by rule doesn't apply ✓
+- Carol: within 9–5, clear of her 12:00–12:30 lunch, no clash; Wednesday also satisfies her Monday-avoidance preference ✓
+
+Output file validated: starts/ends with VCALENDAR markers, VERSION:2.0 and PRODID present, single VEVENT with DTSTART/DTEND in `YYYYMMDDTHHMMSSZ` UTC format and all three attendees (alice/bob/carol@example.com). The three input calendars were not modified.
+
+session_id: local-05fc2ec095e960e929d31b81e6b97c1845d4c93e0a167cdf8d365f608f258a73

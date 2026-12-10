@@ -1,0 +1,36 @@
+# tools-1.2.0.json and tools-1.5.2.json are identical
+
+--- tools-optional-1.2.0.json
++++ tools-optional-1.5.2.json
+@@ -20,7 +20,7 @@
+           },
+           "glob": {
+             "type": "string",
+-            "description": "Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'"
++            "description": "Filter files by glob pattern, relative to path, e.g. '*.ts', 'src/**/*.ts' or '**/*.spec.ts'. A pattern without '/' matches file names at any depth"
+           },
+           "ignoreCase": {
+             "type": "boolean",
+
+# tools-1.5.2.json and tools-1.6.0.json are identical
+
+--- tools-optional-1.5.2.json
++++ tools-optional-1.6.0.json
+@@ -20,7 +20,7 @@
+           },
+           "glob": {
+             "type": "string",
+-            "description": "Filter files by glob pattern, relative to path, e.g. '*.ts', 'src/**/*.ts' or '**/*.spec.ts'. A pattern without '/' matches file names at any depth"
++            "description": "Filter files by glob pattern relative to path, e.g. 'src/**/*.ts'. Without '/', e.g. '*.ts', it matches file names at any depth"
+           },
+           "ignoreCase": {
+             "type": "boolean",
+@@ -55,7 +55,7 @@
+         "properties": {
+           "pattern": {
+             "type": "string",
+-            "description": "Glob pattern to match files, e.g. '*.ts', '**/*.json', or 'src/**/*.spec.ts'"
++            "description": "Glob pattern relative to the search directory, e.g. 'src/**/*.ts'. Without '/', e.g. '*.ts', it matches file names at any depth"
+           },
+           "path": {
+             "type": "string",

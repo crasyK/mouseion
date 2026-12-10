@@ -1,0 +1,21 @@
+[package]
+name = "mouseion-codex"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Mouseion's Codex 0.162.1 rebuild: the bare runner on Fausth's Rust engine (replay and live)"
+publish = false
+
+[[bin]]
+name = "codex-rebuild"
+path = "src/main.rs"
+
+[dependencies]
+# Fausth's Rust engine, read-only from the sibling checkout (tag v0.7.0), as the TypeScript runners import ../fausth.
+fausth = { path = "../../../fausth/engines/rs" }
+# Mouseion's shared runner library (recordings, comparison, verdicts, flags, harness loading).
+mouseion-lib = { path = "../../../lib/rs" }
+# serde_json gives Codex's own error texts for argument text that isn't JSON (Codex parses with serde_json).
+serde_json = "1"
+# Codex's ids: UUIDv5 for the base instructions' item, UUIDv7 for new items (live).
+uuid = { version = "1", features = ["v4", "v5", "v7"] }

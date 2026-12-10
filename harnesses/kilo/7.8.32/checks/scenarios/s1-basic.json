@@ -1,0 +1,50 @@
+{
+ "name": "s1-basic",
+ "task": "Count the lines in notes.txt — then write the count to count.txt.\nUse “quotes” if needed. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, which matters for when the title is made.",
+ "files": {
+  "notes.txt": "alpha\nbeta é\ngamma 🙂\n"
+ },
+ "replies": [
+  {
+   "reasoning": "I should look at the file first.",
+   "content": "Let me look.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-aaaa0000000000001",
+     "name": "bash",
+     "arguments": "{\"timeout\": 30000, \"command\": \"wc -l notes.txt\", \"description\": \"Count lines — é 🙂\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Now read and glob in parallel.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-bbbb0000000000002",
+     "name": "read",
+     "arguments": "{\"limit\": 2.0e1, \"filePath\": \"notes.txt\", \"offset\": 1}"
+    },
+    {
+     "id": "chatcmpl-tool-cccc0000000000003",
+     "name": "glob",
+     "arguments": "{\"pattern\":\"*.txt\"}",
+     "pieces": 1
+    }
+   ]
+  },
+  {
+   "reasoning": "Write it.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-dddd0000000000004",
+     "name": "write",
+     "arguments": "{\"filePath\": \"count.txt\", \"content\": \"3\\n\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done now.",
+   "content": "The file has **3** lines ✓"
+  }
+ ]
+}

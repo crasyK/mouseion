@@ -1,0 +1,16 @@
+{
+ "task": "Answer briefly.",
+ "replies": [
+  {
+   "content": ""
+  },
+  {
+   "content": "",
+   "reasoning": ""
+  },
+  {
+   "content": "Here is the answer."
+  }
+ ],
+ "name": "s5-empty-first"
+}

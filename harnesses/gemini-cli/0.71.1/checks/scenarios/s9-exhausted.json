@@ -1,0 +1,22 @@
+{
+ "task": "Never answer.",
+ "replies": [
+  {
+   "reasoning": "a"
+  },
+  {
+   "reasoning": "b"
+  },
+  {
+   "reasoning": "c"
+  },
+  {
+   "reasoning": "d"
+  },
+  {
+   "content": "never sent"
+  }
+ ],
+ "timeout": 120,
+ "name": "s9-exhausted"
+}

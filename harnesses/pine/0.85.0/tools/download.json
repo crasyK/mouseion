@@ -1,0 +1,20 @@
+{
+  "description": "Fetch a file from a web address into your workspace, byte for byte (binary files too), and get the file's size and SHA-256. Use it for pictures and other files from the web, and for download links that your MCP tools give you, instead of reading a file in pieces. Links on the hosts of your MCP servers always work; other hosts need network access (request_access).",
+  "input": {
+    "type": "object",
+    "required": [
+      "url",
+      "path"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "The address to fetch"
+      },
+      "path": {
+        "type": "string",
+        "description": "Where to save it, relative to your workspace"
+      }
+    }
+  }
+}

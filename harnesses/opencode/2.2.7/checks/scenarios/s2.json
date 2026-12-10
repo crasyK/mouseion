@@ -1,0 +1,49 @@
+{
+ "task": "Do things.",
+ "variant": "high",
+ "files": {
+  "notes.txt": "alpha\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Try several.",
+   "text": "Trying.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-e000000000000002",
+     "name": "shell",
+     "args": "{\"command\": \"echo hi\""
+    },
+    {
+     "id": "chatcmpl-tool-e000000000000003",
+     "name": "read",
+     "args": "{\"path\": 5}"
+    },
+    {
+     "id": "chatcmpl-tool-e000000000000004",
+     "name": "write",
+     "args": "{\"path\": \"x.txt\"}"
+    },
+    {
+     "id": "chatcmpl-tool-e000000000000005",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\", \"offset\": \"2\"}"
+    },
+    {
+     "id": "chatcmpl-tool-e000000000000006",
+     "name": "Read",
+     "args": "{\"path\": \"notes.txt\"}"
+    },
+    {
+     "id": "chatcmpl-tool-e000000000000007",
+     "name": "read",
+     "args": ""
+    }
+   ]
+  },
+  {
+   "reasoning": "ok",
+   "text": "Finished."
+  }
+ ]
+}

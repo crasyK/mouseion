@@ -1,0 +1,10 @@
+{
+  "task": "Count the lines of /app/access.log and save the number in /app/count.txt.",
+  "files": {"access.log": "192.168.0.1 - - 2025-01-02 GET /\n10.0.0.7 - - 2025-01-03 GET /x\n"},
+  "nogit": true,
+  "replies": [
+    {"reasoning": ["Count them."], "content": ["Counting."],
+     "calls": [{"id": "chatcmpl-tool-n000000000000001", "name": "exec", "args": "{\"command\": \"wc -l < access.log > count.txt && cat count.txt\"}"}]},
+    {"content": ["The log has 2 lines; saved in /app/count.txt."]}
+  ]
+}

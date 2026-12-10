@@ -1,0 +1,20 @@
+{
+ "note": "Arguments that are a JSON array: mcode can't store the call and its run ends after the reply.",
+ "task": "Array.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_v5",
+     "name": "bash",
+     "args": "[\"echo\"]"
+    }
+   ]
+  },
+  {
+   "content": [
+    "ok"
+   ]
+  }
+ ]
+}

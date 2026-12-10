@@ -1,0 +1,37 @@
+{
+ "note": "A git repository with an untracked file, an AGENTS.md and a CLAUDE.md (the first wins), an always-apply rule in .continue/rules, two skills (one under .continue/skills, one under .claude/skills): system prompt and the Skills tool's description; a Skills call.",
+ "task": "What does the project say?",
+ "git": true,
+ "files": {
+  "AGENTS.md": "# Agents\nRun `make test` before finishing.\n",
+  "CLAUDE.md": "# Claude\nIgnored when AGENTS.md exists.\n",
+  "main.py": "print('hi')\n",
+  ".continue/rules/style.md": "---\nalwaysApply: true\n---\nUse four spaces.\n",
+  ".continue/skills/deploy/SKILL.md": "---\nname: deploy\ndescription: How to deploy the service\n---\nRun ./deploy.sh.\n",
+  ".claude/skills/lint/SKILL.md": "---\nname: lint\ndescription: Lint rules\n---\nUse ruff.\n"
+ },
+ "untracked": {
+  "notes.md": "untracked\n"
+ },
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_k1",
+     "name": "Skills",
+     "args": "{\"skill_name\": \"deploy\"}"
+    },
+    {
+     "id": "call_k2",
+     "name": "Skills",
+     "args": "{\"skill_name\": \"nope\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "It says to run make test."
+   ]
+  }
+ ]
+}

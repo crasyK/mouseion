@@ -1,0 +1,99 @@
+{
+ "note": "Argument texts: reordered keys with 30.0, 1e2, a 20-digit integer and a duplicate key; an array; text that isn't JSON; an empty text; a cut-off text; a valid text followed by junk in a later delta (the last parsed prefix stays); a wrong type (reaches the tool); the {\"arguments\": …} envelope; a call without a name (dropped).",
+ "task": "Check the shapes.",
+ "files": {
+  "notes.txt": "one\ntwo\n"
+ },
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_s1",
+     "name": "Bash",
+     "args": "{\"command\": \"echo ü #K:s1\", \"timeout\": 30.0, \"x\": 1e2, \"big\": 12345678901234567890, \"command\": \"echo dup #K:s1\"}"
+    },
+    {
+     "id": "call_s2",
+     "name": "Read",
+     "args": "[1, 2]"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s3",
+     "name": "Read",
+     "args": "not json at all"
+    },
+    {
+     "id": "call_s4",
+     "name": "Read",
+     "args": ""
+    },
+    {
+     "id": "call_s5",
+     "name": "List",
+     "args": "{\"dirpath\": \".\""
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s6",
+     "name": "Read",
+     "args": [
+      "{\"filepath\": \"notes.txt\"}",
+      " trailing"
+     ]
+    },
+    {
+     "id": "call_s7",
+     "name": "Read",
+     "args": "{\"filepath\": 5}"
+    },
+    {
+     "id": "call_s8",
+     "name": "Read",
+     "args": "{\"arguments\": {\"filepath\": \"notes.txt\"}}"
+    }
+   ]
+  },
+  {
+   "deltas": [
+    {
+     "tool_calls": [
+      {
+       "id": "call_s9",
+       "index": 0,
+       "type": "function",
+       "function": {
+        "arguments": "{\"filepath\": \"notes.txt\"}"
+       }
+      }
+     ]
+    },
+    {
+     "tool_calls": [
+      {
+       "id": "call_s10",
+       "index": 1,
+       "type": "function",
+       "function": {
+        "name": "Checklist",
+        "arguments": "{\"checklist\": \"- [x] shapes\"}"
+       }
+      }
+     ]
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "content": [
+    "Shapes checked."
+   ]
+  }
+ ]
+}

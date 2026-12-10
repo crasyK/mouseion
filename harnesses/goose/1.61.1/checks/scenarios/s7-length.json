@@ -1,0 +1,5 @@
+{"name": "s7-length", "task": "Length test.",
+ "replies": [
+  {"reasoning": "Long.", "content": "Writing.", "calls": [{"id": "call_l1", "name": "shell", "arguments": "{\"command\": \"echo a\"}"}, {"id": "call_l2", "name": "write", "arguments": "{\"path\": \"x\", \"content\": \"abc"}], "finish": "length"},
+  {"content": "Cut short here because", "finish": "length"}
+ ]}

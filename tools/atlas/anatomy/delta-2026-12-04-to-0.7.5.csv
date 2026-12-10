@@ -1,0 +1,732 @@
+entry,file,block,lines,category,kind,destination
+fx,run.py,import,-3,glue,mechanics,entry
+qwen-code,compaction.ts,CompactionWith,0,compaction,harness,spec
+mimo-code,mimo.ts,loopStreak,-7,loop,harness,spec
+qwen-code,compaction.ts,import,0,glue,mechanics,entry
+fx,run.py,main,-14,glue,mechanics,library
+dsh,run.ts,replay.titleHost,-1,side,harness,entry
+kilo,run.ts,replay.take,-18,replay,mechanics,library
+opencode,run.ts,replay.ReturnStatement,0,replay,mechanics,library
+continue-cli,run.ts,replay.host,16,replay,mechanics,library
+swe-agent,run.py,Replay.__init__,0,replay,mechanics,library
+gemini-cli,run.ts,live,-8,live,mechanics,library
+mini-swe-agent,run.py,replay,-5,replay,mechanics,library
+continue-cli,run.ts,live.task,0,live,mechanics,library
+minimax-code,run.ts,replay.pending,0,replay,mechanics,library
+minimax-code,run.ts,replay.takeCall,-3,replay,mechanics,library
+mimo-code,run.ts,replay.ReturnStatement,0,replay,mechanics,library
+openclaw,run.ts,import,4,glue,mechanics,entry
+mini-swe-agent,run.py,import,-3,glue,mechanics,entry
+opencode,run.ts,import,4,glue,mechanics,entry
+hermes,run.py,main,-14,glue,mechanics,library
+hermes,run.py,Replay.model,1,replay,mechanics,library
+minimax-code,run.ts,replay.host,2,replay,mechanics,library
+trae-agent,run.py,import,-1,glue,mechanics,entry
+trae-agent,run.py,sdk_retries,0,glue,mechanics,entry
+mimo-code,run.ts,import,5,glue,mechanics,entry
+mimo-code,run.ts,live.harness,0,live,mechanics,library
+minimax-code,run.ts,live.task,0,live,mechanics,library
+trae-agent,run.py,main,-14,glue,mechanics,library
+code-puppy,compaction.py,transcript,4,compaction,harness,spec
+continue-cli,run.ts,Replayer.pruneFor,1,replay,mechanics,library
+mimo-code,mimo.ts,CtxMessage,1,glue,mechanics,entry
+code-puppy,wire.py,Notes,3,wire,harness,entry
+kimi-code,run.ts,replay,-14,replay,mechanics,library
+mimo-code,run.ts,live.launchWriter,-2,live,mechanics,library
+kilo,run.ts,replay.titleHost,-1,side,harness,entry
+pi,run.ts,import,5,glue,mechanics,entry
+openhands-sdk,run.py,import,-2,glue,mechanics,entry
+codex,src/replay.rs,impl Transport,-10,replay,mechanics,library
+goose,src/host.rs,impl Host.fn model,-2,host,harness,library
+aider,run.py,live,-11,live,mechanics,library
+hermes,run.py,Replay,0,replay,mechanics,library
+minimax-code,run.ts,live.ReturnStatement,0,live,mechanics,library
+qwen-code,run.ts,extractionBody,0,side,harness,entry
+mistral-vibe,run.py,replay,-4,replay,mechanics,library
+qwen-code,run.ts,replay.ReturnStatement,2,replay,mechanics,library
+fx,tools.py,BatchRules,30,loop,harness,spec
+goose,src/main.rs,fn replay.stmt let mut report = Report::,0,replay,mechanics,library
+trae-agent,run.py,ReplayHost,-6,replay,mechanics,library
+prime-agent,src/host.rs,impl PrimeHost.fn exchange,2,replay,mechanics,library
+pi,run.ts,replay.ended,0,loop,harness,spec
+mimo-code,run.ts,replay.recordedTools,3,replay,mechanics,library
+continue-cli,run.ts,live.host,3,live,mechanics,library
+omp,run.ts,replay.host,-1,replay,mechanics,library
+swe-agent,run.py,Replay.call,-4,replay,mechanics,library
+mistral-vibe,run.py,Replay.reasons,-3,replay,mechanics,library
+opencode,compaction.ts,import,1,glue,mechanics,entry
+swe-agent,run.py,import,-2,glue,mechanics,entry
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt self.compactions.push(for,0,compaction,harness,spec
+prime-agent,src/replay.rs,impl Transport.fn output,-3,replay,mechanics,library
+mistral-vibe,run.py,"Expr:""Bare runner for the Mist",1,glue,mechanics,entry
+swe-agent,run.py,main,-15,glue,mechanics,library
+mini-swe-agent,run.py,live,-22,live,mechanics,library
+swe-agent,run.py,Replay.model,1,replay,mechanics,library
+opencode,run.ts,replay.pending,9,replay,mechanics,library
+dsh,run.ts,live.send,-4,live,mechanics,library
+pi,compaction.ts,PiCompactor.compact,0,compaction,harness,spec
+code-puppy,run.py,AgentRun.compact,1,compaction,harness,spec
+code-puppy,run.py,replay,0,replay,mechanics,library
+minimax-code,run.ts,live.host,13,live,mechanics,library
+omp,run.ts,live.ReturnStatement,0,live,mechanics,library
+qwen-code,compaction.ts,QwenCompactor.handle,-4,compaction,harness,spec
+minimax-code,run.ts,replay.compactDecision,19,compaction,harness,spec
+kimi-code,run.ts,makeHost,-6,replay,mechanics,library
+mistral-vibe,run.py,load,8,glue,mechanics,library
+prime-agent,src/main.rs,fn live,-12,glue,mechanics,entry
+opencode,run.ts,replay.host,-5,replay,mechanics,library
+dsh,run.ts,import,4,glue,mechanics,entry
+codex,src/main.rs,fn replay,-2,replay,mechanics,library
+swe-agent,run.py,Replay,0,replay,mechanics,library
+pi,run.ts,replay.pending,0,replay,mechanics,library
+mimo-code,run.ts,replay.host,-4,replay,mechanics,library
+opencode,run.ts,replay.recordedResult,-1,replay,mechanics,library
+pi,run.ts,live,-21,live,mechanics,library
+qwen-code,run.ts,replay.launchExtraction,-1,side,harness,entry
+fx,run.py,replay,-1,replay,mechanics,library
+kimi-code,run.ts,live,-2,live,mechanics,library
+hermes,run.py,Replay.recorded_result,-4,replay,mechanics,library
+mini-swe-agent,run.py,Replay.recorded_result,-4,replay,mechanics,library
+mimo-code,run.ts,live.task,0,live,mechanics,library
+mimo-code,wire.ts,chatMessages,23,wire,harness,entry
+mistral-vibe,run.py,live,-11,live,mechanics,library
+pi,run.ts,replay.host,-6,replay,mechanics,library
+pi,compaction.ts,PiCompactor.plan,1,compaction,harness,spec
+aider,run.py,Replay.host_values,1,replay,mechanics,library
+goose,src/main.rs,fn replay.stmt let t = &mut host.transpo,0,replay,mechanics,library
+aider,run.py,LiveOracle.post,-7,live,mechanics,library
+dsh,run.ts,live.titleHost,-1,live,mechanics,library
+cline,rules.ts,MAX_TOKENS_RECOVERIES,1,tools,harness,entry
+omp,run.ts,live.host,-2,live,mechanics,library
+goose,src/main.rs,fn live,-18,glue,mechanics,entry
+openclaw,run.ts,replay,-11,replay,mechanics,library
+qwen-code,run.ts,live,67,live,mechanics,library
+code-puppy,run.py,load,9,glue,mechanics,library
+hermes,run.py,replay,-1,replay,mechanics,library
+openclaw,run.ts,makeHost.ReturnStatement,-8,host,harness,library
+hermes,run.py,import,-2,glue,mechanics,entry
+cline,rules.ts,PreparedCall,0,tools,harness,entry
+kilo,run.ts,import,4,glue,mechanics,entry
+omp,run.ts,replay.expr:out.add(...st.notes.map((n) =>,-1,replay,mechanics,library
+qwen-code,run.ts,replay.host,-5,replay,mechanics,library
+fx,run.py,ReplayHost,0,replay,mechanics,library
+kimi-code,run.ts,makeCtx,0,glue,mechanics,entry
+codex,src/main.rs,stmt,4,glue,mechanics,entry
+trae-agent,run.py,replay,-5,replay,mechanics,library
+opencode,compaction.ts,OpenCodeCompactor.handle,-20,compaction,harness,spec
+continue-cli,run.ts,live.ReturnStatement,0,live,mechanics,library
+fx,run.py,ReplayHost.__init__,1,replay,mechanics,library
+code-puppy,run.py,live,64,live,mechanics,library
+omp,run.ts,replay.titleHost,-1,side,harness,entry
+goose,src/main.rs,fn replay.stmt let first = transport.fir,0,replay,mechanics,library
+mimo-code,run.ts,replay.checkpoints,0,loop,harness,entry
+omp,run.ts,live.titleHost,-1,live,mechanics,library
+openhands-sdk,run.py,replay,-5,replay,mechanics,library
+goose,src/replay.rs,impl ReplayTransport,-15,replay,mechanics,library
+mimo-code,wire.ts,MimoWire,-36,wire,harness,entry
+swe-agent,run.py,Replay.recorded_result,3,replay,mechanics,library
+minimax-code,run.ts,Replayer,-35,replay,mechanics,library
+mimo-code,run.ts,live.host,-1,live,mechanics,library
+prime-agent,src/live.rs,impl Transport,31,live,mechanics,library
+hermes,run.py,Replay.make_title,-4,side,harness,entry
+code-puppy,run.py,"Expr:""Bare runner for the Code",3,glue,mechanics,entry
+fx,run.py,live,-21,live,mechanics,library
+cline,run.ts,import,3,glue,mechanics,entry
+aider,run.py,Replay.__init__,0,replay,mechanics,library
+opencode,run.ts,replay.titleHost,-1,side,harness,entry
+codex,src/host.rs,impl Host.fn model,-5,host,harness,library
+qwen-code,run.ts,replay.taker,-8,replay,mechanics,library
+swe-agent,run.py,replay,-5,replay,mechanics,library
+gemini-cli,run.ts,replay.ReturnStatement,0,replay,mechanics,library
+continue-cli,run.ts,replay.compactDecision,8,compaction,harness,spec
+minimax-code,tools.ts,TODO_INTERVAL,0,loop,harness,spec
+prime-agent,src/main.rs,fn replay,-2,replay,mechanics,library
+mimo-code,run.ts,replay.titleHost,-1,side,harness,entry
+codex,src/host.rs,impl CodexHost.fn codex_compact,0,compaction,harness,spec
+pi,run.ts,compaction,1,compaction,harness,spec
+minimax-code,run.ts,live.send,-4,live,mechanics,library
+openclaw,run.ts,live,-6,live,mechanics,library
+mimo-code,mimo.ts,thresholds,2,compaction,harness,spec
+openhands-sdk,run.py,Rules.hook,-2,glue,mechanics,entry
+hermes,run.py,live,57,live,mechanics,library
+minimax-code,run.ts,replay.harness,0,replay,mechanics,library
+kilo,run.ts,replay.pending,17,replay,mechanics,library
+dsh,run.ts,replay.ReturnStatement,0,replay,mechanics,library
+prime-agent,src/main.rs,fn main,-10,glue,mechanics,library
+opencode,run.ts,live,73,live,mechanics,library
+cline,run.ts,bindings,0,glue,mechanics,entry
+gemini-cli,run.ts,import,3,glue,mechanics,entry
+cline,run.ts,Bindings,0,glue,mechanics,entry
+trae-agent,run.py,live,-21,live,mechanics,library
+mini-swe-agent,run.py,Replay.__init__,0,replay,mechanics,library
+mimo-code,run.ts,live,-1,live,mechanics,library
+minimax-code,run.ts,import,7,glue,mechanics,entry
+mimo-code,run.ts,replay.launchWriter,-2,side,harness,entry
+code-puppy,run.py,AgentRun.__init__,1,glue,mechanics,entry
+pi,compaction.ts,PiCompactor.afterAnswer,0,compaction,harness,spec
+openhands-sdk,run.py,Replay.user,0,replay,mechanics,library
+code-puppy,run.py,Session.__init__,8,glue,mechanics,entry
+mimo-code,run.ts,replay.values,0,replay,mechanics,library
+codex,src/main.rs,use mouseion_lib::harness::,0,glue,mechanics,entry
+openhands-sdk,run.py,live,-24,live,mechanics,library
+cline,run.ts,replay.expr:out.add(...st.standIns.map((s),-2,replay,mechanics,library
+kimi-code,run.ts,take,-6,replay,mechanics,library
+pi,compaction.ts,PiCompactor.handle,-3,compaction,harness,spec
+kilo,run.ts,replay.ReturnStatement,0,replay,mechanics,library
+aider,run.py,import,-2,glue,mechanics,entry
+mimo-code,run.ts,live.ReturnStatement,0,live,mechanics,library
+prime-agent,src/wire.rs,fn turn_body.stmt for m in &req.messages {,0,wire,harness,entry
+codex,src/live.rs,stmt,0,live,mechanics,library
+mistral-vibe,run.py,Replay.__init__,0,replay,mechanics,library
+pi,compaction.ts,PiCompactor.afterRun,-1,compaction,harness,spec
+aider,run.py,main,-15,glue,mechanics,library
+swe-agent,run.py,live,-28,live,mechanics,library
+omp,run.ts,import,4,glue,mechanics,entry
+codex,src/main.rs,fn live,-12,glue,mechanics,entry
+continue-cli,wire.ts,CnWire.history,3,wire,harness,entry
+mistral-vibe,run.py,Replay.compact,-10,compaction,harness,spec
+opencode,run.ts,replay.take,-13,replay,mechanics,library
+cline,rules.ts,import,-6,glue,mechanics,entry
+cline,rules.ts,ClineRules,20,loop,harness,spec
+goose,src/replay.rs,impl Transport,28,replay,mechanics,library
+minimax-code,run.ts,replay.stepsDecision,0,loop,harness,entry
+pi,compaction.ts,TOOL_RESULT_MAX_CHARS,2,compaction,harness,spec
+mimo-code,run.ts,replay.harness,0,replay,mechanics,library
+dsh,run.ts,replay.pending,0,replay,mechanics,library
+aider,run.py,Replay,0,replay,mechanics,library
+dsh,run.ts,replay.takeCall,-3,replay,mechanics,library
+cline,run.ts,replay.ReturnStatement,0,replay,mechanics,library
+mini-swe-agent,run.py,main,-15,glue,mechanics,library
+goose,src/host.rs,use mouseion_lib::harness::,0,glue,mechanics,entry
+mini-swe-agent,run.py,Replay.model,1,replay,mechanics,library
+mimo-code,mimo.ts,Checkpoints,1,loop,harness,entry
+dsh,run.ts,replay.host,-6,replay,mechanics,library
+mimo-code,run.ts,live.values,0,live,mechanics,library
+continue-cli,run.ts,replay.ReturnStatement,0,replay,mechanics,library
+pi,compaction.ts,PiCompactor.findsSomething,0,compaction,harness,spec
+dsh,run.ts,live.task,0,live,mechanics,library
+kimi-code,run.ts,import,3,glue,mechanics,entry
+mini-swe-agent,run.py,Replay,0,replay,mechanics,library
+mistral-vibe,run.py,Replay.tool_result,0,replay,mechanics,library
+openhands-sdk,run.py,main,-14,glue,mechanics,library
+continue-cli,run.ts,import,8,glue,mechanics,entry
+dsh,run.ts,live.ReturnStatement,0,live,mechanics,library
+omp,run.ts,Values,0,host,harness,library
+mistral-vibe,run.py,import,0,glue,mechanics,entry
+minimax-code,run.ts,replay.ReturnStatement,0,replay,mechanics,library
+mimo-code,run.ts,live.titleHost,-1,live,mechanics,library
+kimi-code,compaction.ts,KimiCompactor.shouldCompact,1,compaction,harness,spec
+prime-agent,src/replay.rs,impl ReplayTransport.fn read,-5,replay,mechanics,library
+mistral-vibe,run.py,main,-10,glue,mechanics,library
+mistral-vibe,run.py,Replay.model,1,replay,mechanics,library
+kimi-code,run.ts,RunCtx,0,glue,mechanics,entry
+kilo,run.ts,live,-8,live,mechanics,library
+aider,run.py,SideHost,-3,host,harness,library
+qwen-code,run.ts,import,4,glue,mechanics,entry
+kimi-code,compaction.ts,KimiCompactor.handle,2,compaction,harness,spec
+hermes,run.py,Replay.__init__,0,replay,mechanics,library
+omp,run.ts,live.task,0,live,mechanics,library
+kilo,run.ts,replay.host,-6,replay,mechanics,library
+minimax-code,run.ts,live.harness,0,live,mechanics,library
+mimo-code,run.ts,live.post,-6,live,mechanics,library
+goose,src/replay.rs,struct ReplayTransport,0,replay,mechanics,library
+codex,src/host.rs,stmt,0,host,harness,library
+openhands-sdk,run.py,Replay,0,replay,mechanics,library
+codex,src/live.rs,impl Transport,24,live,mechanics,library
+minimax-code,run.ts,replay.replyDecision,6,loop,harness,entry
+code-puppy,run.py,AgentRun,0,glue,mechanics,entry
+gemini-cli,run.ts,replay.makeHost,-6,replay,mechanics,library
+kilo,run.ts,replay.recordedResult,-1,replay,mechanics,library
+mistral-vibe,run.py,Replay,0,replay,mechanics,library
+goose,src/main.rs,fn replay,0,replay,mechanics,library
+code-puppy,run.py,import,-1,glue,mechanics,entry
+dsh,run.ts,live.host,-2,live,mechanics,library
+cline,run.ts,replyDecision,-5,loop,harness,spec
+omp,run.ts,replay.ReturnStatement,0,replay,mechanics,library
+goose,src/main.rs,fn main,-9,glue,mechanics,library
+cline,run.ts,live,-12,live,mechanics,library
+code-puppy,run.py,main,-11,glue,mechanics,library
+aider,run.py,replay,-5,replay,mechanics,library
+code-puppy,wire.py,map_messages,8,wire,harness,entry
+openhands-sdk,run.py,Replay.__init__,-1,replay,mechanics,library
+goose,src/live.rs,impl LiveTransport,18,live,mechanics,library
+codex,src/main.rs,fn main,-9,glue,mechanics,library
+pi,compaction.ts,PiCompactor.afterAnswerDecision,1,compaction,harness,spec
+cline,run.ts,replay.host,-8,replay,mechanics,library
+aider,run.py,LiveOracle.=RETRY,3,live,mechanics,library
+cline,run.ts,replay.{ log },2,replay,mechanics,library
+cline,run.ts,expr:await main(process.argv.slice(,1,glue,mechanics,library
+code-puppy,run.py,=RETRY,1,glue,mechanics,library
+code-puppy,run.py,=SETTINGS,3,glue,mechanics,library
+code-puppy,run.py,settings,3,glue,mechanics,entry
+code-puppy,run.py,threshold,3,compaction,harness,spec
+code-puppy,run.py,AgentRun.tokens,4,compaction,harness,spec
+codex,src/host.rs,impl CodexHost.fn count,29,compaction,harness,spec
+codex,src/host.rs,"impl CodexHost.fn codex_compact.stmt let active = input.get(""t",1,compaction,harness,spec
+codex,src/host.rs,impl Host.fn tokens,3,compaction,harness,spec
+codex,src/main.rs,use mouseion_lib::cli::,1,glue,mechanics,entry
+codex,src/main.rs,use mouseion_lib::live::tool_stub,1,glue,mechanics,entry
+codex,src/main.rs,fn load_harness,8,compaction,harness,spec
+codex,src/replay.rs,use mouseion_lib::replay::,1,glue,mechanics,entry
+continue-cli,count.ts,import,5,glue,mechanics,entry
+continue-cli,count.ts,encodeCount,5,compaction,harness,spec
+continue-cli,count.ts,adjusted,6,compaction,harness,spec
+continue-cli,count.ts,Item,3,compaction,harness,spec
+continue-cli,count.ts,items,15,compaction,harness,spec
+continue-cli,count.ts,itemTokens,14,compaction,harness,spec
+continue-cli,count.ts,historyTokens,5,compaction,harness,spec
+continue-cli,count.ts,toolTokens,23,compaction,harness,spec
+continue-cli,count.ts,inputTokens,9,compaction,harness,spec
+continue-cli,count.ts,thresholds,8,compaction,harness,spec
+continue-cli,count.ts,itemCount,4,compaction,harness,spec
+continue-cli,count.ts,prunesBefore,15,compaction,harness,spec
+continue-cli,count.ts,prunesBeforeSummary,23,compaction,harness,spec
+continue-cli,run.ts,CN_WINDOW,2,compaction,harness,spec
+continue-cli,run.ts,windowOf,6,compaction,harness,spec
+continue-cli,run.ts,replay.window,1,compaction,harness,spec
+continue-cli,run.ts,replay.tokenLog,1,replay,mechanics,library
+continue-cli,run.ts,replay.recordedDecisions,1,loop,harness,entry
+continue-cli,run.ts,replay.{ log },2,replay,mechanics,library
+continue-cli,run.ts,replay.expr:st.report.push(`cn's count bef,1,compaction,harness,spec
+continue-cli,run.ts,"replay.expr:out.add(...notes, ...recordedD",1,replay,mechanics,library
+continue-cli,run.ts,replay.decided,1,replay,mechanics,library
+continue-cli,run.ts,live.window,1,live,mechanics,library
+continue-cli,run.ts,expr:await main(process.argv.slice(,1,glue,mechanics,library
+continue-cli,wire.ts,Obj,1,wire,harness,entry
+continue-cli,wire.ts,CnWire.providerId,13,wire,harness,entry
+dsh,run.ts,replay.{ log },2,replay,mechanics,library
+dsh,run.ts,replay.expr:out.add(...reminderNotes),1,loop,harness,spec
+dsh,run.ts,expr:await main(process.argv.slice(,1,glue,mechanics,library
+fx,run.py,=RETRY,3,glue,mechanics,library
+gemini-cli,run.ts,replay.{ log },2,replay,mechanics,library
+gemini-cli,run.ts,replay.expr:rep.add(...g.notes),1,replay,mechanics,library
+gemini-cli,run.ts,expr:await cli(process.argv.slice(2,4,glue,mechanics,entry
+goose,src/main.rs,use mouseion_lib::cli::,1,glue,mechanics,entry
+goose,src/main.rs,fn replay.stmt let harness_path = cli::h,1,replay,mechanics,library
+goose,src/main.rs,fn replay.stmt if !as_far && t.left() >,4,replay,mechanics,library
+goose,src/main.rs,fn replay.stmt let t = &host.transport.s,1,replay,mechanics,library
+goose,src/main.rs,"fn replay.stmt cli::write_log(opt, &log,",1,replay,mechanics,library
+goose,src/replay.rs,use mouseion_lib::replay::,1,glue,mechanics,entry
+hermes,run.py,same_args,3,glue,mechanics,library
+hermes,run.py,calls,3,glue,mechanics,entry
+kilo,run.ts,replay.{ log },1,replay,mechanics,library
+kilo,run.ts,expr:await cli(process.argv.slice(2,1,glue,mechanics,entry
+kimi-code,compaction.ts,KimiCompactor.count,9,compaction,harness,spec
+kimi-code,run.ts,pendingCalls,4,replay,mechanics,library
+kimi-code,run.ts,expr:await main(process.argv.slice(,1,glue,mechanics,library
+mimo-code,mimo.ts,usableWindow,8,compaction,harness,spec
+mimo-code,run.ts,usableOf,7,compaction,harness,spec
+mimo-code,run.ts,windowValues,4,compaction,harness,spec
+mimo-code,run.ts,rebuildWhen,4,glue,mechanics,entry
+mimo-code,run.ts,lastTotal,2,glue,mechanics,entry
+mimo-code,run.ts,REBUILT,2,glue,mechanics,entry
+mimo-code,run.ts,live.headers,4,live,mechanics,library
+mimo-code,run.ts,replay.decidedAt,3,replay,mechanics,library
+mimo-code,run.ts,replay.rebuildAt,2,replay,mechanics,library
+mimo-code,run.ts,replay.rebuilt,7,replay,mechanics,entry
+mimo-code,run.ts,replay.rebuildNote,7,replay,mechanics,entry
+mimo-code,run.ts,replay.{ log },1,replay,mechanics,library
+mimo-code,run.ts,replay.ForOfStatement,1,replay,mechanics,library
+mimo-code,run.ts,expr:await cli(process.argv.slice(2,1,glue,mechanics,entry
+mimo-code,wire.ts,Block,4,wire,harness,entry
+mimo-code,wire.ts,MimoWire.clock,1,wire,harness,entry
+mimo-code,wire.ts,MimoWire.layouts,2,wire,harness,entry
+mimo-code,wire.ts,MimoWire.Constructor,1,wire,harness,entry
+mimo-code,wire.ts,MimoWire.noteLayouts,27,wire,harness,entry
+mimo-code,wire.ts,MimoWire.history,5,wire,harness,entry
+mimo-code,wire.ts,MimoWire.build,14,wire,harness,entry
+mimo-code,wire.ts,MimoWire.body,4,wire,harness,entry
+mimo-code,wire.ts,MimoWire.titleBody,6,side,harness,entry
+mimo-code,wire.ts,MimoWire.writerBody,6,side,harness,spec
+mimo-code,wire.ts,MimoWire},1,wire,harness,entry
+minimax-code,count.ts,import,13,glue,mechanics,entry
+minimax-code,count.ts,tok,1,compaction,harness,spec
+minimax-code,count.ts,"SPACE,LETTER,NUMBER,MARK,OTHER",2,compaction,harness,spec
+minimax-code,count.ts,cls,7,compaction,harness,spec
+minimax-code,count.ts,limit,1,compaction,harness,spec
+minimax-code,count.ts,pieces,22,compaction,harness,spec
+minimax-code,count.ts,textTokens,9,compaction,harness,spec
+minimax-code,count.ts,texts,3,compaction,harness,spec
+minimax-code,count.ts,messageTokens,16,compaction,harness,spec
+minimax-code,count.ts,count,16,compaction,harness,spec
+minimax-code,count.ts,Anchors,19,compaction,harness,spec
+minimax-code,count.ts,REMOVED,3,compaction,harness,spec
+minimax-code,count.ts,withoutResults,5,compaction,harness,spec
+minimax-code,count.ts,laterCandidates,26,compaction,harness,spec
+minimax-code,run.ts,Msg,1,glue,mechanics,entry
+minimax-code,run.ts,NOTICE_HEAD,1,loop,harness,spec
+minimax-code,run.ts,compactWhen,8,compaction,harness,spec
+minimax-code,run.ts,summaryText,8,compaction,harness,entry
+minimax-code,run.ts,todosAfter,5,loop,harness,spec
+minimax-code,run.ts,cutDecision,15,loop,harness,entry
+minimax-code,run.ts,checkpointReply,8,compaction,harness,entry
+minimax-code,run.ts,Replayer.k,1,replay,mechanics,library
+minimax-code,run.ts,Replayer.Constructor,1,replay,mechanics,library
+minimax-code,run.ts,Replayer.compare,3,replay,mechanics,library
+minimax-code,run.ts,Replayer.next,4,replay,mechanics,library
+minimax-code,run.ts,Replayer.exchange,28,replay,mechanics,library
+minimax-code,run.ts,Replayer.recordedResult,4,replay,mechanics,library
+minimax-code,run.ts,replay.todos,1,loop,harness,spec
+minimax-code,run.ts,replay.anchors,1,replay,mechanics,library
+minimax-code,run.ts,replay.noticeDecision,7,loop,harness,spec
+minimax-code,run.ts,replay.{ log },2,replay,mechanics,library
+minimax-code,run.ts,replay.expr:out.add(...notes),1,replay,mechanics,library
+minimax-code,run.ts,live.expr:void httpPost(`${base}/respons,1,live,mechanics,library
+minimax-code,run.ts,live.anchors,1,live,mechanics,library
+minimax-code,run.ts,live.todos,1,live,mechanics,library
+minimax-code,run.ts,expr:await main(process.argv.slice(,1,glue,mechanics,library
+minimax-code,tools.ts,TODO_CAP,3,loop,harness,spec
+minimax-code,tools.ts,TodoState,1,loop,harness,spec
+minimax-code,tools.ts,NO_TODOS,1,loop,harness,spec
+minimax-code,tools.ts,todoState,30,loop,harness,spec
+minimax-code,tools.ts,todoReminderOf,13,loop,harness,spec
+minimax-code,tools.ts,todoSections,7,loop,harness,entry
+minimax-code,wire.ts,Obj,1,wire,harness,entry
+minimax-code,wire.ts,McodeWire},1,wire,harness,entry
+mistral-vibe,run.py,Replay.tokens,16,compaction,harness,spec
+omp,run.ts,replay.{ log },2,replay,mechanics,library
+omp,run.ts,expr:await cli(process.argv.slice(2,4,glue,mechanics,entry
+openclaw,run.ts,expr:await main(process.argv.slice(,1,glue,mechanics,library
+opencode,compaction.ts,OpenCodeCompactor.count,29,compaction,harness,spec
+opencode,run.ts,replay.tool,2,replay,mechanics,library
+opencode,run.ts,replay.userMsg,1,replay,mechanics,library
+opencode,run.ts,replay.{ log },1,replay,mechanics,library
+opencode,run.ts,expr:await cli(process.argv.slice(2,1,glue,mechanics,entry
+openhands-sdk,run.py,=RETRY,2,glue,mechanics,library
+pi,compaction.ts,Cut,2,compaction,harness,spec
+pi,compaction.ts,PiCompactor.count,9,compaction,harness,spec
+pi,run.ts,expr:await main(process.argv.slice(,4,glue,mechanics,library
+prime-agent,src/main.rs,use fausth::value::,1,glue,mechanics,entry
+prime-agent,src/main.rs,use mouseion_lib::cli::,1,glue,mechanics,entry
+prime-agent,src/replay.rs,use mouseion_lib::replay,1,glue,mechanics,entry
+qwen-code,compaction.ts,QwenCompactor.count,9,compaction,harness,spec
+qwen-code,run.ts,replay.{ log },6,replay,mechanics,library
+qwen-code,run.ts,expr:await cli(process.argv.slice(2,1,glue,mechanics,entry
+trae-agent,run.py,=SDK_RETRY,2,glue,mechanics,library
+aider,run.py,Replay.user,-4,replay,mechanics,library
+aider,run.py,Replay.interrupts,-2,replay,mechanics,library
+aider,wire.py,import,-1,glue,mechanics,entry
+cline,rules.ts,sortKeys,-6,loop,harness,spec
+cline,rules.ts,signature,-6,loop,harness,spec
+cline,rules.ts,LOOP_HARD,-1,loop,harness,spec
+cline,rules.ts,MAX_MISTAKES,-1,replay,mechanics,library
+cline,rules.ts,ClineRules.lastName,-1,loop,harness,spec
+cline,rules.ts,ClineRules.lastSignature,-1,loop,harness,spec
+cline,rules.ts,ClineRules.identical,-1,loop,harness,spec
+cline,rules.ts,ClineRules.mistakes,-1,loop,harness,spec
+cline,rules.ts,ClineRules.maxTokensAttempted,-1,loop,harness,spec
+cline,rules.ts,ClineRules.overflowAttempted,-1,loop,harness,spec
+cline,rules.ts,ClineRules.maxTokensCount,-1,loop,harness,spec
+cline,rules.ts,ClineRules.pending,-2,loop,harness,spec
+cline,rules.ts,ClineRules.toRun,-1,loop,harness,spec
+cline,rules.ts,ClineRules.ranFailed,-1,loop,harness,spec
+cline,rules.ts,ClineRules.ranOk,-1,loop,harness,spec
+cline,rules.ts,ClineRules.submitted,-1,loop,harness,spec
+cline,rules.ts,ClineRules.Constructor,-1,loop,harness,spec
+cline,rules.ts,ClineRules.prepare,-15,tools,harness,entry
+cline,rules.ts,ClineRules.loopStops,-13,loop,harness,spec
+cline,rules.ts,ClineRules.replyWithCalls,-13,loop,harness,spec
+cline,rules.ts,ClineRules.turnFailed,-4,loop,harness,spec
+cline,rules.ts,ClineRules.afterTool,-12,loop,harness,spec
+cline,run.ts,batchEndDecision,-6,loop,harness,spec
+cline,run.ts,afterToolDecision,-4,loop,harness,entry
+cline,run.ts,replay.asked,-1,replay,mechanics,library
+cline,run.ts,replay.log,-1,replay,mechanics,library
+cline,run.ts,replay.TryStatement,-9,glue,mechanics,library
+cline,run.ts,replay.IfStatement,-1,replay,mechanics,library
+cline,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+cline,run.ts,"[mode, file]",-1,glue,mechanics,entry
+cline,run.ts,TryStatement,-11,glue,mechanics,library
+cline,wire.ts,ClineWire},-1,wire,harness,entry
+code-puppy,run.py,AgentRun.user,-3,glue,mechanics,entry
+code-puppy,run.py,AgentRun.interrupts,-2,glue,mechanics,entry
+code-puppy,run.py,AgentRun.host_values,-2,host,harness,library
+code-puppy,run.py,live.=raw,-1,live,mechanics,library
+code-puppy,run.py,live.=key,-1,live,mechanics,library
+code-puppy,run.py,live.=url,-1,live,mechanics,library
+code-puppy,run.py,live.=cfg,-2,live,mechanics,library
+code-puppy,run.py,live.=notes,-1,live,mechanics,library
+code-puppy,run.py,live.post,-19,live,mechanics,library
+code-puppy,run.py,live.Live,-1,live,mechanics,library
+code-puppy,run.py,live.Live.__init__,-6,live,mechanics,library
+code-puppy,run.py,live.Live.user,-3,live,mechanics,library
+code-puppy,run.py,live.Live.interrupts,-2,live,mechanics,library
+code-puppy,run.py,live.Live.host_values,-2,live,mechanics,library
+code-puppy,run.py,live.Live.model,-5,live,mechanics,library
+code-puppy,run.py,live.Live.call,-34,live,mechanics,library
+code-puppy,run.py,live.=values,-1,live,mechanics,library
+code-puppy,run.py,live.=main,-1,live,mechanics,library
+code-puppy,run.py,live.=log,-1,live,mechanics,library
+code-puppy,run.py,live.If:if opt.log:     Path(opt.,-2,live,mechanics,library
+code-puppy,run.py,live.Expr:sys.stdout.write(f'run en,-1,live,mechanics,library
+code-puppy,run.py,live.Return:return 0,-1,live,mechanics,library
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt let allow = decision(obj(,-1,compaction,harness,spec
+codex,src/host.rs,"impl CodexHost.fn codex_compact.stmt let window = num(""context",-1,compaction,harness,spec
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt let limit = (window * num,-1,compaction,harness,spec
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt let Some(last_total) = se,-1,compaction,harness,spec
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt if !self.last_completed {,-3,compaction,harness,spec
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt let Some(last_assistant),-4,compaction,harness,spec
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt let providers = provider_,-3,compaction,harness,spec
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt let mut after = 0f64;,-1,compaction,harness,spec
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt for m in &context[last_as,-10,compaction,harness,spec
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt let active = last_total +,-1,compaction,harness,spec
+codex,src/host.rs,impl CodexHost.fn codex_compact.stmt if active < limit {,-3,compaction,harness,spec
+codex,src/live.rs,use std::io::,-1,live,mechanics,library
+codex,src/live.rs,use std::net::TcpStream,-1,live,mechanics,library
+codex,src/live.rs,impl Transport.fn peek,-3,live,mechanics,library
+codex,src/live.rs,impl Transport.fn send,-52,live,mechanics,library
+codex,src/live.rs,impl Transport.fn output,-3,live,mechanics,library
+codex,src/main.rs,use mouseion_lib::cli::flags,-1,glue,mechanics,entry
+codex,src/main.rs,fn shell_out,-8,glue,mechanics,library
+codex,src/replay.rs,use mouseion_lib::json::write,-1,glue,mechanics,entry
+codex,src/wire.rs,use std::collections::HashMap,-1,glue,mechanics,entry
+codex,src/wire.rs,fn to_engine},-1,stream,harness,entry
+continue-cli,run.ts,replay.asked,-1,replay,mechanics,library
+continue-cli,run.ts,replay.log,-1,replay,mechanics,library
+continue-cli,run.ts,replay.TryStatement,-9,glue,mechanics,library
+continue-cli,run.ts,"replay.expr:out.add(...notes, token(ta",-3,compaction,harness,spec
+continue-cli,run.ts,replay.IfStatement,-1,replay,mechanics,library
+continue-cli,run.ts,live.estimate,-2,live,mechanics,library
+continue-cli,run.ts,live.asked,-1,live,mechanics,library
+continue-cli,run.ts,live.log,-1,live,mechanics,library
+continue-cli,run.ts,live.IfStatement,-1,live,mechanics,library
+continue-cli,run.ts,live.expr:process.stdout.write(`${wire.a,-1,live,mechanics,library
+continue-cli,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+continue-cli,run.ts,"[mode, file]",-1,glue,mechanics,entry
+continue-cli,run.ts,TryStatement,-11,glue,mechanics,library
+dsh,run.ts,replay.asked,-1,replay,mechanics,library
+dsh,run.ts,replay.log,-1,replay,mechanics,library
+dsh,run.ts,replay.TryStatement,-9,glue,mechanics,library
+dsh,run.ts,"replay.expr:out.add(...reminderNotes, toke",-2,loop,harness,spec
+dsh,run.ts,replay.IfStatement,-4,replay,mechanics,library
+dsh,run.ts,live.asked,-1,live,mechanics,library
+dsh,run.ts,live.log,-1,live,mechanics,library
+dsh,run.ts,live.IfStatement,-1,live,mechanics,library
+dsh,run.ts,live.expr:process.stdout.write(`${wire.a,-1,live,mechanics,library
+dsh,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+dsh,run.ts,"[mode, file]",-1,glue,mechanics,entry
+dsh,run.ts,TryStatement,-11,glue,mechanics,library
+fx,run.py,ReplayHost.user,-3,replay,mechanics,library
+fx,run.py,ReplayHost.interrupts,-2,replay,mechanics,library
+fx,run.py,ReplayHost.host_values,-3,replay,mechanics,library
+fx,tools.py,BatchRules.Expr:'fx\'s stops after a batc,-4,loop,harness,spec
+fx,tools.py,BatchRules.=MALFORMED_LIMIT,-1,loop,harness,spec
+fx,tools.py,BatchRules.__init__,-8,loop,harness,spec
+fx,tools.py,BatchRules.begin,-6,loop,harness,spec
+fx,tools.py,BatchRules.shell_result,-7,loop,harness,spec
+fx,tools.py,BatchRules.finish,-15,loop,harness,spec
+gemini-cli,run.ts,replay.log,-1,replay,mechanics,library
+gemini-cli,run.ts,replay.TryStatement,-9,glue,mechanics,library
+gemini-cli,run.ts,"replay.expr:rep.add(...g.notes, token(tall",-2,compaction,harness,spec
+gemini-cli,run.ts,replay.IfStatement,-1,replay,mechanics,library
+gemini-cli,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+gemini-cli,run.ts,"[mode, file]",-1,glue,mechanics,entry
+gemini-cli,run.ts,TryStatement,-11,glue,mechanics,library
+goose,src/live.rs,use std::io::,-1,live,mechanics,library
+goose,src/live.rs,use std::net::TcpStream,-1,live,mechanics,library
+goose,src/live.rs,impl LiveTransport.fn request,-61,live,mechanics,library
+goose,src/live.rs,impl LiveTransport.fn probe,-4,live,mechanics,library
+goose,src/main.rs,use mouseion_lib::cli::flags,-1,glue,mechanics,entry
+goose,src/main.rs,use std::collections::HashMap,-1,glue,mechanics,entry
+goose,src/main.rs,fn replay.stmt let harness_path = opt.ge,-1,replay,mechanics,library
+goose,src/main.rs,fn replay.stmt if !as_far && !t.posts.is,-4,replay,mechanics,library
+goose,src/main.rs,fn replay.stmt let t = &host.transport;,-1,replay,mechanics,library
+goose,src/main.rs,fn replay.stmt if let Some(f) = opt.get(,-3,replay,mechanics,library
+goose,src/replay.rs,use mouseion_lib::compare::Tally,-1,glue,mechanics,entry
+goose,src/replay.rs,use mouseion_lib::json::write,-1,glue,mechanics,entry
+goose,src/replay.rs,use std::collections::VecDeque,-1,glue,mechanics,entry
+goose,src/replay.rs,struct Rec,-8,replay,mechanics,library
+goose,src/replay.rs,impl Transport.fn peek,-3,replay,mechanics,library
+goose,src/replay.rs,impl Transport.fn send,-25,replay,mechanics,library
+goose,src/replay.rs,impl Transport.fn output,-7,replay,mechanics,library
+goose,src/replay.rs,impl Transport.fn compacts_next,-3,compaction,harness,spec
+goose,src/replay.rs,impl Transport.fn continues,-3,replay,mechanics,library
+goose,src/wire.rs,impl Wire},-1,wire,harness,entry
+goose,src/wire.rs,fn parse_stream},-1,stream,harness,entry
+hermes,run.py,Replay.user,-4,replay,mechanics,library
+hermes,run.py,Replay.interrupts,-2,replay,mechanics,library
+hermes,run.py,_same_args,-5,glue,mechanics,library
+hermes,run.py,live.=task,-1,live,mechanics,library
+hermes,run.py,live.=cwd,-1,live,mechanics,library
+hermes,run.py,live.=cfg,-1,live,mechanics,library
+hermes,run.py,live.=values,-1,live,mechanics,library
+hermes,run.py,live.=harness,-1,live,mechanics,library
+hermes,run.py,live.=key,-1,live,mechanics,library
+hermes,run.py,live.=url,-1,live,mechanics,library
+hermes,run.py,live.post,-12,live,mechanics,library
+hermes,run.py,live.=check,-1,live,mechanics,library
+hermes,run.py,live.=compactor,-2,live,mechanics,library
+hermes,run.py,live.=state,-1,live,mechanics,library
+hermes,run.py,live.Live,-1,live,mechanics,library
+hermes,run.py,live.Live.user,-3,live,mechanics,library
+hermes,run.py,live.Live.interrupts,-2,live,mechanics,library
+hermes,run.py,live.Live.model,-5,live,mechanics,library
+hermes,run.py,live.Live._call_id,-7,live,mechanics,library
+hermes,run.py,live.Live._run,-4,live,mechanics,library
+hermes,run.py,live.Live.call,-27,live,mechanics,library
+hermes,run.py,live.=log,-1,live,mechanics,library
+hermes,run.py,live.If:if opt.log:     Path(opt.,-2,live,mechanics,library
+hermes,run.py,live.=last,-1,live,mechanics,library
+hermes,run.py,live.Expr:sys.stdout.write((last['t,-1,live,mechanics,library
+hermes,run.py,live.If:if state['title']:     sy,-2,live,mechanics,library
+hermes,run.py,live.Return:return 0,-1,live,mechanics,library
+kilo,run.ts,replay.asked,-1,replay,mechanics,library
+kilo,run.ts,replay.log,-1,replay,mechanics,library
+kilo,run.ts,replay.TryStatement,-8,glue,mechanics,library
+kilo,run.ts,"replay.expr:rep.add(token(tally.problems, ",-2,report,mechanics,library
+kilo,run.ts,replay.IfStatement,-4,replay,mechanics,library
+kilo,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+kilo,run.ts,"[mode, file]",-1,glue,mechanics,entry
+kilo,run.ts,TryStatement,-11,glue,mechanics,library
+kimi-code,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+kimi-code,run.ts,"[mode, file]",-1,glue,mechanics,entry
+kimi-code,run.ts,TryStatement,-11,glue,mechanics,library
+mimo-code,mimo.ts,stableStringify,-6,loop,harness,spec
+mimo-code,run.ts,live.asked,-1,live,mechanics,library
+mimo-code,run.ts,live.IfStatement,-1,live,mechanics,library
+mimo-code,run.ts,live.last,-1,live,mechanics,library
+mimo-code,run.ts,live.expr:process.stdout.write(`${(last?,-1,live,mechanics,library
+mimo-code,run.ts,replay.asked,-1,replay,mechanics,library
+mimo-code,run.ts,replay.log,-1,replay,mechanics,library
+mimo-code,run.ts,replay.TryStatement,-9,glue,mechanics,library
+mimo-code,run.ts,"replay.expr:rep.add(token(tally.problems, ",-2,compaction,harness,spec
+mimo-code,run.ts,replay.IfStatement,-4,replay,mechanics,library
+mimo-code,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+mimo-code,run.ts,"[mode, file]",-1,glue,mechanics,entry
+mimo-code,run.ts,TryStatement,-11,glue,mechanics,library
+mini-swe-agent,run.py,Replay.user,-4,replay,mechanics,library
+mini-swe-agent,run.py,Replay.interrupts,-2,replay,mechanics,library
+mini-swe-agent,run.py,_same_args,-5,glue,mechanics,library
+minimax-code,run.ts,replay.asked,-1,replay,mechanics,library
+minimax-code,run.ts,replay.log,-1,replay,mechanics,library
+minimax-code,run.ts,replay.TryStatement,-9,glue,mechanics,library
+minimax-code,run.ts,"replay.expr:out.add(...notes, token(tally.",-2,compaction,harness,spec
+minimax-code,run.ts,replay.IfStatement,-1,replay,mechanics,library
+minimax-code,run.ts,live.expr:void fetch(`${base}/responses/,-1,live,mechanics,library
+minimax-code,run.ts,live.asked,-1,live,mechanics,library
+minimax-code,run.ts,live.lastUsage,-1,live,mechanics,library
+minimax-code,run.ts,live.log,-1,live,mechanics,library
+minimax-code,run.ts,live.IfStatement,-1,live,mechanics,library
+minimax-code,run.ts,live.expr:process.stdout.write(`${wire.a,-1,live,mechanics,library
+minimax-code,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+minimax-code,run.ts,"[mode, file]",-1,glue,mechanics,entry
+minimax-code,run.ts,TryStatement,-11,glue,mechanics,library
+minimax-code,tools.ts,Todo,-1,loop,harness,spec
+minimax-code,tools.ts,todoReminder,-31,loop,harness,spec
+mistral-vibe,run.py,Replay.user,-4,replay,mechanics,library
+mistral-vibe,run.py,Replay.interrupts,-2,replay,mechanics,library
+mistral-vibe,run.py,Replay.host_values,-2,replay,mechanics,library
+mistral-vibe,run.py,Replay.take_pending,-5,replay,mechanics,library
+mistral-vibe,run.py,_same_args,-5,glue,mechanics,library
+omp,run.ts,replay.asked,-2,replay,mechanics,library
+omp,run.ts,replay.log,-1,replay,mechanics,library
+omp,run.ts,replay.TryStatement,-9,glue,mechanics,library
+omp,run.ts,replay.IfStatement,-4,replay,mechanics,library
+omp,run.ts,live.asked,-1,live,mechanics,library
+omp,run.ts,live.log,-1,live,mechanics,library
+omp,run.ts,live.IfStatement,-1,live,mechanics,library
+omp,run.ts,live.expr:process.stdout.write(`${wire.a,-1,live,mechanics,library
+omp,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+omp,run.ts,"[mode, file]",-1,glue,mechanics,entry
+omp,run.ts,TryStatement,-11,glue,mechanics,library
+openclaw,run.ts,makeHost.asked,-1,host,harness,library
+openclaw,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+openclaw,run.ts,"[mode, file]",-1,glue,mechanics,entry
+openclaw,run.ts,TryStatement,-11,glue,mechanics,library
+opencode,run.ts,live.task,-1,live,mechanics,library
+opencode,run.ts,live.IfStatement,-1,live,mechanics,library
+opencode,run.ts,live.IfStatement,-1,live,mechanics,library
+opencode,run.ts,live.providerID,-1,live,mechanics,library
+opencode,run.ts,live.cfg,-1,live,mechanics,library
+opencode,run.ts,live.key,-1,live,mechanics,library
+opencode,run.ts,live.url,-1,live,mechanics,library
+opencode,run.ts,live.session,-1,live,mechanics,library
+opencode,run.ts,live.post,-12,live,mechanics,library
+opencode,run.ts,live.cwd,-1,live,mechanics,library
+opencode,run.ts,live.harness,-1,live,mechanics,library
+opencode,run.ts,live.titleModel,-1,live,mechanics,library
+opencode,run.ts,live.titleEffort,-1,live,mechanics,library
+opencode,run.ts,live.titleHost,-10,live,mechanics,library
+opencode,run.ts,live.titles,-1,live,mechanics,library
+opencode,run.ts,live.makeTitle,-1,live,mechanics,library
+opencode,run.ts,live.compactor,-5,live,mechanics,library
+opencode,run.ts,live.asked,-1,live,mechanics,library
+opencode,run.ts,live.calls,-1,live,mechanics,library
+opencode,run.ts,live.host,-35,live,mechanics,library
+opencode,run.ts,live.log,-1,live,mechanics,library
+opencode,run.ts,live.expr:await Promise.all(titles),-1,live,mechanics,library
+opencode,run.ts,live.last,-1,live,mechanics,library
+opencode,run.ts,live.expr:process.stdout.write(`${(last?,-1,live,mechanics,library
+opencode,run.ts,live.ReturnStatement,-1,live,mechanics,library
+opencode,run.ts,replay.wire,-1,replay,mechanics,library
+opencode,run.ts,replay.asked,-1,replay,mechanics,library
+opencode,run.ts,replay.log,-1,replay,mechanics,library
+opencode,run.ts,replay.TryStatement,-8,glue,mechanics,library
+opencode,run.ts,"replay.expr:rep.add(token(tally.problems, ",-2,compaction,harness,spec
+opencode,run.ts,replay.IfStatement,-4,replay,mechanics,library
+opencode,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+opencode,run.ts,"[mode, file]",-1,glue,mechanics,entry
+opencode,run.ts,TryStatement,-11,glue,mechanics,library
+opencode,wire.ts,OpenCodeWire},-1,wire,harness,entry
+openhands-sdk,run.py,Replay.interrupts,-2,replay,mechanics,library
+openhands-sdk,run.py,Replay.host_values,-2,replay,mechanics,library
+pi,compaction.ts,RESERVE_TOKENS,-1,compaction,harness,spec
+pi,compaction.ts,KEEP_RECENT_TOKENS,-1,compaction,harness,spec
+pi,compaction.ts,isCutPoint,-1,compaction,harness,spec
+pi,compaction.ts,isTurnStart,-1,compaction,harness,spec
+pi,compaction.ts,findCutPoint,-22,compaction,harness,spec
+pi,run.ts,replay.asked,-1,replay,mechanics,library
+pi,run.ts,replay.TryStatement,-11,glue,mechanics,library
+pi,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+pi,run.ts,"[mode, file]",-1,glue,mechanics,entry
+pi,run.ts,TryStatement,-11,glue,mechanics,library
+prime-agent,src/live.rs,use std::io::,-1,live,mechanics,library
+prime-agent,src/live.rs,use std::net::TcpStream,-1,live,mechanics,library
+prime-agent,src/live.rs,impl Transport.fn next_turn,-3,live,mechanics,library
+prime-agent,src/live.rs,impl Transport.fn send,-62,live,mechanics,library
+prime-agent,src/live.rs,impl Transport.fn output,-3,live,mechanics,library
+prime-agent,src/main.rs,use mouseion_lib::cli::flags,-1,glue,mechanics,entry
+prime-agent,src/main.rs,fn shell_out,-8,glue,mechanics,library
+prime-agent,src/replay.rs,use mouseion_lib::json::write,-1,glue,mechanics,entry
+prime-agent,src/replay.rs,use std::collections::HashMap,-1,glue,mechanics,entry
+prime-agent,src/wire.rs,use fausth::value::,-1,glue,mechanics,entry
+prime-agent,src/wire.rs,fn turn_body},-1,wire,harness,entry
+qwen-code,compaction.ts,thresholds,-5,compaction,harness,spec
+qwen-code,run.ts,live.task,-1,live,mechanics,library
+qwen-code,run.ts,live.IfStatement,-1,live,mechanics,library
+qwen-code,run.ts,live.IfStatement,-1,live,mechanics,library
+qwen-code,run.ts,live.cwd,-1,live,mechanics,library
+qwen-code,run.ts,live.home,-1,live,mechanics,library
+qwen-code,run.ts,live.env,-1,live,mechanics,library
+qwen-code,run.ts,live.cfg,-1,live,mechanics,library
+qwen-code,run.ts,live.main,-1,live,mechanics,library
+qwen-code,run.ts,live.key,-1,live,mechanics,library
+qwen-code,run.ts,live.url,-1,live,mechanics,library
+qwen-code,run.ts,live.post,-13,live,mechanics,library
+qwen-code,run.ts,live.harness,-1,live,mechanics,library
+qwen-code,run.ts,live.compactor,-1,live,mechanics,library
+qwen-code,run.ts,live.b,-1,live,mechanics,library
+qwen-code,run.ts,live.extraction,-21,live,mechanics,library
+qwen-code,run.ts,live.asked,-1,live,mechanics,library
+qwen-code,run.ts,live.host,-29,live,mechanics,library
+qwen-code,run.ts,live.log,-1,live,mechanics,library
+qwen-code,run.ts,live.last,-1,live,mechanics,library
+qwen-code,run.ts,live.expr:process.stdout.write(`${(last?,-1,live,mechanics,library
+qwen-code,run.ts,live.ReturnStatement,-1,live,mechanics,library
+qwen-code,run.ts,replay.wire,-1,replay,mechanics,library
+qwen-code,run.ts,replay.asked,-1,replay,mechanics,library
+qwen-code,run.ts,replay.log,-1,replay,mechanics,library
+qwen-code,run.ts,replay.TryStatement,-11,glue,mechanics,library
+qwen-code,run.ts,"replay.expr:rep.add(token(tally.problems, ",-2,compaction,harness,spec
+qwen-code,run.ts,replay.IfStatement,-4,replay,mechanics,library
+qwen-code,run.ts,"{ pos, opt }",-1,glue,mechanics,entry
+qwen-code,run.ts,"[mode, file]",-1,glue,mechanics,entry
+qwen-code,run.ts,TryStatement,-11,glue,mechanics,library
+qwen-code,wire.ts,QwenWire},-1,wire,harness,entry
+qwen-code,wire.ts,agentHistory,-32,side,harness,spec
+swe-agent,run.py,Timeouts,-10,loop,harness,spec
+swe-agent,run.py,submitted_hook,-6,loop,harness,spec
+swe-agent,run.py,Replay.user,-4,replay,mechanics,library
+swe-agent,run.py,Replay.interrupts,-2,replay,mechanics,library
+swe-agent,run.py,Replay.host_values,-2,replay,mechanics,library
+trae-agent,run.py,=SDK_RETRY_STATUS,-1,glue,mechanics,library

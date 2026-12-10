@@ -1,0 +1,9 @@
+{
+  "task": "Reply oddly.",
+  "replies": [
+    {"reasoning": ["Only thinking."], "content": [], "finish": "stop"},
+    {"content": [], "finish": "stop"},
+    {"reasoning": ["x"], "content": ["Cut off answer"], "finish": "length"},
+    {"content": ["Final."]}
+  ]
+}

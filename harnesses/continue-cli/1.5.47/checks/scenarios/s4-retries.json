@@ -1,0 +1,36 @@
+{
+ "note": "HTTP 500 and 429 retried by the OpenAI SDK (x-stainless-retry-count 1), then a 400 that ends the run (exit 1).",
+ "task": "Try again.",
+ "replies": [
+  {
+   "status": 500,
+   "body": "{\"error\":{\"message\":\"upstream overloaded\",\"type\":\"server_error\"}}"
+  },
+  {
+   "calls": [
+    {
+     "id": "call_t1",
+     "name": "Bash",
+     "args": "{\"command\": \"echo one #K:t1\"}"
+    }
+   ]
+  },
+  {
+   "status": 429,
+   "body": "{\"error\":{\"message\":\"rate limited\",\"type\":\"rate_limit_exceeded\"}}"
+  },
+  {
+   "calls": [
+    {
+     "id": "call_t2",
+     "name": "Bash",
+     "args": "{\"command\": \"echo two #K:t2\"}"
+    }
+   ]
+  },
+  {
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"bad request\",\"type\":\"invalid_request_error\"}}"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+# R&D-Agent 1.0.0 (github.com/microsoft/RD-Agent, PyPI rdagent 1.0.0 of 2026-09-23), as `rdagent data_science
+# --competition <task> --loop-n <n>` runs its data science loop with LiteLLM's backend (research/rd-agent-versions/).
+# MIT License, Copyright (c) Microsoft Corporation (notices in NOTES.md). The prompt texts are prompts.yaml, made from
+# R&D-Agent's own prompt files (checks/build_yaml.py).
+#
+# R&D-Agent is a research loop of single chat calls, not a tool-calling agent: each call is a system prompt and a
+# user prompt rendered from R&D-Agent's Jinja templates, answered by text (JSON or a Python code block). One engine
+# run is one chat call with R&D-Agent's retry loop. How the file maps (NOTES.md has the gap table):
+# - The engine's user message is the call's label; it never reaches the model.
+# - The pre_request hook `prompt` answers `replace_context` with the call's system and user prompt (rendered by the
+#   host from `with`, prompts.yaml: gap 1), plus R&D-Agent's JSON hint after a failed parse ("\nPlease respond in
+#   json format." on the messages up to the system one) and the earlier parts of a reply cut at the length limit (as
+#   assistant messages).
+# - The post_response hook `reply` reads the stream as LiteLLM does and answers as R&D-Agent's backend: finish
+#   "length" → `retry` with the part kept (6 at most); an HTTP failure, a reply that isn't JSON (json_mode) or not of
+#   the call's target type → `retry` from the start (10 tries in all), then `end` with its RuntimeError; else
+#   `allow`, and the run ends.
+# - Which call comes when, the code runs, the knowledge base and its embeddings, the scores and the trace are the
+#   loop's, the host's (gap 2).
+spec: harness/0.7.7
+name: rd-agent-1.0.0
+prompt: ""   # never sent: the hook `prompt` gives every request its messages
+host_values: [CALL]
+request:
+  tools: []
+  temperature: 0.5          # LLM_SETTINGS.chat_temperature
+  reasoning_effort: high    # LLM_SETTINGS.reasoning_effort (REASONING_EFFORT)
+  # JSONParser (not sent): the text, its ```json block, the JSON value it begins with, Python's True/False/None;
+  # `rd_reply` reads `reply.output_text` in a json_mode call (Fausth 0.7.7)
+  reply_check: {lenient: [fence, prose, literals]}
+tools: {}
+handlers:
+  rd_prompt:
+    description: >-
+      The call `${CALL}`'s messages as R&D-Agent's _build_messages makes them (system, user), from the templates in
+      `with` (prompts.yaml) over the loop's values; after a failed JSON parse that asked for it, "\nPlease respond in
+      json format." appended to each message from the last back to the system one; after a reply cut at the length
+      limit, each part so far as an assistant message.
+  rd_reply:
+    description: >-
+      R&D-Agent's _create_chat_completion_auto_continue and _try_create_chat_completion_or_embedding over the reply:
+      finish "length" → `retry` (6 parts at most, then a failed try); an HTTP failure, JSONParser's failure (json_mode:
+      the request's lenient `reply_check` gives no `output_text`; its "must contain the word 'json'" message sets
+      the JSON hint) or TypeAdapter(target)'s → a failed try: `retry`
+      from fresh messages, `end` with "Failed to create chat completion after 10 retries." at the tenth; else `allow`.
+hooks:
+  - id: prompt
+    on: pre_request
+    run: rd_prompt
+    with: {$include: prompts.yaml}
+  - id: reply
+    on: post_response
+    run: rd_reply
+limits:
+  # At most 10 tries of 6 parts each per call; R&D-Agent has no step or call limit of its own beyond its loop count.
+  max_steps: 1000
+  max_tool_calls: 0

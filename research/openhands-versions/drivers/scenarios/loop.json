@@ -1,0 +1,151 @@
+{
+ "task": "Save a regex for ISO dates in /app/regex.txt.",
+ "files": {
+  "hello.py": "def greet(name):\n    return f\"Hello, {name}!\"\n"
+ },
+ "env": {
+  "LLM_REASONING_EFFORT": "high"
+ },
+ "replies": {
+  "main": [
+   {
+    "reasoning": "Look around first.",
+    "content": "Let me look.",
+    "tool_calls": [
+     {
+      "id": "call_01",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"pwd && ls -la\", \"summary\": \"List workspace\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "View the file.",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_02",
+      "type": "function",
+      "function": {
+       "name": "file_editor",
+       "arguments": "{\"command\": \"view\", \"path\": \"{APP}/hello.py\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "Two at once.",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_03",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"ls /nonexistent_dir_xyz\", \"security_risk\": \"LOW\"}"
+      }
+     },
+     {
+      "id": "call_04",
+      "type": "function",
+      "function": {
+       "name": "task_tracker",
+       "arguments": "{\"command\": \"plan\", \"task_list\": [{\"title\": \"Write regex\", \"status\": \"in_progress\"}, {\"title\": \"Test it\", \"notes\": \"use python\", \"status\": \"todo\"}], \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "Wrong tool.",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_05",
+      "type": "function",
+      "function": {
+       "name": "bash",
+       "arguments": "{\"command\": \"echo hi\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "Broken JSON.",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_06",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"echo hi\""
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "Missing path.",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_07",
+      "type": "function",
+      "function": {
+       "name": "file_editor",
+       "arguments": "{\"command\": \"view\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "Create file.",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_08",
+      "type": "function",
+      "function": {
+       "name": "file_editor",
+       "arguments": "{\"command\": \"create\", \"path\": \"{APP}/regex.txt\", \"file_text\": \"\\\\d{4}-\\\\d{2}-\\\\d{2}\\n\", \"security_risk\": \"MEDIUM\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "Big output.",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_09",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"seq 1 40000\", \"security_risk\": \"LOW\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "Edit.",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_10",
+      "type": "function",
+      "function": {
+       "name": "file_editor",
+       "arguments": "{\"command\": \"str_replace\", \"path\": \"{APP}/hello.py\", \"old_str\": \"Hello\", \"new_str\": \"Hi\", \"security_risk\": \"MEDIUM\"}"
+      }
+     }
+    ]
+   },
+   {
+    "reasoning": "Done, say so.",
+    "content": "I saved the regex in /app/regex.txt."
+   }
+  ]
+ }
+}

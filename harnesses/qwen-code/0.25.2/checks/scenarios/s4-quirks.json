@@ -1,0 +1,163 @@
+{
+ "note": "Quirks: unknown tool, missing required argument, unclosed string repaired, integer-like keys, an empty reply, an HTTP 500, a call cut off at length, a trailing </think> leak, write_file.",
+ "task": "Exercise the edge cases.",
+ "settings": {
+  "model": {
+   "generationConfig": {
+    "samplingParams": {
+     "reasoning_effort": "high"
+    }
+   }
+  },
+  "privacy": {
+   "usageStatisticsEnabled": false
+  }
+ },
+ "files": {
+  "a.txt": "A\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Unknown tool.",
+   "calls": [
+    {
+     "id": "call_q1",
+     "name": "bash",
+     "args": "{\"command\": \"ls\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16000,
+    "total_tokens": 16020
+   }
+  },
+  {
+   "reasoning": "Missing argument.",
+   "calls": [
+    {
+     "id": "call_q2",
+     "name": "run_shell_command",
+     "args": "{\"description\": \"no command\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16100,
+    "total_tokens": 16120
+   }
+  },
+  {
+   "reasoning": "Unclosed string.",
+   "calls": [
+    {
+     "id": "call_q3",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo hi",
+     "pieces": 2
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16200,
+    "total_tokens": 16220
+   }
+  },
+  {
+   "reasoning": "Integer keys.",
+   "calls": [
+    {
+     "id": "call_q4",
+     "name": "grep_search",
+     "args": "{\"pattern\": \"A\", \"10\": 1, \"2\": \"x\", \"path\": \"__APP__\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16300,
+    "total_tokens": 16320
+   }
+  },
+  {
+   "reasoning": "Nothing to say.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16400,
+    "total_tokens": 16420
+   }
+  },
+  {
+   "status": 500,
+   "errorBody": "{\"error\":{\"message\":\"upstream busy\"}}"
+  },
+  {
+   "reasoning": "After the error.",
+   "text": "Writing.\n</think>",
+   "calls": [
+    {
+     "id": "call_q5",
+     "name": "write_file",
+     "args": "{\"file_path\": \"__APP__/b.txt\", \"content\": \"B\\n\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16500,
+    "total_tokens": 16520
+   }
+  },
+  {
+   "reasoning": "Cut off.",
+   "calls": [
+    {
+     "id": "call_q6",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo cut"
+    }
+   ],
+   "finish": "length",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16600,
+    "total_tokens": 16620
+   }
+  },
+  {
+   "reasoning": "Wrap up.",
+   "text": "Done with the edge cases.\n</think>",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16700,
+    "total_tokens": 16720
+   }
+  },
+  {
+   "reasoning": "Spare.",
+   "text": "Spare reply.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16800,
+    "total_tokens": 16820
+   }
+  },
+  {
+   "reasoning": "Spare 2.",
+   "text": "Spare reply 2.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16900,
+    "total_tokens": 16920
+   }
+  }
+ ],
+ "extraction": [
+  {
+   "text": "Nothing.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 5000,
+    "total_tokens": 5020
+   }
+  }
+ ]
+}

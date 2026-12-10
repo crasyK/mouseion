@@ -1,0 +1,17 @@
+{
+ "note": "An overflow on the first request with a short task: the summary is not smaller than the span, the compaction fails and dsh's run ends with the original error.",
+ "task": "Short.",
+ "replies": [
+  {
+   "status": 400,
+   "body": "{\"error\": {\"message\": \"This model's maximum context length is 524288 tokens. However, you requested 600009 tokens.\"}}"
+  }
+ ],
+ "compaction": [
+  {
+   "content": [
+    "## Primary Request and Intent\n- Short\n"
+   ]
+  }
+ ]
+}

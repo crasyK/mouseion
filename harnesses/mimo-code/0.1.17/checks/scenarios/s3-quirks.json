@@ -1,0 +1,125 @@
+{
+ "task": "Exercise error paths in this test. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, so nothing depends on the length.",
+ "files": {
+  "a.txt": "one\ntwo\nthree\n"
+ },
+ "title": [
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-title1",
+     "name": "StructuredOutput",
+     "arguments": "{\"title\": \"Error paths\"}"
+    }
+   ]
+  }
+ ],
+ "replies": [
+  {
+   "reasoning": "Bad JSON.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q1",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\", \"description\": "
+    }
+   ]
+  },
+  {
+   "reasoning": "Empty args.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q2",
+     "name": "read",
+     "arguments": ""
+    }
+   ]
+  },
+  {
+   "reasoning": "Unknown tool.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q3",
+     "name": "shell",
+     "arguments": "{\"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Wrong type.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q4",
+     "name": "read",
+     "arguments": "{\"file_path\": \"a.txt\", \"offset\": \"2\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Extra key and capital name.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q5",
+     "name": "read",
+     "arguments": "{\"file_path\": \"a.txt\", \"foo\": 1, \"limit\": 1}"
+    },
+    {
+     "id": "chatcmpl-tool-q6",
+     "name": "Read",
+     "arguments": "{\"file_path\": \"a.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Split escape.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q7",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo \\u00 e9\", \"description\": \"echo\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Missing file and failing command.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q8",
+     "name": "read",
+     "arguments": "{\"file_path\": \"nope.txt\"}"
+    },
+    {
+     "id": "chatcmpl-tool-q9",
+     "name": "bash",
+     "arguments": "{\"command\": \"exit 3\", \"description\": \"fail\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Wrong type, not coerced.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q10",
+     "name": "bash",
+     "arguments": "{\"command\": 5, \"description\": \"num\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Whitespace text with a call.",
+   "content": "   ",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q11",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo hi\", \"description\": \"echo\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "",
+   "content": "Done."
+  }
+ ],
+ "name": "s3-quirks"
+}

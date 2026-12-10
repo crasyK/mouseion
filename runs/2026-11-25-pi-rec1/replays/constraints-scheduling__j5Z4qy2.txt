@@ -1,0 +1,7 @@
+recording: recordings/constraints-scheduling__j5Z4qy2.jsonl
+calls: 4 (0 failed and retried)
+request 1 (seq 1): identical, same bytes
+request 2 (seq 2): identical, same bytes
+request 3 (seq 3): identical, same bytes
+request 4 (seq 4): identical, same bytes
+TOKEN-IDENTICAL (4 of 4 requests also byte-identical)

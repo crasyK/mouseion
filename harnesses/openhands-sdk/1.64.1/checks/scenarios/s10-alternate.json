@@ -1,0 +1,110 @@
+{
+ "name": "s10-alternate",
+ "task": "Alternate.\n",
+ "replies": [
+  {
+   "reasoning": "w",
+   "calls": [
+    {
+     "id": "call_x0",
+     "name": "task_tracker",
+     "arguments": "{\"command\":\"view\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w",
+   "calls": [
+    {
+     "id": "call_x1",
+     "name": "task_tracker",
+     "arguments": "{\"command\":\"view\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w",
+   "calls": [
+    {
+     "id": "call_x2",
+     "name": "task_tracker",
+     "arguments": "{\"command\":\"view\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "alt",
+   "calls": [
+    {
+     "id": "call_t0",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo a\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "alt",
+   "calls": [
+    {
+     "id": "call_t1",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo b\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "alt",
+   "calls": [
+    {
+     "id": "call_t2",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo a\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "alt",
+   "calls": [
+    {
+     "id": "call_t3",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo b\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "alt",
+   "calls": [
+    {
+     "id": "call_t4",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo a\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "alt",
+   "calls": [
+    {
+     "id": "call_t5",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo b\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "alt",
+   "calls": [
+    {
+     "id": "call_t6",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo a\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "end",
+   "content": "Done."
+  }
+ ]
+}

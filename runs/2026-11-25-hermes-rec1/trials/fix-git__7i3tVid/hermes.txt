@@ -1,0 +1,24 @@
+│ _includes/about.md
+│ @@ -1,9 +1,3 @@
+│ -<<<<<<< HEAD
+│ -I am a sixth PhD candidate at the [Paul G. Allen School of Computer Science & Engineering](https://www.cs.washington.edu/) at The University of Washington, where I am advised by [Tim Althoff](http://www.timalthoff.com/). I am affiliated with [UW NLP](https://twitter.com/uwnlp).
+│ -
+│ - Previously, I was a Student Researcher at [Google Research](https://research.google/), an ML Research Intern at [Apple Health AI](https://machinelearning.apple.com/work-with-us) and a data scientist and the second full-time employee at [HealthRhythms](https://www.healthrhythms.com). 
+│ -=======
+│  I am a Postdoctoral Researcher at Stanford CS.
+│
+│  Previously, I was a Student Researcher at [Google Research](https://research.google/), an ML Research Intern at [Apple Health AI](https://machinelearning.apple.com/work-with-us) and a data scientist and the second full-time employee at [HealthRhythms](https://www.healthrhythms.com). 
+│ ->>>>>>> c499730 (Move to Stanford)
+Your changes are back on master. What happened: you were on a detached HEAD (at HEAD~1) when you committed "Move to Stanford", so checking out master left that commit dangling — it wasn't on any branch, only reachable through the reflog.
+
+What I did:
+
+- Recovered the dangling commit `c499730` ("Move to Stanford") and cherry-picked it onto master as `86e05dd` — same content, cleaner than a merge commit since it was based one commit behind master.
+- Resolved one conflict in `_includes/about.md`: master's "off the job market woo" commit and your Stanford commit both rewrote the intro. I kept the Stanford version ("I am a Postdoctoral Researcher at Stanford CS."), which drops the "looking for a full time job!" line — flag it if you actually wanted that kept.
+- The other changed file, `_layouts/default.html`, applied cleanly.
+
+Verified: `git log` shows the commit on master, working tree clean, and the diff vs the previous commit matches the original 2-file change (19 insertions, 17 deletions).
+
+One note: I didn't push — run `git push origin master` when you're ready, or tell me to.
+
+session_id: local-d8a8a5616675be999be87c7b76a328c87b638d6ce5014d7af78b5e431e2b6320

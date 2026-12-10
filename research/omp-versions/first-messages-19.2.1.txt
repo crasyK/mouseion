@@ -1,0 +1,11 @@
+# The first user message: one message, two text parts (JSON below, then each part's text)
+
+{"role": "user", "content": [{"type": "text", "text": "<system-reminder>\nToday: ${DATE}; current working directory: '${CWD}'. Do not repeat this information in your reply.\n</system-reminder>"}, {"type": "text", "text": "Write hello to out.txt"}]}
+
+## part 1
+<system-reminder>
+Today: ${DATE}; current working directory: '${CWD}'. Do not repeat this information in your reply.
+</system-reminder>
+
+## part 2 (the task as given)
+Write hello to out.txt

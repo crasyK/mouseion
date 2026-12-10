@@ -1,0 +1,10 @@
+[
+ {"label":"main1","reply":{"reasoning":"I will look at the file and run a command.","content":"","tool_calls":[
+   {"id":"call_aaa111","name":"bash","arguments":"{\"command\": \"echo hi && ls\"}"},
+   {"id":"call_bbb222","name":"read","arguments":"{\"path\": \"notes.txt\"}"}],
+   "usage":{"prompt_tokens":9000,"completion_tokens":40,"total_tokens":9040}}},
+ {"label":"main2","reply":{"reasoning":"Now write the file.","content":"","tool_calls":[
+   {"id":"call_ccc333","name":"write","arguments":"{\"path\":\"out.txt\",\"content\":\"hello\\n\"}"}],
+   "usage":{"prompt_tokens":9400,"completion_tokens":30,"total_tokens":9430}}},
+ {"label":"main3","reply":{"reasoning":"Done.","content":"Wrote hello to out.txt.","usage":{"prompt_tokens":9600,"completion_tokens":10,"total_tokens":9610}}}
+]

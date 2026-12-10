@@ -1,0 +1,4 @@
+entry,from_ref,to_ref,src_prompt_lines_changed,src_toolschema_lines_changed,src_loop_lines_changed,rendered_prompt_chars,rendered_prompt_lines_changed,rendered_prompt_chars_changed,tools,tools_added,tools_removed,tools_desc_changed,tools_params_changed,rendered_tools_json_lines_changed,rendered_tools_json_chars_changed
+hermes,v0.22.1,v0.22.6,74,814,20135,15498->12014,51,3629,19->19,1,1,8,2,260,10256
+pi,v1.2.0,v1.5.2,80,142,11253,2535->2088,17,784,4->4,0,0,0,0,0,0
+swe-agent,v1.1.0,3ea751c087f32b16e039a2233dd6eefecef325d5,479,351,562,,,,3->3,0,0,0,1,2,40

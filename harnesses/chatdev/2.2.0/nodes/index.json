@@ -1,0 +1,11 @@
+{
+  "Programmer Code Review": "nodes/programmer-code-review.yaml",
+  "Programmer Test Modification": "nodes/programmer-test-modification.yaml",
+  "Chief Executive Officer": "nodes/chief-executive-officer.yaml",
+  "Programmer Code Complete": "nodes/programmer-code-complete.yaml",
+  "Programmer Coding": "nodes/programmer-coding.yaml",
+  "Chief Product Officer": "nodes/chief-product-officer.yaml",
+  "Programmer Test Error Summary": "nodes/programmer-test-error-summary.yaml",
+  "Code Reviewer": "nodes/code-reviewer.yaml",
+  "Software Test Engineer": "nodes/software-test-engineer.yaml"
+}

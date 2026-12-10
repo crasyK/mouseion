@@ -1,0 +1,48 @@
+{
+  "name": "06-route-call",
+  "about": "A route that calls the model without an agent (call: system + prompt) and publishes the result; a second route wakes the agent with it (an untrusted run, ~u).",
+  "pine": {
+    "http": {
+      "hooks": {
+        "notes": {
+          "open": true
+        }
+      }
+    },
+    "routes": [
+      {
+        "name": "summarise",
+        "on": "hook/notes",
+        "call": {
+          "system": "Answer in one line.",
+          "prompt": "Summarise this note: {{payload.text}}"
+        },
+        "publish": {
+          "topic": "notes/summary"
+        }
+      },
+      {
+        "name": "file-summary",
+        "on": "notes/summary",
+        "agent": "main",
+        "session": "notes",
+        "prompt": "File this summary: {{payload.text}}"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "sleep": 2000
+    },
+    {
+      "hook": "notes",
+      "body": {
+        "text": "Lunch with Ana moved to Friday, 13:00, same place."
+      }
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

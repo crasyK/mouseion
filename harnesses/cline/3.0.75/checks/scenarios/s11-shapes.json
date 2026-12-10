@@ -1,0 +1,75 @@
+{
+ "note": "Argument shapes Cline's lenient schemas accept: read_files aliases (file_path, paths, a bare string list, numbers as strings), run_commands as {command}, a structured command, a JSON string for the list, extra keys; a repair that adds a key the schema strips; arguments that are a JSON string; then submit.",
+ "task": "Inspect the notes.",
+ "files": {
+  "notes.txt": "one\ntwo\nthree\n"
+ },
+ "replies": [
+  {
+   "reasoning": [
+    "Aliases."
+   ],
+   "calls": [
+    {
+     "id": "call_a1",
+     "name": "read_files",
+     "args": "{\"file_path\": \"@APP@/notes.txt\", \"start_line\": \"2\", \"end_line\": 3}"
+    },
+    {
+     "id": "call_a2",
+     "name": "read_files",
+     "args": "{\"paths\": [\"@APP@/notes.txt\"]}"
+    },
+    {
+     "id": "call_a3",
+     "name": "read_files",
+     "args": "[\"@APP@/notes.txt\"]"
+    },
+    {
+     "id": "call_a4",
+     "name": "run_commands",
+     "args": "{\"command\": \"echo alias\"}"
+    },
+    {
+     "id": "call_a5",
+     "name": "run_commands",
+     "args": "{\"commands\": [{\"command\": \"echo\", \"args\": [\"structured\"]}], \"timeout\": 30}"
+    },
+    {
+     "id": "call_a6",
+     "name": "run_commands",
+     "args": "{\"commands\": \"[\\\"echo json-string\\\"]\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Repair adds a key."
+   ],
+   "calls": [
+    {
+     "id": "call_r1",
+     "name": "run_commands",
+     "args": "{\"commands\": [\"echo repaired\"] trailing"
+    },
+    {
+     "id": "call_r2",
+     "name": "editor",
+     "args": "{\"path\": \"@APP@/notes.txt\", \"old_text\": null, \"new_text\": \"zero\\n\", \"insert_line\": \"1\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Submit."
+   ],
+   "calls": [
+    {
+     "id": "call_x1",
+     "name": "submit_and_exit",
+     "args": "{\"summary\": \"Inspected the notes file.\", \"verified\": true, \"extra\": 1}"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "prompts": [
+  "You are solving a Terminal-Bench 2.0 task inside a Linux container.\nThe ONLY way to interact with the container is the ShellSession tool; its cwd persists between calls (tracked by the adapter).\nDefault working directory is /app.\nFile tools like Read/Write/Edit are NOT available \u2014 use shell commands (cat, sed -i, heredoc 'cat > file <<EOF') through ShellSession instead.\n\nTASK:\nFix the bug in /app/main.py so that `python3 /app/main.py` prints 42.\n\n\nWhen the task is complete, stop calling tools and say 'done'."
+ ],
+ "answers": [
+  {
+   "reasoning": "Let me look at the files first.",
+   "tool_calls": [
+    {
+     "name": "ShellSession",
+     "args": {
+      "command": "ls -la /app"
+     }
+    }
+   ]
+  },
+  {
+   "reasoning": "Now read main.py.",
+   "content": "Reading.",
+   "tool_calls": [
+    {
+     "name": "ShellSession",
+     "args": {
+      "command": "cat /app/main.py",
+      "timeout": 60
+     }
+    },
+    {
+     "name": "ShellSessionCwd",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "reasoning": "Try an unknown tool.",
+   "tool_calls": [
+    {
+     "name": "read",
+     "args": {
+      "path": "/app/main.py"
+     }
+    }
+   ]
+  },
+  {
+   "reasoning": "Fix it.",
+   "tool_calls": [
+    {
+     "name": "ShellSession",
+     "args": {
+      "command": "sed -i 's/41/42/' /app/main.py && python3 /app/main.py"
+     }
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "content": "done"
+  }
+ ],
+ "shell": [
+  "total 8\ndrwxr-xr-x 2 root root 4096 Jan 1 00:00 .\n-rw-r--r-- 1 root root 20 Jan 1 00:00 main.py\n[exit=0 cwd=/app timed_out=false backend=harbor-env]",
+  "print(41)\n[exit=0 cwd=/app timed_out=false backend=harbor-env]",
+  "/app\n[exit=0 cwd=/app timed_out=false backend=harbor-env]",
+  "42\n[exit=0 cwd=/app timed_out=false backend=harbor-env]"
+ ]
+}

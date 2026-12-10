@@ -1,0 +1,9 @@
+{
+  "task": "Run a command, then send a broken call.",
+  "replies": [
+    {"content": ["First."], "calls": [{"id": "chatcmpl-tool-r000000000000001", "name": "exec", "args": "{\"command\": \"echo ok\"}"}]},
+    {"content": ["Broken."], "calls": [{"id": "chatcmpl-tool-r000000000000002", "name": "exec", "args": "{\"command\": \"echo"}]},
+    {"reasoning": ["again"], "calls": [{"id": "chatcmpl-tool-r000000000000003", "name": "exec", "args": "{\"command\": \"echo fixed\"}"}]},
+    {"content": ["All done."]}
+  ]
+}

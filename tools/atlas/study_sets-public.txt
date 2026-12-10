@@ -1,0 +1,33 @@
+Q1 own code: share_b = own behaviour / (Fausth file + own behaviour)
+  coding: n 25, median 56.0 %, range 10.8 %–93.8 %
+  specialized: n 18, median 72.0 %, range 20.5 %–91.7 %
+  all: n 43, median 63.3 %, range 10.8 %–93.8 %
+Q5 loop share of the original (product scope, base reading); bar: median under 20 % supports
+  coding: n 25, median 17.7 %, under 20 %: 14; rules 17.3 %, least 13.4 %, most 32.5 %
+  specialized: n 18, median 29.4 %, under 20 %: 5; rules 31.5 %, least 23.9 %, most 44.1 %
+  all: n 43, median 21.8 %, under 20 %: 19; rules 21.3 %, least 16.1 %, most 35.7 %
+  repository scope coding: median 16.8 %, under 20 %: 16 of 25
+  repository scope specialized: median 21.0 %, under 20 %: 8 of 18
+  repository scope all: median 18.9 %, under 20 %: 24 of 43
+  where the rest goes (median share per group, rules):
+    coding: ui 21.4 %, integrations 19.8 %, loop 17.3 %, config 11.3 %, util 8.7 %, tools 7.9 %, storage 2.7 %, skill 1.0 %, perm 1.0 %, core 0.0 %
+    specialized: ui 5.7 %, integrations 16.7 %, loop 31.5 %, config 5.8 %, util 4.7 %, tools 3.2 %, storage 0.4 %, skill 0.2 %, perm 0.0 %, core 0.0 %
+    all: ui 18.4 %, integrations 19.7 %, loop 21.3 %, config 9.9 %, util 6.5 %, tools 6.0 %, storage 1.3 %, skill 0.6 %, perm 0.6 %, core 0.0 %
+Q2 mechanisms in >= 3 harnesses; bar: over 50 % for "few distinct ideas"
+  coding: 147 mechanisms, >=3 68 (46.3 %), unique 67 (45.6 %), per entry 24, an entry's common share median 86.2 %
+  specialized: 112 mechanisms, >=3 21 (18.8 %), unique 67 (59.8 %), per entry 12.0, an entry's common share median 48.5 %
+  all: 201 mechanisms, >=3 81 (40.3 %), unique 100 (49.8 %), per entry 19, an entry's common share median 84.0 %
+Q3 prompts and tools
+  pairs coding-coding: n 300, prompt Jaccard median 0.0 % (max 70.0), pairs with any overlap 53, tool-name Jaccard median 0.0 %
+  pairs specialized-specialized: n 153, prompt Jaccard median 0.0 % (max 0.2), pairs with any overlap 4, tool-name Jaccard median 0.0 %
+  pairs coding-specialized: n 450, prompt Jaccard median 0.0 % (max 1.4), pairs with any overlap 29, tool-name Jaccard median 0.0 %
+  pairs all: n 903, prompt Jaccard median 0.0 %, tool-name Jaccard median 0.0 %
+  coding: n 25, offer tools 24; found-in-any-other median 1.4 %; capabilities shell / code exec 23, edit 20, read 18, write / create 16, search files 14, skills 13, subagents 11, plans / todos / goals 11, scheduling / background 10, web 10, ask the user 9, tool search / MCP 6
+  specialized: n 18, offer tools 12; found-in-any-other median 0.3 %; capabilities other 8, search files 8, read 7, ask the user 6, edit 5, write / create 5, skills 5, shell / code exec 4, web 4, subagents 4, memory 3, plans / todos / goals 3
+  all: n 43, offer tools 36; found-in-any-other median 0.9 %; capabilities shell / code exec 27, read 25, edit 25, search files 22, write / create 21, skills 18, subagents 15, ask the user 15, plans / todos / goals 14, web 14, other 12, scheduling / background 12
+Q4 churn over the 12 months to the entry version (monthly points)
+  coding: 25 entries, 209 intervals; prompt changed 184 (88.0 %), tool schema 180 (86.1 %), loop 202 (96.7 %); model-facing share of churn median 19.8 %; prompt churn / prompt now median 1.54; loop churn / loop now 1.75
+  specialized: 16 entries, 67 intervals; prompt changed 30 (44.8 %), tool schema 23 (34.3 %), loop 49 (73.1 %); model-facing share of churn median 28.5 %; prompt churn / prompt now median 0.20; loop churn / loop now 0.59
+  all: 41 entries, 276 intervals; prompt changed 214 (77.5 %), tool schema 203 (73.6 %), loop 251 (90.9 %); model-facing share of churn median 22.8 %; prompt churn / prompt now median 1.21; loop churn / loop now 1.11
+  specialized (entries with >= 3 intervals): 7 entries, 53 intervals; prompt changed 24 (45.3 %), tool schema 17 (32.1 %), loop 36 (67.9 %); model-facing share of churn median 28.5 %; prompt churn / prompt now median 0.72; loop churn / loop now 0.95
+  all (entries with >= 3 intervals): 30 entries, 259 intervals; prompt changed 205 (79.2 %), tool schema 194 (74.9 %), loop 235 (90.7 %); model-facing share of churn median 22.3 %; prompt churn / prompt now median 1.51; loop churn / loop now 1.62

@@ -1,0 +1,8 @@
+{
+ "note": "Arguments that don't parse (even after pi-ai's repair) end dsh's run (MALFORMED_RESPONSE, not retried).",
+ "task": "Show the date.",
+ "replies": [
+  {"reasoning": ["One call."], "calls": [{"id": "call_d1", "name": "bash", "args": "{\"description\": \"Date\", \"command\": \"date -u +%Y\"}"}]},
+  {"calls": [{"id": "call_d2", "name": "bash", "args": "{\"description\": \"Broken\", \"command\": \"ls\""}]}
+ ]
+}

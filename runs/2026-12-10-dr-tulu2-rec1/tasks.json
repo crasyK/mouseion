@@ -1,0 +1,66 @@
+{
+ "note": "Open Deep Research's tasks (runs/2026-12-10-open-deep-research-rec1/tasks.json), unchanged, for comparison; the questions decrypted on the PC only (~/mouseion/odr/questions/<task>.txt).",
+ "smoke": {
+  "name": "smoke",
+  "question": "What does the BM25 ranking function score, and which two parameters control term-frequency saturation and document-length normalisation?"
+ },
+ "browsecomp_plus": {
+  "dataset": "Tevatron/browsecomp-plus",
+  "revision": "144cff8e35b5eaef7e526346aa60774a9deb941f",
+  "split": "test",
+  "licence": "MIT (dataset card); questions XOR-encrypted with the canary password, never to appear as plain text online",
+  "selection": "random.Random(20261210).sample(sorted query ids of topics-qrels/qrel_golds.txt at BrowseComp-Plus 046949032b03 (830 ids, sha256 b875af4a745712bee7a94f464ed989232f8c77977c31824428470e11dcb28c73), 10)",
+  "query_ids": [
+   244,
+   413,
+   481,
+   502,
+   513,
+   673,
+   747,
+   769,
+   876,
+   1089
+  ]
+ },
+ "index": {
+  "dataset": "Tevatron/browsecomp-plus-indexes",
+  "revision": "b3f37f70c33829eb09d04784a54277a31871fd63",
+  "include": "bm25/*",
+  "files": 15,
+  "bytes": 2170624147
+ },
+ "corpus": {
+  "dataset": "Tevatron/browsecomp-plus-corpus",
+  "revision": "b27b02bc3e45511b8b82a13e6f90ce761df726f6",
+  "licence": "MIT",
+  "documents": 100195,
+  "form": "DR Tulu's corpus.sqlite + documents/*.jsonl (prepare-corpus.py)"
+ },
+ "tasks": [
+  "smoke",
+  "bcp-244",
+  "bcp-413",
+  "bcp-481",
+  "bcp-502",
+  "bcp-513",
+  "bcp-673",
+  "bcp-747",
+  "bcp-769",
+  "bcp-876",
+  "bcp-1089"
+ ],
+ "question_sha256": {
+  "smoke": "066e2eeeb7be079b36046c6f4880eba13eed206841784ce89c313ba589c7aad9",
+  "bcp-769": "3d05029ef53a95f7681c43b1e5abe91c9845888f567a421249c3a65799339930",
+  "bcp-244": "8b93fe68d84741a217eacaaf10b004ba93e96c27230393c0e0e401ae316828ba",
+  "bcp-481": "0df570cd7cd547301d4c3912e3905cf2fb7ea24edd4f526b0125d9af17e884d4",
+  "bcp-502": "3afc0c37b1cc8a44643d4b44a2930c3a678d2973d675ce1de71695d3af4e3da4",
+  "bcp-513": "c863b81b4999bc0563a454f4ed0a94cf02eb6ac5b9ab5fa2881cf4005f5f3734",
+  "bcp-876": "39ccb7fab749869cd6b1c79acd4d6d6ac307c543fc00d1a2b70b6e8e6b45d3af",
+  "bcp-673": "2a49504353604b329659a86e7f196ed6ce470e24345ad789dc9bf7a4c6126c61",
+  "bcp-747": "706f8130aba381b6964d582169fc1ae53349f4f148d35437b66a88a009e7f05a",
+  "bcp-1089": "8ad277ef0b725ea229d22c617f8f9c3d4142f72dac4d4df8bfe4dcc9a63214e5",
+  "bcp-413": "5f0d5408c4d4865b75d3c700eef7d304c8232ea9f2ba3398f63b82ea8335e222"
+ }
+}

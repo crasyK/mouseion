@@ -1,0 +1,9 @@
+{
+  "task": "Run a slow command.",
+  "replies": [
+    {"content": ["Starting."], "calls": [{"id": "chatcmpl-tool-p000000000000001", "name": "exec", "args": "{\"command\": \"echo start; sleep 13; echo end\"}"}]},
+    {"content": ["Polling."], "calls": [{"id": "chatcmpl-tool-p000000000000002", "name": "process", "args": "{\"action\": \"poll\", \"sessionId\": \"WILL-NOT-MATCH\"}"}]},
+    {"content": ["Listing."], "calls": [{"id": "chatcmpl-tool-p000000000000003", "name": "process", "args": "{\"action\": \"list\"}"}]},
+    {"content": ["Done."]}
+  ]
+}

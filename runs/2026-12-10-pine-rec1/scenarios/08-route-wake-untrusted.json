@@ -1,0 +1,36 @@
+{
+  "name": "08-route-wake-untrusted",
+  "about": "A route that wakes the agent with an untrusted event (a webhook): a run apart, session alarms~u, five tools, mode safe.",
+  "pine": {
+    "http": {
+      "hooks": {
+        "alarm": {
+          "open": true
+        }
+      }
+    },
+    "routes": [
+      {
+        "name": "wake",
+        "on": "hook/alarm",
+        "agent": "main",
+        "session": "alarms"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "sleep": 2000
+    },
+    {
+      "hook": "alarm",
+      "body": {
+        "text": "Smoke alarm in the kitchen went off at 12:01."
+      }
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

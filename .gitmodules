@@ -1,0 +1,3 @@
+[submodule "fausth"]
+	path = fausth
+	url = https://github.com/crasyK/fausth

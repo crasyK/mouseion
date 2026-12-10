@@ -1,0 +1,11 @@
+{
+ "note": "A length stop that carries a tool call; a length stop with no usage output; then a final answer.",
+ "task": "List the files.",
+ "files": {"notes.txt": "some notes\n"},
+ "replies": [
+  {"reasoning": ["List."], "calls": [{"id": "call_l1", "name": "bash", "args": "{\"command\": \"ls\"}"}], "finish": "length"},
+  {"reasoning": ["cut"], "finish": "length", "usage": {"completion_tokens": 0, "prompt_tokens": 9000}},
+  {"reasoning": ["ok"], "content": ["Done."]},
+  {"content": ["Done again."]}
+ ]
+}

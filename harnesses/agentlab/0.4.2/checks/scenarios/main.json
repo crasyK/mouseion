@@ -1,0 +1,9 @@
+{"task": "smoke", "about": "parse retries (no tags, an unknown action), an HTTP 500 the SDK sends again, a bid that doesn't exist (the environment's error in the next step), an action in a code block, non-ASCII, OpenRouter's reasoning member, then the right click: the episode ends with MiniWoB's reward",
+ "replies": [
+  {"content": "I will look at the page first.", "reasoning": "thinking about it"},
+  {"content": "<think>\nClick it.\n</think>\n<action>\nfoo(1)\n</action>"},
+  {"status": 500, "error": "upstream hiccup"},
+  {"content": "<think>\nDie Schaltfläche ✓ — try a bid.\n</think>\n<action>\nclick(\"zzz\")\n</action>", "reasoning": "r ü"},
+  {"content": "<think>That failed.</think>\nI'll wait:\n```python\nnoop()\n```"},
+  {"click": "Click Me!"}
+ ]}

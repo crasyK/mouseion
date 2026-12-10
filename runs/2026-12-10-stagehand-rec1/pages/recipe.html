@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Weeknight recipes</title>
+<style>
+.menu { display: none; border: 1px solid #888; padding: 4px; }
+.menu.open { display: block; }
+.menu li { cursor: pointer; list-style: none; padding: 2px; }
+</style></head>
+<body>
+<h1>Weeknight recipes</h1>
+<p>Lentil soup, serves 4. Ready in 40 minutes.</p>
+<div id="servings-picker">
+  <span>Servings:</span>
+  <button id="servings-toggle" aria-haspopup="listbox" aria-expanded="false">4 servings</button>
+  <ul class="menu" id="servings-menu" role="listbox">
+    <li role="option" data-n="2">2 servings</li>
+    <li role="option" data-n="4">4 servings</li>
+    <li role="option" data-n="6">6 servings</li>
+    <li role="option" data-n="8">8 servings</li>
+  </ul>
+</div>
+<h2>Ingredients</h2>
+<ul id="ingredients">
+  <li><span class="q" data-base="200">200</span> g red lentils</li>
+  <li><span class="q" data-base="1">1</span> onion</li>
+  <li><span class="q" data-base="1000">1000</span> ml vegetable stock</li>
+</ul>
+<p id="status">Showing amounts for 4 servings.</p>
+<script>
+(function () {
+  var toggle = document.getElementById('servings-toggle'), menu = document.getElementById('servings-menu');
+  toggle.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('li').forEach(function (li) {
+    li.addEventListener('click', function () {
+      var n = Number(li.dataset.n);
+      toggle.textContent = n + ' servings';
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.querySelectorAll('.q').forEach(function (q) { q.textContent = String(Number(q.dataset.base) * n / 4); });
+      document.getElementById('status').textContent = 'Showing amounts for ' + n + ' servings.';
+    });
+  });
+})();
+</script>
+</body>
+</html>

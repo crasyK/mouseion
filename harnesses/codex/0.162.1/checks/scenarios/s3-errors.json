@@ -1,0 +1,68 @@
+{
+ "name": "s3-errors",
+ "task": "Try a few things.",
+ "replies": [
+  {
+   "reasoning": "Try bash.",
+   "calls": [
+    {
+     "id": "call_e1",
+     "name": "bash",
+     "arguments": "{\"command\":\"echo hi\"}"
+    }
+   ]
+  },
+  {
+   "content": "Trying exec_command with bad JSON.",
+   "calls": [
+    {
+     "id": "call_e2",
+     "name": "exec_command",
+     "arguments": "{\"cmd\": \"echo"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_e3",
+     "name": "exec_command",
+     "arguments": "{\"yield_time_ms\": 10}"
+    },
+    {
+     "id": "call_e4",
+     "name": "exec_command",
+     "arguments": "{\"cmd\": 5}"
+    },
+    {
+     "id": "call_e5",
+     "name": "write_stdin",
+     "arguments": "{\"session_id\": 999, \"chars\": \"\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_e6",
+     "name": "request_user_input",
+     "arguments": "{\"questions\":[{\"header\":\"Q\",\"id\":\"q1\",\"question\":\"Which?\",\"options\":[{\"label\":\"A\",\"description\":\"a\"},{\"label\":\"B\",\"description\":\"b\"}]}]}"
+    },
+    {
+     "id": "call_e7",
+     "name": "view_image",
+     "arguments": "{\"path\":\"/nonexistent.png\"}"
+    },
+    {
+     "id": "call_e8",
+     "name": "exec_command",
+     "arguments": ""
+    }
+   ]
+  },
+  {
+   "reasoning": "Enough.",
+   "content": "Finished."
+  }
+ ]
+}

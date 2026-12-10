@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "submit_review",
+        "description": "Submit a review evaluating the output of the training script.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "is_bug": {
+              "type": "boolean",
+              "description": "true if the output log shows that the execution failed or has some bug, otherwise false."
+            },
+            "summary": {
+              "type": "string",
+              "description": "if there is a bug, propose a fix. Otherwise, write a short summary (2-3 sentences) describing the empirical findings."
+            },
+            "metric": {
+              "type": "number",
+              "description": "If the code ran successfully, report the value of the validation metric. Otherwise, leave it null."
+            },
+            "lower_is_better": {
+              "type": "boolean",
+              "description": "true if the metric should be minimized (i.e. a lower metric value is better, such as with MSE), false if the metric should be maximized (i.e. a higher metric value is better, such as with accuracy)."
+            }
+          },
+          "required": [
+            "is_bug",
+            "summary",
+            "metric",
+            "lower_is_better"
+          ]
+        }
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "function",
+    "function": {
+      "name": "submit_review"
+    }
+  }
+}

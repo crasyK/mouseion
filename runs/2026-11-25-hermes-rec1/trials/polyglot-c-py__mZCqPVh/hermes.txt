@@ -1,0 +1,132 @@
+│ polyglot/main.py.c
+│ @@ -0,0 +1,75 @@
+│ +#if 0
+│ +r"""
+│ +#endif
+│ +#include <stdio.h>
+│ +#include <stdlib.h>
+│ +
+│ +int main(int argc, char **argv) {
+│ +    if (argc < 2) {
+│ +        fprintf(stderr, "usage: %s N\n", argv[0]);
+│ +        return 1;
+│ +    }
+│ +    long n = strtol(argv[1], NULL, 10);
+│ +    if (n < 0) {
+│ +        fprintf(stderr, "N must be >= 0\n");
+│ +        return 1;
+│ +    }
+│ +    /* f(n) has about 0.209*n digits; n/4 + 8 is a safe capacity */
+│ +    size_t cap = (size_t)(n / 4) + 8;
+│ +    unsigned char *p0 = (unsigned char *)malloc(cap);
+│ +    unsigned char *p1 = (unsigned char *)malloc(cap);
+│ +    unsigned char *pt = (unsigned char *)malloc(cap);
+│ +    if (!p0 || !p1 || !pt) {
+│ +        fprintf(stderr, "out of memory\n");
+│ +        return 1;
+│ +    }
+│ +    int l0 = 1, l1 = 1;
+│ +    p0[0] = 0; /* f(0) */
+│ +    p1[0] = 1; /* f(1) */
+│ +    for (long i = 0; i < n; i++) {
+│ +        /* pt = p0 + p1, digits stored least-significant first */
+│ +        int lt = (l0 > l1) ? l0 : l1;
+│ +        int carry = 0;
+│ +        for (int j = 0; j < lt; j++) {
+│ +            int s = carry + (j < l0 ? p0[j] : 0) + (j < l1 ? p1[j] : 0);
+│ +            pt[j] = (unsigned char)(s % 10);
+│ +            carry = s / 10;
+│ +        }
+│ +        if (carry) {
+│ +            pt[lt] = (unsigned char)carry;
+│ +            lt++;
+│ +        }
+│ +        /* rotate: p0 <- p1, p1 <- pt, pt <- old p0 */
+│ +        unsigned char *sp = p0; p0 = p1; p1 = pt; pt = sp;
+│ +        int sl = l0; l0 = l1; l1 = lt;
+│ +    }
+│ +    for (int j = l0 - 1; j >= 0; j--) {
+│ +        putchar('0' + p0[j]);
+│ +    }
+│ +    putchar('\n');
+│ +    free(p0);
+│ +    free(p1);
+│ +    free(pt);
+│ +    return 0;
+│ +}
+│ +#if 0
+│ +"""
+│ +import sys
+│ +
+│ +
+│ +def main():
+│ +    if len(sys.argv) < 2:
+│ +        sys.stderr.write("usage: " + sys.argv[0] + " N\n")
+│ +        sys.exit(1)
+│ +    n = int(sys.argv[1])
+│ +    if n < 0:
+│ +        sys.stderr.write("N must be >= 0\n")
+│ +        sys.exit(1)
+│ +    a, b = 0, 1
+│ +    for _ in range(n):
+│ +        a, b = b, a + b
+│ +    print(a)
+│ +
+│ +
+│ +main()
+│ +#endif
+│ polyglot/main.py.c
+│ @@ -1,5 +1,5 @@
+│  #if 0
+│ -r"""
+│ +r""" "
+│  #endif
+│  #include <stdio.h>
+│  #include <stdlib.h>
+│ polyglot/main.py.c
+│ @@ -41,7 +41,7 @@
+│          }
+│          /* rotate: p0 <- p1, p1 <- pt, pt <- old p0 */
+│          unsigned char *sp = p0; p0 = p1; p1 = pt; pt = sp;
+│ -        int sl = l0; l0 = l1; l1 = lt;
+│ +        int sl = l0; l0 = l1; l1 = lt; (void)sl;
+│      }
+│      for (int j = l0 - 1; j >= 0; j--) {
+│          putchar('0' + p0[j]);
+│ polyglot/main.py.c
+│ @@ -53,7 +53,7 @@
+│      return 0;
+│  }
+│  #if 0
+│ -"""
+│ +""" # "
+│  import sys
+│
+│
+│ polyglot/main.py.c
+│ @@ -41,7 +41,7 @@
+│          }
+│          /* rotate: p0 <- p1, p1 <- pt, pt <- old p0 */
+│          unsigned char *sp = p0; p0 = p1; p1 = pt; pt = sp;
+│ -        int sl = l0; l0 = l1; l1 = lt; (void)sl;
+│ +        l0 = l1; l1 = lt;
+│      }
+│      for (int j = l0 - 1; j >= 0; j--) {
+│          putchar('0' + p0[j]);
+Done — `/app/polyglot/main.py.c` is written and verified. One note: this box has Python 3.14.9 / gcc 13.3.0 (yours: 3.12.3 / 13.2.0), but the constructs used are stable across all of those.
+
+Verified by real runs:
+- `gcc -Wall -Wextra` compiles with zero warnings; `python3` parses with zero warnings
+- Outputs match exactly for N = 0, 1, 2, 3, 5, 10, 20, 50, 92, 93, 94, 100, 500, 1000, 4787 (bignum on both sides, so no 64-bit overflow — f(93)+ works in C too)
+- Missing arg and negative N both print a usage/error to stderr and exit 1 in both languages
+
+How the polyglot works:
+
+- Lines starting with `#` are comments to Python, but preprocessor directives to C — that's the hinge.
+- Python sees `#if 0` as a comment, then `r""" "` opens a raw triple-quoted string that swallows the entire C body, closing at `""" # "`. The rest is plain Python.
+- C sees `#if 0 ... #endif` strip both `"""` lines, compiles the C in between, and a second `#if 0 ... #endif` strips the Python code at the bottom.
+- The trailing ` "` / ` # "` after the triple quotes exist purely so gcc's lexer sees balanced quote pairs inside the skipped blocks (avoids "missing terminating \" character" warnings); to Python they're just string content / a trailing comment.
+
+The C side does arbitrary-precision addition in base 10 (digits stored least-significant first, buffers sized n/4 + 8 since f(n) has ≈0.209·n digits), so both implementations agree for any N you'll plausibly throw at them.
+
+session_id: local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456

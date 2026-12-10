@@ -1,0 +1,28 @@
+{
+ "task": "Look at the files and report.",
+ "git": true,
+ "files": {
+  "notes.txt": "hello\n",
+  "src/main.py": "print('x')\n",
+  "src/lib/util.py": "",
+  ".gitignore": "build/\n",
+  "build/out.bin": "x",
+  "README.md": "# t\n"
+ },
+ "replies": [
+  {
+   "reasoning": "List.",
+   "calls": [
+    {
+     "id": "call_g1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"ls -la\", \"description\": \"Run it.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Two files and a src folder."
+  }
+ ],
+ "name": "s2-files-git"
+}

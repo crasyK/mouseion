@@ -1,0 +1,57 @@
+{
+ "note": "A long tool result (pruned in the summary request), then KIT's context-overflow 400: dsh compacts (summary request, retain 0), sends the runtime context again and re-sends; later a second overflow compacts again; a third straight after fails the run (one overflow retry per reply).",
+ "task": "Print a lot of numbers.",
+ "replies": [
+  {
+   "reasoning": [
+    "Print."
+   ],
+   "calls": [
+    {
+     "id": "call_o1",
+     "name": "bash",
+     "args": "{\"description\": \"Numbers\", \"command\": \"seq 1 3000\"}"
+    }
+   ]
+  },
+  {
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: Hosted_vllmException - {\\\"error\\\":{\\\"message\\\":\\\"This model's maximum context length is 524288 tokens. However, you requested 600000 tokens. Please reduce the length of the input prompt or the number of requested output tokens.\\\",\\\"type\\\":\\\"BadRequestError\\\",\\\"code\\\":400}}\",\"type\":null,\"param\":null,\"code\":\"400\"}}"
+  },
+  {
+   "reasoning": [
+    "Continue after the checkpoint."
+   ],
+   "calls": [
+    {
+     "id": "call_o2",
+     "name": "bash",
+     "args": "{\"description\": \"More\", \"command\": \"seq 1 5\"}"
+    }
+   ]
+  },
+  {
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"litellm.ContextWindowExceededError: This model's maximum context length is 524288 tokens. However, you requested 600001 tokens.\",\"type\":null,\"param\":null,\"code\":\"400\"}}"
+  },
+  {
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"litellm.ContextWindowExceededError: This model's maximum context length is 524288 tokens. However, you requested 600002 tokens.\",\"type\":null,\"param\":null,\"code\":\"400\"}}"
+  }
+ ],
+ "compaction": [
+  {
+   "reasoning": [
+    "Summarise."
+   ],
+   "content": [
+    "## Primary Request and Intent\n- Print numbers\n"
+   ]
+  },
+  {
+   "content": [
+    "## Primary Request and Intent\n- Print numbers again"
+   ]
+  }
+ ]
+}

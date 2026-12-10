@@ -1,0 +1,87 @@
+{
+ "name": "s03-args",
+ "task": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\" ${HOME} $${X}\n\nSecond paragraph.",
+ "working_dir": "/testbed",
+ "replies": [
+  {
+   "content": "empty",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-cc01",
+     "name": "str_replace_editor",
+     "arguments": "{}"
+    }
+   ]
+  },
+  {
+   "content": "extras",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-cc02",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\", \"cwd\": \"/\", \"timeout\": 5}"
+    }
+   ]
+  },
+  {
+   "content": "insert",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-cc03",
+     "name": "str_replace_editor",
+     "arguments": "{\"command\": \"insert\", \"path\": \"/testbed/a.txt\", \"new_str\": \"x y\", \"insert_line\": \"3\"}"
+    }
+   ]
+  },
+  {
+   "content": "range",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-cc04",
+     "name": "str_replace_editor",
+     "arguments": "{\"command\": \"view\", \"path\": \"/testbed/a.txt\", \"view_range\": \"1,5\"}"
+    }
+   ]
+  },
+  {
+   "content": "enum",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-cc05",
+     "name": "str_replace_editor",
+     "arguments": "{\"command\": \"show\", \"path\": \"/testbed\"}"
+    }
+   ]
+  },
+  {
+   "content": "bye",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-cc06",
+     "name": "bash",
+     "arguments": "{\"command\": \"exit\"}"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "cmd": "str_replace_editor insert /testbed/a.txt    --new_str 'x y' --insert_line 3",
+   "stdout": "The file /testbed/a.txt has been edited. Here's the result of running `cat -n` on a snippet of the edited file:\n     1\ta\n     2\tb\n     3\tc\n     4\tx y\nReview the changes and make sure they are as expected (correct indentation, no duplicate lines, etc). Edit the file again if necessary.\n"
+  },
+  {
+   "cmd": "str_replace_editor view /testbed/a.txt  --view_range 1 , 5",
+   "stdout": "usage: str_replace_editor [-h] ...\nstr_replace_editor: error: argument --view_range: invalid int value: ','\n"
+  },
+  {
+   "cmd": "str_replace_editor show /testbed",
+   "stdout": "usage: str_replace_editor [-h] ...\nstr_replace_editor: error: argument command: invalid choice: 'show'\n"
+  }
+ ]
+}

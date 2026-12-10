@@ -1,0 +1,250 @@
+[
+ {
+  "name": "act-click",
+  "kind": "act",
+  "model": "z-ai/glm-5.3-flash",
+  "action": "click the Submit button",
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"action\":{\"elementId\":\"0-10\",\"description\":\"Submit\",\"method\":\"click\",\"arguments\":[]},\"twoStep\":false}"
+  ]
+ },
+ {
+  "name": "act-null",
+  "kind": "act",
+  "model": "z-ai/glm-5.3-flash",
+  "action": "open the settings",
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"action\":null,\"twoStep\":false}"
+  ]
+ },
+ {
+  "name": "act-extra-key",
+  "kind": "act",
+  "model": "z-ai/glm-5.3-flash",
+  "action": "click Submit",
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"action\":{\"elementId\":\"0-10\",\"description\":\"Submit\",\"method\":\"click\",\"arguments\":[],\"x\":1},\"twoStep\":false}"
+  ]
+ },
+ {
+  "name": "act-not-json",
+  "kind": "act",
+  "model": "z-ai/glm-5.3-flash",
+  "action": "click Submit",
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "I will click [0-10]."
+  ]
+ },
+ {
+  "name": "step-two",
+  "kind": "step_two",
+  "model": "z-ai/glm-5.3-flash",
+  "action": "choose Large in the size dropdown",
+  "previous": "method: click, description: Size combobox, arguments: left",
+  "dom": "[0-2] RootWebArea: Test page\n  [0-9] body\n    [0-20] listbox\n      [0-21] option: Small\n      [0-22] option: Large",
+  "replies": [
+   "{\"action\":{\"elementId\":\"0-22\",\"description\":\"Large\",\"method\":\"click\",\"arguments\":[]},\"twoStep\":false}"
+  ]
+ },
+ {
+  "name": "observe",
+  "kind": "observe",
+  "model": "z-ai/glm-5.3-flash",
+  "instruction": "find the buttons",
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"elements\":[{\"elementId\":\"0-10\",\"description\":\"Submit\",\"method\":\"click\",\"arguments\":[]}]}"
+  ]
+ },
+ {
+  "name": "observe-bad-id",
+  "kind": "observe",
+  "model": "z-ai/glm-5.3-flash",
+  "instruction": "find the buttons",
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"elements\":[{\"elementId\":\"10\",\"description\":\"Submit\",\"method\":\"click\",\"arguments\":[]}]}"
+  ]
+ },
+ {
+  "name": "extract-smoke-0",
+  "kind": "extract",
+  "model": "z-ai/glm-5.3-flash",
+  "instruction": "the code word shown on the page",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "code_word": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "code_word"
+   ]
+  },
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"code_word\": \"téxt \\\"q\\\"\", \"zz_extra\": \"kept\"}",
+   "{\"progress\":\"done\",\"completed\":true}"
+  ]
+ },
+ {
+  "name": "extract-shop-extract-0",
+  "kind": "extract",
+  "model": "z-ai/glm-5.3-flash",
+  "instruction": "every mug in the product table with its colour, price in dollars, rating and whether it is in stock",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "mugs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "colour": {
+        "type": "string"
+       },
+       "price": {
+        "type": "number"
+       },
+       "rating": {
+        "type": "number"
+       },
+       "in_stock": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "name",
+       "colour",
+       "price",
+       "rating",
+       "in_stock"
+      ]
+     }
+    }
+   },
+   "required": [
+    "mugs"
+   ]
+  },
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"mugs\": [{\"in_stock\": true, \"rating\": 12.50, \"price\": 12.50, \"colour\": \"téxt \\\"q\\\"\", \"name\": \"téxt \\\"q\\\"\", \"zz_extra\": \"kept\"}, {\"in_stock\": true, \"rating\": 12.50, \"price\": 12.50, \"colour\": \"téxt \\\"q\\\"\", \"name\": \"téxt \\\"q\\\"\", \"zz_extra\": \"kept\"}], \"zz_extra\": \"kept\"}",
+   "{\"progress\":\"done\",\"completed\":true}"
+  ]
+ },
+ {
+  "name": "extract-shop-extract-1",
+  "kind": "extract",
+  "model": "z-ai/glm-5.3-flash",
+  "instruction": "the order value above which delivery is free",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "threshold_dollars": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "threshold_dollars"
+   ]
+  },
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"threshold_dollars\": 12.50, \"zz_extra\": \"kept\"}",
+   "{\"progress\":\"done\",\"completed\":true}"
+  ]
+ },
+ {
+  "name": "extract-recipe-dropdown-1",
+  "kind": "extract",
+  "model": "z-ai/glm-5.3-flash",
+  "instruction": "the amount of red lentils in grams and the number of servings shown",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "lentils_grams": {
+     "type": "number"
+    },
+    "servings": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "lentils_grams",
+    "servings"
+   ]
+  },
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"servings\": 12.50, \"lentils_grams\": 12.50, \"zz_extra\": \"kept\"}",
+   "{\"progress\":\"done\",\"completed\":true}"
+  ]
+ },
+ {
+  "name": "extract-search-flow-3",
+  "kind": "extract",
+  "model": "z-ai/glm-5.3-flash",
+  "instruction": "the names and prices of the search results",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "results": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "price": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "price"
+      ]
+     }
+    }
+   },
+   "required": [
+    "results"
+   ]
+  },
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"results\": [{\"price\": \"téxt \\\"q\\\"\", \"name\": \"téxt \\\"q\\\"\", \"zz_extra\": \"kept\"}, {\"price\": \"téxt \\\"q\\\"\", \"name\": \"téxt \\\"q\\\"\", \"zz_extra\": \"kept\"}], \"zz_extra\": \"kept\"}",
+   "{\"progress\":\"done\",\"completed\":true}"
+  ]
+ },
+ {
+  "name": "extract-wrong-type",
+  "kind": "extract",
+  "model": "z-ai/glm-5.3-flash",
+  "instruction": "the price",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "price": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "price"
+   ]
+  },
+  "dom": "[0-2] RootWebArea: Test page é\n  [0-4] scrollable, html\n    [0-9] body\n      [0-10] button: Submit \"now\"\n      [0-12] textbox: Name\n      [0-14] combobox: Size",
+  "replies": [
+   "{\"price\":\"$12\"}"
+  ]
+ }
+]

@@ -1,0 +1,115 @@
+=== part: instructions (259 chars) ===
+# Instructions
+Review the current state of the page and all other information to find the best
+possible next action to accomplish your goal. Your answer will be interpreted
+and executed by a program, make sure to follow the formatting instructions.
+
+## Goal:
+
+=== part: goal (17 chars) ===
+Click the button.
+=== part: main (2618 chars) ===
+
+# Observation of current step:
+
+## HTML:
+<head bid="1">
+ <title bid="2">
+  Click Test Task
+ </title>
+</head>
+<div bid="10" id="wrap" visible="">
+ <div bid="11" id="query" visible="">
+ </div>
+ <div bid="12" id="area" visible="">
+  <button bid="13" clickable="" id="subbtn" style="margin-left:79px; margin-top:58px; width:74px; height:74px;" value="" visible="">
+   Click Me!
+  </button>
+ </div>
+</div>
+
+
+## AXTree:
+Note: [bid] is the unique alpha-numeric identifier at the beginning of lines for each element in the AXTree. Always use bid to refer to elements in your actions.
+
+Note: You can only interact with visible elements. If the "visible" tag is not
+present, the element is not visible on the page.
+
+RootWebArea 'Click Test Task', focused
+	[13] button 'Click Me!', clickable, visible
+
+## Focused element:
+bid='9'
+
+
+# History of interaction with the task:
+
+# Action space:
+Note: This action set allows you to interact with your environment. Most of them
+are python function executing playwright code. The primary way of referring to
+elements in the page is through bid which are specified in your observations.
+
+
+11 different types of actions are available.
+
+noop(wait_ms: float = 1000)
+mouse_move(x: float, y: float)
+mouse_click(x: float, y: float, button: Literal['left', 'middle', 'right'] = 'left')
+mouse_dblclick(x: float, y: float, button: Literal['left', 'middle', 'right'] = 'left')
+mouse_down(x: float, y: float, button: Literal['left', 'middle', 'right'] = 'left')
+mouse_up(x: float, y: float, button: Literal['left', 'middle', 'right'] = 'left')
+scroll(delta_x: float, delta_y: float)
+click(bid: str, button: Literal['left', 'middle', 'right'] = 'left', modifiers: list[typing.Literal['Alt', 'Control', 'ControlOrMeta', 'Meta', 'Shift']] = [])
+keyboard_press(key: str)
+keyboard_type(text: str)
+fill(bid: str, value: str, enable_autocomplete_menu: bool = False)
+Only a single action can be provided at once. Example:
+click('48', button='middle', modifiers=['Shift'])
+
+Note:
+* Some tasks may be game like and may require to interact with the mouse position
+in x, y coordinates.
+* Some text field might have auto completion. To see it, you have to type a few
+characters and wait until next step.
+* If you have to cut and paste, don't forget to select the text first.
+* Coordinate inside an SVG are relative to it's top left corner.
+* Make sure to use bid to identify elements when using commands.
+* Interacting with combobox, dropdowns and auto-complete fields can be tricky,
+sometimes you need to use select_option, while other times you need to use fill
+or click and wait for the reaction of the page.
+
+=== part: abstract example (475 chars) ===
+
+# Abstract Example
+
+Here is an abstract version of the answer with description of the content of
+each tag. Make sure you follow this structure, but replace the content with your
+answer:
+
+<think>
+Think step by step. If you need to make calculations such as coordinates, write them here. Describe the effect
+that your previous action had on the current content of the page.
+</think>
+
+<action>
+One single action to be executed. You can only use one action at a time.
+</action>
+
+=== part: concrete example (421 chars) ===
+
+# Concrete Example
+
+Here is a concrete example of how to format your answer.
+Make sure to follow the template with proper tags:
+
+<think>
+From previous action I tried to set the value of year to "2022",
+using select_option, but it doesn't appear to be in the form. It may be a
+dynamic dropdown, I will try using click with the bid "a324" and look at the
+response from the page.
+</think>
+
+<action>
+click('a324')
+</action>
+

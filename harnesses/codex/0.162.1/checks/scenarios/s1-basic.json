@@ -1,0 +1,7 @@
+{"name": "s1-basic",
+ "task": "Write a regex expression that matches dates in the format YYYY-MM-DD. Save it in /app/regex.txt",
+ "replies": [
+  {"reasoning": "I should look at the folder first.", "content": "Looking at the folder first.",
+   "calls": [{"id": "call_s1a", "name": "exec_command", "arguments": "{\"cmd\": \"echo hello\", \"yield_time_ms\": 1000}"}]},
+  {"reasoning": "Now finish.", "content": "Done: the folder is empty."}
+ ]}

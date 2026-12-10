@@ -1,0 +1,10 @@
+{
+ "note": "mcode-tools not ready (config beta.mcodeTools: false; the same texts as when its broker can't start, e.g. a data dir too long for its lease socket): the developer prompt doesn't list the mcode-tools-master skill and the agent context carries the short 'App access is unavailable' reminder. Every other scenario runs, as Harbor's container does, with mcode-tools ready.",
+ "task": "Show notes.txt.",
+ "files": {"notes.txt": "first line\nsecond line\n"},
+ "config_extra": ["beta:", "  mcodeTools: false"],
+ "replies": [
+  {"reasoning": ["Read it."], "calls": [{"id": "call_r1", "name": "read", "args": "{\"path\": \"notes.txt\"}"}]},
+  {"content": ["It has two lines."]}
+ ]
+}

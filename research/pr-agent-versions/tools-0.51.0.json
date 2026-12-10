@@ -1,0 +1,4 @@
+{
+ "note": "PR-Agent 0.51.0 sends no tools: every command is one chat completion without tools or tool_choice",
+ "tools": []
+}

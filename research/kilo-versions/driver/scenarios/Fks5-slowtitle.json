@@ -1,0 +1,44 @@
+{
+ "task": "Count the lines in notes.txt and report. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, which matters for when the title is made by the harness.",
+ "files": {
+  "notes.txt": "a\nb\n"
+ },
+ "titles": [
+  {
+   "delayMs": 8000,
+   "text": "Slow synthetic title"
+  }
+ ],
+ "replies": [
+  {
+   "reasoning": "Look.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-s1",
+     "name": "bash",
+     "args": "{\"command\": \"wc -l notes.txt\", \"description\": \"count\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "text": "2 lines."
+  }
+ ],
+ "config": {
+  "provider": {
+   "kit": {
+    "npm": "@ai-sdk/openai-compatible",
+    "options": {
+     "baseURL": "http://192.0.2.1:8788/r/SYNTH/v1",
+     "apiKey": "{env:MOUSEION_PROXY_KEY}"
+    },
+    "models": {
+     "kit.glm-5.3-flash": {
+      "reasoning": true
+     }
+    }
+   }
+  }
+ }
+}

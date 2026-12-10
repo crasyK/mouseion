@@ -1,0 +1,24 @@
+{
+ "task": "Do things.",
+ "variant": "high",
+ "files": {
+  "notes.txt": "alpha\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Try bash.",
+   "text": "Trying.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-e000000000000001",
+     "name": "bash",
+     "args": "{\"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "ok",
+   "text": "Finished."
+  }
+ ]
+}

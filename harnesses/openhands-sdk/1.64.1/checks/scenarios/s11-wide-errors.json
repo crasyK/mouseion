@@ -1,0 +1,170 @@
+{
+ "name": "s11-wide-errors",
+ "task": "Wide.\n",
+ "replies": [
+  {
+   "reasoning": "w",
+   "calls": [
+    {
+     "id": "call_y0",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo 0\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w",
+   "calls": [
+    {
+     "id": "call_y1",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo 1\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w",
+   "calls": [
+    {
+     "id": "call_y2",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo 2\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w",
+   "calls": [
+    {
+     "id": "call_y3",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo 3\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w",
+   "calls": [
+    {
+     "id": "call_y4",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo 4\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w",
+   "calls": [
+    {
+     "id": "call_y5",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo 5\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "wide",
+   "calls": [
+    {
+     "id": "call_v0_0",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":0}"
+    },
+    {
+     "id": "call_v0_1",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":1}"
+    },
+    {
+     "id": "call_v0_2",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":2}"
+    }
+   ]
+  },
+  {
+   "reasoning": "wide",
+   "calls": [
+    {
+     "id": "call_v1_0",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":0}"
+    },
+    {
+     "id": "call_v1_1",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":1}"
+    },
+    {
+     "id": "call_v1_2",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":2}"
+    }
+   ]
+  },
+  {
+   "reasoning": "wide",
+   "calls": [
+    {
+     "id": "call_v2_0",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":0}"
+    },
+    {
+     "id": "call_v2_1",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":1}"
+    },
+    {
+     "id": "call_v2_2",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":2}"
+    }
+   ]
+  },
+  {
+   "reasoning": "wide",
+   "calls": [
+    {
+     "id": "call_v3_0",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":0}"
+    },
+    {
+     "id": "call_v3_1",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":1}"
+    },
+    {
+     "id": "call_v3_2",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":2}"
+    }
+   ]
+  },
+  {
+   "reasoning": "wide",
+   "calls": [
+    {
+     "id": "call_v4_0",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":0}"
+    },
+    {
+     "id": "call_v4_1",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":1}"
+    },
+    {
+     "id": "call_v4_2",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"extra\":2}"
+    }
+   ]
+  },
+  {
+   "reasoning": "end",
+   "content": "Done."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "name": "s11-clock-message",
+ "task": "Show what is in this folder, then count the lines of a.txt.",
+ "files": {
+  "a.txt": "one\ntwo\n"
+ },
+ "clock": true,
+ "replies": [
+  {
+   "deltas": [
+    ["reasoning", "List first."],
+    {"call": 0, "id": "call_m1", "name": "bash", "arguments": "{\"command\":\"ls\",\"description\":\"List files\"}"},
+    {"sleep": 1, "clock_back": 8}
+   ]
+  },
+  {
+   "delay": 10,
+   "reasoning": "Now count.",
+   "calls": [
+    {"id": "call_m2", "name": "bash", "arguments": "{\"command\":\"wc -l a.txt\",\"description\":\"Count lines\"}"}
+   ]
+  },
+  {
+   "reasoning": "Check once more.",
+   "calls": [
+    {"id": "call_m3", "name": "read", "arguments": "{\"filePath\":\"a.txt\"}"}
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "content": "a.txt has 2 lines."
+  }
+ ]
+}

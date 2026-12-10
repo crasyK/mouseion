@@ -1,0 +1,20 @@
+[package]
+name = "mouseion-goose"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Mouseion's Goose 1.61.1 rebuild: the bare runner on Fausth's Rust engine (replay and live)"
+publish = false
+
+[[bin]]
+name = "goose-rebuild"
+path = "src/main.rs"
+
+[dependencies]
+# Fausth's Rust engine, read-only from the sibling checkout (tag v0.7.2), as the Codex and Grok Build entries use it.
+fausth = { path = "../../../fausth/engines/rs" }
+# Mouseion's shared runner library (recordings, comparison, verdicts, flags, harness loading).
+mouseion-lib = { path = "../../../lib/rs" }
+# Goose's own JSON crate, version and features as its Cargo.lock and workspace build it (1.0.154, preserve_order
+# unified in by oi-kit-context-management): the argument text of earlier calls is serde_json's (NOTES.md gap 3).
+serde_json = { version = "=1.0.154", features = ["preserve_order"] }

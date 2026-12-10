@@ -1,0 +1,350 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "read",
+   "description": "Reads a file from the local filesystem.\n\n- `path` can be workspace-relative or absolute; the desktop permission gate reviews it.\n- Text reads return up to 2000 lines, subject to byte limits. Use `offset` and `limit` to read only the part you need.\n- Text results include line numbers starting at 1.\n- Follow a truncated result's continuation instructions only if you need the omitted text. When `next_offset` is provided, use that exact value with the same `path`.\n- Reads images (jpg, png, gif, webp) and presents them visually.\n- Reads PDFs via `pages` (required for PDFs over 10 pages; max 20 pages/request), and Jupyter notebooks (.ipynb) as cells with outputs.\n- Reads videos (mp4, avi, mov, mkv) when the active model supports video.\n- Reads audio (mp3, wav, m4a, aac, ogg, flac, aiff, etc.) and whole PDFs natively when the active model supports that input; otherwise audio is unsupported and PDFs are read as text.\n- Directories, missing files, unsupported binary files, and empty files return an error or system reminder.\n- Reuse current file content already in context. Re-read when it may be stale or to resolve uncertain content or failed matches; do not re-read solely to confirm a successful edit/write.",
+   "parameters": {
+    "type": "object",
+    "required": [
+     "path"
+    ],
+    "properties": {
+     "path": {
+      "description": "Workspace-relative or absolute local file path.",
+      "type": "string"
+     },
+     "offset": {
+      "description": "Starting line for text files (1-indexed).",
+      "type": "number"
+     },
+     "limit": {
+      "description": "Maximum number of text lines to read.",
+      "type": "number"
+     },
+     "pages": {
+      "description": "Page range for PDF files (e.g., \"1-5\", \"3\", \"10-20\"). Only applicable to PDF files. Maximum 20 pages per request. Text offsets and limits are ignored for PDFs.",
+      "type": "string"
+     }
+    }
+   },
+   "strict": false
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "bash",
+   "description": "Executes a shell command and returns its output.\n\n- Each call starts in the session workspace. Changes to the working directory and shell state (variables and functions) do not persist between calls. If a command requires a different working directory, change directories within the same call.\n- Use dedicated `read`, `write`, `edit`, `grep`, and `glob` tools for file operations. Do not use shell commands for file reading, searching, or modification unless the user explicitly requests it or you have verified that the dedicated tools cannot perform the required operation. Use `bash` for processes, git, package managers, builds, tests, and pipelines.\n- The shell is non-interactive: no TTY or stdin prompts. For commands that require interaction, check `--help` for non-interactive options before asking the user to run them. Leave physical authorization (OAuth consent, MFA, hardware keys) to the user.\n\n# Git\n- Interactive flags (`-i`, e.g. `git rebase -i`, `git add -i`) are not supported in this environment.\n- Use the `gh` CLI for GitHub operations (PRs, issues, API).\n- Commit or push only when the user asks.\n\n- This Turn supports foreground execution only.\n- Large output preserves the beginning and end. Follow the result's instructions to read omitted output.\n- Selected shell: Bash. Use Bash syntax, including on Windows when Bash is the selected fallback.\n- For recoverable file or directory deletion on macOS/Linux, read the exact `activeDataDir` from the current `<runtime-data-context>`; never guess it or invoke bare `mavis-trash`. Run `\"<activeDataDir>/bin/mavis-trash\" -- \"<target1>\" \"<target2>\"`.\n- On Windows, use one top-level `rm -- \"<target1>\" \"<target2>\"`; the local runtime routes it through its trusted launcher.\n- If recoverable deletion fails, report the failure instead of bypassing it with another deletion command or inline script. Never fall back to permanent deletion. Permission checks still apply.",
+   "parameters": {
+    "type": "object",
+    "required": [
+     "command"
+    ],
+    "properties": {
+     "command": {
+      "description": "The command to execute",
+      "type": "string"
+     },
+     "description": {
+      "description": "A short description of what this command does, shown to the user and used as the background task name. Write it in the user's language, matching your replies; keep commands, paths, and identifiers verbatim.",
+      "type": "string"
+     },
+     "timeout": {
+      "exclusiveMinimum": 0,
+      "description": "Timeout in seconds. Foreground: default 120s; values above 300s are capped.",
+      "type": "number"
+     }
+    }
+   },
+   "strict": false
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "grep",
+   "description": "Search local file contents using ripgrep. ALWAYS use this tool for content search — NEVER invoke `grep`/`rg` via bash (that would bypass filtering and permission review). `pattern` is a raw ripgrep regular expression by default; use `literal=true` for exact code or text. Returns only the paths of matching files by default (`output_mode=\"files_with_matches\"`) — use it to locate relevant files, then use `read` to view their contents and `edit` to change them. Set `output_mode=\"content\"` to get matching lines (supports `context` and paging) or `\"count\"` for per-file match counts. Project ignore rules and common dependency, environment, build, and cache directories are excluded by default; use a narrow `path` when explicitly inspecting an artifact directory. Sensitive files (.env, keys, ssh configs) remain excluded. `path` may be workspace-relative or absolute and is reviewed by the desktop permission gate. Results are truncated at `limit`. When a result provides `next_offset` and the omitted remainder is needed, continue with that exact value and preserve the same search arguments and `output_mode`.",
+   "parameters": {
+    "type": "object",
+    "required": [
+     "pattern"
+    ],
+    "properties": {
+     "pattern": {
+      "description": "Pattern is a raw ripgrep regular expression by default: `|`, `(`, `[`, `{`, `.`, `?`, `*`, and `+` are operators and literal uses must be escaped. For example, search for the literal code `functionCall(` with `functionCall\\(`. For one exact code or text string, set `literal=true`; then `|` is literal text, not alternation. Do not add surrounding quotes.",
+      "type": "string"
+     },
+     "path": {
+      "description": "Directory or file to search. Defaults to the workspace.",
+      "type": "string"
+     },
+     "glob": {
+      "description": "File-glob filter, e.g. '*.ts' or '**/*.spec.ts'.",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "Output shape: \"files_with_matches\" (default) lists matching file paths only; \"content\" shows matching lines with line numbers; \"count\" shows per-file match counts.",
+      "anyOf": [
+       {
+        "const": "files_with_matches",
+        "type": "string"
+       },
+       {
+        "const": "content",
+        "type": "string"
+       },
+       {
+        "const": "count",
+        "type": "string"
+       }
+      ]
+     },
+     "ignoreCase": {
+      "description": "Case-insensitive search.",
+      "type": "boolean"
+     },
+     "literal": {
+      "description": "Treat the entire pattern as one literal string instead of regex. Use for exact code or text; regex operators such as `|` are disabled.",
+      "type": "boolean"
+     },
+     "context": {
+      "description": "Lines of context before and after each match. Only applies to output_mode=\"content\".",
+      "type": "number"
+     },
+     "limit": {
+      "description": "Maximum number of results to return.",
+      "type": "number"
+     },
+     "offset": {
+      "description": "Skip the first N results (matches in content mode, files/entries otherwise). Use with `limit` to page.",
+      "type": "number"
+     }
+    }
+   },
+   "strict": false
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "glob",
+   "description": "Search for local files by glob pattern using ripgrep. ALWAYS use this tool to find files by name/pattern — NEVER use `find`/`ls -R` via bash (that would bypass filtering and permission review). Project ignore rules plus common dependency, environment, build, cache, binary, and media noise are excluded from broad scans by default. Use an explicit extension glob or narrow path/pattern prefix to find intentionally targeted media or binary files. Set include_ignored=true only with a narrow path/pattern prefix or exact filename when inspecting project-ignored artifacts. Sensitive files (.env, keys, ssh configs) remain excluded. `path` may be workspace-relative or absolute and is reviewed by the desktop permission gate. Returns paths relative to the search root, with a 200-path default limit; pass sort=\"modified\" to list recently changed files first. When a result provides `next_offset` and the omitted remainder is needed, continue with that exact value and preserve the same search arguments.",
+   "parameters": {
+    "type": "object",
+    "required": [
+     "pattern"
+    ],
+    "properties": {
+     "pattern": {
+      "description": "Glob pattern, e.g. '**/*.ts' or 'src/**/*.tsx'.",
+      "type": "string"
+     },
+     "path": {
+      "description": "Search root. Defaults to the workspace.",
+      "type": "string"
+     },
+     "include_ignored": {
+      "description": "Include files excluded by project ignore rules. Requires a narrow path, pattern prefix, or exact filename and is only for explicit artifact inspection; sensitive-file exclusions still apply.",
+      "type": "boolean"
+     },
+     "limit": {
+      "description": "Maximum number of file paths to return.",
+      "type": "number"
+     },
+     "offset": {
+      "description": "Skip the first N matching file paths. Use the returned next_offset with the same search arguments to continue.",
+      "type": "number"
+     },
+     "sort": {
+      "description": "Result ordering: \"none\" (default, fastest) or \"modified\" (recently changed first — useful when results may be truncated).",
+      "anyOf": [
+       {
+        "const": "none",
+        "type": "string"
+       },
+       {
+        "const": "modified",
+        "type": "string"
+       }
+      ]
+     }
+    }
+   },
+   "strict": false
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "skill",
+   "description": "Loads the complete SKILL.md instructions for an available local or plugin skill.\n\n- Load a skill when the user explicitly names it (including `/name`), or its name and description in `available_skills` or a `skill-availability-update` clearly match the request or linked resource. When a skill listed by name only may fit the request, load it to read its instructions. Do not load unrelated skills.\n- Set `name` to an exact name from `available_skills` (including skills listed by name only), from a `skill-availability-update`, or one the user explicitly provided, without a leading slash; preserve any `plugin:skill` prefix. Do not guess names or invoke built-in CLI commands such as `/help` or `/clear`.\n- Before related task actions, make this the first and only tool call in the assistant step. Wait for the complete result, then follow its instructions to perform the task.\n- Reuse complete instructions already in context when their loading prerequisites are satisfied; an earlier-turn result does not satisfy a current-turn loading requirement.\n- If the skill is not found or cannot be read, it has not been loaded. Do not claim to have used it.",
+   "parameters": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "description": "Exact skill name from the catalog, a skill-availability update, or the user, without a leading slash; preserve any plugin prefix.",
+      "type": "string"
+     }
+    }
+   },
+   "strict": false
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "web_fetch",
+   "description": "Fetches text from an absolute HTTP/HTTPS URL.\n\n- Public pages may be read by the minimax server reader, which returns extracted page text instead of raw HTML.\n- This machine and intranet addresses are always fetched directly by the machine running this session; their URLs never leave the device.\n- Does not summarize content or answer questions about it.\n- Defaults to GET; HEAD returns status metadata.\n- Follows redirects. Large responses may be truncated.",
+   "parameters": {
+    "type": "object",
+    "required": [
+     "url"
+    ],
+    "properties": {
+     "url": {
+      "description": "Absolute HTTP/HTTPS URL.",
+      "type": "string"
+     },
+     "prompt": {
+      "description": "Ignored locally; omit this field.",
+      "type": "string"
+     },
+     "fetch_mode": {
+      "description": "Ignored locally; omit this field.",
+      "anyOf": [
+       {
+        "const": "default",
+        "type": "string"
+       },
+       {
+        "const": "deep",
+        "type": "string"
+       }
+      ]
+     },
+     "method": {
+      "description": "HTTP method. Defaults to GET.",
+      "anyOf": [
+       {
+        "const": "GET",
+        "type": "string"
+       },
+       {
+        "const": "HEAD",
+        "type": "string"
+       }
+      ]
+     }
+    }
+   },
+   "strict": false
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "web_search",
+   "description": "Search the web for external facts and current information such as news, prices, places, and recent posts.\nUse before answering or asking for clarification when external facts are unfamiliar or unsupported, including recent, changeable, niche, or user-provided claims. Skip verification when facts are clearly stable or already supported by the conversation, local files, or stable general knowledge.\nPrefer primary or authoritative sources. For important, surprising, disputed, or source-dependent claims, cross-check key facts across multiple reliable sources when practical. State when sources conflict or only one reliable source is available.\nSearch misses do not prove non-existence. If results are inconclusive, inspect an authoritative source with an available page-reading tool, or state that the claim could not be verified.\nReport only searches actually performed and cite URLs returned by tools. A search result does not establish that its source page was opened or verified; claim that only after a tool actually read the page.",
+   "parameters": {
+    "type": "object",
+    "required": [
+     "query"
+    ],
+    "properties": {
+     "query": {
+      "description": "Search query.",
+      "type": "string"
+     },
+     "count": {
+      "description": "Max results (default 10).",
+      "type": "integer"
+     },
+     "freshness": {
+      "description": "noLimit (default) | day | week | month | year.",
+      "type": "string"
+     },
+     "search_type": {
+      "description": "search (default) | videos | places | news | shopping.",
+      "type": "string"
+     }
+    }
+   },
+   "strict": false
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "tool_search",
+   "description": "Discover on-demand tools, including scheduled-task management and configured integrations, that are absent from your default tool list. Search by keyword `query` and/or `regex`, or query \"mcp__<server>\" to list one server's tools; returns the full definitions (name, description, input_schema) of the matches, one page at a time. Then call `mcp_invoke` with the chosen tool_name and arguments to use one.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "maxLength": 512,
+      "description": "Keyword search (BM25, supports Chinese) over tool name/description/params, or \"mcp__<server>\" to list one server's tools.",
+      "type": "string"
+     },
+     "regex": {
+      "maxLength": 256,
+      "description": "Regex filter over tool name/description/schema text (case-insensitive).",
+      "type": "string"
+     },
+     "namespace": {
+      "maxLength": 128,
+      "description": "Namespace of builtin tools: a value with a dot matches that group exactly (`sidebar.project`), a value without one matches every group below it (`sidebar`). Pass it alone to list a whole group.",
+      "type": "string"
+     },
+     "top_k": {
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Max results per page (default 5, max 20; a namespace query or an \"mcp__<server>\" listing defaults to 20).",
+      "type": "integer"
+     },
+     "offset": {
+      "minimum": 0,
+      "description": "Skip this many results. Pass `next_offset` from the previous response to read the next page.",
+      "type": "integer"
+     }
+    }
+   },
+   "strict": false
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "mcp_invoke",
+   "description": "Execute an on-demand tool, including built-in scheduled-task management and integrations. Pass exactly one selector: `tool_name` from tool_search, or an opaque `tool_ref` supplied by an installed Plugin Skill. Pass the target arguments as `arguments` or as the type-preserving `arguments_json` string (required by Host tool contracts), never both.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "tool_name": {
+      "description": "Exact tool name from a prior tool_search result.",
+      "type": "string"
+     },
+     "tool_ref": {
+      "description": "Opaque tool reference supplied by an installed Plugin Skill.",
+      "type": "string"
+     },
+     "arguments": {
+      "description": "Arguments object for the target tool; omitted means {} with tool_name. Values keep their JSON types: numbers and booleans unquoted, arrays as JSON arrays, objects as JSON objects.",
+      "type": "object",
+      "patternProperties": {
+       "^(.*)$": {}
+      }
+     },
+     "arguments_json": {
+      "description": "The same arguments object encoded as a JSON string, preserving exact types. Accepted with tool_name or tool_ref; omit arguments when using it. Size-limited.",
+      "type": "string"
+     }
+    }
+   },
+   "strict": false
+  }
+ }
+]

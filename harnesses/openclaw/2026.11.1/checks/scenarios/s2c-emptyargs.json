@@ -1,0 +1,11 @@
+{
+  "task": "Send odd calls.",
+  "replies": [
+    {"content": ["Odd calls."], "calls": [
+      {"id": "chatcmpl-tool-c000000000000001", "name": "ls", "args": ""},
+      {"id": "chatcmpl-tool-c000000000000002", "name": "exec ", "args": "{\"command\": \"echo trimmed\"}"},
+      {"id": "chatcmpl-tool-c000000000000003", "name": "Exec", "args": "{\"command\": \"echo case\"}"}
+    ]},
+    {"content": ["Fine."]}
+  ]
+}

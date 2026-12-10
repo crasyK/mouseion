@@ -1,0 +1,9 @@
+recording: recordings/fix-git__jao5azS.jsonl
+lines: 16; chat requests: 2 main, 0 title, 0 summary
+model kit.glm-5.3-flash, reasoning_effort high; host values from the recorded prompt: cwd /app/personal-site, host WSL (Windows Subsystem for Linux), coding posture on
+window 1310720 (compaction trigger 655360); 4 context-length lookups before the first request (warm-up tool listing, context warm-up, session tool listing, compressor)
+main request 1 (seq 10): identical, same bytes
+main request 2 (seq 16): identical, same bytes
+the copy ends where the recording does: the recording has no result for terminal call chatcmpl-tool-ae587fbc489d12b1: Hermes's run ended before its next request
+TOKEN-IDENTICAL AS FAR AS RECORDED (2 of 2 chat requests also byte-identical)
+WIRE-IDENTICAL AS FAR AS RECORDED (16 requests: 6 GET /v1/models, 4 POST /api/show, 2 main chat, 1 GET /api/v1/models, 1 GET /api/tags, 1 GET /v1/props, 1 GET /version)

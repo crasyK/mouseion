@@ -1,0 +1,17 @@
+{
+  "task": "Stream shapes: parts, interleaving, whitespace.",
+  "replies": [
+    {"deltas": [{"reasoning_content": "First "}, {"reasoning_content": "thought.", "content": "Visible one."}, {"reasoning_content": "Second thought."}, {"content": "Visible two."},
+                {"content": " tail", "tool_calls": [{"id": "chatcmpl-tool-q000000000000001", "function": {"arguments": "{\"command\": \"pwd #K:q1\"", "name": "Bash"}, "type": "function", "index": 0}]},
+                {"reasoning_content": "", "tool_calls": [{"function": {"arguments": "}"}, "type": "function", "index": 0}]}],
+     "finish": "tool_calls"},
+    {"deltas": [{"content": "  "}, {"reasoning_content": ""}, {"content": "\n"},
+                {"tool_calls": [{"id": "chatcmpl-tool-q000000000000002", "function": {"arguments": "{\"todos\": [{\"title\": \"Check über\", \"status\": \"in_progress\"}, {\"title\": \"Ship\", \"status\": \"pending\"}]}", "name": "TodoList"}, "type": "function", "index": 0}]},
+                {"tool_calls": [{"id": "chatcmpl-tool-q000000000000003", "function": {"arguments": "{\"command\": \"echo 1e2 \\u00e9 #K:q2\", \"timeout\": 1.0e1}", "name": "Bash"}, "type": "function", "index": 1}]}],
+     "finish": "tool_calls"},
+    {"reasoning": ["Only thinking, no text, one call."], "calls": [{"id": "chatcmpl-tool-q000000000000004", "name": "Read", "args": "{\"path\": \"x.txt\", \"n_lines\": 1}"}]},
+    {"reasoning": ["Done."], "content": ["All done."]}
+  ],
+  "files": {"x.txt": "one\ntwo\n"},
+  "bash": {"q1": {"stdout": "/app\n", "code": 0}, "q2": {"stdout": "1e2 é\n", "code": 0}}
+}

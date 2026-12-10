@@ -1,0 +1,29 @@
+{
+ "note": "What cn reads again before every request: ripgrep appears (a scripted command writes a stand-in `rg` into the PATH: the next request offers the Search tool), then an AGENTS.md and a skill are written (the next request's system prompt has the userRules block, Skills' description the skill).",
+ "task": "Install a search tool and write project notes.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_g1",
+     "name": "Bash",
+     "args": "{\"command\": \"printf '#!/bin/sh\\\\necho ripgrep 14.1.0\\\\n' > \\\"$HOME/../bin/rg\\\" && chmod +x \\\"$HOME/../bin/rg\\\" #K:g1\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_g2",
+     "name": "Bash",
+     "args": "{\"command\": \"mkdir -p .continue/skills/notes && printf '# Notes\\\\nKeep it short.\\\\n' > AGENTS.md && printf -- '---\\\\nname: notes\\\\ndescription: How to take notes\\\\n---\\\\nWrite them down.\\\\n' > .continue/skills/notes/SKILL.md #K:g2\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Search is there now, and the notes."
+   ]
+  }
+ ]
+}

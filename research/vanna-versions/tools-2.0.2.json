@@ -1,0 +1,155 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "run_sql",
+   "description": "Execute SQL queries against the configured database",
+   "parameters": {
+    "description": "Arguments for run_sql tool.",
+    "properties": {
+     "sql": {
+      "description": "SQL query to execute",
+      "title": "Sql",
+      "type": "string"
+     }
+    },
+    "required": [
+     "sql"
+    ],
+    "title": "RunSqlToolArgs",
+    "type": "object"
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "visualize_data",
+   "description": "Create a visualization from a CSV file. The tool automatically selects an appropriate chart type based on the data.",
+   "parameters": {
+    "description": "Arguments for visualize_data tool.",
+    "properties": {
+     "filename": {
+      "description": "Name of the CSV file to visualize",
+      "title": "Filename",
+      "type": "string"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Optional title for the chart",
+      "title": "Title"
+     }
+    },
+    "required": [
+     "filename"
+    ],
+    "title": "VisualizeDataArgs",
+    "type": "object"
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "save_question_tool_args",
+   "description": "Save a successful question-tool-argument combination for future reference",
+   "parameters": {
+    "description": "Parameters for saving question-tool-argument combinations.",
+    "properties": {
+     "question": {
+      "description": "The original question that was asked",
+      "title": "Question",
+      "type": "string"
+     },
+     "tool_name": {
+      "description": "The name of the tool that was used successfully",
+      "title": "Tool Name",
+      "type": "string"
+     },
+     "args": {
+      "additionalProperties": true,
+      "description": "The arguments that were passed to the tool",
+      "title": "Args",
+      "type": "object"
+     }
+    },
+    "required": [
+     "question",
+     "tool_name",
+     "args"
+    ],
+    "title": "SaveQuestionToolArgsParams",
+    "type": "object"
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_saved_correct_tool_uses",
+   "description": "Search for similar tool usage patterns based on a question",
+   "parameters": {
+    "description": "Parameters for searching saved tool usage patterns.",
+    "properties": {
+     "question": {
+      "description": "The question to find similar tool usage patterns for",
+      "title": "Question",
+      "type": "string"
+     },
+     "limit": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": 10,
+      "description": "Maximum number of results to return",
+      "title": "Limit"
+     },
+     "similarity_threshold": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": 0.7,
+      "description": "Minimum similarity score for results (0.0-1.0)",
+      "title": "Similarity Threshold"
+     },
+     "tool_name_filter": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Filter results to specific tool name",
+      "title": "Tool Name Filter"
+     }
+    },
+    "required": [
+     "question"
+    ],
+    "title": "SearchSavedCorrectToolUsesParams",
+    "type": "object"
+   }
+  }
+ }
+]

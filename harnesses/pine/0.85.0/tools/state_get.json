@@ -1,0 +1,14 @@
+{
+  "description": "Read shared state: facts about the world that agents and devices keep up to date (for example house/mode). Key may use + and # as wildcards.",
+  "input": {
+    "type": "object",
+    "required": [
+      "key"
+    ],
+    "properties": {
+      "key": {
+        "type": "string"
+      }
+    }
+  }
+}

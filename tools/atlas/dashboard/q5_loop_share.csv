@@ -1,0 +1,44 @@
+set,harness,kind,lines,share_rules,share_base,share_least,share_most
+coding,dsh,product,461957,0.106,0.1274,0.0877,0.2415
+coding,Qwen Code,product,1520634,0.1121,0.13,0.0919,0.2371
+coding,OpenCode,product,312252,0.1168,0.1309,0.0951,0.2169
+coding,fx,product,614347,0.1237,0.1454,0.0998,0.3008
+coding,Hermes,product,1161091,0.1283,0.1458,0.103,0.3571
+coding,Kilo,product,327114,0.1484,0.1583,0.1168,0.271
+coding,Codex,product,778820,0.1561,0.1614,0.122,0.2811
+coding,Cline,product,241820,0.1541,0.1619,0.1207,0.2593
+coding,Mistral Vibe,product,355961,0.1544,0.1648,0.1209,0.3124
+coding,OpenClaw,product,3943319,0.1645,0.1675,0.1278,0.2845
+coding,Gemini CLI,product,247183,0.1598,0.1708,0.1246,0.3208
+coding,Code Puppy,product,128942,0.1628,0.1741,0.1267,0.3343
+coding,Kimi Code,product,324892,0.1728,0.1769,0.1335,0.289
+coding,MiniMax Code,product,585371,0.1924,0.1905,0.1469,0.3727
+coding,omp,product,1086435,0.1992,0.2039,0.1516,0.3331
+coding,MiMo Code,product,161538,0.2133,0.2093,0.1613,0.4805
+coding,pi,product,136537,0.2299,0.2177,0.1726,0.3104
+coding,Prime Agent,product,291163,0.2403,0.2267,0.1798,0.3248
+coding,Continue CLI,product,103890,0.2842,0.2682,0.2099,0.4191
+coding,Goose,product,158154,0.3084,0.2724,0.2265,0.4174
+coding,Aider,research agent,16491,0.3278,0.3155,0.2397,0.5001
+coding,Trae Agent,research agent,7645,0.2984,0.3192,0.2195,0.6068
+coding,OpenHands SDK,product,95829,0.3814,0.359,0.2764,0.5959
+coding,SWE-agent,research agent,12798,0.537,0.4578,0.3831,0.5867
+coding,mini-swe-agent,research agent,4051,0.5813,0.4745,0.4135,0.5373
+specialized,Stagehand,product,31795,0.0705,0.0845,0.0594,0.1608
+specialized,Nod,product,153977,0.1267,0.1303,0.1008,0.2306
+specialized,DB-GPT,product,312409,0.1486,0.1586,0.1169,0.3054
+specialized,Prospero,product,231373,0.1551,0.1602,0.1217,0.273
+specialized,pine,product,65364,0.1982,0.1909,0.1534,0.309
+specialized,browser-use,product,15380,0.2034,0.2184,0.1573,0.4236
+specialized,DR Tulu 2,research agent,2791,0.273,0.2496,0.2085,0.3155
+specialized,DeerFlow,product,176146,0.2863,0.2785,0.2183,0.6198
+specialized,Vanna,product,24651,0.3096,0.2917,0.2354,0.4072
+specialized,ChatDev,product,48798,0.3204,0.297,0.2434,0.5601
+specialized,GPT-Researcher,product,14092,0.4054,0.3617,0.306,0.4455
+specialized,PR-Agent,product,56587,0.4127,0.3634,0.3114,0.4371
+specialized,AIDE,research agent,3002,0.4324,0.3794,0.3259,0.4453
+specialized,little-coder,product,12525,0.5386,0.474,0.4041,0.6806
+specialized,AgentLab,research agent,16499,0.606,0.5285,0.4538,0.6244
+specialized,R&D-Agent,research agent,57888,0.7458,0.6349,0.5567,0.7004
+specialized,STORM,research agent,9039,0.749,0.6375,0.5591,0.703
+specialized,Open Deep Research,research agent,2088,0.8261,0.7004,0.6159,0.7658

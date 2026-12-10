@@ -1,0 +1,117 @@
+{
+ "name": "s6-compact",
+ "task": "Write hello to out.txt",
+ "window": 64000,
+ "replies": [
+  {
+   "match": "context summarization assistant",
+   "repeat": true,
+   "content": "## Goal\nStub summary.",
+   "usage": {
+    "prompt_tokens": 5000,
+    "completion_tokens": 20
+   }
+  },
+  {
+   "match": "automatic /refine review gate",
+   "repeat": true,
+   "content": "{\"shouldRefine\": false, \"rationale\": \"stub\"}",
+   "usage": {
+    "prompt_tokens": 5000,
+    "completion_tokens": 20
+   }
+  },
+  {
+   "reasoning": "step 1",
+   "calls": [
+    {
+     "id": "call_c1",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('a'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 15000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "step 2",
+   "calls": [
+    {
+     "id": "call_c2",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('b'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 21000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "step 3",
+   "calls": [
+    {
+     "id": "call_c3",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('c'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 27000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "step 4",
+   "calls": [
+    {
+     "id": "call_c4",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('d'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 33000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "step 5",
+   "calls": [
+    {
+     "id": "call_c5",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('e'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 39000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "step 6",
+   "calls": [
+    {
+     "id": "call_c6",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('f'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 45000,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "reasoning": "r",
+   "content": "All done (final answer).",
+   "usage": {
+    "prompt_tokens": 50500,
+    "completion_tokens": 20
+   }
+  }
+ ]
+}

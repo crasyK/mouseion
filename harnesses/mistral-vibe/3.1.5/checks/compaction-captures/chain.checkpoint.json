@@ -1,0 +1,1 @@
+{"checkpoint_version":1,"compaction_count":2,"context":{"messages":[]},"estimate_correction":1.0136139647540299,"last_finished_turn_id":"turn-cca1e1c6c43e068b21161931a0929107","last_reported_context_tokens":12146,"notifications":[],"turn":{"outcome":{"output":[{"text":"Done.","type":"text"}],"type":"completed"},"turn_id":"turn-cca1e1c6c43e068b21161931a0929107","type":"terminal"}}

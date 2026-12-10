@@ -1,0 +1,7 @@
+{
+  "task": "Survive a broken stream.",
+  "replies": [
+    {"content": ["Half an answ"], "finish": null, "usage": false, "done": false},
+    {"content": ["Whole answer."]}
+  ]
+}

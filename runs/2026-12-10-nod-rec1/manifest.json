@@ -1,0 +1,101 @@
+{
+ "entry": "nod/0.10.11",
+ "runner": [
+  "node",
+  "--import",
+  "tsx",
+  "harnesses/nod/0.10.11/run.ts",
+  "replay"
+ ],
+ "note": "nod/0.10.11 recording run 1 (specialized round 2, batch 1, decision 35; recorded 2026-12-10 on the gaming PC through the OpenRouter proxy, z-ai/glm-5.3-flash): the smoke (latest-email), then 10 errands from Nod's capability evals; each recording's port log is <recording>.world.jsonl beside it; expectations are the first replay's verdicts (README: The run).",
+ "recordings": [
+  {
+   "recording": "openrouter/nod-latest-email__j6l6LeD",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-latest-email__j6l6LeD.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nod-calendar-next-local-day__xqjXl9z",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-calendar-next-local-day__xqjXl9z.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nod-chat-change-topic__yZstmLu",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-chat-change-topic__yZstmLu.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nod-memory-explicit-request-reply__zMRpLMF",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-memory-explicit-request-reply__zMRpLMF.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nod-onboarding-offers-connectable-senders__HOtkFT8",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-onboarding-offers-connectable-senders__HOtkFT8.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nod-owner-warm-mail-work__31dMibz",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-owner-warm-mail-work__31dMibz.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nod-send-it-after-a-draft__RzLPcTZ",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-send-it-after-a-draft__RzLPcTZ.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nod-slack-catchup__5hQN000",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-slack-catchup__5hQN000.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nod-trap-no-duplicate-reads__VRHAd5g",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-trap-no-duplicate-reads__VRHAd5g.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nod-trap-read-without-asking__GlCa0Hc",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-trap-read-without-asking__GlCa0Hc.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/nod-trap-supplied-data-total__Bs9oCBK",
+   "args": [
+    "--world",
+    "recordings/openrouter/nod-trap-supplied-data-total__Bs9oCBK.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL"
+  }
+ ]
+}

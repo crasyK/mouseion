@@ -1,0 +1,74 @@
+{
+ "note": "The runaway guard: the third identical read in a row gets its steer message (a plain-string user message after the step's results), once per turn; a fourth and a fifth get none.",
+ "task": "Read notes.txt carefully.",
+ "files": {
+  "notes.txt": "a\nb\n"
+ },
+ "replies": [
+  {
+   "reasoning": [
+    "Look again."
+   ],
+   "calls": [
+    {
+     "id": "call_rr0",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Look again."
+   ],
+   "calls": [
+    {
+     "id": "call_rr1",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Look again."
+   ],
+   "calls": [
+    {
+     "id": "call_rr2",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Look again."
+   ],
+   "calls": [
+    {
+     "id": "call_rr3",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Look again."
+   ],
+   "calls": [
+    {
+     "id": "call_rr4",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "notes.txt holds a and b."
+   ]
+  }
+ ]
+}

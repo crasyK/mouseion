@@ -1,0 +1,9 @@
+{
+  "task": "Run one command and stop.",
+  "replies": [
+    {"reasoning": ["Run it."], "calls": [{"id": "chatcmpl-tool-s000000000000001", "name": "exec", "args": "{\"command\": \"echo one\"}"}]},
+    {"reasoning": ["Thinking only after the tool."], "content": [], "finish": "stop"},
+    {"content": [], "finish": "stop"},
+    {"content": ["The command printed one."]}
+  ]
+}

@@ -1,0 +1,16 @@
+<session_context>
+This is the Gemini CLI. We are setting up the context for our chat.
+Today's date is ${DATE} (formatted according to the user's locale).
+My operating system is: linux
+The project's temporary directory is: ${HOME}/.gemini/tmp/app
+- **Workspace Directories:**
+  - ${CWD}
+- **Directory Structure:**
+
+Showing up to 200 items (files + folders).
+
+${CWD}/
+
+
+
+</session_context>

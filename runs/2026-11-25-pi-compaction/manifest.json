@@ -1,0 +1,93 @@
+{
+  "entry": "pi/1.5.2",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/pi/1.5.2/run.ts",
+    "replay"
+  ],
+  "note": "pi compaction runs: window per recording as in pi's models.json; make-mips-interpreter__jrgT5hp was stopped by its time limit (its last request needs pi's session file, which stays on the PC)",
+  "recordings": [
+    {
+      "recording": "circuit-fibsqrt__jrVGfSu",
+      "args": [
+        "--context-window",
+        "64000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "cobol-modernization__5ewGafh",
+      "args": [
+        "--context-window",
+        "64000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "extract-elf__y5AVzyZ",
+      "args": [
+        "--context-window",
+        "56000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "make-doom-for-mips__HtMgq2c",
+      "args": [
+        "--context-window",
+        "56000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "make-mips-interpreter__jrgT5hp",
+      "args": [
+        "--context-window",
+        "56000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED"
+    },
+    {
+      "recording": "make-mips-interpreter__yuYiRZR",
+      "args": [
+        "--context-window",
+        "64000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "path-tracing-reverse__BCXWy3i",
+      "args": [
+        "--context-window",
+        "56000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    },
+    {
+      "recording": "schemelike-metacircular-eval__xVSFh9n",
+      "args": [
+        "--context-window",
+        "64000",
+        "--max-tokens",
+        "16384"
+      ],
+      "expect": "TOKEN-IDENTICAL"
+    }
+  ]
+}

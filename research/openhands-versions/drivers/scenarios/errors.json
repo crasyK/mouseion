@@ -1,0 +1,103 @@
+{
+ "task": "Test task.",
+ "files": {
+  "hello.py": "def greet(name):\n    return f\"Hello, {name}!\"\n",
+  "sub/a.txt": "a\n"
+ },
+ "env": {},
+ "replies": {
+  "main": [
+   {
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_01",
+      "type": "function",
+      "function": {
+       "name": "file_editor",
+       "arguments": "{\"command\": \"str_replace\", \"path\": \"{APP}/hello.py\", \"old_str\": \"Bonjour\", \"new_str\": \"Hi\"}"
+      }
+     }
+    ]
+   },
+   {
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_02",
+      "type": "function",
+      "function": {
+       "name": "file_editor",
+       "arguments": "{\"command\": \"create\", \"path\": \"{APP}/hello.py\", \"file_text\": \"x\"}"
+      }
+     }
+    ]
+   },
+   {
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_03",
+      "type": "function",
+      "function": {
+       "name": "file_editor",
+       "arguments": "{\"command\": \"view\", \"path\": \"{APP}/nope.py\"}"
+      }
+     }
+    ]
+   },
+   {
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_04",
+      "type": "function",
+      "function": {
+       "name": "file_editor",
+       "arguments": "{\"command\": \"view\", \"path\": \"{APP}\"}"
+      }
+     }
+    ]
+   },
+   {
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_05",
+      "type": "function",
+      "function": {
+       "name": "task_tracker",
+       "arguments": "{\"command\": \"view\"}"
+      }
+     }
+    ]
+   },
+   {
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_06",
+      "type": "function",
+      "function": {
+       "name": "file_editor",
+       "arguments": "{\"command\": \"view\", \"path\": \"hello.py\"}"
+      }
+     }
+    ]
+   },
+   {
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_07",
+      "type": "function",
+      "function": {
+       "name": "terminal",
+       "arguments": "{\"command\": \"false\"}"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "name": "s4-compact",
+ "task": "Do a long task.",
+ "replies": [
+  {
+   "reasoning": "Step one.",
+   "content": "Step one.",
+   "calls": [
+    {
+     "id": "call_c1",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"echo one\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 250000,
+    "completion_tokens": 100
+   }
+  },
+  {
+   "reasoning": "Summarising.",
+   "content": "Summary: ran echo one; next run echo two."
+  },
+  {
+   "reasoning": "Continue.",
+   "calls": [
+    {
+     "id": "call_c2",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"echo two\"}"
+    }
+   ]
+  },
+  {
+   "content": "All done."
+  }
+ ]
+}

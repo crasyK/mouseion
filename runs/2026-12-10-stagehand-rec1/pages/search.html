@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Harbour Kitchen Supply: search</title></head>
+<body>
+<h1>Search the catalogue</h1>
+<form id="search" onsubmit="return go(event)">
+  <label for="q">Search</label>
+  <input id="q" name="q" type="search" placeholder="Product name or colour">
+  <button type="submit">Search</button>
+</form>
+<div id="results" aria-live="polite"><p>Type a word and press Search.</p></div>
+<script>
+var CATALOGUE = [
+  {name: 'Tide mug', colour: 'blue', price: '$12.50'},
+  {name: 'Blue enamel kettle', colour: 'blue', price: '$34.00'},
+  {name: 'Harbour mug', colour: 'white', price: '$9.00'},
+  {name: 'Lantern mug', colour: 'amber', price: '$15.75'},
+  {name: 'Navy tea towel', colour: 'blue', price: '$6.40'}
+];
+function go(e) {
+  e.preventDefault();
+  var q = document.getElementById('q').value.trim().toLowerCase();
+  var hits = CATALOGUE.filter(function (p) { return q && (p.name.toLowerCase().indexOf(q) >= 0 || p.colour === q); });
+  var html = '<h2>' + hits.length + ' result' + (hits.length === 1 ? '' : 's') + ' for "' + q.replace(/[<>&"]/g, '') + '"</h2><ul>';
+  hits.forEach(function (p) { html += '<li>' + p.name + ' (' + p.colour + '), ' + p.price + '</li>'; });
+  document.getElementById('results').innerHTML = html + '</ul>';
+  return false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{
+ "entry": "dbgpt/0.8.3",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/dbgpt/0.8.3/run.py",
+  "replay"
+ ],
+ "note": "dbgpt/0.8.3 recording run 1 (specialized round 3, decision 39; recorded 2026-12-10 on the gaming PC through the OpenRouter proxy, z-ai/glm-5.3-flash): DB-GPT's agentic data assistant (POST /api/v1/chat/react-agent, ToolCallingReActAgent) on Vanna's BIRD dev SQLite tasks, a smoke and 11 trials (10 questions, one two-question memory task); student_club-simple re-recorded as job rec1b after a launcher fix; each recording's port log is <recording>.world.jsonl beside it; expectations are the first replay's verdicts (README: The run).",
+ "recordings": [
+  {
+   "recording": "openrouter/smoke__pVKro6z",
+   "args": [
+    "--world",
+    "recordings/openrouter/smoke__pVKro6z.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/superhero-simple__Nwxtmsf",
+   "args": [
+    "--world",
+    "recordings/openrouter/superhero-simple__Nwxtmsf.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/superhero-moderate__LFA0ber",
+   "args": [
+    "--world",
+    "recordings/openrouter/superhero-moderate__LFA0ber.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/student_club-simple__b9qELpq",
+   "args": [
+    "--world",
+    "recordings/openrouter/student_club-simple__b9qELpq.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/student_club-moderate__aBHhqID",
+   "args": [
+    "--world",
+    "recordings/openrouter/student_club-moderate__aBHhqID.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/toxicology-simple__YGnjBnn",
+   "args": [
+    "--world",
+    "recordings/openrouter/toxicology-simple__YGnjBnn.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/toxicology-moderate__kLvAOxv",
+   "args": [
+    "--world",
+    "recordings/openrouter/toxicology-moderate__kLvAOxv.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/california_schools-simple__NSR3t4W",
+   "args": [
+    "--world",
+    "recordings/openrouter/california_schools-simple__NSR3t4W.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/california_schools-moderate__quQrVO8",
+   "args": [
+    "--world",
+    "recordings/openrouter/california_schools-moderate__quQrVO8.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/formula_1-simple__7msUjag",
+   "args": [
+    "--world",
+    "recordings/openrouter/formula_1-simple__7msUjag.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/formula_1-moderate__q8rwR7z",
+   "args": [
+    "--world",
+    "recordings/openrouter/formula_1-moderate__q8rwR7z.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/memory__aGq6bVz",
+   "args": [
+    "--world",
+    "recordings/openrouter/memory__aGq6bVz.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

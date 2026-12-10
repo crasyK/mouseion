@@ -1,0 +1,53 @@
+{
+  "name": "03-folder-debounce",
+  "about": "A burst of three files into a subscription with debounce 2s and a fresh conversation per wake (session new: _t<task>, subagent without wait).",
+  "dirs": [
+    "drop"
+  ],
+  "pine": {
+    "sources": {
+      "drop": {
+        "type": "folder",
+        "dir": "{{WORK}}/drop",
+        "description": "scans from the office scanner"
+      }
+    }
+  },
+  "agent": {
+    "subscribe": [
+      {
+        "source": "drop",
+        "note": "List the scans that arrived.",
+        "debounce": "2s",
+        "session": "new"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "sleep": 3000
+    },
+    {
+      "file": "drop/scan-1.txt",
+      "text": "Scan 1: a receipt\n"
+    },
+    {
+      "sleep": 300
+    },
+    {
+      "file": "drop/scan-2.txt",
+      "text": "Scan 2: a letter\n"
+    },
+    {
+      "sleep": 300
+    },
+    {
+      "file": "drop/scan-3.txt",
+      "text": "Scan 3: a form\n"
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

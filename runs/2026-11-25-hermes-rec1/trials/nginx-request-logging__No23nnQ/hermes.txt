@@ -1,0 +1,29 @@
+│ /var/www/html/index.html
+│ @@ -0,0 +1,2 @@
+│ +<!DOCTYPE html>
+│ +<html><body><h1>Welcome to the benchmark webserver</h1></body></html>
+│ /var/www/html/404.html
+│ @@ -0,0 +1,2 @@
+│ +<!DOCTYPE html>
+│ +<html><body><h1>Page not found - Please check your URL</h1></body></html>
+Nginx is set up and verified on localhost:8080. Summary:
+
+**Configs**
+- `/etc/nginx/nginx.conf` — inside the `http` block (lines 13-14):
+  - `log_format benchmark '$time_local $request_method $status "$http_user_agent"';` — user agent double-quoted as required
+  - `limit_req_zone $binary_remote_addr zone=perip:10m rate=10r/s;` — 10 r/s per IP, 10MB zone
+- `/etc/nginx/conf.d/benchmark-site.conf` — listens on 8080, root `/var/www/html`, access/error logs pointed at `benchmark-access.log` / `benchmark-error.log`, `limit_req zone=perip burst=10 nodelay`, and `error_page 404 /404.html`
+- Default site disabled: `/etc/nginx/sites-enabled/default` removed
+
+**Content**
+- `/var/www/html/index.html` — "Welcome to the benchmark webserver"
+- `/var/www/html/404.html` — "Page not found - Please check your URL"
+
+**Verified**
+- `nginx -t` passed before starting
+- `GET /` → 200 with the index content; `GET /nothere` → 404 with the custom 404 page
+- Log lines in `/var/log/nginx/benchmark-access.log`: `25/Nov/2026:19:24:39 +0000 GET 200 "curl/7.88.1"` (and a 404 entry)
+- Rate limiting active: 25 rapid requests produced eleven 503s after the initial burst was exhausted
+- Access log location for debugging: `/var/log/nginx/benchmark-access.log` (error log: `/var/log/nginx/benchmark-error.log`)
+
+session_id: local-3368aff8016eb4ed2bdab637f94faba23a38da55572583ecd4018928c539f736

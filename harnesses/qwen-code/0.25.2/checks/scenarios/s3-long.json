@@ -1,0 +1,403 @@
+{
+ "note": "24 tool steps: the extraction sees only the last 40 history entries.",
+ "task": "Run the steps.",
+ "settings": {
+  "model": {
+   "generationConfig": {
+    "samplingParams": {
+     "reasoning_effort": "high"
+    }
+   }
+  },
+  "privacy": {
+   "usageStatisticsEnabled": false
+  }
+ },
+ "replies": [
+  {
+   "reasoning": "Step 0.",
+   "text": "Step 0 text.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000000",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 0\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16000,
+    "total_tokens": 16020
+   }
+  },
+  {
+   "reasoning": "Step 1.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000001",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 1\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16300,
+    "total_tokens": 16320
+   }
+  },
+  {
+   "reasoning": "Step 2.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000002",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 2\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16600,
+    "total_tokens": 16620
+   }
+  },
+  {
+   "reasoning": "Step 3.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000003",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 3\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16900,
+    "total_tokens": 16920
+   }
+  },
+  {
+   "reasoning": "Step 4.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000004",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 4\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 17200,
+    "total_tokens": 17220
+   }
+  },
+  {
+   "reasoning": "Step 5.",
+   "text": "Step 5 text.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000005",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 5\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 17500,
+    "total_tokens": 17520
+   }
+  },
+  {
+   "reasoning": "Step 6.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000006",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 6\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 17800,
+    "total_tokens": 17820
+   }
+  },
+  {
+   "reasoning": "Step 7.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000007",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 7\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 18100,
+    "total_tokens": 18120
+   }
+  },
+  {
+   "reasoning": "Step 8.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000008",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 8\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 18400,
+    "total_tokens": 18420
+   }
+  },
+  {
+   "reasoning": "Step 9.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000009",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 9\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 18700,
+    "total_tokens": 18720
+   }
+  },
+  {
+   "reasoning": "Step 10.",
+   "text": "Step 10 text.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000010",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 10\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 19000,
+    "total_tokens": 19020
+   }
+  },
+  {
+   "reasoning": "Step 11.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000011",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 11\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 19300,
+    "total_tokens": 19320
+   }
+  },
+  {
+   "reasoning": "Step 12.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000012",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 12\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 19600,
+    "total_tokens": 19620
+   }
+  },
+  {
+   "reasoning": "Step 13.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000013",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 13\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 19900,
+    "total_tokens": 19920
+   }
+  },
+  {
+   "reasoning": "Step 14.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000014",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 14\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 20200,
+    "total_tokens": 20220
+   }
+  },
+  {
+   "reasoning": "Step 15.",
+   "text": "Step 15 text.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000015",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 15\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 20500,
+    "total_tokens": 20520
+   }
+  },
+  {
+   "reasoning": "Step 16.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000016",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 16\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 20800,
+    "total_tokens": 20820
+   }
+  },
+  {
+   "reasoning": "Step 17.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000017",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 17\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 21100,
+    "total_tokens": 21120
+   }
+  },
+  {
+   "reasoning": "Step 18.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000018",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 18\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 21400,
+    "total_tokens": 21420
+   }
+  },
+  {
+   "reasoning": "Step 19.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000019",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 19\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 21700,
+    "total_tokens": 21720
+   }
+  },
+  {
+   "reasoning": "Step 20.",
+   "text": "Step 20 text.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000020",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 20\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 22000,
+    "total_tokens": 22020
+   }
+  },
+  {
+   "reasoning": "Step 21.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000021",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 21\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 22300,
+    "total_tokens": 22320
+   }
+  },
+  {
+   "reasoning": "Step 22.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000022",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 22\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 22600,
+    "total_tokens": 22620
+   }
+  },
+  {
+   "reasoning": "Step 23.",
+   "calls": [
+    {
+     "id": "call_s3step00000000000000000023",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo step 23\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 22900,
+    "total_tokens": 22920
+   }
+  },
+  {
+   "reasoning": "Done.",
+   "text": "All 24 steps ran.",
+   "usage": {
+    "completion_tokens": 10,
+    "prompt_tokens": 24000,
+    "total_tokens": 24010
+   }
+  }
+ ],
+ "extraction": [
+  {
+   "reasoning": "Nothing.",
+   "text": "",
+   "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 5000,
+    "total_tokens": 5005
+   }
+  }
+ ]
+}

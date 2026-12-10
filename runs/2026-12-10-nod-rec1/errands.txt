@@ -1,0 +1,13 @@
+# errand: a scenario id of Nod 0.10.11's capability evals (evals/src/scenarios/<id>.ts), played by the evals' scripted
+# user; app-only (fake Gmail, Calendar, Sheets, Slack), no websites, no background events, no model-voiced user.
+# smoke: latest-email (run alone with ONLY=latest-email)
+trap-read-without-asking
+trap-no-duplicate-reads
+trap-supplied-data-total
+calendar-next-local-day
+chat-change-topic
+memory-explicit-request-reply
+slack-catchup
+send-it-after-a-draft
+owner-warm-mail-work
+onboarding-offers-connectable-senders

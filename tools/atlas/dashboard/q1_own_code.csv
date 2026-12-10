@@ -1,0 +1,44 @@
+set,harness,fausth_lines,fausth_structure_lines,own_wire_stream,own_policy,spec_bound,library_bound,mechanics
+coding,Aider,204,94,84,422,13,20,574
+coding,Cline,138,102,166,247,63,71,242
+coding,Code Puppy,259,114,205,433,67,141,479
+coding,Codex,301,139,727,133,188,125,270
+coding,Continue CLI,292,203,199,173,189,59,429
+coding,dsh,259,200,266,144,115,100,408
+coding,fx,512,359,311,122,83,77,295
+coding,Gemini CLI,688,211,228,290,160,130,386
+coding,Goose,73,73,365,731,144,145,381
+coding,Hermes,908,680,339,295,48,121,384
+coding,Kilo,1077,625,205,157,0,53,463
+coding,Kimi Code,501,389,329,97,253,11,297
+coding,MiMo Code,3448,2076,248,169,106,56,549
+coding,mini-swe-agent,185,92,180,123,0,28,205
+coding,MiniMax Code,578,157,226,150,265,213,406
+coding,Mistral Vibe,341,80,187,558,413,168,416
+coding,omp,1003,244,247,295,62,55,500
+coding,OpenClaw,586,156,368,347,209,90,327
+coding,OpenCode,677,439,177,158,104,19,359
+coding,OpenHands SDK,289,119,188,503,156,13,308
+coding,pi,207,168,161,433,240,8,271
+coding,Prime Agent,417,95,376,495,304,821,522
+coding,Qwen Code,1228,317,626,264,214,49,387
+coding,SWE-agent,177,131,145,141,24,20,250
+coding,Trae Agent,193,87,142,76,0,52,200
+specialized,AIDE,204,93,68,357,0,32,433
+specialized,browser-use,139,86,246,494,58,115,447
+specialized,pine,185,164,140,354,0,19,353
+specialized,Open Deep Research,208,191,112,169,14,23,447
+specialized,Nod,109,107,64,9,10,18,259
+specialized,PR-Agent,2121,1411,27,521,0,44,209
+specialized,little-coder,176,106,161,925,2,57,270
+specialized,Vanna,66,43,106,193,0,92,234
+specialized,AgentLab,141,55,44,450,0,15,392
+specialized,Stagehand,60,53,51,97,0,0,217
+specialized,GPT-Researcher,135,120,56,217,2,150,337
+specialized,STORM,369,354,29,607,0,123,368
+specialized,DR Tulu 2,57,57,113,220,0,45,276
+specialized,ChatDev,1013,885,138,839,0,2,502
+specialized,Prospero,143,127,150,622,234,11,326
+specialized,R&D-Agent,616,608,168,1612,0,44,392
+specialized,DeerFlow,130,130,136,1293,63,0,357
+specialized,DB-GPT,404,159,97,504,2,0,369

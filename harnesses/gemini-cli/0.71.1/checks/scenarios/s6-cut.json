@@ -1,0 +1,25 @@
+{
+ "task": "Do two steps.",
+ "replies": [
+  {
+   "reasoning": "start",
+   "content": "Partial",
+   "cut": true
+  },
+  {
+   "content": "Step one.",
+   "calls": [
+    {
+     "id": "call_c1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo one\", \"description\": \"Run it.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Cut but with text",
+   "cut": true
+  }
+ ],
+ "name": "s6-cut"
+}

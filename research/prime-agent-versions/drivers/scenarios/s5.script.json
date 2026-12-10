@@ -1,0 +1,200 @@
+[
+ {
+  "label": "m1",
+  "reply": {
+   "reasoning": "step 1",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_c1",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('a'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 15000,
+    "completion_tokens": 40,
+    "total_tokens": 15040
+   }
+  }
+ },
+ {
+  "label": "m2",
+  "reply": {
+   "reasoning": "step 2",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_c2",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('b'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 21000,
+    "completion_tokens": 40,
+    "total_tokens": 21040
+   }
+  }
+ },
+ {
+  "label": "m3",
+  "reply": {
+   "reasoning": "step 3",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_c3",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('c'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 27000,
+    "completion_tokens": 40,
+    "total_tokens": 27040
+   }
+  }
+ },
+ {
+  "label": "m4",
+  "reply": {
+   "reasoning": "step 4",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_c4",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('d'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 33000,
+    "completion_tokens": 40,
+    "total_tokens": 33040
+   }
+  }
+ },
+ {
+  "label": "m5",
+  "reply": {
+   "reasoning": "step 5",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_c5",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('e'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 39000,
+    "completion_tokens": 40,
+    "total_tokens": 39040
+   }
+  }
+ },
+ {
+  "label": "m6",
+  "reply": {
+   "reasoning": "step 6",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_c6",
+     "name": "python_repl",
+     "arguments": "{\"code\": \"print('f'*20000)\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 45000,
+    "completion_tokens": 40,
+    "total_tokens": 45040
+   }
+  }
+ },
+ {
+  "label": "m7",
+  "reply": {
+   "reasoning": "r",
+   "content": "All done (final answer).",
+   "usage": {
+    "prompt_tokens": 50500,
+    "completion_tokens": 20,
+    "total_tokens": 50520
+   }
+  }
+ },
+ {
+  "label": "x8",
+  "reply": {
+   "reasoning": "r",
+   "content": "## Goal\nStub summary 8.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 20,
+    "total_tokens": 9020
+   }
+  }
+ },
+ {
+  "label": "x9",
+  "reply": {
+   "reasoning": "r",
+   "content": "## Goal\nStub summary 9.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 20,
+    "total_tokens": 9020
+   }
+  }
+ },
+ {
+  "label": "x10",
+  "reply": {
+   "reasoning": "r",
+   "content": "## Goal\nStub summary 10.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 20,
+    "total_tokens": 9020
+   }
+  }
+ },
+ {
+  "label": "x11",
+  "reply": {
+   "reasoning": "r",
+   "content": "## Goal\nStub summary 11.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 20,
+    "total_tokens": 9020
+   }
+  }
+ },
+ {
+  "label": "x12",
+  "reply": {
+   "reasoning": "r",
+   "content": "## Goal\nStub summary 12.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 20,
+    "total_tokens": 9020
+   }
+  }
+ },
+ {
+  "label": "x13",
+  "reply": {
+   "reasoning": "r",
+   "content": "## Goal\nStub summary 13.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 20,
+    "total_tokens": 9020
+   }
+  }
+ }
+]

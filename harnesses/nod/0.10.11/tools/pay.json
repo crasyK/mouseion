@@ -1,0 +1,160 @@
+{
+  "offered": "${LOADED_PAY}",
+  "description": "Submit the current checkout through private payment approval. Finish other checkout fields first. Pass the visible total as digits with a dot, its ISO currency, fresh field refs or CSS selectors, and the submit control. card selects the owner’s named card or last four digits. Expiry fields also accept {selector,format,locale?}, with M/MM/MMM/MMMM and YY/YYYY. The owner approves privately with the card security code. Never ask for card data in chat. Nod enters and submits once; inspect the result without submitting again. Card entry does not prove settlement. A newer owner message closes an unanswered request without entering the card; call pay again when the owner still wants to pay.\n\nCodemode: `tools.pay(args)` resolves to a string.",
+  "input": {
+    "type": "object",
+    "required": [
+      "amount",
+      "currency",
+      "submitSelector",
+      "fields"
+    ],
+    "properties": {
+      "amount": {
+        "type": "string"
+      },
+      "currency": {
+        "type": "string"
+      },
+      "card": {
+        "type": "string"
+      },
+      "submitSelector": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "fields": {
+        "allOf": [
+          {
+            "type": "object",
+            "required": [
+              "number"
+            ],
+            "properties": {
+              "number": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "securityCode": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "expiry"
+                ],
+                "properties": {
+                  "expiry": {
+                    "anyOf": [
+                      {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "selector",
+                          "format"
+                        ],
+                        "properties": {
+                          "selector": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "format": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "locale": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "expiryMonth",
+                  "expiryYear"
+                ],
+                "properties": {
+                  "expiryMonth": {
+                    "anyOf": [
+                      {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "selector",
+                          "format"
+                        ],
+                        "properties": {
+                          "selector": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "format": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "locale": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expiryYear": {
+                    "anyOf": [
+                      {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "selector",
+                          "format"
+                        ],
+                        "properties": {
+                          "selector": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "format": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "locale": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "task": "Interleave text, reasoning and calls.",
+  "replies": [
+    {"deltas": [
+      {"content": "A"}, {"reasoning_content": "r1"}, {"content": "B"},
+      {"tool_calls": [{"id": "chatcmpl-tool-i000000000000001", "function": {"arguments": "{\"command\": ", "name": "exec"}, "type": "function", "index": 0}]},
+      {"content": "C"},
+      {"tool_calls": [{"function": {"arguments": "\"echo one\"}"}, "type": "function", "index": 0}]},
+      {"content": "D"}, {"reasoning_content": "r2"}, {"content": "E"},
+      {"tool_calls": [{"id": "chatcmpl-tool-i000000000000002", "function": {"arguments": "{\"command\": \"echo two\"}", "name": "exec"}, "type": "function", "index": 1}]},
+      {"content": "F"}
+    ], "finish": "tool_calls"},
+    {"calls": [{"id": "chatcmpl-tool-i000000000000003", "name": "exec", "args": "{\"command\": \"echo promoted\"}"}], "finish": "stop"},
+    {"content": ["Text with a dropped call."], "calls": [{"id": "chatcmpl-tool-i000000000000004", "name": "exec", "args": "{\"command\": \"echo dropped\"}"}], "finish": "stop"},
+    {"content": ["Unused."]}
+  ]
+}

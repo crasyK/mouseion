@@ -1,0 +1,17 @@
+{
+ "name": "gaveup",
+ "task": "Fix the typo in README.md.",
+ "files": {
+  "hello.py": "def greet(name):\n    return f\"Hello, {name}!\"\n\n\nclass Greeter:\n    def __init__(self, prefix):\n        self.prefix = prefix\n\n    def say(self, name):\n        return self.prefix + greet(name)\n",
+  "README.md": "# Demo\n\nA tiny repo.\n",
+  "data/input.txt": "one\ntwo\nthree\n"
+ },
+ "replies": {
+  "main": [
+   {
+    "status": 400,
+    "error": "bad request"
+   }
+  ]
+ }
+}

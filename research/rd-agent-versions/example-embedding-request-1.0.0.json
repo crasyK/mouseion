@@ -1,0 +1,6 @@
+{
+ "model": "openai/text-embedding-3-small",
+ "input": [
+  "Task Name: Workflow\nDescription: ### Overview\n\nNo prior SOTA exists, so this sketch defines a **complete end-to-end `main.py` pipeline** for the Iris classification task (112 train rows, 38 test rows, 4 float features, 3 classes). The pipeline implements all three proposed hypotheses as one coherent …"
+ ]
+}

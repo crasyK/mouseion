@@ -1,0 +1,25 @@
+{
+ "name": "s17-chant",
+ "task": "Check and report.",
+ "replies": [
+  {
+   "content": "Looking.",
+   "calls": [
+    {
+     "id": "call_ch1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo x\", \"description\": \"x\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "hmm",
+   "content": "I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. I will check the status again now. ",
+   "pieces": 12
+  },
+  {
+   "content": "Recovered: the status is x."
+  }
+ ],
+ "timeout": 60
+}

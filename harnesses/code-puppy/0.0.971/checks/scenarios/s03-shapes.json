@@ -1,0 +1,104 @@
+{
+ "name": "s03-shapes",
+ "task": "Try shapes.",
+ "files": {
+  "notes.txt": "hello world\nsecond line\n"
+ },
+ "replies": [
+  {
+   "reply": {
+    "content": "Shapes.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-s1",
+      "name": "replace_in_file",
+      "arguments": "{\"replacements\": [{\"new_str\": \"2nd\", \"old_str\": \"second\"}], \"file_path\": \"notes.txt\"}"
+     },
+     {
+      "id": "chatcmpl-tool-s2",
+      "name": "shell",
+      "arguments": "{\"command\": \"echo \\u00fc café / \\u2028\", \"timeout\": \"30\"}"
+     },
+     {
+      "id": "chatcmpl-tool-s3",
+      "name": "read_file",
+      "arguments": "{\"start_line\": 1}"
+     },
+     {
+      "id": "chatcmpl-tool-s4",
+      "name": "read_file",
+      "arguments": "[1, 2]"
+     },
+     {
+      "id": "chatcmpl-tool-s5",
+      "name": "read_file",
+      "arguments": "not json at all"
+     },
+     {
+      "id": "chatcmpl-tool-s6",
+      "name": "list_agents",
+      "arguments": "{\"arguments\": {}}"
+     },
+     {
+      "id": "chatcmpl-tool-s7",
+      "name": "list_files",
+      "arguments": ""
+     },
+     {
+      "id": "chatcmpl-tool-s8",
+      "name": "read_file",
+      "arguments": "{\"file_path\": \"notes.txt\", \"num_lines\": 1.0, \"extra\": 5}"
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "reasoning": "More shapes.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-t1",
+      "name": "shell",
+      "arguments": "{\"command\": \"echo party 🎉 done\", \"timeout\": 20.0}"
+     },
+     {
+      "id": "chatcmpl-tool-t2",
+      "name": "list_files",
+      "arguments": "{\"recursive\": \"false\", \"directory\": \".\"}"
+     },
+     {
+      "id": "chatcmpl-tool-t3",
+      "name": "read_file",
+      "arguments": "{\"file_path\": \"notes.txt\", \"start_line\": 1e0, \"num_lines\": 18446744073709551615}"
+     },
+     {
+      "id": "chatcmpl-tool-t4",
+      "name": "list_agents",
+      "arguments": "{\"command\": \"list_agents\"}"
+     },
+     {
+      "id": "chatcmpl-tool-t5",
+      "name": "grep",
+      "arguments": "{\"search_string\": \"hello\", \"directory\": \".\",}"
+     },
+     {
+      "id": "chatcmpl-tool-t6",
+      "name": "read_file",
+      "arguments": "{\"file_path\": \"notes.txt\", \"file_path\": \"missing.txt\"}"
+     },
+     {
+      "id": "chatcmpl-tool-t7",
+      "name": "replace_in_file",
+      "arguments": "{\"file_path\": \"notes.txt\", \"replacements\": [{\"old_str\": \"zzz\", \"new_str\": \"y\", \"extra\": 1}]}"
+     }
+    ],
+    "content": "More 🎉 shapes ✅ <system>x</system>."
+   }
+  },
+  {
+   "reply": {
+    "content": "Done shapes."
+   }
+  }
+ ]
+}

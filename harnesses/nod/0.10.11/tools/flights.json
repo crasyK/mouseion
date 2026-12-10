@@ -1,0 +1,94 @@
+{
+  "offered": "${LOADED_FLIGHTS}",
+  "description": "Search live Google Flights fares and schedules. Each search is one way, or a round trip with returnDate. Put nearby airports in one search, and list up to six searches to compare dates or routes in one call. For a multi-city trip or stopover, search each leg; those are separate tickets. Use IATA codes, the conversation language code and the owner's currency. Prices are totals for all travellers with taxes, before bags and seat fees. Show options with send_message (or ask_user when blocked on a choice) presentation {version:1,type:\"flights\",title,options:[{id,recommended?,label?}]}; Nod fills each id from these results with its source. Join legs of one trip with +, such as A3+B2, and Nod shows them as one itinerary with the total price.\n\nCodemode: `tools.flights(args)` resolves to a string.",
+  "input": {
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "searches",
+      "currency",
+      "language"
+    ],
+    "properties": {
+      "searches": {
+        "minItems": 1,
+        "maxItems": 6,
+        "type": "array",
+        "items": {
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "from",
+            "to",
+            "date"
+          ],
+          "properties": {
+            "from": {
+              "minItems": 1,
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              }
+            },
+            "to": {
+              "minItems": 1,
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              }
+            },
+            "date": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            "returnDate": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "adults": {
+        "minimum": 1,
+        "maximum": 9,
+        "type": "integer"
+      },
+      "children": {
+        "minimum": 0,
+        "maximum": 8,
+        "type": "integer"
+      },
+      "infants": {
+        "minimum": 0,
+        "maximum": 4,
+        "type": "integer"
+      },
+      "cabin": {
+        "type": "string",
+        "enum": [
+          "economy",
+          "premium_economy",
+          "business",
+          "first"
+        ]
+      },
+      "maxStops": {
+        "minimum": 0,
+        "maximum": 2,
+        "type": "integer"
+      },
+      "currency": {
+        "pattern": "^[A-Z]{3}$",
+        "type": "string"
+      },
+      "language": {
+        "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+        "type": "string"
+      }
+    }
+  }
+}

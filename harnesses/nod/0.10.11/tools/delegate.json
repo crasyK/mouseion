@@ -1,0 +1,20 @@
+{
+  "description": "Run one part of the request as a faster subagent with its own browser tab, Nod's tools and the shared workspace, and get its final answer back. For 2+ independent sites, venues or options, call delegate in parallel in one step instead of browsing sequentially. The instruction must stand alone (the subagent does not see this conversation). Each subagent writes new files in its own workspace directory and cannot delegate, message the owner, connect apps, sign in or pay; handle questions and blockers yourself.\n\nCodemode: `tools.delegate(args)` resolves to a string.",
+  "input": {
+    "type": "object",
+    "required": [
+      "title",
+      "instruction"
+    ],
+    "properties": {
+      "title": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "instruction": {
+        "minLength": 1,
+        "type": "string"
+      }
+    }
+  }
+}

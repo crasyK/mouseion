@@ -1,0 +1,179 @@
+{
+ "name": "s13-emoji",
+ "task": "Say hi with emoji.",
+ "replies": [
+  {
+   "reply": {
+    "finish": "tool_calls",
+    "chunks": [
+     {
+      "reasoning_content": "Look."
+     },
+     {
+      "content": "🐶 Woof"
+     },
+     {
+      "content": " sniffing 🎉"
+     },
+     {
+      "content": " now ✅"
+     },
+     {
+      "tool_calls": [
+       {
+        "index": 0,
+        "id": "chatcmpl-tool-e1",
+        "type": "function",
+        "function": {
+         "name": "shell",
+         "arguments": ""
+        }
+       }
+      ]
+     },
+     {
+      "tool_calls": [
+       {
+        "index": 0,
+        "type": "function",
+        "function": {
+         "arguments": "{\"command\": \"echo one\", \"timeout\": 20}"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "finish": "tool_calls",
+    "delay": 0.05,
+    "chunks": [
+     {
+      "reasoning_content": "Split."
+     },
+     {
+      "content": "Part one 🎉"
+     },
+     {
+      "content": " more 🐾"
+     },
+     {
+      "tool_calls": [
+       {
+        "index": 0,
+        "id": "chatcmpl-tool-e2",
+        "type": "function",
+        "function": {
+         "name": "shell",
+         "arguments": ""
+        }
+       }
+      ]
+     },
+     {
+      "tool_calls": [
+       {
+        "index": 0,
+        "type": "function",
+        "function": {
+         "arguments": "{\"command\": \"echo two\", \"timeout\": 20}"
+        }
+       }
+      ]
+     },
+     {
+      "content": "✅ part two 🐾"
+     },
+     {
+      "reasoning_content": "more"
+     },
+     {
+      "content": "🐶 three"
+     },
+     {
+      "content": " 🎉 end"
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "finish": "tool_calls",
+    "delay": 0.05,
+    "chunks": [
+     {
+      "content": "🎉"
+     },
+     {
+      "content": " Yay 👍🏽"
+     },
+     {
+      "tool_calls": [
+       {
+        "index": 0,
+        "id": "chatcmpl-tool-e3",
+        "type": "function",
+        "function": {
+         "name": "shell",
+         "arguments": ""
+        }
+       }
+      ]
+     },
+     {
+      "tool_calls": [
+       {
+        "index": 0,
+        "type": "function",
+        "function": {
+         "arguments": "{\"command\": \"echo three\", \"timeout\": 20}"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "finish": "tool_calls",
+    "chunks": [
+     {
+      "content": "✅"
+     },
+     {
+      "tool_calls": [
+       {
+        "index": 0,
+        "id": "chatcmpl-tool-e4",
+        "type": "function",
+        "function": {
+         "name": "shell",
+         "arguments": ""
+        }
+       }
+      ]
+     },
+     {
+      "tool_calls": [
+       {
+        "index": 0,
+        "type": "function",
+        "function": {
+         "arguments": "{\"command\": \"echo four\", \"timeout\": 20}"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "content": "Done 🎉 emoji."
+   }
+  }
+ ]
+}

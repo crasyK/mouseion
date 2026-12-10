@@ -1,0 +1,25 @@
+{
+  "security": {
+    "auth": {
+      "selectedType": "gemini-api-key"
+    }
+  },
+  "modelConfigs": {
+    "customAliases": {
+      "runtime-kit.glm-5.3-flash-high": {
+        "modelConfig": {
+          "model": "kit.glm-5.3-flash",
+          "generateContentConfig": {
+            "thinkingConfig": {
+              "includeThoughts": true,
+              "thinkingLevel": "HIGH"
+            }
+          }
+        }
+      }
+    }
+  },
+  "experimental": {
+    "skills": true
+  }
+}

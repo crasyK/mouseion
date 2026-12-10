@@ -1,0 +1,74 @@
+{
+  "offered": "${LOADED_GET_SEARCH_CONTENT}",
+  "description": "Retrieve bounded pages of full stored search results or fetched content, or find matching passages, from a previous web_search, source_check, or fetch_content call.\n\nCodemode: `tools.get_search_content(args)` resolves to a string.",
+  "input": {
+    "type": "object",
+    "required": [
+      "responseId"
+    ],
+    "properties": {
+      "responseId": {
+        "type": "string",
+        "description": "The responseId from web_search, source_check, or fetch_content"
+      },
+      "query": {
+        "type": "string",
+        "description": "Get content for this query (web_search)"
+      },
+      "queryIndex": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Get content for query at index"
+      },
+      "url": {
+        "type": "string",
+        "description": "Get content for this URL"
+      },
+      "urlIndex": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Get content for URL at index"
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Character offset in stored search or fetched URL content (default 0). Ignored when findText is supplied."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30000,
+        "description": "Requested maximum stored-content characters (default and max use maxInlineContentChars). Search-page continuation guidance shares the global output cap and may reduce returnedChars. Ignored when findText is supplied."
+      },
+      "findText": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "minItems": 1,
+            "maxItems": 10
+          }
+        ],
+        "description": "Text or texts to find in the selected stored content. When supplied, offset and limit are ignored."
+      },
+      "findMode": {
+        "type": "string",
+        "enum": [
+          "exact",
+          "case-insensitive",
+          "fuzzy"
+        ],
+        "description": "Matching mode for findText (default: case-insensitive). Requires findText."
+      }
+    }
+  }
+}

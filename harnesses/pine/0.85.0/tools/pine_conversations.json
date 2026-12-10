@@ -1,0 +1,70 @@
+{
+  "description": "Other conversations — yours and those of agents you may hand work to (for the main agent, all agents): read what was said, send a message to an existing conversation and get its answer back, or (main agent) manage tabs and groups. Which there are, pine_list says (conversations). Give \"action\" and the arguments of that action (? marks an optional one). Two actions are two calls, which can go in one answer:\n- read_conversation(name, last?, before?): what was said in a conversation, the newest last; of tools only which were used, not what they returned. One that has read outside content marks yours too\n- ask_conversation(name, message, wait?, files?): send a message to an existing conversation (another of yours or of an agent you may hand work to) so it runs there with its own history and folder and brings its answer back; use read_conversation to only peek, delegate for a fresh one-off task to another agent\n- set_conversation(name, pinned?, tab?, rename?, group?): pin a conversation or take the pin off, open or close the tab on your owner's screen, rename it, put it into a group or take it out; give only what changes. A new name with tab: true opens a new, empty one\n- remove_conversation(name): remove a conversation for good, with its conversation-scoped setup; your owner confirms outside bypass. Cannot remove the conversation you are currently in\n- rename_group(name, to): give a group of conversations another name; the conversations stay in it\n- remove_group(name): remove a group and every conversation in it for good; your owner confirms. A main conversation in it stays",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "read_conversation",
+          "ask_conversation",
+          "set_conversation",
+          "remove_conversation",
+          "rename_group",
+          "remove_group"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "description": "read_conversation, set_conversation, remove_conversation: the conversation's name. ask_conversation: the conversation's name, as conversations lists it. rename_group, remove_group: the group's name"
+      },
+      "agent": {
+        "type": "string",
+        "description": "whose it is; leave out for your own"
+      },
+      "last": {
+        "type": "number",
+        "description": "how many, from the end; default 10"
+      },
+      "before": {
+        "type": "number",
+        "description": "a number: what stands before it"
+      },
+      "message": {
+        "type": "string",
+        "description": "what to ask or tell that conversation, self-contained"
+      },
+      "wait": {
+        "type": "boolean",
+        "description": "false: do not wait; the answer arrives later as a separate message. Default true"
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "paths of files to copy to another agent's conversation (omit for your own)"
+      },
+      "pinned": {
+        "type": "boolean"
+      },
+      "tab": {
+        "type": "boolean",
+        "description": "true opens it, false closes it"
+      },
+      "rename": {
+        "type": "string"
+      },
+      "group": {
+        "type": "string",
+        "description": "a group's name, made if new; \"\" takes it out"
+      },
+      "to": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

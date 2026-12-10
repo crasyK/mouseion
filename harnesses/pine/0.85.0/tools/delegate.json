@@ -1,0 +1,46 @@
+{
+  "description": "Hand a task to another agent and get the answer. Not for sub-agents: those are copies of you, started with subagent. It sees only what you write in \"task\", so include everything it needs. It cannot open your files and you cannot open its files: files it needs go along as copies with \"files\", and files you need from it you ask for in the task (it gives them with give_files, and the answer says where your copies are). What your owner asked for goes in their words, never reworded: \"sub-agents\" stays \"sub-agents\", and tasks of a board go with the board's name and the tasks' numbers: post them first, then hand them out. To give tasks to several agents at once, call delegate for each of them in the same message: they work side by side, and you get every answer.",
+  "input": {
+    "type": "object",
+    "required": [
+      "agent",
+      "task"
+    ],
+    "properties": {
+      "agent": {
+        "type": "string",
+        "description": "Id of the agent"
+      },
+      "task": {
+        "type": "string",
+        "description": "Your owner's words as they gave them, never reworded, and all the agent needs."
+      },
+      "wait": {
+        "type": "boolean",
+        "description": "false."
+      },
+      "thread": {
+        "type": "string",
+        "description": "Name of an ongoing thread with that agent, so it remembers earlier tasks of the same…"
+      },
+      "worktree": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "Separate checkout and branch of your folder's git repository, for a task that edits…"
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Files of yours that the agent needs for the task, as paths (at most 20, each up to 20 MB)."
+      }
+    }
+  }
+}

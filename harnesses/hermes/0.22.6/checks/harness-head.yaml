@@ -1,0 +1,79 @@
+# Hermes Agent 0.22.6 (github.com/NousResearch/hermes-agent, tag v0.22.6, commit
+# f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab), rebuilt as a Fausth harness. Copyright (c) 2025 Nous Research, MIT
+# license: the prompt and tool texts below are Hermes's (rendered by its own builders, checks/build_yaml.py).
+#
+# Scope: what Harbor 0.27.0 runs, `hermes --yolo chat -q "<task>" -Q --model <m> --provider custom:runtime` with
+# `--api-format openai_chat_completions` (provider `custom`, Chat Completions), HERMES_HOME=/tmp/hermes, Harbor's
+# config.yaml (memory off, terminal timeout 180 s), a one-shot cli session in the gateway, a GLM model (the
+# tool-use enforcement, execution discipline and the coding brief's edit-format line key on the model id).
+#
+# The prompt holds the host's values as ${NAME} placeholders, filled when the file is loaded (spec 0.7 §2.1; the
+# runner's loader.py supplies the values; NOTES.md gap 6): the standard ${TIMEZONE} ${MODEL} ${HOME} ${CWD}, and
+# Hermes's own ${LONG_DATE} ${ZONE_NAME} ${HOST} (declared in host_values); ${TOOLCHAIN} (a slot, absent when the
+# environment is clean); ${if CODING} the coding brief ${end} and ${WORKSPACE} (a git snapshot) when the working
+# directory is a code workspace; project context files as ${PROJECT_CONTEXT_EARLY} (with a workspace snapshot) or
+# ${PROJECT_CONTEXT} (without); ${if WSL} Hermes's WSL note ${end}. /tmp/hermes is Harbor's HERMES_HOME, written as
+# Hermes writes it.
+#
+# Hermes writes earlier calls' arguments back sorted, compact and ASCII-escaped
+# (json.dumps(json.loads(text), separators=(",", ":"), sort_keys=True)): Fausth's `sorted_ascii` (spec 0.7 §9.4).
+#
+# Hermes checks every reply before it runs anything (agent/turn_tool_validation.py): the post_response hook
+# `reply_check` answers with Hermes's verdict (spec 0.7 §5.4; NOTES.md gap 5).
+#
+# Hermes has no step or tool-call limit in this setup (its log: "max_iterations=unlimited"); the limits below say so
+# as far as Fausth can.
+spec: harness/0.7.7
+name: hermes-agent-0.22.6
+argument_text: sorted_ascii
+# Hermes checks no schema: a call whose arguments miss a required member or have the wrong type reaches the tool,
+# which answers in its own words (Fausth 0.7.3 §8; NOTES.md, gap 4).
+check_arguments: none
+host_values: [LONG_DATE, ZONE_NAME, HOST, WSL, CODING, PROJECT_CONTEXT_EARLY, WORKSPACE, TOOLCHAIN, PROJECT_CONTEXT]
+
+# Hermes's own words for what the engine answers (agent/conversation_loop.py `_invalid_tool_name_error_content`,
+# agent/turn_tool_validation.py). Hermes shows every result as plain text. {parse_error} is CPython 3.14's
+# JSONDecodeError text.
+texts:
+  unknown_tool: "Tool '{tool}' does not exist. Available tools: browser_exec, delegate_task, execute_code, manage_connections, patch, read_file, search_files, skill_manage, skill_view, skills_list, terminal, text_to_speech, tool_call, tool_describe, tool_search, vision_analyze, web_extract, web_search, write_file"
+  malformed_arguments: "Error: Invalid JSON arguments. {parse_error}. For tools with no required parameters, use an empty object: {}. Please retry with valid JSON."
+  tool_error: "{error}"
+
+limits: { max_steps: 1000000, max_tool_calls: 1000000 }
+
+handlers:
+  hermes_compact:
+    description: >-
+      Hermes's context check before every request (host binding, run.py): the trigger is a share of the model's
+      window (0.75 under 512K, else 0.50, floored at 64,000), the pressure the last usage plus a rough count of
+      later messages. Below it: allow. Above it Hermes compacts, which spec 0.7 can't express yet (NOTES.md, gap 7;
+      review 2): the binding fails and the run ends.
+  hermes_reply_check:
+    description: >-
+      Hermes's check of every reply before any tool runs (agent/turn_tool_validation.py,
+      run_agent._deduplicate_tool_calls; host binding, run.py ReplyCheck): `modify` with mistyped names repaired
+      and duplicate calls (same name, same canonical arguments) removed; `retry` when arguments aren't JSON (twice,
+      then they are answered); `end` after a third reply in a row with only unknown names, or arguments cut off
+      mid-stream; else allow.
+  make_title:
+    description: >-
+      Launches the harness in its hook's `with` (spec §13.1) on the opening user message, wrappers stripped and cut
+      to `with.max_chars`; answers allow. Hermes's title call after the turn, from the gateway's title thread.
+
+hooks:
+  - id: compaction
+    on: pre_request
+    run: hermes_compact
+  - id: reply_check
+    on: post_response
+    run: hermes_reply_check
+  # Hermes names the session once the turn is over (a self-hosted route waits for the turn, agent/title_generator.py
+  # title_upgrade_must_wait_for_turn). The title never enters the conversation.
+  - id: title
+    on: stop
+    run: make_title
+    on_failure: skip
+    with:
+      harness: { $include: title.yaml }
+      max_chars: 1000
+

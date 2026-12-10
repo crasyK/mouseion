@@ -1,0 +1,102 @@
+{
+ "name": "s08-compact",
+ "task": "Read big.txt four times.",
+ "files": {
+  "big.txt": "0000 abcdefghabcdefgh\n0001 abcdefghabcdefgh\n0002 abcdefghabcdefgh\n0003 abcdefghabcdefgh\n0004 abcdefghabcdefgh\n0005 abcdefghabcdefgh\n0006 abcdefghabcdefgh\n0007 abcdefghabcdefgh\n0008 abcdefghabcdefgh\n0009 abcdefghabcdefgh\n0010 abcdefghabcdefgh\n0011 abcdefghabcdefgh\n0012 abcdefghabcdefgh\n0013 abcdefghabcdefgh\n0014 abcdefghabcdefgh\n0015 abcdefghabcdefgh\n0016 abcdefghabcdefgh\n0017 abcdefghabcdefgh\n0018 abcdefghabcdefgh\n0019 abcdefghabcdefgh\n0020 abcdefghabcdefgh\n0021 abcdefghabcdefgh\n0022 abcdefghabcdefgh\n0023 abcdefghabcdefgh\n0024 abcdefghabcdefgh\n0025 abcdefghabcdefgh\n0026 abcdefghabcdefgh\n0027 abcdefghabcdefgh\n0028 abcdefghabcdefgh\n0029 abcdefghabcdefgh\n0030 abcdefghabcdefgh\n0031 abcdefghabcdefgh\n0032 abcdefghabcdefgh\n0033 abcdefghabcdefgh\n0034 abcdefghabcdefgh\n0035 abcdefghabcdefgh\n0036 abcdefghabcdefgh\n0037 abcdefghabcdefgh\n0038 abcdefghabcdefgh\n0039 abcdefghabcdefgh\n0040 abcdefghabcdefgh\n0041 abcdefghabcdefgh\n0042 abcdefghabcdefgh\n0043 abcdefghabcdefgh\n0044 abcdefghabcdefgh\n0045 abcdefghabcdefgh\n0046 abcdefghabcdefgh\n0047 abcdefghabcdefgh\n0048 abcdefghabcdefgh\n0049 abcdefghabcdefgh\n0050 abcdefghabcdefgh\n0051 abcdefghabcdefgh\n0052 abcdefghabcdefgh\n0053 abcdefghabcdefgh\n0054 abcdefghabcdefgh\n0055 abcdefghabcdefgh\n0056 abcdefghabcdefgh\n0057 abcdefghabcdefgh\n0058 abcdefghabcdefgh\n0059 abcdefghabcdefgh\n0060 abcdefghabcdefgh\n0061 abcdefghabcdefgh\n0062 abcdefghabcdefgh\n0063 abcdefghabcdefgh\n0064 abcdefghabcdefgh\n0065 abcdefghabcdefgh\n0066 abcdefghabcdefgh\n0067 abcdefghabcdefgh\n0068 abcdefghabcdefgh\n0069 abcdefghabcdefgh\n0070 abcdefghabcdefgh\n0071 abcdefghabcdefgh\n0072 abcdefghabcdefgh\n0073 abcdefghabcdefgh\n0074 abcdefghabcdefgh\n0075 abcdefghabcdefgh\n0076 abcdefghabcdefgh\n0077 abcdefghabcdefgh\n0078 abcdefghabcdefgh\n0079 abcdefghabcdefgh\n0080 abcdefghabcdefgh\n0081 abcdefghabcdefgh\n0082 abcdefghabcdefgh\n0083 abcdefghabcdefgh\n0084 abcdefghabcdefgh\n0085 abcdefghabcdefgh\n0086 abcdefghabcdefgh\n0087 abcdefghabcdefgh\n0088 abcdefghabcdefgh\n0089 abcdefghabcdefgh\n0090 abcdefghabcdefgh\n0091 abcdefghabcdefgh\n0092 abcdefghabcdefgh\n0093 abcdefghabcdefgh\n0094 abcdefghabcdefgh\n0095 abcdefghabcdefgh\n0096 abcdefghabcdefgh\n0097 abcdefghabcdefgh\n0098 abcdefghabcdefgh\n0099 abcdefghabcdefgh\n0100 abcdefghabcdefgh\n0101 abcdefghabcdefgh\n0102 abcdefghabcdefgh\n0103 abcdefghabcdefgh\n0104 abcdefghabcdefgh\n0105 abcdefghabcdefgh\n0106 abcdefghabcdefgh\n0107 abcdefghabcdefgh\n0108 abcdefghabcdefgh\n0109 abcdefghabcdefgh\n0110 abcdefghabcdefgh\n0111 abcdefghabcdefgh\n0112 abcdefghabcdefgh\n0113 abcdefghabcdefgh\n0114 abcdefghabcdefgh\n0115 abcdefghabcdefgh\n0116 abcdefghabcdefgh\n0117 abcdefghabcdefgh\n0118 abcdefghabcdefgh\n0119 abcdefghabcdefgh\n0120 abcdefghabcdefgh\n0121 abcdefghabcdefgh\n0122 abcdefghabcdefgh\n0123 abcdefghabcdefgh\n0124 abcdefghabcdefgh\n0125 abcdefghabcdefgh\n0126 abcdefghabcdefgh\n0127 abcdefghabcdefgh\n0128 abcdefghabcdefgh\n0129 abcdefghabcdefgh\n0130 abcdefghabcdefgh\n0131 abcdefghabcdefgh\n0132 abcdefghabcdefgh\n0133 abcdefghabcdefgh\n0134 abcdefghabcdefgh\n0135 abcdefghabcdefgh\n0136 abcdefghabcdefgh\n0137 abcdefghabcdefgh\n0138 abcdefghabcdefgh\n0139 abcdefghabcdefgh\n0140 abcdefghabcdefgh\n0141 abcdefghabcdefgh\n0142 abcdefghabcdefgh\n0143 abcdefghabcdefgh\n0144 abcdefghabcdefgh\n0145 abcdefghabcdefgh\n0146 abcdefghabcdefgh\n0147 abcdefghabcdefgh\n0148 abcdefghabcdefgh\n0149 abcdefghabcdefgh\n0150 abcdefghabcdefgh\n0151 abcdefghabcdefgh\n0152 abcdefghabcdefgh\n0153 abcdefghabcdefgh\n0154 abcdefghabcdefgh\n0155 abcdefghabcdefgh\n0156 abcdefghabcdefgh\n0157 abcdefghabcdefgh\n0158 abcdefghabcdefgh\n0159 abcdefghabcdefgh\n0160 abcdefghabcdefgh\n0161 abcdefghabcdefgh\n0162 abcdefghabcdefgh\n0163 abcdefghabcdefgh\n0164 abcdefghabcdefgh\n0165 abcdefghabcdefgh\n0166 abcdefghabcdefgh\n0167 abcdefghabcdefgh\n0168 abcdefghabcdefgh\n0169 abcdefghabcdefgh\n0170 abcdefghabcdefgh\n0171 abcdefghabcdefgh\n0172 abcdefghabcdefgh\n0173 abcdefghabcdefgh\n0174 abcdefghabcdefgh\n0175 abcdefghabcdefgh\n0176 abcdefghabcdefgh\n0177 abcdefghabcdefgh\n0178 abcdefghabcdefgh\n0179 abcdefghabcdefgh\n0180 abcdefghabcdefgh\n0181 abcdefghabcdefgh\n0182 abcdefghabcdefgh\n0183 abcdefghabcdefgh\n0184 abcdefghabcdefgh\n0185 abcdefghabcdefgh\n0186 abcdefghabcdefgh\n0187 abcdefghabcdefgh\n0188 abcdefghabcdefgh\n0189 abcdefghabcdefgh\n0190 abcdefghabcdefgh\n0191 abcdefghabcdefgh\n0192 abcdefghabcdefgh\n0193 abcdefghabcdefgh\n0194 abcdefghabcdefgh\n0195 abcdefghabcdefgh\n0196 abcdefghabcdefgh\n0197 abcdefghabcdefgh\n0198 abcdefghabcdefgh\n0199 abcdefghabcdefgh\n0200 abcdefghabcdefgh\n0201 abcdefghabcdefgh\n0202 abcdefghabcdefgh\n0203 abcdefghabcdefgh\n0204 abcdefghabcdefgh\n0205 abcdefghabcdefgh\n0206 abcdefghabcdefgh\n0207 abcdefghabcdefgh\n0208 abcdefghabcdefgh\n0209 abcdefghabcdefgh\n0210 abcdefghabcdefgh\n0211 abcdefghabcdefgh\n0212 abcdefghabcdefgh\n0213 abcdefghabcdefgh\n0214 abcdefghabcdefgh\n0215 abcdefghabcdefgh\n0216 abcdefghabcdefgh\n0217 abcdefghabcdefgh\n0218 abcdefghabcdefgh\n0219 abcdefghabcdefgh\n0220 abcdefghabcdefgh\n0221 abcdefghabcdefgh\n0222 abcdefghabcdefgh\n0223 abcdefghabcdefgh\n0224 abcdefghabcdefgh\n0225 abcdefghabcdefgh\n0226 abcdefghabcdefgh\n0227 abcdefghabcdefgh\n0228 abcdefghabcdefgh\n0229 abcdefghabcdefgh\n0230 abcdefghabcdefgh\n0231 abcdefghabcdefgh\n0232 abcdefghabcdefgh\n0233 abcdefghabcdefgh\n0234 abcdefghabcdefgh\n0235 abcdefghabcdefgh\n0236 abcdefghabcdefgh\n0237 abcdefghabcdefgh\n0238 abcdefghabcdefgh\n0239 abcdefghabcdefgh\n0240 abcdefghabcdefgh\n0241 abcdefghabcdefgh\n0242 abcdefghabcdefgh\n0243 abcdefghabcdefgh\n0244 abcdefghabcdefgh\n0245 abcdefghabcdefgh\n0246 abcdefghabcdefgh\n0247 abcdefghabcdefgh\n0248 abcdefghabcdefgh\n0249 abcdefghabcdefgh\n0250 abcdefghabcdefgh\n0251 abcdefghabcdefgh\n0252 abcdefghabcdefgh\n0253 abcdefghabcdefgh\n0254 abcdefghabcdefgh\n0255 abcdefghabcdefgh\n0256 abcdefghabcdefgh\n0257 abcdefghabcdefgh\n0258 abcdefghabcdefgh\n0259 abcdefghabcdefgh\n0260 abcdefghabcdefgh\n0261 abcdefghabcdefgh\n0262 abcdefghabcdefgh\n0263 abcdefghabcdefgh\n0264 abcdefghabcdefgh\n0265 abcdefghabcdefgh\n0266 abcdefghabcdefgh\n0267 abcdefghabcdefgh\n0268 abcdefghabcdefgh\n0269 abcdefghabcdefgh\n0270 abcdefghabcdefgh\n0271 abcdefghabcdefgh\n0272 abcdefghabcdefgh\n0273 abcdefghabcdefgh\n0274 abcdefghabcdefgh\n0275 abcdefghabcdefgh\n0276 abcdefghabcdefgh\n0277 abcdefghabcdefgh\n0278 abcdefghabcdefgh\n0279 abcdefghabcdefgh\n0280 abcdefghabcdefgh\n0281 abcdefghabcdefgh\n0282 abcdefghabcdefgh\n0283 abcdefghabcdefgh\n0284 abcdefghabcdefgh\n0285 abcdefghabcdefgh\n0286 abcdefghabcdefgh\n0287 abcdefghabcdefgh\n0288 abcdefghabcdefgh\n0289 abcdefghabcdefgh\n0290 abcdefghabcdefgh\n0291 abcdefghabcdefgh\n0292 abcdefghabcdefgh\n0293 abcdefghabcdefgh\n0294 abcdefghabcdefgh\n0295 abcdefghabcdefgh\n0296 abcdefghabcdefgh\n0297 abcdefghabcdefgh\n0298 abcdefghabcdefgh\n0299 abcdefghabcdefgh\n0300 abcdefghabcdefgh\n0301 abcdefghabcdefgh\n0302 abcdefghabcdefgh\n0303 abcdefghabcdefgh\n0304 abcdefghabcdefgh\n0305 abcdefghabcdefgh\n0306 abcdefghabcdefgh\n0307 abcdefghabcdefgh\n0308 abcdefghabcdefgh\n0309 abcdefghabcdefgh\n0310 abcdefghabcdefgh\n0311 abcdefghabcdefgh\n0312 abcdefghabcdefgh\n0313 abcdefghabcdefgh\n0314 abcdefghabcdefgh\n0315 abcdefghabcdefgh\n0316 abcdefghabcdefgh\n0317 abcdefghabcdefgh\n0318 abcdefghabcdefgh\n0319 abcdefghabcdefgh\n0320 abcdefghabcdefgh\n0321 abcdefghabcdefgh\n0322 abcdefghabcdefgh\n0323 abcdefghabcdefgh\n0324 abcdefghabcdefgh\n0325 abcdefghabcdefgh\n0326 abcdefghabcdefgh\n0327 abcdefghabcdefgh\n0328 abcdefghabcdefgh\n0329 abcdefghabcdefgh\n0330 abcdefghabcdefgh\n0331 abcdefghabcdefgh\n0332 abcdefghabcdefgh\n0333 abcdefghabcdefgh\n0334 abcdefghabcdefgh\n0335 abcdefghabcdefgh\n0336 abcdefghabcdefgh\n0337 abcdefghabcdefgh\n0338 abcdefghabcdefgh\n0339 abcdefghabcdefgh\n0340 abcdefghabcdefgh\n0341 abcdefghabcdefgh\n0342 abcdefghabcdefgh\n0343 abcdefghabcdefgh\n0344 abcdefghabcdefgh\n0345 abcdefghabcdefgh\n0346 abcdefghabcdefgh\n0347 abcdefghabcdefgh\n0348 abcdefghabcdefgh\n0349 abcdefghabcdefgh\n0350 abcdefghabcdefgh\n0351 abcdefghabcdefgh\n0352 abcdefghabcdefgh\n0353 abcdefghabcdefgh\n0354 abcdefghabcdefgh\n0355 abcdefghabcdefgh\n0356 abcdefghabcdefgh\n0357 abcdefghabcdefgh\n0358 abcdefghabcdefgh\n0359 abcdefghabcdefgh\n0360 abcdefghabcdefgh\n0361 abcdefghabcdefgh\n0362 abcdefghabcdefgh\n0363 abcdefghabcdefgh\n0364 abcdefghabcdefgh\n0365 abcdefghabcdefgh\n0366 abcdefghabcdefgh\n0367 abcdefghabcdefgh\n0368 abcdefghabcdefgh\n0369 abcdefghabcdefgh\n0370 abcdefghabcdefgh\n0371 abcdefghabcdefgh\n0372 abcdefghabcdefgh\n0373 abcdefghabcdefgh\n0374 abcdefghabcdefgh\n0375 abcdefghabcdefgh\n0376 abcdefghabcdefgh\n0377 abcdefghabcdefgh\n0378 abcdefghabcdefgh\n0379 abcdefghabcdefgh\n0380 abcdefghabcdefgh\n0381 abcdefghabcdefgh\n0382 abcdefghabcdefgh\n0383 abcdefghabcdefgh\n0384 abcdefghabcdefgh\n0385 abcdefghabcdefgh\n0386 abcdefghabcdefgh\n0387 abcdefghabcdefgh\n0388 abcdefghabcdefgh\n0389 abcdefghabcdefgh\n0390 abcdefghabcdefgh\n0391 abcdefghabcdefgh\n0392 abcdefghabcdefgh\n0393 abcdefghabcdefgh\n0394 abcdefghabcdefgh\n0395 abcdefghabcdefgh\n0396 abcdefghabcdefgh\n0397 abcdefghabcdefgh\n0398 abcdefghabcdefgh\n0399 abcdefghabcdefgh\n"
+ },
+ "ctx": 12000,
+ "cfg_extra": "protected_token_count = 2000\n",
+ "replies": [
+  {
+   "not": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "SUMMARY 0: the user asked to read big.txt; it was read."
+   }
+  },
+  {
+   "not": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "SUMMARY 1: the user asked to read big.txt; it was read."
+   }
+  },
+  {
+   "not": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "SUMMARY 2: the user asked to read big.txt; it was read."
+   }
+  },
+  {
+   "not": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "SUMMARY 3: the user asked to read big.txt; it was read."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "reasoning": "step 0",
+    "content": "Reading chunk 0.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-c0",
+      "name": "read_file",
+      "arguments": "{\"file_path\": \"big.txt\"}"
+     }
+    ],
+    "prompt_tokens": 6000
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "reasoning": "step 1",
+    "content": "Reading chunk 1.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-c1",
+      "name": "read_file",
+      "arguments": "{\"file_path\": \"big.txt\"}"
+     }
+    ],
+    "prompt_tokens": 10000
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "reasoning": "step 2",
+    "content": "Reading chunk 2.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-c2",
+      "name": "read_file",
+      "arguments": "{\"file_path\": \"big.txt\"}"
+     }
+    ],
+    "prompt_tokens": 14000
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "reasoning": "step 3",
+    "content": "Reading chunk 3.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-c3",
+      "name": "read_file",
+      "arguments": "{\"file_path\": \"big.txt\"}"
+     }
+    ],
+    "prompt_tokens": 18000
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "Finished after compaction.",
+    "prompt_tokens": 9000
+   }
+  }
+ ]
+}

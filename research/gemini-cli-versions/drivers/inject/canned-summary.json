@@ -1,0 +1,1 @@
+{"candidates":[{"content":{"parts":[{"text":"<state_snapshot>\n<overall_goal>Write the regex to /app/regex.txt.</overall_goal>\n</state_snapshot>"}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"promptTokenCount":100,"candidatesTokenCount":20,"totalTokenCount":120},"modelVersion":"kit.glm-5.3-flash"}

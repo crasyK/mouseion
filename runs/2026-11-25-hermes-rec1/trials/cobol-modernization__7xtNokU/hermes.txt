@@ -1,0 +1,156 @@
+│ program.py
+│ @@ -0,0 +1,148 @@
+│ +#!/usr/bin/env python3
+│ +"""Python re-implementation of /app/src/program.cbl (BOOKFORUM, GnuCOBOL 3).
+│ +
+│ +Replicates the COBOL program's file handling byte-for-byte:
+│ +  - Record-sequential files: fixed-length records, no separators; a short
+│ +    final record is space-padded on read.
+│ +  - PIC X fields are plain bytes; PIC 9(n) display fields hold digits, with
+│ +    non-digit bytes (e.g. spaces) counting as 0 in arithmetic.
+│ +  - MOVE of alphanumeric to a numeric display field is a left-justified byte
+│ +    move (remaining positions keep their previous content, initially spaces).
+│ +  - Storing a negative result into an unsigned PIC 9(n) keeps the absolute
+│ +    value; overflow drops high-order digits.
+│ +Run from /app (paths are resolved relative to this script).
+│ +"""
+│ +
+│ +import os
+│ +
+│ +BASE = os.path.dirname(os.path.abspath(__file__))
+│ +ACCOUNTS_PATH = os.path.join(BASE, "data", "ACCOUNTS.DAT")
+│ +BOOKS_PATH = os.path.join(BASE, "data", "BOOKS.DAT")
+│ +TRANS_PATH = os.path.join(BASE, "data", "TRANSACTIONS.DAT")
+│ +INPUT_PATH = os.path.join(BASE, "src", "INPUT.DAT")
+│ +
+│ +ACCOUNTS_REC = 4 + 20 + 10   # ACCOUNT-ID, ACCOUNT-NAME, ACCOUNT-BALANCE 9(10)
+│ +BOOKS_REC = 4 + 20 + 4       # BOOK-ID, BOOK-TITLE, BOOK-OWNER
+│ +TRANS_REC = 4 + 10 + 4 + 4   # TRANS-BOOK, TRANS-AMOUNT 9(10), SELLER, BUYER
+│ +INPUT_REC = 4 + 4 + 4 + 10   # BUYER, SELLER, BOOK, AMOUNT 9(10)
+│ +
+│ +
+│ +def read_records(path, rec_len):
+│ +    """Read a record-sequential file, space-padding a short final record."""
+│ +    try:
+│ +        with open(path, "rb") as f:
+│ +            data = f.read()
+│ +    except FileNotFoundError:
+│ +        return []
+│ +    recs = []
+│ +    for i in range(0, len(data), rec_len):
+│ +        chunk = data[i:i + rec_len]
+│ +        if len(chunk) < rec_len:
+│ +            chunk = chunk + b" " * (rec_len - len(chunk))
+│ +        recs.append(bytearray(chunk))
+│ +    return recs
+│ +
+│ +
+│ +def write_records(path, recs):
+│ +    with open(path, "wb") as f:
+│ +        for rec in recs:
+│ +            f.write(bytes(rec))
+│ +
+│ +
+│ +def field(rec, start, length):
+│ +    return bytes(rec[start:start + length])
+│ +
+│ +
+│ +def numeric_value(text):
+│ +    """Value of a PIC 9 display field: digits by position, non-digits = 0."""
+│ +    digits = "".join(c if c.isdigit() else "0" for c in text.decode("latin-1"))
+│ +    return int(digits) if digits else 0
+│ +
+│ +
+│ +def store_unsigned(value, digits, scale=0):
+│ +    """Store value into an unsigned PIC 9(n)[V9(s)] display field.
+│ +
+│ +    Truncates fractional digits toward zero, drops the sign (absolute value),
+│ +    and keeps only the low-order `digits` digits.
+│ +    """
+│ +    v = int(value / (10 ** scale)) if value < 0 else value // (10 ** scale)
+│ +    v = abs(v) % (10 ** digits)
+│ +    return ("%0*d" % (digits, v)).encode("latin-1")
+│ +
+│ +
+│ +def main():
+│ +    # ---- Read the single INPUT record (OPEN INPUT / READ / CLOSE) ----
+│ +    try:
+│ +        with open(INPUT_PATH, "rb") as f:
+│ +            raw = f.read(INPUT_REC)
+│ +    except FileNotFoundError:
+│ … omitted 70 diff line(s) across 1 additional file(s)/section(s)
+│ program.py
+│ @@ -65,7 +65,7 @@
+│      Truncates fractional digits toward zero, drops the sign (absolute value),
+│      and keeps only the low-order `digits` digits.
+│      """
+│ -    v = int(value / (10 ** scale)) if value < 0 else value // (10 ** scale)
+│ +    v = value // (10 ** scale) if value >= 0 else -((-value) // (10 ** scale))
+│      v = abs(v) % (10 ** digits)
+│      return ("%0*d" % (digits, v)).encode("latin-1")
+│
+│ program.py
+│ @@ -123,10 +123,10 @@
+│          acct_id = field(rec, 0, 4)
+│          if acct_id == buyer:
+│              balance = numeric_value(field(rec, 24, 10))
+│ -            rec[24:34] = store_unsigned(balance - amount_cents, 10, scale=2)
+│ +            rec[24:34] = store_unsigned(balance * 100 - amount_cents, 10, scale=2)
+│          if acct_id == seller:
+│              balance = numeric_value(field(rec, 24, 10))
+│ -            rec[24:34] = store_unsigned(balance + amount_cents, 10, scale=2)
+│ +            rec[24:34] = store_unsigned(balance * 100 + amount_cents, 10, scale=2)
+│      write_records(ACCOUNTS_PATH, accounts)
+│
+│      # OPEN I-O BOOKS-FILE: transfer ownership of the book to the buyer.
+│ program.py
+│ @@ -14,6 +14,7 @@
+│  """
+│
+│  import os
+│ +import sys
+│
+│  BASE = os.path.dirname(os.path.abspath(__file__))
+│  ACCOUNTS_PATH = os.path.join(BASE, "data", "ACCOUNTS.DAT")
+│ program.py
+│ @@ -122,10 +122,25 @@
+│      # OPEN I-O ACCOUNTS-FILE: subtract from buyer, add to seller, REWRITE.
+│      for rec in accounts:
+│          acct_id = field(rec, 0, 4)
+│ +        rewrote = False
+│          if acct_id == buyer:
+│              balance = numeric_value(field(rec, 24, 10))
+│              rec[24:34] = store_unsigned(balance * 100 - amount_cents, 10, scale=2)
+│ +            rewrote = True
+│          if acct_id == seller:
+│ +            if rewrote:
+│ +                # GnuCOBOL quirk (buyer == seller): a second REWRITE of the
+│ +                # same record without an intervening READ fails with file
+│ +                # status 43 and aborts the run. The first REWRITE stays on
+│ +                # disk; BOOKS and TRANSACTIONS are never touched.
+│ +                write_records(ACCOUNTS_PATH, accounts)
+│ +                sys.stderr.write(
+│ +                    "libcob: error: READ must be executed first (status = 43) "
+│ +                    "for file ACCOUNTS-FILE ('data' => data/ACCOUNTS.DAT)\n")
+│ +                sys.stderr.write(
+│ +                    "libcob: warning: implicit CLOSE of ACCOUNTS-FILE "
+│ +                    "('data/ACCOUNTS.DAT')\n")
+│ +                sys.exit(1)
+│              balance = numeric_value(field(rec, 24, 10))
+│              rec[24:34] = store_unsigned(balance * 100 + amount_cents, 10, scale=2)
+│      write_records(ACCOUNTS_PATH, accounts)
+Done. `/app/program.py` is a faithful Python re-implementation of `program.cbl`, verified byte-for-byte against the GnuCOBOL 3.1.2 binary.
+
+**What the program does:** reads one 22-byte record from `src/INPUT.DAT` (buyer, seller, book, 10-digit amount), validates that both accounts exist and the book exists and is owned by the seller, then on success debits the buyer, credits the seller, rewrites the book's owner, and appends a transaction record — all as fixed-length, separator-free records.
+
+**Verification** (COBOL reference vs Python, comparing all three .DAT files byte-for-byte plus stdout, stderr, and exit code, each from pristine initial state):
+- **Given INPUT.DAT** (15-byte short record, book B007 not in BOOKS.DAT → validation fails, files unchanged): identical, matching the acceptance run above.
+- **Valid 22-byte transaction**: identical — buyer 1180→980, seller 1800→2000, B002 owner→U001, transaction `B0020000000200U002U001` appended.
+- **Short 15-byte record with a valid book** (space-padded amount → GnuCOBOL treats spaces as 0 in arithmetic, yielding amount 2,000,000,000.00 and an unsigned-wraparound balance): identical, including the garbage balance `1999998820`.
+- **buyer == seller edge case** (COBOL aborts: second REWRITE without an intervening READ → status 43, exit 1, first rewrite persisted): identical.
+
+**GnuCOBOL behaviors replicated:** short-record space padding, left-justified X→9(n)V99 byte moves, non-digit bytes counting as 0 in arithmetic, decimal truncation toward zero, absolute value on negative results stored into unsigned fields, high-order truncation on overflow, and the double-REWRITE abort.
+
+The original `INPUT.DAT` and data files are restored to their delivered state (md5-verified).
+
+session_id: local-588753832cfa94cc5459afe9118dcc241a5c900634b68647b82a6174f6e418d2

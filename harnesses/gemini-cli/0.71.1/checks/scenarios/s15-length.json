@@ -1,0 +1,20 @@
+{
+ "task": "Write a long answer.",
+ "replies": [
+  {
+   "content": "",
+   "reasoning": "long thought",
+   "finish": "length"
+  },
+  {
+   "content": "",
+   "finish": "length"
+  },
+  {
+   "content": "Cut off answer",
+   "finish": "length"
+  }
+ ],
+ "timeout": 60,
+ "name": "s15-length"
+}

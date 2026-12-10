@@ -1,0 +1,5 @@
+{"name": "s9-cut", "task": "Cut test.",
+ "replies": [
+  {"reasoning": "Start.", "calls": [{"id": "call_k1", "name": "shell", "arguments": "{\"command\": \"echo k\"}"}]},
+  {"reasoning": "Partial reasoning", "content": "Partial te", "cut": true}
+ ]}

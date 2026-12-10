@@ -1,0 +1,63 @@
+{
+ "task": "Do a long job in two parts.",
+ "variant": "high",
+ "files": {
+  "notes.txt": "alpha\nbeta é\ngamma 🙂\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Part one.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-c700000000000001",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 169990,
+    "total_tokens": 169995,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens_details": {
+     "cached_tokens": 160000
+    }
+   }
+  },
+  {
+   "text": "I summarised it in prose without the headings."
+  },
+  {
+   "text": "## Objective\n- Count the lines in notes.txt and save the count.\n\n## Work State\n### Completed\n- Read notes.txt (3 lines)\n\n## Next Move\n1. Write 3 to count.txt"
+  },
+  {
+   "reasoning": "Part two.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-c700000000000002",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\", \"offset\": 2}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 169990,
+    "total_tokens": 169995,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens_details": {
+     "cached_tokens": 160000
+    }
+   }
+  },
+  {
+   "text": "## Objective\n- Count the lines in notes.txt and save the count.\n\n## Work State\n### Completed\n- Read notes.txt twice\n\n## Next Move\n1. Write 3 to count.txt"
+  },
+  {
+   "text": "Both parts done."
+  }
+ ]
+}

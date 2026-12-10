@@ -1,0 +1,42 @@
+# dsh 0.2.2-rc.1 profile patch for Mouseion's recording run (the board's patch with our route; research/dsh-versions/harbor.md).
+# The base URL placeholder below is replaced by the wrapper (mouseion_dsh.py) with the trial's proxy URL (http://192.0.2.1:8788/r/<trial>/v1).
+# The user's decisions (docs/overnight-2026-11-26.md item 16, plan-automation.md decision 11): limits as shipped (no
+# contextWindow or maxTokens: dsh assumes 1,000,000 and 128,000), effort high through reasoningEfforts (without them dsh
+# treats the model as non-reasoning and refuses a route effort), compat.supportsDeveloperRole false (bodies match across
+# pi-ai 1.5.0-1.6.1 only with it), web search off (it needs a DeepSeek key).
+- id: llm-pi-ai
+  config:
+    providers:
+      mouseion:
+        apiKeyEnv: MOUSEION_PROXY_KEY
+        api: openai-completions
+        baseURL: __BASE_URL__
+        reasoning: high
+        compat:
+          supportsDeveloperRole: false
+        models:
+        - id: kit.glm-5.3-flash
+          reasoningEfforts:
+            low: low
+            medium: medium
+            high: high
+            xhigh: xhigh
+            max: max
+- id: agent-default-model
+  config:
+    provider: mouseion
+    model: kit.glm-5.3-flash
+- id: tool-web
+  config:
+    search: false
+    fetch: true
+    searchTimeoutMs: 60000
+# Compaction run (2026-12-08, decision 26 (3)): pressure compaction at 48,000 tokens (0.048 of the assumed
+# 1,000,000 window), 16,000 kept; the repeat-tool reminder from the 2nd identical call.
+- id: compaction-basic
+  config:
+    thresholdRatio: 0.048
+    retainTokens: 16000
+- id: repeat-tool-reminder
+  config:
+    thresholds: [2, 3, 5]

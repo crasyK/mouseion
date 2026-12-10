@@ -1,0 +1,24 @@
+{
+ "note": "Unknown tool, unrepairable and repairable JSON, a wrong type, a failing command, a missing file; todo init (title + card side calls); a stale-tag edit; a final answer with open todo items (reminders) and the end.",
+ "task": "Fix the second line of a.txt.",
+ "files": {"a.txt": "line one\nline two\nline three\n", "notes.txt": "some notes\n"},
+ "replies": [
+  {"reasoning": ["Try several calls."], "content": ["Checking."],
+   "calls": [{"id": "call_q1", "name": "nosuchtool", "args": "{\"x\": 1}"},
+             {"id": "call_q2", "name": "read", "args": "{\"path\": \"a.txt\""},
+             {"id": "call_q3", "name": "read", "args": "{\"path\": 5}"},
+             {"id": "call_q4", "name": "bash", "args": "{\"command\": \"echo out; echo err 1>&2; exit 3\"}"},
+             {"id": "call_q5", "name": "read", "args": "{\"path\": \"missing.txt\"}"},
+             {"id": "call_q6", "name": "read", "args": "{\"path\": \"notes.txt\",}"},
+             {"id": "call_q7", "name": "glob", "args": "{\"pattern\": \"*.txt\", \"extra\": null}"}]},
+  {"reasoning": ["Plan it."], "calls": [{"id": "call_t1", "name": "todo", "args": "{\"op\": \"init\", \"list\": [{\"phase\": \"Work\", \"items\": [\"Read file\", \"Edit file\"]}]}"},
+                                         {"id": "call_q8", "name": "bash", "args": "{\"command\": \"true\"}"}]},
+  {"reasoning": ["Edit."], "calls": [{"id": "call_e1", "name": "edit", "args": "{\"input\": \"[a.txt#ZZZZ]\\nPUT 2.=2:\\n+line TWO\"}"}]},
+  {"reasoning": ["Read again."], "calls": [{"id": "call_r2", "name": "read", "args": "{\"path\": \"a.txt\"}"}]},
+  {"reasoning": ["done"], "content": ["Finished."]},
+  {"reasoning": ["done"], "content": ["Finished again."]},
+  {"reasoning": ["done"], "content": ["Finished thrice."]},
+  {"reasoning": ["done"], "content": ["Finished four times."]},
+  {"reasoning": ["done"], "content": ["Finished five times."]}
+ ]
+}

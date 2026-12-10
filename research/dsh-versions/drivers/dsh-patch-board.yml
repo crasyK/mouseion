@@ -1,0 +1,32 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      hlb:
+        apiKeyEnv: HLB_DSH_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:47811/v1
+        reasoning: low
+        compat:
+          supportsDeveloperRole: false
+        models:
+        - id: zai-org/GLM-5.3-Flash:zai-org
+          contextWindow: 1048576
+          maxTokens: 131072
+          reasoningEfforts:
+            low: low
+            medium: medium
+            high: high
+            xhigh: xhigh
+            max: max
+          input:
+          - text
+          - image
+- id: agent-default-model
+  config:
+    provider: hlb
+    model: zai-org/GLM-5.3-Flash:zai-org
+- id: tool-web
+  config:
+    search: false
+    fetch: true
+    searchTimeoutMs: 60000

@@ -1,0 +1,66 @@
+[
+ {
+  "match": null,
+  "reply": {
+   "content": "Shapes.",
+   "tool_calls": [
+    {
+     "id": "call_s1",
+     "name": "replace_in_file",
+     "arguments": "{\"replacements\": [{\"new_str\": \"2nd\", \"old_str\": \"second\"}], \"file_path\": \"notes.txt\"}"
+    },
+    {
+     "id": "call_s2",
+     "name": "shell",
+     "arguments": "{\"command\": \"echo \\u00fc caf\u00e9 / \\u2028\", \"timeout\": \"30\"}"
+    },
+    {
+     "id": "call_s3",
+     "name": "read_file",
+     "arguments": "{\"start_line\": 1}"
+    },
+    {
+     "id": "call_s4",
+     "name": "read_file",
+     "arguments": "[1, 2]"
+    },
+    {
+     "id": "call_s5",
+     "name": "read_file",
+     "arguments": "not json at all"
+    },
+    {
+     "id": "call_s6",
+     "name": "list_agents",
+     "arguments": "{\"arguments\": {}}"
+    },
+    {
+     "id": "call_s7",
+     "name": "list_files",
+     "arguments": ""
+    },
+    {
+     "id": "call_s8",
+     "name": "read_file",
+     "arguments": "{\"file_path\": \"notes.txt\", \"num_lines\": 1.0, \"extra\": 5}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ },
+ {
+  "match": null,
+  "reply": {
+   "content": "Done shapes.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ }
+]

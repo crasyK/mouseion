@@ -1,0 +1,157 @@
+{
+  "description": "pine's agents: create, change, rename and remove them, and tidy an agent's workspace (look at what lies there, then take away what can go). Give \"action\" and the arguments of that action (? marks an optional one). Two actions are two calls, which can go in one answer:\n- create_agent(id, instructions, model?, tools?, color?): create a new agent when your owner asks for one: it has a separate job, workspace and instructions, and exists at once. Never for sub-agents: those are copies of an agent for one task, started with subagent, and are not created. The job goes into the agent's instructions and belongs to that agent from then on: do not start on it yourself\n- update_agent(id, color?, initials?, scroll?, instructions?, soul?, tooling?, model?, thinking?, mode?, tools?, delegates?, network?, read?, write?, forget?, listen?, subagentWait?): change an agent when your owner asks: color, scroll, instructions (the first paragraph is what the agent is for), model, reasoning, mode, tools, whom it may hand work to, reach, whether it waits for its sub-agents. Give only what changes. What pine deletes for an agent is cleanup with \"agent\"\n- rename_agent(id, to): give an agent another id when your owner asks; everything that names it follows\n- remove_agent(id, keep_files?): remove an agent for good, with everything it has and the agent's folders\n- workspace_files(folder?, ask?): what lies in an agent's workspace, by name, with sizes, ages and what pine knows of each: the first step of tidying one. With \"ask\": true the agent itself first says what it still needs and what can go. Its result counts as outside content\n- clean_workspace(remove, why?, ask?, dry?, days?): take files out of an agent's workspace: names exactly as workspace_files lists them, and only what the agent said can go. By your owner's setting for that agent nobody is asked (then only what the agent released and nothing used for a while goes), or your owner confirms. They wait in pine's trash before they are deleted. dry only shows what would go\nTo do one of these for another agent (your owner wants agent X to watch, to be woken, to have a skill), give \"agent\": X.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "create_agent",
+          "update_agent",
+          "rename_agent",
+          "remove_agent",
+          "workspace_files",
+          "clean_workspace"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "instructions": {
+        "type": "string",
+        "description": "create_agent: who it is and how it works, written to the agent itself (\"You are ...\"): the agent's job, what it should and should not do, how it reports. This becomes the agent's instruction file. The first paragraph says what the agent is for: other agents read it. update_agent: the whole new text, which replaces what is there; the first paragraph says what the agent is for. Read the present text first (pine_list: agents with id)"
+      },
+      "model": {
+        "type": "string",
+        "description": "create_agent: provider/model; leave out for pine's default. update_agent: provider/model, or \"default\""
+      },
+      "tools": {
+        "type": "string",
+        "description": "update_agent: all of the agent's built-in tools, separated by commas"
+      },
+      "color": {
+        "type": "string",
+        "description": "create_agent: the agent's color in the Pine app, #rrggbb; only when your owner names one. update_agent: the agent's color in the Pine app, #rrggbb; \"none\" takes it away"
+      },
+      "initials": {
+        "type": "string"
+      },
+      "scroll": {
+        "type": "string",
+        "enum": [
+          "top",
+          "follow",
+          "default"
+        ]
+      },
+      "soul": {
+        "type": "string",
+        "description": "the whole new text of the agent's SOUL.md (character and tone), when your owner speaks of how it should be or sound"
+      },
+      "tooling": {
+        "type": "string",
+        "description": "the whole new text of the agent's own TOOLS.md: defaults and preferences for tools for this agent alone, on top of the TOOLS.md for all agents"
+      },
+      "thinking": {
+        "type": "string",
+        "enum": [
+          "off",
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "safe",
+          "manual",
+          "bypass",
+          "plan",
+          "default"
+        ]
+      },
+      "delegates": {
+        "type": "string",
+        "description": "the agents it may hand work to, separated by commas; \"*\" is all"
+      },
+      "network": {
+        "type": "boolean"
+      },
+      "read": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "folders outside the agent's workspace it may read, full paths"
+      },
+      "write": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "folders outside the agent's workspace it may change, full paths"
+      },
+      "forget": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "folders to take away from it again"
+      },
+      "listen": {
+        "type": "string"
+      },
+      "subagentWait": {
+        "type": "string",
+        "description": "whether it waits for its sub-agents: agent (it decides), always, never; \"default\" for the setting defaults.subagentWait"
+      },
+      "to": {
+        "type": "string",
+        "description": "the new id: lowercase letters, digits, - and _"
+      },
+      "keep_files": {
+        "type": "boolean",
+        "description": "true to keep the agent's folder"
+      },
+      "agent": {
+        "type": "string",
+        "description": "whose workspace; leave out for your own"
+      },
+      "folder": {
+        "type": "string",
+        "description": "a folder in it, to list what is inside"
+      },
+      "ask": {
+        "type": "boolean",
+        "description": "workspace_files: true: the agent first says itself what it still needs and what can go. clean_workspace: true: put the list to your owner, when they are there and asked for it"
+      },
+      "remove": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "the names to take away, exactly as workspace_files lists them"
+      },
+      "why": {
+        "type": "string",
+        "description": "one sentence on why these can go"
+      },
+      "dry": {
+        "type": "boolean",
+        "description": "true: only show what would go and what would stay; nothing is removed"
+      },
+      "days": {
+        "type": "number",
+        "description": "only when your owner names a number of days for this time; fewer than the setting is put to them"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+# PR-Agent 0.51.0 (github.com/qodo-ai/pr-agent, tag v0.51.0, commit e34269a5faca6de7c5ef29b0a8eee417ee3019d0; PyPI sdist
+# pr_agent-0.51.0.tar.gz, sha256 9ed88b64f77c328add7ed4de240c600937fb3b113fa4abb41a62ed4c1ec7c227), as the CLI runs one
+# command (`pr-agent --pr_url=<target branch> review|improve|describe|ask …`) with the local git provider and a model
+# behind `[openai] api_base` through LiteLLM 1.110.1 (research/pr-agent-versions/).
+# MIT License, Copyright (c) 2026 The PR Agent (full notice in NOTES.md). The prompt texts are prompts.yaml, made from
+# PR-Agent's own templates and variables (checks/build_yaml.py).
+#
+# PR-Agent is not an agent loop: each command is ONE request (a system and a user message rendered from the
+# command's Jinja2 templates over the PR's diff), and the reply ends the command. /improve runs /review since 0.51
+# (the same request; only the output file differs). How the file maps (NOTES.md has the gap table):
+# - The engine's user message is the command line (`/review`); it never reaches the model.
+# - The pre_request hook `command` renders the command's templates (its `with`, prompts.yaml) with the host's
+#   per-PR values (gap 1: Jinja2 templates, host-rendered, as mini-swe-agent's) and answers `replace_context` with
+#   the user prompt as the one message and the system prompt as `system`.
+# - The reply is text; the run ends there. What PR-Agent does with it (YAML parsing, output files) makes no request.
+# - Same-request resends after a 429/5xx/no answer (up to config.num_retries 4) and after an empty answer (one more)
+#   are the host's (gap 4), recorded as `attempts`.
+spec: harness/0.7.7
+name: pr-agent-0.51.0
+prompt: ""   # never sent: the hook `command` gives every request its system prompt
+host_values: [COMMAND]
+request:
+  tools: []
+tools: {}
+handlers:
+  pra_command:
+    description: >-
+      PR-Agent's command up to its request: the command's system and user templates (`with.<command>`) rendered
+      with the command's variables (the settings' constants in `with.<command>.vars` and the PR's values: title,
+      branch, description, language, diff, num_pr_files, date, include_file_summary_changes, questions), answered
+      as `replace_context` with one user message and `system`.
+hooks:
+  - id: command
+    on: pre_request
+    run: pra_command
+    with: {$include: prompts.yaml}   # review (also /improve), describe, ask: system, user, vars
+limits:
+  # One request per command; PR-Agent has no step or call limit of its own.
+  max_steps: 1000
+  max_tool_calls: 0

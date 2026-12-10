@@ -1,0 +1,12 @@
+{
+ "name": "agents-project",
+ "task": "Read the rules.",
+ "files": {
+  "AGENTS.md": "\n\n# Rules\n\nBe exact.\n\n"
+ },
+ "replies": [
+  {
+   "content": "OK."
+  }
+ ]
+}

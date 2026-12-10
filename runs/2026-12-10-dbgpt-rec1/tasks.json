@@ -1,0 +1,210 @@
+[
+ {
+  "name": "smoke",
+  "db_id": "superhero",
+  "question_ids": [
+   832
+  ],
+  "difficulty": [
+   "simple"
+  ],
+  "messages": [
+   "Name the tallest superhero.\n\nHint: tallest superhero refers to MAX(height_cm);"
+  ],
+  "gold_sql": [
+   "SELECT superhero_name FROM superhero ORDER BY height_cm DESC LIMIT 1"
+  ],
+  "db_sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1"
+ },
+ {
+  "name": "superhero-simple",
+  "db_id": "superhero",
+  "question_ids": [
+   783
+  ],
+  "difficulty": [
+   "simple"
+  ],
+  "messages": [
+   "Provide the eye colours of the heroes whose skin colours are gold.\n\nHint: skin colours are gold refers to colour.colour = 'Gold' WHERE skin_colour_id = colour.id;"
+  ],
+  "gold_sql": [
+   "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T3.colour = 'Gold'"
+  ],
+  "db_sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1"
+ },
+ {
+  "name": "superhero-moderate",
+  "db_id": "superhero",
+  "question_ids": [
+   740
+  ],
+  "difficulty": [
+   "moderate"
+  ],
+  "messages": [
+   "How many female superheroes have a strength value of 100?\n\nHint: female refers to gender = 'Female'; strength value of 100 refers to attribute_name = 'Strength' AND attribute_value = 100"
+  ],
+  "gold_sql": [
+   "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id INNER JOIN gender AS T4 ON T1.gender_id = T4.id WHERE T3.attribute_name = 'Strength' AND T2.attribute_value = 100 AND T4.gender = 'Female'"
+  ],
+  "db_sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1"
+ },
+ {
+  "name": "student_club-simple",
+  "db_id": "student_club",
+  "question_ids": [
+   1462
+  ],
+  "difficulty": [
+   "simple"
+  ],
+  "messages": [
+   "What category was budgeted for the 'January Speaker' event and how much was the amount budgeted for that category?\n\nHint: amount budgeted refers to amount, 'January Speaker' is the event name;"
+  ],
+  "gold_sql": [
+   "SELECT T2.category, T2.amount FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_name = 'January Speaker'"
+  ],
+  "db_sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77"
+ },
+ {
+  "name": "student_club-moderate",
+  "db_id": "student_club",
+  "question_ids": [
+   1395
+  ],
+  "difficulty": [
+   "moderate"
+  ],
+  "messages": [
+   "How many members did attend the event 'Community Theater' in 2019?\n\nHint: event 'Community Theater' in 2019 refers to event_name = 'Community Theater' where YEAR(event_date) = 2019"
+  ],
+  "gold_sql": [
+   "SELECT COUNT(T2.link_to_member) FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_name = 'Community Theater' AND SUBSTR(T1.event_date, 1, 4) = '2019'"
+  ],
+  "db_sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77"
+ },
+ {
+  "name": "toxicology-simple",
+  "db_id": "toxicology",
+  "question_ids": [
+   229
+  ],
+  "difficulty": [
+   "simple"
+  ],
+  "messages": [
+   "What is the type of bond that molecule TR000 has when involved in any bonds?\n\nHint: type of bond refers to bond_type; TR000 is the molecule id"
+  ],
+  "gold_sql": [
+   "SELECT DISTINCT T.bond_type FROM bond AS T WHERE T.molecule_id = 'TR000'"
+  ],
+  "db_sha256": "f5fa7f21af1ad878ff8fef1b0582b8cb2d7ed63dbac65ff16d2ba05667650c5b"
+ },
+ {
+  "name": "toxicology-moderate",
+  "db_id": "toxicology",
+  "question_ids": [
+   254
+  ],
+  "difficulty": [
+   "moderate"
+  ],
+  "messages": [
+   "What percentage of bonds have the most common combination of atoms' elements?\n\nHint: DIVIDE(COUNT(bond_id), COUNT(atom_id where MAX(COUNT(atom_id)) ))"
+  ],
+  "gold_sql": [
+   "SELECT CAST((SELECT COUNT(T1.atom_id) FROM connected AS T1 INNER JOIN bond AS T2 ON T1.bond_id = T2.bond_id GROUP BY T2.bond_type ORDER BY COUNT(T2.bond_id) DESC LIMIT 1 ) AS REAL) * 100 / ( SELECT COUNT(atom_id) FROM connected )"
+  ],
+  "db_sha256": "f5fa7f21af1ad878ff8fef1b0582b8cb2d7ed63dbac65ff16d2ba05667650c5b"
+ },
+ {
+  "name": "california_schools-simple",
+  "db_id": "california_schools",
+  "question_ids": [
+   46
+  ],
+  "difficulty": [
+   "simple"
+  ],
+  "messages": [
+   "Which state special schools have the highest number of enrollees from grades 1 through 12?\n\nHint: State Special Schools refers to DOC = 31; Grades 1 through 12 means K-12"
+  ],
+  "gold_sql": [
+   "SELECT T2.School FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.DOC = 31 ORDER BY T1.`Enrollment (K-12)` DESC LIMIT 1"
+  ],
+  "db_sha256": "986817d793479801ed55133e55aa27e335422c0cd3866b54a3d6317b7c5f09c1"
+ },
+ {
+  "name": "california_schools-moderate",
+  "db_id": "california_schools",
+  "question_ids": [
+   31
+  ],
+  "difficulty": [
+   "moderate"
+  ],
+  "messages": [
+   "What is the eligible free rate of the 10th and 11th schools with the highest enrolment for students in grades 1 through 12?\n\nHint: K-12 refers to students in grades 1 through 12; Eligible free rate for K-12 = `Free Meal Count (K-12)` / `Enrollment (K-12)`"
+  ],
+  "gold_sql": [
+   "SELECT CAST(`Free Meal Count (K-12)` AS REAL) / `Enrollment (K-12)` FROM frpm ORDER BY `Enrollment (K-12)` DESC LIMIT 9, 2"
+  ],
+  "db_sha256": "986817d793479801ed55133e55aa27e335422c0cd3866b54a3d6317b7c5f09c1"
+ },
+ {
+  "name": "formula_1-simple",
+  "db_id": "formula_1",
+  "question_ids": [
+   948
+  ],
+  "difficulty": [
+   "simple"
+  ],
+  "messages": [
+   "What are the maximum points of British constructors?\n\nHint: maximum points = MAX(points); British is a nationality"
+  ],
+  "gold_sql": [
+   "SELECT MAX(T1.points) FROM constructorStandings AS T1 INNER JOIN constructors AS T2 on T1.constructorId = T2.constructorId WHERE T2.nationality = 'British'"
+  ],
+  "db_sha256": "17185981cd747f6cdc374cb02a6096db3130e6ec2ddc582fe1686a28fb4c4c8a"
+ },
+ {
+  "name": "formula_1-moderate",
+  "db_id": "formula_1",
+  "question_ids": [
+   866
+  ],
+  "difficulty": [
+   "moderate"
+  ],
+  "messages": [
+   "Who was the player that got the lap time of 0:01:27 in the race No. 161? Show his introduction website.\n\nHint: player and driver are synonyms; the lap time of 0:0M:SS refers to lapTime.time LIKE 'M:SS%';race number refers to raceId; introduction website of the drivers refers to url;"
+  ],
+  "gold_sql": [
+   "SELECT DISTINCT T2.forename, T2.surname, T2.url FROM lapTimes AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 161 AND T1.time LIKE '1:27%'"
+  ],
+  "db_sha256": "17185981cd747f6cdc374cb02a6096db3130e6ec2ddc582fe1686a28fb4c4c8a"
+ },
+ {
+  "name": "memory",
+  "db_id": "toxicology",
+  "question_ids": [
+   241,
+   331
+  ],
+  "difficulty": [
+   "simple",
+   "simple"
+  ],
+  "messages": [
+   "How many of the molecules are not carcinogenic?\n\nHint: label = '-' means molecules are non-carcinogenic",
+   "How many of the molecules are carcinogenic?\n\nHint: label = '+' mean molecules are carcinogenic;"
+  ],
+  "gold_sql": [
+   "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.label = '-'",
+   "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.label = '+'"
+  ],
+  "db_sha256": "f5fa7f21af1ad878ff8fef1b0582b8cb2d7ed63dbac65ff16d2ba05667650c5b"
+ }
+]

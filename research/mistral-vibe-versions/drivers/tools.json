@@ -1,0 +1,100 @@
+{
+ "config_toml": "active_model = \"kit.glm-5.3-flash\"\nenable_telemetry = false\nenable_update_checks = false\nenable_auto_update = false\nenable_notifications = false\n\n[[providers]]\nname = \"runtime-openai\"\napi_base = \"http://192.0.2.1:8788/r/fix-git__AbCdEfG/v1\"\napi_key_env_var = \"MOUSEION_PROXY_KEY\"\nbackend = \"generic\"\napi_style = \"openai\"\n\n[[models]]\nname = \"kit.glm-5.3-flash\"\nprovider = \"runtime-openai\"\nalias = \"kit.glm-5.3-flash\"\ntemperature = 0.2\nthinking = \"high\"\n\n",
+ "base_url": "http://192.0.2.1:8788/r/fix-git__AbCdEfG/v1",
+ "instruction": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\"\n\nSecond paragraph.",
+ "files": {
+  "a.txt": "hello\n"
+ },
+ "answers": [
+  {
+   "reasoning_pieces": [
+    "Look ",
+    "first."
+   ],
+   "content_pieces": [
+    "I'll ",
+    "list."
+   ],
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-v001",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls -la\"}"
+    }
+   ]
+  },
+  {
+   "reasoning_pieces": [
+    "two"
+   ],
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-v002",
+     "name": "read_file",
+     "arguments": "{\"path\":\"a.txt\"}"
+    },
+    {
+     "id": "chatcmpl-tool-v003",
+     "name": "bash",
+     "arguments": "{\"command\":\"echo hi ü\",\"timeout_seconds\":10}"
+    }
+   ]
+  },
+  {
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-v004",
+     "name": "edit",
+     "arguments": "{\"file_path\": \"a.txt\", \"old_string\": \"hello\", \"new_string\": \"hello world\"}"
+    }
+   ]
+  },
+  {
+   "content_pieces": [
+    "fail?"
+   ],
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-v005",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls /nonexistent-dir-x\"}"
+    }
+   ]
+  },
+  {
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-v006",
+     "name": "python",
+     "arguments": "{\"code\": \"1\"}"
+    }
+   ]
+  },
+  {
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-v007",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\""
+    }
+   ]
+  },
+  {
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-v008",
+     "name": "run_typescript",
+     "arguments": "{\"code\": \"return 1 + 1;\"}"
+    }
+   ]
+  },
+  {
+   "reasoning_pieces": [
+    "done"
+   ],
+   "content_pieces": [
+    "Done."
+   ]
+  }
+ ]
+}

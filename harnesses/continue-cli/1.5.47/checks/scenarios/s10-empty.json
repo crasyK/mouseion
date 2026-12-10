@@ -1,0 +1,25 @@
+{
+ "note": "A reasoning-only reply (no text, no call) after a call: cn stores nothing and ends the run.",
+ "task": "Think only.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_e1",
+     "name": "Bash",
+     "args": "{\"command\": \"echo first #K:e1\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "I am only thinking."
+   ]
+  },
+  {
+   "content": [
+    "never requested"
+   ]
+  }
+ ]
+}

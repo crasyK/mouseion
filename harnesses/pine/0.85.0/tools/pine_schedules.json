@@ -1,0 +1,63 @@
+{
+  "description": "Schedules: do something at a set time, once or again and again (reminders, daily checks). Give \"action\" and the arguments of that action (? marks an optional one). Two actions are two calls, which can go in one answer:\n- add_schedule(name, task, cron?, every?, at?, in?, start?, scope?): do a task at a time, once or again and again (reminders, daily checks), or each time pine starts (\"start\": true); give exactly one of cron, every, at, in, start. For what should happen when a thing arrives or changes (a file in a folder, a page), not at a time: add_source\n- remove_schedule(name): remove a schedule (to change one: remove it and add it again)\nTo do one of these for another agent (your owner wants agent X to watch, to be woken, to have a skill), give \"agent\": X.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "add_schedule",
+          "remove_schedule"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "description": "add_schedule: short, like morning-mail"
+      },
+      "task": {
+        "type": "string",
+        "description": "what you are to do then, self-contained"
+      },
+      "cron": {
+        "type": "string",
+        "description": "five fields, local time: \"0 7 * * 1-5\" is weekdays at 7"
+      },
+      "every": {
+        "type": "string",
+        "description": "\"15m\", \"2h\"; at least \"1m\""
+      },
+      "at": {
+        "type": "string",
+        "description": "once, local time: \"2026-12-24 17:00\""
+      },
+      "in": {
+        "type": "string",
+        "description": "once, after: \"10s\", \"20m\", \"2h\""
+      },
+      "start": {
+        "type": "boolean",
+        "description": "true: each time pine starts (not now: from the next start on)"
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "local",
+          "agent",
+          "global"
+        ],
+        "description": "whom it is for; leave it out unless your owner says it is for you as an agent, or for all agents"
+      },
+      "agent": {
+        "type": "string",
+        "description": "another agent's id: do it for that agent, not for yourself"
+      },
+      "conversation": {
+        "type": "string",
+        "description": "another conversation's name; leave out for this one"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

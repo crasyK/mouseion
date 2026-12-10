@@ -1,0 +1,7 @@
+{"name": "s5-empty", "task": "Do the thing.",
+ "replies": [
+  {"content": "  "},
+  {"reasoning": "Hmm, thinking only."},
+  {"reasoning": "Now act.", "content": "Acting.  \n", "calls": [{"id": "call_e1", "name": "shell", "arguments": "{\"command\": \"echo ok\"}"}]},
+  {"content": ""}
+ ]}

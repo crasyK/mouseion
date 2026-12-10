@@ -1,0 +1,362 @@
+entry,family,mechanism,status,evidence,note
+pi,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction (pre_request when tokens),usage plus chars/4 above window minus reserve
+pi,compaction-trigger,CT-turn-boundary,exercised,harness.yaml hook after_run (stop when tokens),threshold check after the run's last reply
+pi,compaction-trigger,NEW-compaction-trigger-length-cutoff,exercised,harness.yaml hook after_answer; compaction.ts afterAnswerDecision,reply cut off at output limit: drop it; compact; ask again
+pi,compaction-trigger,CT-overflow,documented,NOTES Compaction (not covered: provider overflow recovery),
+pi,compaction-cut,CC-keep-recent-tokens,exercised,harness.yaml cut tokens 20000,
+pi,compaction-cut,CC-at-user-or-turn,exercised,harness.yaml cut at turn; compaction.ts,cut at nearest user or assistant message
+pi,compaction-method,CM-summary-side-request,exercised,compaction.ts PiCompactor.compact,own system prompt; no tools; split-turn prefix request
+pi,compaction-method,CM-incremental-summary,exercised,compaction.ts (update prompt with previous summary),
+pi,compaction-method,NEW-compaction-method-file-lists,exercised,compaction.ts read-files/modified-files lists,summary carries lists of files read and modified
+pi,tool-output,TO-truncate-lines,exercised,tools.ts truncateHead/truncateTail,2000 lines; continuation hint
+pi,tool-output,TO-truncate-chars,exercised,tools.ts truncateHead/truncateTail,51200 bytes
+pi,tool-output,NEW-tool-output-keep-tail,exercised,tools.ts truncateTail (bash),output cut to its last lines/bytes instead of first
+pi,tool-output,TO-save-to-file,exercised,tools.ts bash (full output temp file),
+pi,tool-output,TO-empty-placeholder,exercised,wire.ts / harness.yaml tool comments,
+pi,tool-output,TO-exit-code-meta,exercised,tools.ts bash status,non-zero exit and timeout noted
+pi,arguments,AR-own-wording,exercised,harness.yaml texts; run.ts reasons,pi-schema reasons
+pi,arguments,AR-type-coercion,documented,NOTES gap 4,type coercion and edit-argument shape repair before check
+pi,arguments,AR-drop-malformed,exercised,harness.yaml texts malformed_arguments; NOTES gap 3,unparsable call answered with error; sent back as {}
+pi,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD},cwd only
+pi,prompt-assembly,PA-tool-catalog,exercised,harness.yaml prompt tools block,
+pi,prompt-assembly,PA-project-files,documented,NOTES Scope (AGENTS.md/CLAUDE.md out of scope),
+pi,prompt-assembly,PA-skills,documented,NOTES Scope (no skills),
+pi,other,OT-reasoning-policy,exercised,wire.ts (reasoning back for every assistant message),
+pi,other,NEW-other-dynamic-max-tokens,exercised,NOTES wire items; wire.ts max_completion_tokens,output limit computed per request from context estimate
+mini-swe-agent,prompt-assembly,PA-task-template,exercised,harness.yaml hook instance (user_prompt replace),
+mini-swe-agent,prompt-assembly,PA-env-block,exercised,harness.yaml hook instance (uname; OS-specific text),
+mini-swe-agent,reply-retry,RR-format-reask,exercised,harness.yaml hook format_error; FormatCheck,no/invalid/unparsable call or cut-off; reply dropped; plain user message
+mini-swe-agent,end-rule,ER-format-error-streak,exercised,harness.yaml hook format_error max_consecutive,
+mini-swe-agent,end-rule,ER-marker-in-output,exercised,harness.yaml hook submitted (mini_submit),first output line plus exit 0
+mini-swe-agent,arguments,AR-lenient-check,exercised,harness.yaml check_arguments required,only command presence
+mini-swe-agent,tool-output,TO-head-tail,exercised,tools.py observation template,
+mini-swe-agent,tool-output,TO-exit-code-meta,exercised,tools.py observation template (returncode),
+mini-swe-agent,other,OT-reasoning-policy,exercised,NOTES How it maps (reasoning sent back every turn),
+mini-swe-agent,transport-retry,TR-status-backoff,exercised,NOTES gap 9; run.py live.Retry,tenacity attempts; identical body
+swe-agent,prompt-assembly,PA-task-template,exercised,harness.yaml hook instance (user_prompt replace),
+swe-agent,prompt-assembly,PA-env-block,exercised,harness.yaml host_values WORKING_DIR,cwd only
+swe-agent,reply-retry,RR-format-reask,exercised,harness.yaml hook reask; run.py swe_reask,no/several calls; unknown tool; bad JSON; arg names; transient pair
+swe-agent,reply-retry,NEW-reply-retry-blocked-command,exercised,harness.yaml hook reask blocklist; tools.should_block,command on a blocklist is re-asked instead of run
+swe-agent,reply-retry,NEW-reply-retry-syntax-check,exercised,run.py swe_reask (bash -n verdict); NOTES gap 4,command failing a shell syntax check is re-asked
+swe-agent,end-rule,ER-format-error-streak,exercised,harness.yaml hook reask max_requeries,
+swe-agent,end-rule,ER-timeout-streak,exercised,harness.yaml hook timeouts (core_end streak),
+swe-agent,end-rule,ER-marker-in-output,exercised,harness.yaml hook submitted (core_end),
+swe-agent,end-rule,NEW-end-rule-review-before-end,documented,harness.yaml submit tool comment,first completion call returns a review; a second one ends
+swe-agent,end-rule,NEW-end-rule-total-time,documented,NOTES gap 5; SPEC-DIFF S3,total command time over a limit ends the run before next request
+swe-agent,end-rule,ER-cost-limit,documented,NOTES Status s08-costlimit,
+swe-agent,end-rule,NEW-end-rule-context-overflow,documented,NOTES Status s06-context,context-length error ends the run
+swe-agent,arguments,AR-lenient-check,exercised,harness.yaml check_arguments required,names only; types unchecked
+swe-agent,arguments,AR-own-wording,exercised,tools.py parse_reply error texts,
+swe-agent,tool-output,TO-truncate-chars,exercised,tools.py observation TRUNCATED_TEMPLATE,
+swe-agent,tool-output,TO-empty-placeholder,exercised,tools.py NEXT_STEP_NO_OUTPUT_TEMPLATE,
+swe-agent,other,OT-cache-marks,exercised,wire.py main_body; NOTES gap 8,
+swe-agent,other,OT-reasoning-policy,exercised,NOTES How it maps (never sent back),
+swe-agent,transport-retry,TR-status-backoff,exercised,NOTES gap 10; run.py live Retry,
+trae-agent,prompt-assembly,PA-task-template,exercised,harness.yaml hook trae_task (user_prompt replace),
+trae-agent,prompt-assembly,PA-env-block,exercised,harness.yaml hook trae_task ${CWD},cwd only
+trae-agent,reminder,RM-no-tool-nudge,exercised,harness.yaml hook trae_reply (retry wrap false),reply kept only if it has text
+trae-agent,end-rule,ER-completion-tool,exercised,harness.yaml hook trae_reply (task_done end),ends before any call runs
+trae-agent,end-rule,ER-format-error-streak,exercised,harness.yaml hook trae_reply (unparseable arguments end),first unparsable call ends the run
+trae-agent,end-rule,ER-step-limit,exercised,harness.yaml limits max_steps,
+trae-agent,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none,
+trae-agent,arguments,AR-name-repair,exercised,harness.yaml name_match normalized; hook trae_reply modify,case and underscores ignored
+trae-agent,arguments,AR-own-wording,exercised,harness.yaml texts,
+trae-agent,other,OT-parallel-tools,exercised,NOTES gap 12,calls run concurrently
+trae-agent,other,OT-reasoning-policy,exercised,NOTES How it maps (no reasoning back),
+trae-agent,transport-retry,TR-status-backoff,exercised,NOTES gap 9; run.py retry_with,any error incl. 400 retried
+trae-agent,side-request,SR-step-summary,documented,NOTES Not modelled (Lakeview off),two side calls per step
+openhands-sdk,prompt-assembly,PA-date,exercised,harness.yaml hook oh-datetime (session_start core_context),date block as separate system part
+openhands-sdk,prompt-assembly,PA-env-block,exercised,harness.yaml file_editor description ${CWD},cwd in a tool description
+openhands-sdk,prompt-assembly,PA-skills,documented,SPEC-DIFF OH1 (dynamic part holds skills),
+openhands-sdk,arguments,AR-aliases,exercised,harness.yaml hook oh-calls; tools.py normalize_tool_call,
+openhands-sdk,arguments,AR-name-repair,exercised,tools.py normalize_tool_call / _infer_file_editor_command,XML-tailed names; command prefixes rewritten to another tool
+openhands-sdk,arguments,AR-json-repair,exercised,harness.yaml hook oh-args; tools.py fix_malformed_tool_arguments,JSON in strings; chunked strings; control chars
+openhands-sdk,arguments,AR-type-coercion,exercised,tools.py validate (_coerce),pydantic lax coercion
+openhands-sdk,arguments,AR-own-wording,exercised,harness.yaml texts; hook oh-reject; tools.py validate,pydantic-worded errors
+openhands-sdk,reminder,RM-no-tool-nudge,exercised,harness.yaml hook oh-no-content (stop),reply with neither calls nor text
+openhands-sdk,end-rule,ER-completion-tool,exercised,harness.yaml hook oh-finish (core_end),
+openhands-sdk,end-rule,ER-step-limit,exercised,harness.yaml limits max_steps,
+openhands-sdk,repeat-guard,RG-failed-streak,exercised,harness.yaml hook oh-stuck; tools.py StuckDetector.nudge,same failing call repeated; nudge
+openhands-sdk,repeat-guard,RG-failed-streak,exercised,harness.yaml hook oh-stuck-end; StuckDetector.is_stuck,action-error loop; end
+openhands-sdk,repeat-guard,RG-same-call-result,exercised,harness.yaml hook oh-stuck-end; StuckDetector.is_stuck,action-observation loop; end
+openhands-sdk,repeat-guard,NEW-repeat-guard-monologue,exercised,StuckDetector.is_stuck (monologue),k replies in a row without calls end the run
+openhands-sdk,repeat-guard,NEW-repeat-guard-alternating,exercised,StuckDetector.is_stuck (alternating),alternating A-B-A-B call/result pattern ends the run
+openhands-sdk,end-rule,NEW-end-rule-context-overflow,documented,NOTES gap 9,context-length error ends the run
+openhands-sdk,tool-output,TO-head-tail,documented,NOTES gap 7,middle-cut of long tool texts
+openhands-sdk,other,OT-cache-marks,exercised,NOTES gap 8 (prompt_cache_key); SPEC-DIFF OH1,cache key and static/dynamic system split
+openhands-sdk,transport-retry,TR-status-backoff,exercised,NOTES gap 9; run.py live.Retry,
+opencode,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction (when tokens window 0.85),reported usage plus chars/4
+opencode,compaction-trigger,CT-overflow,documented,NOTES gap 10,overflow compaction after context-too-long error
+opencode,compaction-cut,CC-at-user-or-turn,documented,NOTES gap 7 (kept tails not ported),kept tail of turns when several user messages
+opencode,compaction-method,CM-summary-in-thread,exercised,compaction.ts (summary prompt appended to unchanged thread),checkpoint replaces all; keep 0
+opencode,compaction-method,CM-incremental-summary,exercised,compaction.ts prompt_update,
+opencode,compaction-method,CM-summary-check,exercised,compaction.ts nudge (headings missing),
+opencode,compaction-method,CM-summary-side-request,documented,NOTES gap 7 (text-transcript form not ported),shrinking transcript fallback without tools
+opencode,side-request,SR-title,exercised,harness.yaml hook title; title.yaml,background launch at first user message
+opencode,transport-retry,TR-fallback-model,exercised,NOTES gap 11; run.ts title host,title retried with session model
+opencode,transport-retry,TR-status-backoff,exercised,NOTES gap 10,
+opencode,transport-retry,TR-broken-stream,exercised,NOTES gap 10,stream broken before output resent
+opencode,reply-retry,RR-length-cutoff-continue,documented,NOTES gap 10; SPEC-DIFF O5,
+opencode,reply-retry,NEW-reply-retry-interrupted,documented,NOTES gap 10; SPEC-DIFF O5,stream broken mid-output: message says interrupted; ask again
+opencode,arguments,AR-type-coercion,exercised,harness.yaml hook repair; repair.ts,string numbers/booleans; stringified objects; drops unknown keys
+opencode,arguments,AR-aliases,exercised,harness.yaml tool aliases (bash to shell); NOTES gap 3,note appended to result
+opencode,arguments,AR-own-wording,exercised,harness.yaml texts (JSON envelopes); NOTES gap 5,
+opencode,reminder,RM-date-env-change,documented,NOTES gap 9; SPEC-DIFF O4,
+opencode,reminder,NEW-reminder-nested-instructions,documented,NOTES gap 9,instruction file found by a read is injected mid-run
+opencode,reminder,RM-background-notice,documented,NOTES gap 9,
+opencode,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD} ${ROOT},
+opencode,prompt-assembly,PA-date,exercised,harness.yaml prompt ${DATE_STRING}; websearch ${YEAR},
+opencode,prompt-assembly,PA-git,exercised,harness.yaml prompt ${GIT},
+opencode,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt ${MODEL_NAME} ${PROVIDER} ${MODEL},
+opencode,prompt-assembly,PA-tool-catalog,exercised,harness.yaml prompt (Code Mode catalog),
+opencode,prompt-assembly,PA-model-variants,documented,NOTES gap 17,tool set chosen by model id
+opencode,prompt-assembly,PA-project-files,documented,NOTES Scope (no AGENTS.md),
+opencode,side-request,SR-subagent,documented,NOTES gap 12,child session not rebuilt
+opencode,other,NEW-other-code-mode,exercised,harness.yaml tool execute; NOTES gap 13,a tool runs code that calls the other tools
+opencode,other,OT-reasoning-policy,exercised,NOTES gap 8,reasoning on every earlier turn; dropped after failed reply
+opencode,other,NEW-other-dynamic-max-tokens,documented,NOTES gap 14,
+opencode,tool-output,TO-truncate-lines,documented,harness.yaml tool comments,2000 lines
+opencode,tool-output,TO-truncate-chars,documented,harness.yaml tool comments,50 KiB; line clamp
+opencode,tool-output,NEW-tool-output-keep-tail,documented,harness.yaml shell comment,
+opencode,tool-output,TO-save-to-file,documented,harness.yaml tool comments,
+opencode,tool-output,TO-empty-placeholder,documented,harness.yaml tool comments,
+opencode,tool-output,TO-exit-code-meta,documented,harness.yaml shell comment,
+kilo,prompt-assembly,PA-env-block,exercised,harness.yaml hook environment (user_prompt); prompt,environment details on every user message
+kilo,prompt-assembly,PA-date,exercised,harness.yaml prompt ${DATE_STRING}; hook environment ${MESSAGE_TIME},
+kilo,prompt-assembly,PA-git,exercised,harness.yaml prompt ${GIT},
+kilo,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt ${MODEL} ${PROVIDER},
+kilo,prompt-assembly,PA-project-files,exercised,harness.yaml host value INSTRUCTIONS; NOTES gap 14,
+kilo,prompt-assembly,PA-skills,exercised,NOTES What Kilo sends (skills in system prompt),
+kilo,arguments,AR-name-repair,exercised,harness.yaml hook tool-names (kilo_tool_names),trimmed and lower-cased
+kilo,arguments,AR-drop-malformed,exercised,harness.yaml hooks input/reject (pre_check),non-object text failed; sent back as value wrapper
+kilo,arguments,AR-own-wording,exercised,harness.yaml texts; kilo.ts liveReasons,
+kilo,side-request,SR-title,exercised,harness.yaml hook title (stop); title.yaml,after the last reply; often cut off by exit
+kilo,transport-retry,TR-status-backoff,exercised,NOTES gap 9,
+kilo,compaction-trigger,CT-tokens,documented,NOTES gap 12,payload size above threshold
+kilo,compaction-cut,CC-keep-recent-tokens,documented,NOTES gap 12,
+kilo,compaction-method,CM-prune-old-results,documented,NOTES gap 12,old tool outputs replaced by a placeholder
+kilo,compaction-method,CM-summary-side-request,documented,NOTES gap 13,only when a window is configured
+kilo,reminder,RM-plan-mode,documented,NOTES gap 15,mode reminders
+kilo,end-rule,ER-step-limit,documented,NOTES gap 15 (MAX_STEPS),
+kilo,side-request,SR-subagent,documented,NOTES Scope (task tool not rebuilt),
+kilo,other,OT-reasoning-policy,exercised,NOTES gap 1,reasoning_content on every turn
+mimo-code,prompt-assembly,PA-task-template,exercised,harness.yaml hook message (mimo_message),task quoted plus reminder parts
+mimo-code,prompt-assembly,PA-env-block,exercised,harness.yaml hook message (session environment reminder),
+mimo-code,prompt-assembly,PA-git,exercised,harness.yaml hook message ${GIT_ROOT}/${NO_GIT},
+mimo-code,prompt-assembly,PA-memory,exercised,harness.yaml prompt memory section; hook message memory paths,memory file paths; notes read via tool
+mimo-code,prompt-assembly,PA-project-files,exercised,harness.yaml ${INSTRUCTIONS},
+mimo-code,prompt-assembly,PA-skills,exercised,NOTES What MiMo sends (21 built-in skills),
+mimo-code,side-request,SR-title,exercised,harness.yaml hook title; title.yaml,structured-output call; at first prompt
+mimo-code,side-request,SR-checkpoint,exercised,harness.yaml hook checkpoint; writer.yaml; mimo.ts,forks parent context at token-threshold ladder; validation nudges
+mimo-code,compaction-trigger,CT-tokens,exercised,harness.yaml hook rebuild (when tokens),reported total reaches usable window
+mimo-code,compaction-method,NEW-compaction-method-checkpoint-rebuild,documented,NOTES gap 19; hook rebuild description,context rebuilt from a checkpoint file a side agent wrote
+mimo-code,repeat-guard,RG-same-call-nudge,exercised,harness.yaml hook loop-streak (when streak same call),first time only; joins user message
+mimo-code,repeat-guard,NEW-repeat-guard-text-loop,documented,NOTES gap 17,repeated reply text triggers a reminder
+mimo-code,reminder,NEW-reminder-uncommitted-changes,documented,NOTES gap 17,reminder about uncommitted changes
+mimo-code,reminder,RM-plan-mode,documented,NOTES gap 17,
+mimo-code,arguments,AR-drop-malformed,exercised,harness.yaml hooks invalid-calls/invalid-input,unknown or unparsable call rewritten to hidden invalid tool
+mimo-code,arguments,AR-json-repair,exercised,harness.yaml handler mimo_calls (\u-escape repair),
+mimo-code,arguments,AR-type-coercion,exercised,harness.yaml hooks zod/zod-strip,members stripped; offset/limit coerced
+mimo-code,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 6,
+mimo-code,end-rule,ER-format-error-streak,exercised,harness.yaml handler mimo_calls (non-object ends session),first non-object input ends the run
+mimo-code,transport-retry,TR-status-backoff,exercised,NOTES gap 16,
+mimo-code,side-request,SR-subagent,documented,NOTES gap 18 (actor tool),
+mimo-code,other,OT-deferred-tools,exercised,harness.yaml tool mcp_tool_search,offered; no MCP servers in scope
+mimo-code,other,OT-reasoning-policy,exercised,NOTES gap 1,reasoning_content on every earlier turn
+mimo-code,tool-output,TO-truncate-tokens,documented,harness.yaml bash description,
+mimo-code,tool-output,TO-save-to-file,documented,harness.yaml bash description,
+minimax-code,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD} ${SHELL_VERSION} ${OS_RELEASE},
+minimax-code,prompt-assembly,PA-git,exercised,harness.yaml prompt ${GIT_REPO},
+minimax-code,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt ${MODEL},
+minimax-code,prompt-assembly,PA-date,exercised,harness.yaml hook mcode-context ${DATE_TIME},
+minimax-code,prompt-assembly,PA-task-template,exercised,harness.yaml hook mcode-context (user_prompt replace),agent-context reminder wraps the task
+minimax-code,prompt-assembly,PA-skills,exercised,harness.yaml prompt (${if MCODE_TOOLS} skill line),
+minimax-code,prompt-assembly,PA-tool-catalog,exercised,harness.yaml hook mcode-catalog (session_start),deferred-tool catalog as own message
+minimax-code,other,OT-deferred-tools,exercised,harness.yaml hook mcode-catalog; tool tool_search,
+minimax-code,compaction-trigger,CT-tokens,exercised,harness.yaml hook mcode-compact (when tokens),
+minimax-code,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook mcode-compact; NOTES gap 5,checkpoint request is main request plus instruction; nothing kept
+minimax-code,compaction-method,CM-summary-check,exercised,NOTES gap 5,cut-off summary asked again; empty reply means no compaction
+minimax-code,compaction-method,CM-restore-after,exercised,NOTES gap 5; hook mcode-compact with,todo appendix; session folder; task and session reminder re-added
+minimax-code,compaction-method,CM-prune-old-results,documented,NOTES gap 13,large tool results archived in place
+minimax-code,repeat-guard,RG-same-call-nudge,exercised,harness.yaml hook mcode-steps; tools.ts runaway guard,exact repeat; once per turn
+minimax-code,repeat-guard,RG-failed-streak,documented,NOTES gap 14 (same error family),nudge
+minimax-code,repeat-guard,NEW-repeat-guard-no-progress,documented,NOTES gap 14 (unchanged progress; polling),steer when progress signal stalls or the model polls
+minimax-code,reminder,RM-todo-stale,exercised,harness.yaml hook mcode-steps; tools.ts todoReminderOf,
+minimax-code,reminder,RM-background-notice,exercised,harness.yaml hook mcode-notices,
+minimax-code,reply-retry,RR-length-cutoff-continue,exercised,harness.yaml hook mcode-reply; NOTES gap 17,cut-off reply without text dropped; reminder; at most three
+minimax-code,end-rule,NEW-end-rule-broken-stream,exercised,harness.yaml hook mcode-reply; NOTES gap 17,stream broken after output ends the run
+minimax-code,end-rule,ER-format-error-streak,exercised,harness.yaml hook mcode-reply,first non-object arguments end the run
+minimax-code,transport-retry,TR-status-backoff,exercised,NOTES gap 7,
+minimax-code,transport-retry,TR-broken-stream,exercised,NOTES gap 7,failure before output resent unchanged
+minimax-code,reply-retry,RR-empty-reply,exercised,NOTES gap 7,reply with nothing in it resent unchanged
+minimax-code,arguments,AR-json-repair,exercised,wire.ts parseStreamingJson; NOTES gap 8,partial-JSON completion; {} for non-JSON
+minimax-code,arguments,AR-lenient-check,exercised,NOTES Status (validator lets unknown members through),
+minimax-code,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 21,
+minimax-code,side-request,SR-probe,exercised,run.ts probeBody; NOTES gap 9,token-count probe once per process
+minimax-code,side-request,SR-subagent,documented,NOTES gap 11,
+minimax-code,other,NEW-other-dynamic-max-tokens,documented,NOTES gap 12,
+mistral-vibe,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction (when tokens),reported total plus corrected byte estimate
+mistral-vibe,compaction-trigger,CT-overflow,documented,NOTES gap 8 (refusal path not ported),
+mistral-vibe,compaction-cut,CC-keep-head,exercised,compaction.py rebuilt context,earlier user messages kept before the summary
+mistral-vibe,compaction-cut,CC-call-result-intact,exercised,compaction.py rebuilt context,in-flight reply and results kept verbatim or reduced
+mistral-vibe,compaction-method,CM-summary-in-thread,exercised,compaction.py in-context request,newest results stubbed; instruction last
+mistral-vibe,compaction-method,CM-summary-side-request,exercised,compaction.py standalone summarizer,fallback: transcript; no tools
+mistral-vibe,compaction-method,CM-summary-check,exercised,compaction.py cut-off retry; empty summary fallback,
+mistral-vibe,reply-retry,RR-length-cutoff-continue,exercised,harness.yaml hook output-limit,cut-off reply discarded; feedback message
+mistral-vibe,end-rule,ER-format-error-streak,exercised,harness.yaml hook output-limit max_retries,k cut-off replies per turn end the run
+mistral-vibe,transport-retry,TR-status-backoff,exercised,NOTES gap 11; wire.py retryable,
+mistral-vibe,transport-retry,TR-broken-stream,exercised,NOTES gaps 4 and 11,stalls; empty streams; nameless calls resent
+mistral-vibe,arguments,AR-own-wording,exercised,harness.yaml texts (JSON envelopes),
+mistral-vibe,arguments,AR-drop-malformed,exercised,NOTES gaps 5 and 6,unparsable or non-object sent back as {}
+mistral-vibe,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD},
+mistral-vibe,prompt-assembly,PA-git,exercised,harness.yaml prompt ${GIT_CONTEXT}; prompt_values.py,branch and recent commits
+mistral-vibe,prompt-assembly,PA-project-files,exercised,harness.yaml prompt AGENTS.md block; prompt_values.py,
+mistral-vibe,tool-output,TO-truncate-chars,documented,NOTES gap 7,excerpt past a size
+mistral-vibe,tool-output,TO-save-to-file,documented,NOTES gap 7,
+mistral-vibe,other,NEW-other-code-mode,exercised,harness.yaml tool run_typescript; NOTES gap 7,
+mistral-vibe,other,OT-reasoning-policy,exercised,NOTES gap 3; wire.py Notes,sent back only under the provider's reasoning field
+mistral-vibe,reminder,RM-background-notice,documented,NOTES gap 13,
+mistral-vibe,repeat-guard,RG-failed-streak,documented,NOTES gap 13,repeated identical failure; end; off by default
+mistral-vibe,side-request,SR-subagent,documented,NOTES gap 13,child agents inside run_typescript
+kimi-code,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${KIMI_OS} ${KIMI_SHELL} ${CWD},
+kimi-code,prompt-assembly,PA-dir-listing,exercised,harness.yaml prompt ${CWD_LISTING},two-level tree
+kimi-code,prompt-assembly,PA-project-files,exercised,harness.yaml prompt ${AGENTS_MD},
+kimi-code,prompt-assembly,PA-date,exercised,harness.yaml hook kimi-date (user_prompt core_context),own user message
+kimi-code,prompt-assembly,PA-sandbox-permissions,exercised,harness.yaml hook kimi-permission,permission-mode reminder
+kimi-code,reminder,RM-date-env-change,exercised,harness.yaml hook kimi-date-change (pre_request),
+kimi-code,compaction-trigger,CT-tokens,exercised,harness.yaml hook kimi-compaction (when tokens),
+kimi-code,compaction-trigger,CT-overflow,documented,NOTES gap 6 (not ported),
+kimi-code,compaction-cut,CC-keep-head,exercised,harness.yaml hook kimi-compaction kept_max_tokens; compaction.ts,user's own messages kept; head and tail with elision
+kimi-code,compaction-method,CM-summary-in-thread,exercised,compaction.ts; harness.yaml hook kimi-compaction,whole history plus instruction
+kimi-code,compaction-method,CM-summary-check,exercised,compaction.ts,cut-off or empty summary: drop oldest; ask again
+kimi-code,compaction-method,CM-restore-after,exercised,harness.yaml hook kimi-compaction with,TODO list; event-log pointer; reminders restated
+kimi-code,arguments,AR-json-repair,exercised,harness.yaml hook kimi-parse (pre_check),empty or unparsable text becomes {}
+kimi-code,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 11,
+kimi-code,reply-retry,RR-empty-reply,exercised,NOTES Research corrections 3,empty or thinking-only reply resent unchanged
+kimi-code,transport-retry,TR-status-backoff,exercised,NOTES Status (HTTP 500/429 retried),
+kimi-code,tool-output,TO-exit-code-meta,exercised,NOTES gap 10,wall time in results
+kimi-code,tool-output,TO-truncate-chars,documented,harness.yaml Read description,
+kimi-code,side-request,SR-subagent,exercised,subagent-coder.yaml; run.ts harnessBinding,
+kimi-code,reminder,RM-background-notice,documented,NOTES gap 12,
+kimi-code,reminder,NEW-reminder-nested-instructions,documented,NOTES gap 12,AGENTS.md reminder on entering a subdirectory
+kimi-code,reminder,RM-plan-mode,documented,NOTES gap 12,
+kimi-code,other,OT-cache-marks,exercised,NOTES gap 4/9 (prompt_cache_key),
+kimi-code,other,OT-reasoning-policy,exercised,NOTES gap 9,reasoning back under its arrival field
+qwen-code,prompt-assembly,PA-skills,exercised,harness.yaml hook context (first-message parts),
+qwen-code,prompt-assembly,PA-date,exercised,harness.yaml hook context ${DATE_LONG},session context and date reminder
+qwen-code,prompt-assembly,PA-env-block,exercised,harness.yaml hook context ${CWD}; prompt ${HOME},
+qwen-code,prompt-assembly,PA-dir-listing,exercised,harness.yaml hook context ${FOLDER_STRUCTURE},
+qwen-code,prompt-assembly,PA-git,exercised,harness.yaml prompt ${if GIT}; hook context ${GIT_SNAPSHOT},
+qwen-code,prompt-assembly,PA-tool-catalog,exercised,harness.yaml hook context (deferred-tool catalog),
+qwen-code,prompt-assembly,PA-memory,exercised,harness.yaml hook memory-catalog (pre_request),catalog attached to the newest user content each request only
+qwen-code,other,OT-deferred-tools,exercised,harness.yaml tools offered false; tool_search/tool_call,deferred tools also callable directly
+qwen-code,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction (when tokens),
+qwen-code,compaction-trigger,CT-overflow,documented,NOTES gap 7 (reactive compaction not ported),
+qwen-code,compaction-trigger,NEW-compaction-trigger-idle,documented,NOTES gap 7,compaction after a period of user inactivity
+qwen-code,compaction-cut,CC-call-result-intact,exercised,compaction.ts (in-flight call kept),
+qwen-code,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook compaction; compaction.ts,cache-sharing request on the main prefix
+qwen-code,compaction-method,CM-summary-side-request,documented,NOTES gap 7 (cold form not ported),own system prompt; no tools
+qwen-code,compaction-method,CM-restore-after,exercised,compaction.ts; wire.ts (restored files),recently read files restored after summary
+qwen-code,reply-retry,RR-empty-reply,exercised,harness.yaml hook reply-check,empty or no-progress reply asked again; up to four
+qwen-code,reply-retry,RR-length-cutoff-raise,exercised,harness.yaml hook reply-check,
+qwen-code,reply-retry,RR-length-cutoff-continue,documented,NOTES gap 10 (recovery turns not ported),
+qwen-code,arguments,NEW-arguments-text-calls,documented,NOTES gap 10,tool calls written as XML text are parsed and run
+qwen-code,arguments,AR-json-repair,exercised,harness.yaml hook repair (pre_check),unclosed string; jsonrepair; {}; repaired text sent back
+qwen-code,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gaps 5 and 6,unknown-tool suggestions by edit distance
+qwen-code,side-request,SR-memory-extraction,exercised,harness.yaml hook memory-extraction (stop); extraction.yaml,starts from parent's last entries; skipped if memory written
+qwen-code,reminder,RM-no-tool-nudge,exercised,extraction.yaml hook nudge,in the extraction agent
+qwen-code,end-rule,ER-step-limit,exercised,extraction.yaml limits max_steps,extraction agent only
+qwen-code,side-request,NEW-side-request-memory-recall,documented,NOTES gap 17,side query picks memory files before a user query
+qwen-code,side-request,NEW-side-request-fetch-summary,documented,NOTES Scope (web_fetch summariser),fetched page summarised by a side request
+qwen-code,side-request,SR-subagent,documented,NOTES gap 16,
+qwen-code,repeat-guard,RG-same-call-end,documented,NOTES gap 15,
+qwen-code,repeat-guard,NEW-repeat-guard-text-loop,documented,NOTES gap 15,repeated content or thoughts; end
+qwen-code,repeat-guard,NEW-repeat-guard-no-progress,documented,NOTES gap 15,stagnation; end
+qwen-code,other,NEW-other-dynamic-max-tokens,exercised,NOTES gap 9; wire.ts clamp,
+qwen-code,other,OT-reasoning-policy,exercised,NOTES gap 13,reasoning_content on every earlier turn until compaction
+qwen-code,transport-retry,TR-status-backoff,exercised,NOTES gap 14,
+omp,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${OS_RELEASE}; hook omp-date-cwd ${CWD},prompt varies with tools on PATH
+omp,prompt-assembly,PA-date,exercised,harness.yaml hook omp-date-cwd ${DATE},
+omp,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt ${PROVIDER}/${MODEL},
+omp,prompt-assembly,PA-project-files,exercised,harness.yaml prompt ${CONTEXT_FILES}; NOTES gap 4,cwd and ancestors; nested dir-context not built
+omp,other,NEW-other-tool-narrowing,exercised,harness-nopy.yaml; NOTES gap 20,tool schema narrowed mid-run after a capability probe fails
+omp,arguments,AR-json-repair,exercised,vendor/json-parse.ts; harness.yaml hook omp-arguments,relaxed parser; diagnostic object when unrepairable
+omp,arguments,AR-type-coercion,exercised,harness.yaml hook omp-arguments; tools.ts normaliser,nulls; unknown keys; coercions
+omp,arguments,AR-own-wording,exercised,harness.yaml texts; tools.ts suggestion,unknown-tool suggestion
+omp,arguments,AR-drop-malformed,exercised,NOTES gap 11,calls of a cut-off reply answered not executed
+omp,reply-retry,RR-empty-reply,exercised,harness.yaml hook omp-reply,empty stop dropped; notice
+omp,reminder,RM-no-tool-nudge,exercised,harness.yaml hook omp-reply,reasoning-only stop kept; notice
+omp,reply-retry,RR-length-cutoff-continue,exercised,harness.yaml hook omp-reply,reasoning-only cut-off dropped; notice with output tokens
+omp,reply-retry,NEW-reply-retry-interrupted,exercised,NOTES Research corrections 6,stream cut after text: text kept; continue notice
+omp,end-rule,ER-format-error-streak,exercised,harness.yaml hook omp-reply (caps),fourth empty stop ends the run
+omp,compaction-trigger,CT-tokens,exercised,harness.yaml hook omp-maintenance; NOTES gap 6,blocking handoff past window minus reserve
+omp,compaction-method,NEW-compaction-method-speculative,exercised,harness.yaml hook omp-maintenance; NOTES gap 6,background summary started early; spliced in later or discarded
+omp,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook omp-maintenance,handoff request on the conversation; no tool use
+omp,compaction-cut,CC-keep-recent-messages,exercised,harness.yaml hook omp-maintenance,newest turn kept
+omp,tool-output,TO-prune-old,exercised,wire.ts; NOTES gap 8,superseded reads and uneventful results elided per turn
+omp,tool-output,TO-save-to-file,documented,NOTES gap 9,spills to a log the model can page
+omp,repeat-guard,RG-same-call-nudge,exercised,harness.yaml hook omp-maintenance; NOTES gap 10,from recording
+omp,repeat-guard,NEW-repeat-guard-text-loop,exercised,harness.yaml hook omp-reply; NOTES gap 10,repeating reasoning: reply cut and dropped; interrupt notice
+omp,reminder,RM-background-notice,exercised,harness.yaml hook omp-maintenance; NOTES gap 10,
+omp,reminder,RM-todo-stale,exercised,harness.yaml hook omp-maintenance; NOTES gap 10,mid-run todo reminder; from recording
+omp,reminder,NEW-reminder-leftover-processes,exercised,harness.yaml hook omp-stop,after a final answer: still-running processes reminder
+omp,side-request,SR-title,exercised,harness.yaml hook omp-title; title.yaml; card.yaml,on todo init; plus a title-card request
+omp,transport-retry,TR-status-backoff,exercised,NOTES gap 14,
+omp,transport-retry,TR-broken-stream,exercised,NOTES gaps 14 and 19,cut before text; first-event timeout
+omp,other,NEW-other-dynamic-max-tokens,exercised,NOTES gap 12; wire.ts,
+omp,other,OT-reasoning-policy,exercised,NOTES gap 17; correction 9,reasoning back only to a local base URL
+omp,side-request,SR-subagent,documented,NOTES gap 15,
+openclaw,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD}; hook openclaw-task runtime line,host; OS; kernel; shell
+openclaw,prompt-assembly,PA-date,exercised,harness.yaml hooks openclaw-task (stamp) and openclaw-runtime-context,
+openclaw,prompt-assembly,PA-task-template,exercised,harness.yaml hook openclaw-task (user_prompt replace),time stamp plus relocated runtime line
+openclaw,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt ${PROVIDER}/${MODEL},
+openclaw,prompt-assembly,PA-skills,exercised,harness.yaml prompt ${SKILLS},eligible skills filtered by installed binaries
+openclaw,prompt-assembly,PA-tool-catalog,exercised,harness.yaml prompt ${DEFERRED_TOOLS},
+openclaw,prompt-assembly,PA-project-files,exercised,harness.yaml prompt (workspace files); NOTES gaps 4 and 17,workspace state decides sections; may change between attempts
+openclaw,other,OT-deferred-tools,exercised,NOTES gap 15 (tool_search/tool_describe/dispatch_action),
+openclaw,side-request,NEW-side-request-embeddings,exercised,harness.yaml hook openclaw-memory; memory.ts,embeddings requests at the model endpoint to index memory files
+openclaw,reminder,RM-no-tool-nudge,exercised,harness.yaml hook openclaw-reply; NOTES gap 6,reasoning-only reply: new attempt with instruction
+openclaw,reply-retry,RR-empty-reply,exercised,harness.yaml hook openclaw-reply; NOTES gap 6,new attempt with instruction
+openclaw,reply-retry,NEW-reply-retry-interrupted,exercised,harness.yaml hook openclaw-reply; NOTES gaps 6 and 10,failed reply kept as marker; new attempt instruction
+openclaw,reply-retry,RR-malformed-call,exercised,harness.yaml hook openclaw-reply; NOTES gap 13,malformed call fails reply; retry after settled tools
+openclaw,end-rule,ER-format-error-streak,exercised,harness.yaml hook openclaw-reply; NOTES gap 13,malformed call after text ends the run
+openclaw,side-request,NEW-side-request-final-answer,exercised,run.ts finalize; NOTES gap 11,isolated request asks for a final answer; its text ends the run
+openclaw,arguments,AR-type-coercion,exercised,harness.yaml hook openclaw-coerce; coerce.ts,
+openclaw,arguments,AR-name-repair,exercised,harness.yaml hook openclaw-names; names.ts,trimmed; case; structured names
+openclaw,arguments,AR-aliases,exercised,names.ts; NOTES gap 8,
+openclaw,arguments,AR-own-wording,exercised,harness.yaml texts,
+openclaw,tool-output,TO-empty-placeholder,exercised,wire.ts convertMessages,
+openclaw,other,NEW-other-dynamic-max-tokens,exercised,NOTES gap 9; wire.ts clamp,
+openclaw,other,OT-reasoning-policy,exercised,NOTES gap 9,no reasoning back
+openclaw,transport-retry,TR-status-backoff,exercised,NOTES Status (HTTP 500/429),
+openclaw,compaction-trigger,CT-tokens,documented,NOTES gap 14,
+openclaw,compaction-trigger,CT-overflow,documented,NOTES gap 14,
+openclaw,compaction-cut,CC-keep-recent-tokens,documented,NOTES gap 14,
+openclaw,compaction-method,CM-summary-side-request,documented,NOTES gap 14,
+openclaw,compaction-method,CM-summary-check,documented,NOTES gap 14 (safeguard audits),
+openclaw,compaction-method,CM-incremental-summary,documented,NOTES gap 14 (merge request),
+openclaw,compaction-method,NEW-compaction-method-memory-flush,documented,NOTES gap 14,a turn to save notes to memory before compacting
+openclaw,repeat-guard,RG-failed-streak,documented,NOTES gap 16,unknown-tool calls in a row
+openclaw,repeat-guard,RG-same-call-nudge,documented,NOTES gap 16,answered instead of running
+openclaw,repeat-guard,RG-same-call-end,documented,NOTES gap 16,
+openclaw,side-request,SR-subagent,documented,NOTES Scope (sessions_spawn),
+prime-agent,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD} ${SESSION_DIR},
+prime-agent,prompt-assembly,PA-date,exercised,harness.yaml prompt ${UTC_DATE},
+prime-agent,prompt-assembly,PA-project-files,exercised,harness.yaml prompt ${if CONTEXT_FILES},
+prime-agent,prompt-assembly,PA-skills,exercised,harness.yaml prompt ${INSTALL_DIR} (bundled skills),
+prime-agent,prompt-assembly,PA-memory,exercised,harness.yaml hook harness-digest (session_start),persistent memories as a message before the task
+prime-agent,reminder,RM-background-notice,exercised,harness.yaml hooks harness-messages and wake,steered after a tool batch or wakes the run after its answer
+prime-agent,compaction-trigger,CT-turn-boundary,exercised,harness.yaml hook turn-boundary (stop); boundary.rs,after the run; also after a failed reply
+prime-agent,compaction-trigger,CT-overflow,documented,NOTES gap 8,compact and re-issue the turn once
+prime-agent,compaction-trigger,NEW-compaction-trigger-model-requested,documented,NOTES gap 9,the model asks for compaction from its tool
+prime-agent,compaction-cut,CC-keep-recent-tokens,exercised,boundary.rs,
+prime-agent,compaction-cut,CC-at-user-or-turn,exercised,boundary.rs (split-turn prefix),
+prime-agent,compaction-method,CM-summary-side-request,exercised,boundary.rs,history and prefix summaries at once
+prime-agent,compaction-method,CM-summary-check,exercised,boundary.rs (shorter-summary retry),
+prime-agent,side-request,SR-refine-review,exercised,boundary.rs; SPEC-DIFF P3,review then refine request fed by its verdict
+prime-agent,arguments,AR-json-repair,exercised,harness.yaml hook arguments; partial_json.rs,
+prime-agent,arguments,AR-type-coercion,exercised,harness.yaml hook arguments; validation.rs,
+prime-agent,arguments,AR-own-wording,exercised,validation.rs (reject with Prime's message),
+prime-agent,other,NEW-other-code-mode,exercised,harness.yaml tool python_repl,one REPL tool exposing harness APIs
+prime-agent,other,OT-reasoning-policy,exercised,NOTES What Prime Agent sends,reasoning back under its streamed field; reasoning-only turns kept
+prime-agent,side-request,SR-subagent,documented,NOTES gap 11 (rlm.spawn),

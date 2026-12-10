@@ -1,0 +1,27 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      mouseion:
+        apiKeyEnv: MOUSEION_PROXY_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:47811/r/TRIAL/v1
+        reasoning: high
+        compat:
+          supportsDeveloperRole: false
+        models:
+        - id: kit.glm-5.3-flash
+          reasoningEfforts:
+            low: low
+            medium: medium
+            high: high
+            xhigh: xhigh
+            max: max
+- id: agent-default-model
+  config:
+    provider: mouseion
+    model: kit.glm-5.3-flash
+- id: tool-web
+  config:
+    search: false
+    fetch: true
+    searchTimeoutMs: 60000

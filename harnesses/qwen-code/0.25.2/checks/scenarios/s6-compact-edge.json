@@ -1,0 +1,81 @@
+{
+ "note": "Compaction just above the threshold, no file read: the ack merges with the in-flight call; the next max_tokens lands below the ceiling.",
+ "task": "Count the lines in notes.txt.\n",
+ "settings": {
+  "model": {
+   "generationConfig": {
+    "samplingParams": {
+     "reasoning_effort": "high"
+    }
+   }
+  },
+  "privacy": {
+   "usageStatisticsEnabled": false
+  }
+ },
+ "files": {
+  "notes.txt": "a\nb\nc\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Look first.",
+   "calls": [
+    {
+     "id": "call_s6echo00000000000000001",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"echo a\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16000,
+    "total_tokens": 16020
+   }
+  },
+  {
+   "reasoning": "Count.",
+   "text": "Counting now.",
+   "calls": [
+    {
+     "id": "call_s6wc0000000000000000002",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"wc -l notes.txt\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 300,
+    "prompt_tokens": 166700,
+    "total_tokens": 167000
+   }
+  },
+  {
+   "reasoning": "Answer.",
+   "text": "notes.txt has 3 lines.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 9000,
+    "total_tokens": 9020
+   }
+  }
+ ],
+ "compaction": [
+  {
+   "text": "<analysis>\nshort\n</analysis>\n<state_snapshot>\n<overall_goal>Count lines</overall_goal>\n</state_snapshot>",
+   "usage": {
+    "completion_tokens": 200,
+    "prompt_tokens": 167500,
+    "total_tokens": 167700
+   }
+  }
+ ],
+ "extraction": [
+  {
+   "text": "Nothing to save.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 5000,
+    "total_tokens": 5020
+   }
+  }
+ ]
+}

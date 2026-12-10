@@ -1,0 +1,1 @@
+[{"match": null, "reply": {"reasoning_content": "only thinking", "usage": {"prompt_tokens": 9000, "completion_tokens": 50, "total_tokens": 9050}}}, {"match": null, "reply": {"content": "never", "usage": {"prompt_tokens": 9000, "completion_tokens": 50, "total_tokens": 9050}}}]

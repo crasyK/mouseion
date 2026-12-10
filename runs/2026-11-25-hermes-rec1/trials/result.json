@@ -1,0 +1,51 @@
+{
+    "schema_version": 1,
+    "id": "c19c795e-f723-4510-97fb-766d61e4be34",
+    "started_at": "2026-11-25T20:10:52.858238",
+    "updated_at": "2026-11-25T20:40:29.645595",
+    "finished_at": "2026-11-25T20:40:29.645595",
+    "n_total_trials": 10,
+    "stats": {
+        "n_completed_trials": 10,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "hermes__kit.glm-5.3-flash__tasks": {
+                "n_trials": 10,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.8
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "cobol-modernization__7xtNokU",
+                            "constraints-scheduling__3qXP6ek",
+                            "fix-git__7i3tVid",
+                            "log-summary-date-ranges__wuPuMu7",
+                            "openssl-selfsigned-cert__chZWiDX",
+                            "polyglot-c-py__mZCqPVh",
+                            "regex-log__Wx7ioFy",
+                            "sqlite-db-truncate__UUaToMJ"
+                        ],
+                        "0.0": [
+                            "nginx-request-logging__No23nnQ",
+                            "overfull-hbox__dMAKWZU"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 0,
+        "n_cache_tokens": null,
+        "n_output_tokens": 0,
+        "cost_usd": null
+    }
+}

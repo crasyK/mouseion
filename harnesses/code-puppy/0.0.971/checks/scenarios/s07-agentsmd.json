@@ -1,0 +1,38 @@
+{
+ "name": "s07-agentsmd",
+ "task": "Read the rules.",
+ "git": true,
+ "files": {
+  "AGENTS.md": "# Project rules\nUse tabs.\n",
+  "notes.txt": "x\n"
+ },
+ "home_files": {
+  ".code_puppy/AGENTS.md": "# Global rules\nBe brief.\n"
+ },
+ "replies": [
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-q1",
+      "name": "invoke_agent",
+      "arguments": "{\"agent_name\": \"planning-agent\", \"prompt\": \"Plan it.\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `planning-agent-",
+   "reply": {
+    "content": "Plan done."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "ok"
+   }
+  }
+ ]
+}

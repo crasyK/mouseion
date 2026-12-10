@@ -1,0 +1,41 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "."
+    }
+  },
+  "gateway": {
+    "mode": "local"
+  },
+  "models": {
+    "providers": {
+      "openai": {
+        "baseUrl": "http://192.0.2.1:8788/r/TRIAL/v1",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "kit.glm-5.3-flash",
+            "name": "kit.glm-5.3-flash",
+            "reasoning": true,
+            "compat": {
+              "supportsDeveloperRole": false,
+              "supportsReasoningEffort": true
+            },
+            "maxTokens": 131072,
+            "contextWindow": 1048576,
+            "input": [
+              "text",
+              "image"
+            ]
+          }
+        ],
+        "apiKey": "${OPENAI_API_KEY}"
+      }
+    }
+  },
+  "tools": {
+    "deny": [
+      "message"
+    ]
+  }
+}

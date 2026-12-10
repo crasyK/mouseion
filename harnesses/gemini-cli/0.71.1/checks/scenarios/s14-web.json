@@ -1,0 +1,33 @@
+{
+ "task": "Search the web for the weather.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_w1",
+     "name": "google_web_search",
+     "arguments": "{\"query\": \"weather today\"}"
+    },
+    {
+     "id": "call_w2",
+     "name": "web_fetch",
+     "arguments": "{\"prompt\": \"Summarise http://127.0.0.1:9/x\"}"
+    },
+    {
+     "id": "call_w3",
+     "name": "web_fetch",
+     "arguments": "{\"prompt\": \"Summarise https://example.com/page please\"}"
+    },
+    {
+     "id": "call_w4",
+     "name": "web_fetch",
+     "arguments": "{\"prompt\": \"Summarise http://93.184.215.14/page and say what it is\"}"
+    }
+   ]
+  },
+  {
+   "content": "The web tools failed."
+  }
+ ],
+ "name": "s14-web"
+}

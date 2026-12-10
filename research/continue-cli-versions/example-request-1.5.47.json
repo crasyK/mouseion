@@ -1,0 +1,410 @@
+{
+ "model": "kit.glm-5.3-flash",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an agent in the Continue CLI. Given the user's prompt, you should use the tools available to you to answer the user's question.\n\nNotes:\n1. IMPORTANT: You should be concise, direct, and to the point, since your responses will be displayed on a command line interface.\n2. When relevant, share file names and code snippets relevant to the query\nHere is useful information about the environment you are running in:\n<env>\nWorking directory: ${CWD}\nIs directory a git repo: false\nPlatform: linux\nToday's date: ${DATE}\n</env>\n\nAs you answer the user's questions, you can use the following context:\n\n<context name=\"gitStatus\">This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.\n\nNot a git repository\n</context>\n<context name=\"commitSignature\">When creating commits using any CLI or tool, include the following in the commit message:\nGenerated with [Continue](https://continue.dev)\n\nCo-Authored-By: Continue <noreply@continue.dev>\n</context>\n\n\nIMPORTANT: You are running in headless mode. Provide ONLY your final answer to the user's question. Do not include explanations, reasoning, or additional commentary unless specifically requested. Be direct and concise."
+  },
+  {
+   "role": "user",
+   "content": "Fix the repo. Don't 'break' it: $HOME {braces} ü"
+  },
+  {
+   "role": "assistant",
+   "content": "Let me look.",
+   "tool_calls": [
+    {
+     "id": "call_aaa111",
+     "type": "function",
+     "function": {
+      "name": "List",
+      "arguments": "{\"dirpath\":\".\"}"
+     }
+    },
+    {
+     "id": "call_bbb222",
+     "type": "function",
+     "function": {
+      "name": "Read",
+      "arguments": "{\"filepath\":\"notes.txt\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "Files in ${CWD}:\nnotes.txt (file, 24 bytes)",
+   "tool_call_id": "call_aaa111"
+  },
+  {
+   "role": "tool",
+   "content": "Content of notes.txt:\nhello world\nsecond line\n",
+   "tool_call_id": "call_bbb222"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_ccc333",
+     "type": "function",
+     "function": {
+      "name": "Bash",
+      "arguments": "{\"timeout\":30,\"command\":\"echo hello; seq 1 3\"}"
+     }
+    },
+    {
+     "id": "call_ddd444",
+     "type": "function",
+     "function": {
+      "name": "Checklist",
+      "arguments": "{\"checklist\":\"- [ ] look\\n- [x] read\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "hello\n1\n2\n3\n",
+   "tool_call_id": "call_ccc333"
+  },
+  {
+   "role": "tool",
+   "content": "Task list status:\n- [ ] look\n- [x] read",
+   "tool_call_id": "call_ddd444"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_eee555",
+     "type": "function",
+     "function": {
+      "name": "Edit",
+      "arguments": "{\"new_string\":\"2nd\",\"old_string\":\"second\",\"file_path\":\"notes.txt\"}"
+     }
+    },
+    {
+     "id": "call_fff666",
+     "type": "function",
+     "function": {
+      "name": "bash",
+      "arguments": "{\"command\":\"ls\"}"
+     }
+    },
+    {
+     "id": "call_ggg777",
+     "type": "function",
+     "function": {
+      "name": "Read",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "Successfully edited ${CWD}/notes.txt\nDiff:\nIndex: ${CWD}/notes.txt\n===================================================================\n--- ${CWD}/notes.txt\n+++ ${CWD}/notes.txt\n@@ -1,2 +1,2 @@\n hello world\n-second line\n+2nd line\n",
+   "tool_call_id": "call_eee555"
+  },
+  {
+   "role": "tool",
+   "content": "Tool bash not found",
+   "tool_call_id": "call_fff666"
+  },
+  {
+   "role": "tool",
+   "content": "Required parameter \"filepath\" missing for tool \"Read\"",
+   "tool_call_id": "call_ggg777"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_hhh888",
+     "type": "function",
+     "function": {
+      "name": "Read",
+      "arguments": "{\"filepath\":\"missing.txt\"}"
+     }
+    },
+    {
+     "id": "call_iii999",
+     "type": "function",
+     "function": {
+      "name": "Bash",
+      "arguments": "{\"command\":\"seq 1 40000\"}"
+     }
+    },
+    {
+     "id": "call_jjj000",
+     "type": "function",
+     "function": {
+      "name": "Bash",
+      "arguments": "{\"command\":\"echo err >&2; exit 3\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "Error executing tool Read: File does not exist: missing.txt",
+   "tool_call_id": "call_hhh888"
+  },
+  {
+   "role": "tool",
+   "content": "(previous 39668 lines truncated)\n\n39669\n39670\n39671\n39672\n39673\n39674\n39675\n39676\n39677\n39678\n39679\n39680\n39681\n39682\n39683\n39684\n39685\n39686\n39687\n39688\n39689\n39690\n39691\n39692\n39693\n39694\n39695\n39696\n39697\n39698\n39699\n39700\n39701\n39702\n39703\n39704\n39705\n39706\n39707\n39708\n39709\n39710\n39711\n39712\n39713\n39714\n39715\n39716\n39717\n39718\n39719\n39720\n39721\n39722\n39723\n39724\n39725\n39726\n39727\n39728\n39729\n39730\n39731\n39732\n39733\n39734\n39735\n39736\n39737\n39738\n39739\n39740\n39741\n39742\n39743\n39744\n39745\n39746\n39747\n39748\n39749\n39750\n39751\n39752\n39753\n39754\n39755\n39756\n39757\n39758\n39759\n39760\n39761\n39762\n39763\n39764\n39765\n39766\n39767\n39768\n39769\n39770\n39771\n39772\n39773\n39774\n39775\n39776\n39777\n39778\n39779\n39780\n39781\n39782\n39783\n39784\n39785\n39786\n39787\n39788\n39789\n39790\n39791\n39792\n39793\n39794\n39795\n39796\n39797\n39798\n39799\n39800\n39801\n39802\n39803\n39804\n39805\n39806\n39807\n39808\n39809\n39810\n39811\n39812\n39813\n39814\n39815\n39816\n39817\n39818\n39819\n39820\n39821\n39822\n39823\n39824\n39825\n39826\n39827\n39828\n39829\n39830\n39831\n39832\n39833\n39834\n39835\n39836\n39837\n39838\n39839\n39840\n39841\n39842\n39843\n39844\n39845\n39846\n39847\n39848\n39849\n39850\n39851\n39852\n39853\n39854\n39855\n39856\n39857\n39858\n39859\n39860\n39861\n39862\n39863\n39864\n39865\n39866\n39867\n39868\n39869\n39870\n39871\n39872\n39873\n39874\n39875\n39876\n39877\n39878\n39879\n39880\n39881\n39882\n39883\n39884\n39885\n39886\n39887\n39888\n39889\n39890\n39891\n39892\n39893\n39894\n39895\n39896\n39897\n39898\n39899\n39900\n39901\n39902\n39903\n39904\n39905\n39906\n39907\n39908\n39909\n39910\n39911\n39912\n39913\n39914\n39915\n39916\n39917\n39918\n39919\n39920\n39921\n39922\n39923\n39924\n39925\n39926\n39927\n39928\n39929\n39930\n39931\n39932\n39933\n39934\n39935\n39936\n39937\n39938\n39939\n39940\n39941\n39942\n39943\n39944\n39945\n39946\n39947\n39948\n39949\n39950\n39951\n39952\n39953\n39954\n39955\n39956\n39957\n39958\n39959\n39960\n39961\n39962\n39963\n39964\n39965\n39966\n39967\n39968\n39969\n39970\n39971\n39972\n39973\n39974\n39975\n39976\n39977\n39978\n39979\n39980\n39981\n39982\n39983\n39984\n39985\n39986\n39987\n39988\n39989\n39990\n39991\n39992\n39993\n39994\n39995\n39996\n39997\n39998\n39999\n40000\n\n\n(Note: output limit reduced due to 3 parallel tool calls. Single-tool limit: 50,000 characters or 1,000 lines.)",
+   "tool_call_id": "call_iii999"
+  },
+  {
+   "role": "tool",
+   "content": "Error executing tool Bash: Error (exit code 3): err\n",
+   "tool_call_id": "call_jjj000"
+  }
+ ],
+ "stream": true,
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "Read",
+    "description": "Read the contents of a file at the specified path",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "filepath"
+     ],
+     "properties": {
+      "filepath": {
+       "type": "string",
+       "description": "The path to the file to read"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Write",
+    "description": "Write content to a file at the specified path",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "filepath",
+      "content"
+     ],
+     "properties": {
+      "filepath": {
+       "type": "string",
+       "description": "The path to the file to write"
+      },
+      "content": {
+       "type": "string",
+       "description": "The content to write to the file"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "List",
+    "description": "List files in a directory",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "dirpath"
+     ],
+     "properties": {
+      "dirpath": {
+       "type": "string",
+       "description": "The path to the directory to list"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Bash",
+    "description": "Executes a terminal command and returns the output\n\nCommands are automatically executed from the current working directory (${CWD}), so there's no need to change directories with 'cd' commands.\n\nIMPORTANT: To edit files, use Edit/MultiEdit tools instead of bash commands (sed, awk, etc).\n",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "command"
+     ],
+     "properties": {
+      "command": {
+       "type": "string",
+       "description": "The command to execute in the terminal."
+      },
+      "timeout": {
+       "type": "number",
+       "description": "Optional timeout in seconds (max 600). Use this parameter for commands that take longer than the default 180 second timeout."
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Fetch",
+    "description": "Fetches content from a URL, converts to markdown, and handles long content with truncation",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "url"
+     ],
+     "properties": {
+      "url": {
+       "type": "string",
+       "description": "The URL to fetch content from"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Checklist",
+    "description": "Create or update a task checklist. The old checklist can be seen in the chat history if it exists. Use this tool to write a new checklist or edit the existing one.",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "checklist"
+     ],
+     "properties": {
+      "checklist": {
+       "type": "string",
+       "description": "The complete checklist in markdown format using - [ ] for incomplete tasks and - [x] for completed tasks. Avoid headers and additional content unless specifically being used to group checkboxes. Try to keep the list short, and make each item specific and actionable."
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "CheckBackgroundJob",
+    "description": "Check the status and output of a background job.\nReturns the current status, exit code (if finished), and all available output.\nIf the job is still running, returns partial output with \"running\" status.",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "job_id"
+     ],
+     "properties": {
+      "job_id": {
+       "type": "string",
+       "description": "The ID of the background job to check (e.g., bg-1-1234567890)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "AskQuestion",
+    "description": "Ask the user a clarifying question to gather requirements, preferences, or implementation details before proceeding.\nGuidelines:\n- You should use this tool **whenever you want to clarify your assumption or need answers to build your plan**.\n- DO NOT supply \"other\" or \"none of the above\" or similar as an option. User can always provide a free-form answer when needed.\n",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "question",
+      "options"
+     ],
+     "properties": {
+      "question": {
+       "type": "string",
+       "description": "The question to ask the user"
+      },
+      "options": {
+       "type": "array",
+       "description": "The list of choices. Leave as empty array if user should provide a free-form answer.",
+       "items": {
+        "type": "string"
+       }
+      },
+      "defaultAnswer": {
+       "type": "string",
+       "description": "Default answer if user presses Enter without providing input"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Edit",
+    "description": "Performs exact string replacements in a file.\n\nUSAGE: \n- ALWAYS use the `Read` tool just before making edits, to understand the file's up-to-date contents and context.\n- When editing text from Read tool output, ensure you preserve exact whitespace/indentation.\n- Always prefer editing existing files in the codebase. NEVER write new files unless explicitly required.\n- Only use emojis if the user explicitly requests it. Avoid adding emojis to files unless asked.\n- Use `replace_all` for replacing and renaming strings across the file. This parameter is useful if you want to rename a variable, for instance.\n\nWARNINGS:\n- When not using `replace_all`, the edit will FAIL if `old_string` is not unique in the file. Either provide a larger string with more surrounding context to make it unique or use `replace_all` to change every instance of `old_string`.\n- The edit will FAIL if you have not recently used the `Read` tool to view up-to-date file contents.",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "file_path",
+      "old_string",
+      "new_string"
+     ],
+     "properties": {
+      "file_path": {
+       "type": "string",
+       "description": "Absolute or relative path to the file to modify. Absolute preferred"
+      },
+      "old_string": {
+       "type": "string",
+       "description": "The text to replace - must be exact including whitespace/indentation"
+      },
+      "new_string": {
+       "type": "string",
+       "description": "The text to replace it with (MUST be different from old_string)"
+      },
+      "replace_all": {
+       "type": "boolean",
+       "description": "Replace all occurrences of old_string (default false)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Exit",
+    "description": "Exit the current process with status code 1, indicating a failure or error",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Skills",
+    "description": "Use this tool to read the content of a skill by its name. Skills contain detailed instructions for specific tasks. The skill name should match one of the available skills listed below:\n",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "skill_name"
+     ],
+     "properties": {
+      "skill_name": {
+       "type": "string",
+       "description": "The name of the skill to read. This should match the name from the available skills."
+      }
+     }
+    }
+   }
+  }
+ ],
+ "stream_options": {
+  "include_usage": true
+ },
+ "reasoning_effort": "high"
+}

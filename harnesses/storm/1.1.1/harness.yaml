@@ -1,0 +1,53 @@
+# STORM 1.1.1 (github.com/stanford-oval/storm, PyPI knowledge-storm 1.1.1 of 2025-09-29; dspy-ai 2.4.9), as its
+# README's API example runs one article (`STORMWikiRunner.run(topic, do_research, do_generate_outline,
+# do_generate_article, do_polish_article)`) with five LitellmModels behind LiteLLM's `api_base`
+# (research/storm-versions/).
+# MIT License, Copyright (c) 2024 Stanford Open Virtual Assistant Lab; dspy MIT, Copyright (c) 2023 Stanford Future
+# Data Systems (notices in NOTES.md). The prompt texts are signatures.yaml, made from STORM's own dspy signatures
+# (checks/build_yaml.py).
+#
+# STORM is a pipeline of dspy predictor calls, not an agent loop: each call is ONE request (the predictor's prompt,
+# rendered by dspy's legacy template, as the only user message) plus dspy's extension requests when the reply lacks
+# an output field. One engine run is one predictor call. How the file maps (NOTES.md has the gap table):
+# - The engine's user message is the predictor's name (`related_topics`); it never reaches the model.
+# - The pre_request hook `predict` renders the predictor's template (its `with`, signatures.yaml) over the call's
+#   inputs (the pipeline's values, the host's: gap 1) and answers `replace_context` with the prompt as the one message.
+# - The post_response hook `parse` reads the reply as dspy's template does (extract). When an output field is missing
+#   it answers `retry` with `request: {max_tokens}` (dspy's shorter limit): `predict` then renders the prompt again
+#   with the partial completion, as dspy's `_generate` recurses (that request also carries n 1 and temperature
+#   0.0). Otherwise it allows the reply and the run ends. A request STORM's cache answers is logged `cached`.
+# - Which predictor runs when, the retrieval, the threads, the citations and the article are STORM's pipeline, the
+#   host's (gap 2); the role's max_tokens is the host's (gap 3); the sampling is `request`'s.
+spec: harness/0.7.7
+name: storm-1.1.1
+prompt: ""   # never sent: the hook `predict` gives every request its one message
+host_values: [PREDICTOR]
+request:
+  tools: []
+  temperature: 1.0
+  top_p: 0.9
+tools: {}
+handlers:
+  storm_predict:
+    description: >-
+      dspy 2.4.9's TemplateV2 for the predictor `${PREDICTOR}` (`with.<predictor>`: instructions, guidelines shown or
+      not, fields with name, separator, description, format) over the call's example (its inputs; after a `parse`
+      retry, the partial completion with the first missing field ""), answered as `replace_context` with one user
+      message.
+  storm_parse:
+    description: >-
+      dspy's TemplateV2.extract of the reply over the example, and _generate's completeness check: a missing output
+      field → `retry` with `request: {max_tokens: min(max(75, mt // 2), mt), n: 1, temperature: 0.0}` (max_depth 2:
+      at most two extensions); else `allow`. A reply whose content is null fails the call as dspy's `raw_pred.strip()` does.
+hooks:
+  - id: predict
+    on: pre_request
+    run: storm_predict
+    with: {$include: signatures.yaml}
+  - id: parse
+    on: post_response
+    run: storm_parse
+limits:
+  # One request per predictor call plus at most two extensions; STORM has no step or call limit of its own.
+  max_steps: 1000
+  max_tool_calls: 0

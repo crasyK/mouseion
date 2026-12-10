@@ -1,0 +1,79 @@
+{
+ "task": "Try several tools at once.",
+ "replies": [
+  {
+   "reasoning": "Many calls.",
+   "content": "Trying four things.",
+   "calls": [
+    {
+     "id": "call_p1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo A\", \"description\": \"Run it.\"}"
+    },
+    {
+     "id": "call_p2",
+     "name": "read_file",
+     "arguments": "{\"file_path\": \"missing.txt\"}"
+    },
+    {
+     "id": "call_p3",
+     "name": "no_such_tool",
+     "arguments": "{\"x\": 1}"
+    },
+    {
+     "id": "call_p4",
+     "name": "run_shell_command",
+     "arguments": "{\"description\": \"no command\"}"
+    },
+    {
+     "id": "call_p5",
+     "name": "update_topic",
+     "arguments": "{\"title\": \"Checking\", \"summary\": \"Looking around.\", \"strategic_intent\": \"Find errors.\"}"
+    },
+    {
+     "id": "call_p6",
+     "name": "list_directory",
+     "arguments": "{\"dir_path\": \".\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_p7",
+     "name": "write_file",
+     "arguments": "{\"file_path\": \"out.txt\", \"content\": \"one\\ntwo\\n\"}"
+    },
+    {
+     "id": "call_p8",
+     "name": "replace",
+     "arguments": "{\"file_path\": \"out.txt\", \"old_string\": \"two\", \"new_string\": \"three\", \"instruction\": \"swap\"}"
+    },
+    {
+     "id": "call_p9",
+     "name": "replace",
+     "arguments": "{\"file_path\": \"out.txt\", \"old_string\": \"zzz\", \"new_string\": \"y\", \"instruction\": \"missing\"}"
+    },
+    {
+     "id": "call_p10",
+     "name": "glob",
+     "arguments": "{\"pattern\": \"*.txt\"}"
+    },
+    {
+     "id": "call_p11",
+     "name": "grep_search",
+     "arguments": "{\"pattern\": \"three\"}"
+    },
+    {
+     "id": "call_p12",
+     "name": "read_file",
+     "arguments": "{\"file_path\": \"out.txt\"}"
+    }
+   ]
+  },
+  {
+   "content": "Done."
+  }
+ ],
+ "name": "s3-parallel-errors"
+}

@@ -1,0 +1,142 @@
+{
+  "description": "Changes to pine's settings, routes (rules for events that arrive, such as: a source's events wake another agent), models and model servers (add, configure, remove) and sign-ins to model providers. Give \"action\" and the arguments of that action (? marks an optional one). Two actions are two calls, which can go in one answer:\n- add_route(name, on, when?, prompt?, session?, set?, publish_topic?, publish_payload?, call_prompt?, call_system?, call_model?, ask_questions?, ask_model?, run_command?, run_agent?, ask_data?, throttle?, debounce?, trust?): add a rule for arriving events, only for what a subscription or a schedule cannot do: run a script on each event with no model (run_command, the fast way to react), write shared state from an event (set), publish another event, wake an agent only when a condition holds (when). For an agent to react to a source, add_source or subscribe with \"agent\" instead. An agent that is not the main one makes routes on what is its own to hear: its sources, shared state it may read, its own tasks (agent/<its id>/done, /failed), its schedules (timer/<name>@<its id>), boards, pine/started, and topics its owner listed; such a route acts within that agent\n- add_decision_model(name, server?, model?, url?, local?, key?): add a decision model, which answers routes' typed questions fast: a model a model server of pine's serves (Pinecone), TypeSafe's Jev, or a server at an address\n- remove_decision_model(name): remove a decision model\n- remove_route(name): remove a route\n- add_model_server(name, url, context?): add a model server your owner names (an OpenAI-compatible address); not for looking: agents shows which models are in use\n- remove_model_server(name): remove a model server\n- add_model(model, context?, like?): add a model pine does not list yet: one a server your owner added serves (server/model), or a new one of a provider pine is signed in to (provider/model, with context)\n- configure_model(model, context?, max_output?, pictures?, reasoning?, runs?): change how one model is set up: context, max_output (longest answer), pictures, reasoning, runs (how many use it at the same time; for any model). Give only what changes. Which model an agent runs on is update_agent or set_setting\n- remove_model(model): take one model of a server your owner added, or one add_model added to a provider, out of pine; the rest stays\n- sign_in(provider, way?): sign pine in to a model provider (browser OAuth or API key), web search (brave, keenable), or TypeSafe decision model (typesafe); your owner enters keys in pine's dialog, never in chat\n- sign_out(provider): remove pine's sign-in to a model provider, web search (brave, keenable), or typesafe\n- set_setting(key, value): change one of pine's settings; key as settings lists it, e.g. defaults.model, defaults.bashTimeoutSec, cleanup.conversationDays\nTo do one of these for another agent (your owner wants agent X to watch, to be woken, to have a skill), give \"agent\": X.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "add_route",
+          "add_decision_model",
+          "remove_decision_model",
+          "remove_route",
+          "add_model_server",
+          "remove_model_server",
+          "add_model",
+          "configure_model",
+          "remove_model",
+          "sign_in",
+          "sign_out",
+          "set_setting"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "on": {
+        "type": "string",
+        "description": "the topic it listens to, as sources shows it"
+      },
+      "when": {
+        "type": "string",
+        "description": "JSON filter on the event"
+      },
+      "agent": {
+        "type": "string",
+        "description": "the agent to wake"
+      },
+      "prompt": {
+        "type": "string",
+        "description": "what that agent is told"
+      },
+      "session": {
+        "type": "string"
+      },
+      "set": {
+        "type": "string",
+        "description": "shared state to write, as JSON: {\"house/mode\": \"{{payload.value}}\"}"
+      },
+      "publish_topic": {
+        "type": "string"
+      },
+      "publish_payload": {
+        "type": "string"
+      },
+      "call_prompt": {
+        "type": "string"
+      },
+      "call_system": {
+        "type": "string"
+      },
+      "call_model": {
+        "type": "string"
+      },
+      "ask_questions": {
+        "type": "string"
+      },
+      "ask_model": {
+        "type": "string"
+      },
+      "run_command": {
+        "type": "string"
+      },
+      "run_agent": {
+        "type": "string"
+      },
+      "ask_data": {
+        "type": "string"
+      },
+      "throttle": {
+        "type": "string"
+      },
+      "debounce": {
+        "type": "string"
+      },
+      "trust": {
+        "type": "string"
+      },
+      "server": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string",
+        "description": "add_model: server/model or provider/model, e.g. studio/qwen3-coder. configure_model, remove_model: server/model, as the models list names it"
+      },
+      "url": {
+        "type": "string",
+        "description": "add_model_server: the server's address, e.g. http://127.0.0.1:8080"
+      },
+      "local": {
+        "type": "boolean"
+      },
+      "key": {},
+      "context": {
+        "type": "number"
+      },
+      "like": {
+        "type": "string",
+        "description": "a provider's model that came with pine, to copy its setup"
+      },
+      "max_output": {
+        "type": "number"
+      },
+      "pictures": {
+        "type": "boolean"
+      },
+      "reasoning": {
+        "type": "boolean"
+      },
+      "runs": {
+        "type": "number",
+        "description": "1 to 64; 0 for pine's own limit"
+      },
+      "provider": {
+        "type": "string"
+      },
+      "way": {
+        "type": "string",
+        "enum": [
+          "browser",
+          "key"
+        ]
+      },
+      "value": {
+        "type": "string",
+        "description": "as text; \"default\" removes the entry"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

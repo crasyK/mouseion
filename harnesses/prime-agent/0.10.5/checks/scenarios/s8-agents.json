@@ -1,0 +1,15 @@
+{
+ "name": "s8-agents",
+ "task": "Say hi.",
+ "agents_md": "Use tabs.\n",
+ "replies": [
+  {
+   "reasoning": "hi",
+   "content": "Hi.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 40
+   }
+  }
+ ]
+}

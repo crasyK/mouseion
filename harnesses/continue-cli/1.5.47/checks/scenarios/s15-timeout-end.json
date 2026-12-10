@@ -1,0 +1,27 @@
+{
+ "note": "Three stalls past the SDK's timeout in a row (retry counts 0, 1, 2): the SDK gives up (APIConnectionTimeoutError, which cn's backoff doesn't retry) and cn's run ends without an answer; the recording ends with three abandoned requests.",
+ "task": "Look around.",
+ "model_extra": [
+  "      timeout: 2000"
+ ],
+ "replies": [
+  {
+   "delay_ms": 3500,
+   "content": [
+    "(never seen: cn gave up waiting)"
+   ]
+  },
+  {
+   "delay_ms": 3500,
+   "content": [
+    "(never seen: cn gave up waiting)"
+   ]
+  },
+  {
+   "delay_ms": 3500,
+   "content": [
+    "(never seen: cn gave up waiting)"
+   ]
+  }
+ ]
+}

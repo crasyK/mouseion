@@ -1,0 +1,488 @@
+[
+ {
+  "task": "spyder__25481",
+  "repo": "spyder-ide/spyder",
+  "repo_name": "spyder",
+  "pr": "https://github.com/spyder-ide/spyder/pull/25481",
+  "base_commit": "e956b1fc036e1659dca36bf6cd4568f399fca8fe",
+  "head_commit": "3f1ee716b484bbe9bba9cabe647da7a2c86e8d59",
+  "branch": "pr-25481",
+  "language": "Python",
+  "files": [
+   {
+    "a": "spyder/utils/windows.py",
+    "b": "spyder/utils/windows.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "515dce6f86b40737ae72c72bf27173b7299e0dfeb88d0d16694c164ad72cde1e",
+    "head_sha256": "d31335508078e776091a8a1fb991fbe2aa3454d12adf7223970998579d05d82e"
+   }
+  ],
+  "commands": [
+   [
+    "review"
+   ]
+  ],
+  "main": "f23e576f1555caa0d769554f63519eee3f56b9df",
+  "head": "2a315945bd6284507c33e8942234f8956eedae94",
+  "bundle_sha256": "bcd3aa7f6dbc939f0db1278f8033655c7cb36c5087cc451615c5e0f64fb5f8aa"
+ },
+ {
+  "task": "agents__3608",
+  "repo": "livekit/agents",
+  "repo_name": "agents",
+  "pr": "https://github.com/livekit/agents/pull/3608",
+  "base_commit": "4a09684f97e770529a059f38e50b910d572564b9",
+  "head_commit": "d67d9e2ff4db66f740d8734ed49cf48f86362c09",
+  "branch": "pr-3608",
+  "language": "Python",
+  "files": [
+   {
+    "a": "livekit-plugins/livekit-plugins-deepgram/livekit/plugins/deepgram/tts.py",
+    "b": "livekit-plugins/livekit-plugins-deepgram/livekit/plugins/deepgram/tts.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "151fab36c2911db057d7983ac97f6ef156a00d1c742b77cfdd89a86b5cdc8b87",
+    "head_sha256": "6d8a5d7c422ffa82baab25aff0fbcb856668ddfd79901485163c9abf78d81ca9"
+   }
+  ],
+  "commands": [
+   [
+    "describe"
+   ],
+   [
+    "review"
+   ]
+  ],
+  "main": "e739946e8144c9920b46eeda4010b0795a884e9a",
+  "head": "e9fb90a3e3247053a65810f9892ee4f803a20a83",
+  "bundle_sha256": "b4e9ed4ecb8e62654255ae1db49718019558f3d6fd520d435a0dc0dc3948878f"
+ },
+ {
+  "task": "dask__12119",
+  "repo": "dask/dask",
+  "repo_name": "dask",
+  "pr": "https://github.com/dask/dask/pull/12119",
+  "base_commit": "9915a79b0fc0ac4365a35116a13d252cc39c569b",
+  "head_commit": "03c5e8c61e96ad8219ae4da85c6c46d7ce858f61",
+  "branch": "pr-12119",
+  "language": "Python",
+  "files": [
+   {
+    "a": "dask/array/reductions.py",
+    "b": "dask/array/reductions.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "cc14b6272adbfd0bb0315c74ba6f8636688d30e3a25a0e3a5e4f50b383b71a12",
+    "head_sha256": "da7218e3dc2882e386ff55bdfa50d3576d5858f35b8e1f3955158d9c47103e5d"
+   },
+   {
+    "a": "dask/array/tests/test_reductions.py",
+    "b": "dask/array/tests/test_reductions.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "1102b8a6038403bf6660bf267e3136672cbdc84f916492b9ab6db1b0fd808de1",
+    "head_sha256": "316e09f9eccb8fc602b8f6f5126576a6a8a3d75118b864989297ac22c98ed9c8"
+   }
+  ],
+  "commands": [
+   [
+    "describe"
+   ],
+   [
+    "improve"
+   ]
+  ],
+  "main": "4e8c5771615477b3b63d491de1830ce32125c2f3",
+  "head": "ceeff778bcfef0b208d1269aeb164c2ce3b90b46",
+  "bundle_sha256": "d1003f53922c7eddfc189e0331acab390bea7abcf7283fa265e4992e588ffa61"
+ },
+ {
+  "task": "numba__10390",
+  "repo": "numba/numba",
+  "repo_name": "numba",
+  "pr": "https://github.com/numba/numba/pull/10390",
+  "base_commit": "2888b02baa5475ccb95a354c1523e6578ef3bd2e",
+  "head_commit": "24e10d0dda4aa02e5571e3706caefb8cd8ff4c32",
+  "branch": "pr-10390",
+  "language": "Python",
+  "files": [
+   {
+    "a": "docs/upcoming_changes/10390.bug_fix.rst",
+    "b": "docs/upcoming_changes/10390.bug_fix.rst",
+    "new": true,
+    "deleted": false,
+    "base_sha256": null,
+    "head_sha256": "56cbec2d4a07b541139d63f8ae76a3f8824070eebad71dfc373234ba54e7f8d3"
+   },
+   {
+    "a": "numba/np/arrayobj.py",
+    "b": "numba/np/arrayobj.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "9d1bc20a38535c5a60f6f5fb03f4bb1bd79ff961449a665fab46c94126871211",
+    "head_sha256": "580e46d0eb049e5399c01fe0821f31257f39670f6d9cadcc0b83c7713ecc8f34"
+   },
+   {
+    "a": "numba/tests/test_array_methods.py",
+    "b": "numba/tests/test_array_methods.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "fd61f8ac810458f4e93a3feea8e5d6e61002935f538b1ebfbd55d7d753c54492",
+    "head_sha256": "85b1064ceda5ba040976acf0228f1ef27b4d54a9680d9a8d32451ea673b066ba"
+   }
+  ],
+  "commands": [
+   [
+    "describe"
+   ],
+   [
+    "review"
+   ],
+   [
+    "ask",
+    "Does the new code handle a 0-d array?"
+   ]
+  ],
+  "main": "da927a1818b5d24b5051f824535a9b2b95fb2952",
+  "head": "a43b7744f1c7bc3c0ce70a6a530906d5c1327f72",
+  "bundle_sha256": "1c738c8a5760aee6864509f9d14e74f05e99008c9fd8e90ed9a746a15b9aca1e"
+ },
+ {
+  "task": "coreos-assembler__4394",
+  "repo": "coreos/coreos-assembler",
+  "repo_name": "coreos-assembler",
+  "pr": "https://github.com/coreos/coreos-assembler/pull/4394",
+  "base_commit": "81ddb30804c75b4b70a8af265a3f281a43e732b5",
+  "head_commit": "b934d3ad34be0625bb34c31e67e296852d825189",
+  "branch": "pr-4394",
+  "language": "Go",
+  "files": [
+   {
+    "a": "build.sh",
+    "b": "build.sh",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "b5619af5a1203a2f5db4aae5ae022cc944832e60549c92172e6c812a5b9db810",
+    "head_sha256": "ddec59959f828cbcba5e4424b3871584327472ed605037a0fbfaf2f6a686f533"
+   },
+   {
+    "a": "src/0001-stages-mkfs.xfs-support-setting-agcount.patch",
+    "b": "src/0001-stages-mkfs.xfs-support-setting-agcount.patch",
+    "new": false,
+    "deleted": true,
+    "base_sha256": "13c0f9696012d9ca5d14108482a796a863d7f1a5ac80b42b46cf23a3decb4211",
+    "head_sha256": null
+   }
+  ],
+  "commands": [
+   [
+    "describe"
+   ],
+   [
+    "improve"
+   ]
+  ],
+  "main": "58d58731b99872001940886826580b626b1a4d29",
+  "head": "2f4f0752f21b35e637939da4a4f8d39f30999e9b",
+  "bundle_sha256": "91576552e0e7dedefaaee6129f655adf195f174f726b57c0dd8c2295bfbac05f"
+ },
+ {
+  "task": "redis-py__3899",
+  "repo": "redis/redis-py",
+  "repo_name": "redis-py",
+  "pr": "https://github.com/redis/redis-py/pull/3899",
+  "base_commit": "334cb3b4fdf57ef8772c3320927385f517e89cab",
+  "head_commit": "b2b314b1c620390207a9f2880f3f3c045c7ec1ff",
+  "branch": "pr-3899",
+  "language": "Python",
+  "files": [
+   {
+    "a": "redis/asyncio/cluster.py",
+    "b": "redis/asyncio/cluster.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "f0b1648126bcdd348eab0ff647ad6fd9a0242ee3e610be39288bd7e6666646fc",
+    "head_sha256": "b8982e4b27164c584a1fccf95fbffcac8fd763d93d9916eee3f170fc54548a33"
+   },
+   {
+    "a": "redis/cluster.py",
+    "b": "redis/cluster.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "0324c74caa44b822743a3f2e8223c021ea017212d3c22c4e712af68367ab5e22",
+    "head_sha256": "0ee00a5b9e3ec7df125d6ef568c23bb88a67af20681af9e7f7be27a5bf1f6576"
+   },
+   {
+    "a": "tests/test_asyncio/test_cluster.py",
+    "b": "tests/test_asyncio/test_cluster.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "010555b879a5a72d4b77eb7baabae51e41a9ab798da9b18fa875de6a6c0b5254",
+    "head_sha256": "4355e0396fb31e10b94192c835c3588bca11dbe77bc3891ff14c9221fe2dcd6e"
+   },
+   {
+    "a": "tests/test_cluster.py",
+    "b": "tests/test_cluster.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "bed4f538a1decfab06b1772f9764073b8eb5f7fcb66ec20b57b30185a5297f1e",
+    "head_sha256": "4325044e1cb5725e0a79ee65c48b3f6291d2102cd683de327c52b3949227b90c"
+   }
+  ],
+  "commands": [
+   [
+    "describe"
+   ],
+   [
+    "review"
+   ]
+  ],
+  "main": "697d5f3a3507af3e54cd3153bee194b4994f6f81",
+  "head": "9fd063ba0da724bb22a5e4dd6f93782c3f1a79a5",
+  "bundle_sha256": "ae1d24187fd440e5db18e7833dbeb9642867fa99354588b2e900f03579d5002c"
+ },
+ {
+  "task": "protocompile__569",
+  "repo": "bufbuild/protocompile",
+  "repo_name": "protocompile",
+  "pr": "https://github.com/bufbuild/protocompile/pull/569",
+  "base_commit": "cb175e969e9c71be3defea9fe9541cbfe5e2654b",
+  "head_commit": "7a1e6718ebcbfd55da94b97aa087ea387b6b20f8",
+  "branch": "pr-569",
+  "language": "Go",
+  "files": [
+   {
+    "a": "internal/toposort/toposort.go",
+    "b": "internal/toposort/toposort.go",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "25d33963b1d63da0e8b172a1a62bab4f6af7725b328be48a4a947d2d33d21d49",
+    "head_sha256": "84a5d597166c0c081b35e980f93b150546bfcd20b35bc0425161d397879f275f"
+   }
+  ],
+  "commands": [
+   [
+    "describe"
+   ],
+   [
+    "improve"
+   ],
+   [
+    "ask",
+    "Can the reused state leak between calls?"
+   ]
+  ],
+  "main": "df6150dd647469f79b76c998a4d66305725d565a",
+  "head": "d253df7a4c1d60c48b356f8e104420f4bc986978",
+  "bundle_sha256": "4437ecd54a9b14be2865d2e8ec80181596dda92b25baa08f93d0b16d6b7042e3"
+ },
+ {
+  "task": "stylelint__9026",
+  "repo": "stylelint/stylelint",
+  "repo_name": "stylelint",
+  "pr": "https://github.com/stylelint/stylelint/pull/9026",
+  "base_commit": "587b578b898bc88498189bb27b5a210fc7fd77d3",
+  "head_commit": "ab63f0570e95467fa5897dba2a8ec475eb0b1f33",
+  "branch": "pr-9026",
+  "language": "JavaScript",
+  "files": [
+   {
+    "a": ".changeset/gentle-moles-refuse.md",
+    "b": ".changeset/gentle-moles-refuse.md",
+    "new": true,
+    "deleted": false,
+    "base_sha256": null,
+    "head_sha256": "4b5d5a16555c1a08e4d3573696fbbc5fe3a027039b8d0728dd85258223b00d82"
+   },
+   {
+    "a": "lib/rules/no-invalid-position-at-import-rule/__tests__/index.mjs",
+    "b": "lib/rules/no-invalid-position-at-import-rule/__tests__/index.mjs",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "7c1d45618ec6468ca26a200af5c095d6f4d3e3460766f0172f4ed73f8dc7b3de",
+    "head_sha256": "891525cab2baa681fb2adfc7632f959eaf7fa8de16d560cb206b5c3521b4a599"
+   },
+   {
+    "a": "lib/rules/no-invalid-position-at-import-rule/index.mjs",
+    "b": "lib/rules/no-invalid-position-at-import-rule/index.mjs",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "0e03990f52f6758f1617e7fa8d02cf326a7330ee8642120f7d323c4110c9ee17",
+    "head_sha256": "7b3eee9b974756438d4fac4e394b76c21b6a5e64e8b7b7b3a85dc39641b86877"
+   }
+  ],
+  "commands": [
+   [
+    "describe"
+   ],
+   [
+    "review"
+   ]
+  ],
+  "main": "92e740081dc4b6ef928b3aaf31a487ae30db9da2",
+  "head": "7c940557a0b42024aaa3cf7cee1a166cb8e6d9d6",
+  "bundle_sha256": "1e6dc525bef0552d92a2e85a6e73705bce08f395c8dc627bcdb3980b969e9fb6"
+ },
+ {
+  "task": "effect__6021",
+  "repo": "Effect-TS/effect",
+  "repo_name": "effect",
+  "pr": "https://github.com/Effect-TS/effect/pull/6021",
+  "base_commit": "7b8165f45779380fea8ac8e09badef898b63eb41",
+  "head_commit": "784721d6940997fada9c93f51cdd96cd41d870e0",
+  "branch": "pr-6021",
+  "language": "TypeScript",
+  "files": [
+   {
+    "a": ".changeset/fix-append-url-path-joining.md",
+    "b": ".changeset/fix-append-url-path-joining.md",
+    "new": true,
+    "deleted": false,
+    "base_sha256": null,
+    "head_sha256": "3226652595f2bf205a86f5df1b2fa9360ca678ad28399b336608bedd13b55195"
+   },
+   {
+    "a": "packages/platform/src/internal/httpClientRequest.ts",
+    "b": "packages/platform/src/internal/httpClientRequest.ts",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "988fbc008200c38d55d1562ab7f868de5458a09795c3f731b3641c15a7180e25",
+    "head_sha256": "c96bd774fbdd2080cd3f6baebb83e551bf0e57dde0209271ea0c1c55623fd8f6"
+   },
+   {
+    "a": "packages/platform/test/HttpClient.test.ts",
+    "b": "packages/platform/test/HttpClient.test.ts",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "2810e6e2a1adf64aab4a18807387d02c3c605bab415cbfab9e1c1a12b0461aae",
+    "head_sha256": "202e71d94d7bf4c60c8dee195fc8cb3cfb114055d1863a6d6853c852b970a523"
+   }
+  ],
+  "commands": [
+   [
+    "describe"
+   ],
+   [
+    "improve"
+   ]
+  ],
+  "main": "3594f6748088e18122f93ea0dce4586c6efe6a7f",
+  "head": "b717f776450930431d22679b2d53c858c08b478c",
+  "bundle_sha256": "9117b29e3b5338639e29207caa55f0fede527c04e82f9ada3cfcb0c624913623"
+ },
+ {
+  "task": "firebase-android-sdk__7698",
+  "repo": "firebase/firebase-android-sdk",
+  "repo_name": "firebase-android-sdk",
+  "pr": "https://github.com/firebase/firebase-android-sdk/pull/7698",
+  "base_commit": "d6f0126ba1823f5a247fcc318de3a6701e249d4b",
+  "head_commit": "7d76ee6347d67008a937aa1013724f39bc3ec11c",
+  "branch": "pr-7698",
+  "language": "Java",
+  "files": [
+   {
+    "a": "plugins/src/main/java/com/google/firebase/gradle/plugins/MakeReleaseNotesTask.kt",
+    "b": "plugins/src/main/java/com/google/firebase/gradle/plugins/MakeReleaseNotesTask.kt",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "9b7453adce5132dc47ddc67c7b55bb10b7cc1df9c58f33e112ac235d88403d96",
+    "head_sha256": "75a9c1b89b779460bfae1497aee3b4142b1618d771eb91f9aa6e88b3b2182b56"
+   },
+   {
+    "a": "plugins/src/test/resources/BasicProject/firebase-storage/CHANGELOG.md",
+    "b": "plugins/src/test/resources/BasicProject/firebase-storage/CHANGELOG.md",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "75a6395543d5b209d58a7867749b698a2dbd4e561118ddcb8de2a3a0a135a1b8",
+    "head_sha256": "f9cc318ecf09a6697fc138c6fed2ca37a1d793aaa7dd0b34255fc9b91d86c778"
+   },
+   {
+    "a": "plugins/src/test/resources/MakeReleaseNotes/release-notes.md",
+    "b": "plugins/src/test/resources/MakeReleaseNotes/release-notes.md",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "42ceab39df79c2b2ee427ceb89ccf439f628352ff7ab315cd470b4c7a82c475b",
+    "head_sha256": "9e697dd66a76d69d987d570ed00dce1fa46c975b2638c3b67a7d8ab2e0c0a1c9"
+   }
+  ],
+  "commands": [
+   [
+    "describe"
+   ],
+   [
+    "review"
+   ],
+   [
+    "ask",
+    "Which inputs does the new formatting skip?"
+   ]
+  ],
+  "main": "80bc6cc949ceec1064a98b935374baa50ad01dc8",
+  "head": "bcdc8c44abc798dd1f32341336c833821f549cfe",
+  "bundle_sha256": "c61c68ec77cb6e71f1347af66e0548f3a7b38545c6b9d95de4875e1b6f90e007"
+ },
+ {
+  "task": "kedro__5352",
+  "repo": "kedro-org/kedro",
+  "repo_name": "kedro",
+  "pr": "https://github.com/kedro-org/kedro/pull/5352",
+  "base_commit": "37ec20e7db2a214d03b37ca1e83656eaabe4718e",
+  "head_commit": "d88ab91d7d579b2b6803bd28c6277a30b9271511",
+  "branch": "pr-5352",
+  "language": "Python",
+  "files": [
+   {
+    "a": ".github/workflows/e2e-tests.yml",
+    "b": ".github/workflows/e2e-tests.yml",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "e0e17f54dba5479ea2ecd7be236b429a7dac96b97fa178cabd51e6dd4cf02c77",
+    "head_sha256": "521cdc492d55765f0e17c17e31de96f315bda8f85777dc693b324d7c4a0c5c1e"
+   },
+   {
+    "a": ".github/workflows/unit-tests.yml",
+    "b": ".github/workflows/unit-tests.yml",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "cb9b4659819235c6dc42f0a74ea1d4c992e34e5512e56ad302e582fe5ec9eb51",
+    "head_sha256": "2670c2f9d47bbd23b8375b558e57d1acda115596f87435f5444e36bbc8a29ea8"
+   },
+   {
+    "a": "kedro/io/core.py",
+    "b": "kedro/io/core.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "335d1abe35b331cd0f7e989b26bd88e0bad698b12cd0820598dc0a0f97c90858",
+    "head_sha256": "c79cd7c95448acefc76d0d4d339d0cb7bee872dbd30128802368ea55c402e65e"
+   },
+   {
+    "a": "pyproject.toml",
+    "b": "pyproject.toml",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "0dbe53641f331620416715b08446d16e9a7137d1d7b9f72b33616aa952a4011c",
+    "head_sha256": "b21ee357f8d911c290c83710542e4d12cb17f6ea9f422268a1ede84215a02751"
+   },
+   {
+    "a": "tests/io/test_core.py",
+    "b": "tests/io/test_core.py",
+    "new": false,
+    "deleted": false,
+    "base_sha256": "a570726c9dd60d0602d55d81ae158b997c9f101bfa510526e268fc07b4c39e9f",
+    "head_sha256": "561f9d7a7d991f3f5d305aa60fe10d07add79d97900369f501cfd983cbfe21fa"
+   }
+  ],
+  "commands": [
+   [
+    "describe"
+   ],
+   [
+    "improve"
+   ]
+  ],
+  "main": "a2060f5ce5033282eb32dbe6b1d2cc27a585003d",
+  "head": "42819aea7c7c5d634b59d254a300fb6326ce6db8",
+  "bundle_sha256": "fca5536f175198f6830efe29727da1a6c5a9897969a291cb3675c38f6d0e92e8"
+ }
+]

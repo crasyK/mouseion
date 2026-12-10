@@ -1,0 +1,12 @@
+{
+  "task": "Reuse call ids.",
+  "replies": [
+    {"content": ["Two calls, one id."], "calls": [
+      {"id": "call_dup1", "name": "exec", "args": "{\"command\": \"echo a\"}"},
+      {"id": "call_dup1", "name": "exec", "args": "{\"command\": \"echo b\"}"}
+    ]},
+    {"content": ["Again the id."], "calls": [{"id": "call_dup1", "name": "exec", "args": "{\"command\": \"echo c\"}"}]},
+    {"content": ["A long id."], "calls": [{"id": "chatcmpl-tool-0123456789abcdef0123456789abcdef0123456789", "name": "exec", "args": "{\"command\": \"echo d\"}"}]},
+    {"content": ["Done."]}
+  ]
+}

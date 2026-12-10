@@ -1,0 +1,12 @@
+{
+ "name": "s9-agents-md",
+ "task": "Read the instructions and finish.",
+ "replies": [
+  {
+   "content": "Done."
+  }
+ ],
+ "files": {
+  "AGENTS.md": "# Rules\nAlways answer in one word.\n"
+ }
+}

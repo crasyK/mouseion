@@ -1,0 +1,22 @@
+{
+ "name": "binary",
+ "task": "The SQLite database trunc.db is truncated. Recover as many rows as you can and write them to /app/recover.json.",
+ "files": {
+  "README.md": "# Demo\n\nA tiny repo.\n"
+ },
+ "binary_files": {
+  "trunc.db": "53514c69746520666f726d6174203300100001010040202000000002ff00fe00c3289fffd8"
+ },
+ "replies": {
+  "main": [
+   {
+    "reasoning": "Look at the file.",
+    "content": "I need to see the database first: please add trunc.db to the chat.\n"
+   },
+   {
+    "reasoning": "Still nothing.",
+    "content": "I can't see trunc.db's contents, so I can't recover the rows yet.\n"
+   }
+  ]
+ }
+}

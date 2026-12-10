@@ -1,0 +1,20 @@
+{
+  "task": "Exercise the error paths.",
+  "replies": [
+    {"reasoning": ["Try", " several calls."], "content": ["Running checks."],
+     "calls": [
+       {"id": "chatcmpl-tool-e000000000000001", "name": "NoSuchTool", "args": "{\"x\": 1}"},
+       {"id": "chatcmpl-tool-e000000000000002", "name": "Bash", "args": "{\"description\": \"no command\"}"},
+       {"id": "chatcmpl-tool-e000000000000003", "name": "Bash", "args": "{\"command\": \"broken"},
+       {"id": "chatcmpl-tool-e000000000000004", "name": "Bash", "args": "{\"command\": \"false #K:f1\"}"},
+       {"id": "chatcmpl-tool-e000000000000005", "name": "Bash", "args": "{\"command\": \"true #K:t1\"}"},
+       {"id": "chatcmpl-tool-e000000000000006", "name": "Bash", "args": "{\"command\": \"bad #K:f2\"}"},
+       {"id": "chatcmpl-tool-e000000000000007", "name": "Read", "args": "{\"path\": \"missing.txt\"}"},
+       {"id": "chatcmpl-tool-e000000000000008", "name": "Write", "args": "{\"path\": \"a.txt\", \"content\": \"\", \"extra\": 1}"},
+       {"id": "chatcmpl-tool-e000000000000009", "name": "Bash", "args": ""}
+     ]},
+    {"deltas": [{"reasoning_content": "Think A."}, {"reasoning_content": " B", "content": "Text one."}, {"reasoning_content": "More thinking."}, {"content": "Text two."}],
+     "calls": [], "finish": "stop"}
+  ],
+  "bash": {"f1": {"stdout": "", "code": 1}, "t1": {"stdout": "", "code": 0}, "f2": {"stdout": "", "stderr": "bash: bad: command not found\n", "code": 127}}
+}

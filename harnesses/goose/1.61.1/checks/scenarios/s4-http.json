@@ -1,0 +1,7 @@
+{"name": "s4-http", "task": "Say hi.\n", "timeout": 180,
+ "replies": [
+  {"status": 500, "error": "upstream down"}, {"status": 502}, {"status": 503},
+  {"reasoning": "Look.", "calls": [{"id": "call_h1", "name": "shell", "arguments": "{\"command\": \"echo hi\"}"}]},
+  {"status": 429, "error": "slow down"}, {"status": 400, "error": "bad request"},
+  {"content": "hi"}
+ ]}

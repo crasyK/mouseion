@@ -1,0 +1,23 @@
+{
+  "name": "mouseion",
+  "private": true,
+  "type": "module",
+  "description": "Library of harness rebuilds on Fausth. TypeScript runners import the runner library as #lib/* and the Fausth engine (the fausth/ submodule, its own dependencies installed there) as #fausth/*.",
+  "license": "MIT",
+  "imports": {
+    "#lib/*": "./lib/ts/src/*",
+    "#fausth/*": "./fausth/engines/ts/src/*"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pi": "node --import tsx harnesses/pi/1.5.2/run.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "jsonrepair": "3.13.1"
+  }
+}

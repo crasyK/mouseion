@@ -1,0 +1,73 @@
+{
+  "offered": "${LOADED_FETCH_CONTENT}",
+  "description": "Fetch URL(s). Available modes: readable (default): extract readable content as markdown; raw: return the exact textual body using direct HTTP only; answer: answer a prompt using only fetched content. Direct image URLs return resized image content when supported by the selected mode. Supports YouTube transcripts, GitHub repositories, PDFs, and local videos when supported by the selected mode. Full original content is stored for retrieval with get_search_content.\n\nCodemode: `tools.fetch_content(args)` resolves to `{ responseId, urls }`.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Single URL to fetch"
+      },
+      "urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Multiple URLs (parallel)"
+      },
+      "forceClone": {
+        "type": "boolean",
+        "description": "Force cloning large GitHub repositories that exceed the size threshold"
+      },
+      "prompt": {
+        "type": "string",
+        "description": "Question or instruction for video analysis, or the page-local question required by answer mode."
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "readable",
+          "raw",
+          "answer"
+        ],
+        "description": "Fetch mode. readable (default): extract readable content as markdown; raw: return the exact textual body using direct HTTP only; answer: answer a prompt using only fetched content."
+      },
+      "answerModel": {
+        "type": "string",
+        "description": "Optional provider/model-id override for answer mode. Defaults to fetch.answerProvider + fetch.answerModel when configured, otherwise the current Pi model."
+      },
+      "timestamp": {
+        "type": "string",
+        "description": "Extract video frame(s) at a timestamp or time range. Single: '1:23:45', '23:45', or '85' (seconds). Range: '23:41-25:00' extracts evenly-spaced frames across that span (default 6). Use frames with ranges to control density; single+frames uses a fixed 5s interval. YouTube requires yt-dlp + ffmpeg; local videos require ffmpeg. Use a range when you know the approximate area but not the exact moment — you'll get a contact sheet to visually identify the right frame."
+      },
+      "frames": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "description": "Number of frames to extract. Use with timestamp range for custom density, with single timestamp to get N frames at 5s intervals, or alone to sample across the entire video. Requires yt-dlp + ffmpeg for YouTube, ffmpeg for local video."
+      },
+      "model": {
+        "type": "string",
+        "description": "Override the Gemini model for video/YouTube analysis (e.g. 'gemini-3.6-flash'). Defaults to config or gemini-3.6-flash."
+      },
+      "auth": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "description": "Opt into an authFetch profile for local browser-cookie fetching. Use a profile name, or true only when exactly one profile exists."
+      },
+      "redirects": {
+        "type": "string",
+        "enum": [
+          "same-origin"
+        ],
+        "description": "Refuse cross-origin redirects: every redirect target must match the requested URL's scheme, hostname and effective port, and extraction paths whose redirect chain cannot be observed are refused instead of used."
+      }
+    }
+  }
+}

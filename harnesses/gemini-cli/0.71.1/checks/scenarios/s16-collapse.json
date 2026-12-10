@@ -1,0 +1,165 @@
+{
+ "name": "s16-collapse",
+ "task": "Read the unicode parts.",
+ "files": {},
+ "files_repeat": {
+  "u1.txt": [
+   "zeile 1-{k:05d} äöüéèàçñäöüéèàçñäöüéèàçñäöüéèàçñ\n",
+   600
+  ],
+  "u2.txt": [
+   "zeile 2-{k:05d} äöüéèàçñäöüéèàçñäöüéèàçñäöüéèàçñ\n",
+   600
+  ],
+  "u3.txt": [
+   "zeile 3-{k:05d} äöüéèàçñäöüéèàçñäöüéèàçñäöüéèàçñ\n",
+   600
+  ],
+  "u4.txt": [
+   "zeile 4-{k:05d} äöüéèàçñäöüéèàçñäöüéèàçñäöüéèàçñ\n",
+   600
+  ],
+  "u5.txt": [
+   "zeile 5-{k:05d} äöüéèàçñäöüéèàçñäöüéèàçñäöüéèàçñ\n",
+   600
+  ],
+  "u6.txt": [
+   "zeile 6-{k:05d} äöüéèàçñäöüéèàçñäöüéèàçñäöüéèàçñ\n",
+   600
+  ],
+  "u7.txt": [
+   "zeile 7-{k:05d} äöüéèàçñäöüéèàçñäöüéèàçñäöüéèàçñ\n",
+   600
+  ],
+  "u8.txt": [
+   "zeile 8-{k:05d} äöüéèàçñäöüéèàçñäöüéèàçñäöüéèàçñ\n",
+   600
+  ],
+  "u9.txt": [
+   "zeile 9-{k:05d} äöüéèàçñäöüéèàçñäöüéèàçñäöüéèàçñ\n",
+   600
+  ],
+  "r2.txt": [
+   "résumé {k:05d} üüüüüüüüüüüüüüüüüüüü\n",
+   700
+  ],
+  "r5.txt": [
+   "résumé {k:05d} üüüüüüüüüüüüüüüüüüüü\n",
+   700
+  ]
+ },
+ "replies": [
+  {
+   "content": "Part 1.",
+   "calls": [
+    {
+     "id": "call_k1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat u1.txt\", \"description\": \"Show 1.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Part 2.",
+   "calls": [
+    {
+     "id": "call_k2",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat u2.txt\", \"description\": \"Show 2.\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_kr2",
+     "name": "read_file",
+     "arguments": "{\"file_path\": \"r2.txt\"}"
+    }
+   ]
+  },
+  {
+   "content": "Part 3.",
+   "calls": [
+    {
+     "id": "call_k3",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat u3.txt\", \"description\": \"Show 3.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Part 4.",
+   "calls": [
+    {
+     "id": "call_k4",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat u4.txt\", \"description\": \"Show 4.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Part 5.",
+   "calls": [
+    {
+     "id": "call_k5",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat u5.txt\", \"description\": \"Show 5.\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_kr5",
+     "name": "read_file",
+     "arguments": "{\"file_path\": \"r5.txt\"}"
+    }
+   ]
+  },
+  {
+   "content": "Part 6.",
+   "calls": [
+    {
+     "id": "call_k6",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat u6.txt\", \"description\": \"Show 6.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Part 7.",
+   "calls": [
+    {
+     "id": "call_k7",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat u7.txt\", \"description\": \"Show 7.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Part 8.",
+   "calls": [
+    {
+     "id": "call_k8",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat u8.txt\", \"description\": \"Show 8.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Part 9.",
+   "calls": [
+    {
+     "id": "call_k9",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat u9.txt\", \"description\": \"Show 9.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Done."
+  }
+ ],
+ "timeout": 200
+}

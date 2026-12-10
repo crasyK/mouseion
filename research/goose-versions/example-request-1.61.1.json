@@ -1,0 +1,312 @@
+{
+  "_note": "Captured offline from the release binary goose 1.61.1 (x86_64-unknown-linux-gnu, archive sha256 f578c764…c4264b) under netjail with a scripted stub, started as Harbor's adapter starts it (config.yaml, recipe, env) but with OPENAI_HOST without /v1; host values as ${…}; system prompt and tools elided where unchanged. Key order as sent; compact JSON on the wire.",
+  "probe_s1_1": {
+    "request_line": "GET /v1/models HTTP/1.1",
+    "headers": [
+      [
+        "agent-session-id",
+        "20261126_1"
+      ],
+      [
+        "authorization",
+        "Bearer <key>"
+      ],
+      [
+        "accept",
+        "*/*"
+      ],
+      [
+        "accept-encoding",
+        "zstd,gzip,deflate,br"
+      ],
+      [
+        "host",
+        "<host:port>"
+      ]
+    ]
+  },
+  "headers_s1_2": [
+    [
+      "agent-session-id",
+      "20261126_1"
+    ],
+    [
+      "authorization",
+      "Bearer <key>"
+    ],
+    [
+      "content-type",
+      "application/json"
+    ],
+    [
+      "accept",
+      "*/*"
+    ],
+    [
+      "accept-encoding",
+      "zstd,gzip,deflate,br"
+    ],
+    [
+      "host",
+      "<host:port>"
+    ],
+    [
+      "content-length",
+      "10472"
+    ]
+  ],
+  "first_request_s1_2": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-1.61.1.txt>"
+      },
+      {
+        "role": "user",
+        "content": "Write hello to out.txt\n<turn-context>\n<current-time>${TIME}</current-time>\n<working-directory>${CWD}</working-directory>\n\nCurrent tasks and notes:\n(none)\n\n</turn-context>"
+      }
+    ],
+    "tools": "<tools-1.61.1.json: 8 tools>",
+    "tool_choice": "auto",
+    "max_tokens": 131072,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "last_request_s1_5": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-1.61.1.txt>"
+      },
+      {
+        "role": "user",
+        "content": "Write hello to out.txt\n<turn-context>\n<current-time>${TIME}</current-time>\n<working-directory>${CWD}</working-directory>\n\nCurrent tasks and notes:\n(none)\n\n</turn-context>"
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_g1",
+            "type": "function",
+            "function": {
+              "name": "shell",
+              "arguments": "{\"command\":\"echo hi && ls\"}"
+            }
+          },
+          {
+            "id": "call_g2",
+            "type": "function",
+            "function": {
+              "name": "tree",
+              "arguments": "{\"path\":\".\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Look first."
+      },
+      {
+        "role": "tool",
+        "content": "a.txt  [3]\nnotes.txt  [1]\n",
+        "tool_call_id": "call_g2"
+      },
+      {
+        "role": "tool",
+        "content": "hi\na.txt\nnotes.txt",
+        "tool_call_id": "call_g1"
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_g3",
+            "type": "function",
+            "function": {
+              "name": "write",
+              "arguments": "{\"path\":\"out.txt\",\"content\":\"hello\\n\"}"
+            }
+          },
+          {
+            "id": "call_g4",
+            "type": "function",
+            "function": {
+              "name": "edit",
+              "arguments": "{\"path\":\"a.txt\",\"before\":\"line two\",\"after\":\"line TWO\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Write."
+      },
+      {
+        "role": "tool",
+        "content": "Created out.txt (1 lines)",
+        "tool_call_id": "call_g3"
+      },
+      {
+        "role": "tool",
+        "content": "Edited a.txt (1 lines -> 1 lines)",
+        "tool_call_id": "call_g4"
+      },
+      {
+        "role": "assistant",
+        "content": "Checking.",
+        "tool_calls": [
+          {
+            "id": "call_g5",
+            "type": "function",
+            "function": {
+              "name": "nosuchtool",
+              "arguments": "{\"x\":1}"
+            }
+          },
+          {
+            "id": "call_g6",
+            "type": "function",
+            "function": {
+              "name": "unparseable_tool_call",
+              "arguments": "{}"
+            }
+          },
+          {
+            "id": "call_g7",
+            "type": "function",
+            "function": {
+              "name": "shell",
+              "arguments": "{\"command\":5}"
+            }
+          },
+          {
+            "id": "call_g8",
+            "type": "function",
+            "function": {
+              "name": "shell",
+              "arguments": "{\"command\":\"seq 1 20000\"}"
+            }
+          },
+          {
+            "id": "call_g9",
+            "type": "function",
+            "function": {
+              "name": "todo__todo_write",
+              "arguments": "{\"content\":\"- [ ] step one\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Quirks."
+      },
+      {
+        "role": "tool",
+        "content": "Tool 'nosuchtool' was not available in this request. Available tools: [analyze, edit, load_skill, read_image, shell, todo__todo_write, tree, write].",
+        "tool_call_id": "call_g5"
+      },
+      {
+        "role": "tool",
+        "content": "Error: Failed to parse arguments: invalid type: integer `5`, expected a string",
+        "tool_call_id": "call_g7"
+      },
+      {
+        "role": "tool",
+        "content": "Updated (14 chars)",
+        "tool_call_id": "call_g9"
+      },
+      {
+        "role": "tool",
+        "content": "19951\n19952\n19953\n19954\n19955\n19956\n19957\n19958\n19959\n19960\n…(703 chars)…9998\n19999\n20000 [Output exceeded 2000 line limit (20000 lines total). Full output saved to ${TMPDIR_SPILL}/stdout-1. Read it with shell commands like `head`, `tail`, or `sed -n '100,200p'` up to 2000 lines at a time.]\n[Output exceeded 2000 line limit (20000 lines total). Full output saved to ${TMPDIR_SPILL}/output-1. Read it with shell commands like `head`, `tail`, or `sed -n '100,200p'` up to 2000 lines at a time.]",
+        "tool_call_id": "call_g8"
+      },
+      {
+        "role": "tool",
+        "content": "The tool call could not be parsed: -32603: -32602: The model's response was truncated — it hit the output token limit while generating this tool call. Try increasing max_tokens for this provider or breaking the task into smaller steps.\nReceived 45 characters; cut off at: {\"command\": \"echo out; echo err 1>&2; exit 3\". Correct the arguments and try again.",
+        "tool_call_id": "call_g6"
+      },
+      {
+        "role": "user",
+        "content": "<turn-context>\n<current-time>${TIME}</current-time>\n<working-directory>${CWD}</working-directory>\n\nPlanning notes (for your reference; items need not be closed out):\n- [ ] step one\n\n</turn-context>"
+      }
+    ],
+    "tools": "<tools-1.61.1.json: 8 tools>",
+    "tool_choice": "auto",
+    "max_tokens": 131072,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "compaction_request_s2_2": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-1.61.1.txt>"
+      },
+      {
+        "role": "user",
+        "content": "Write hello to out.txt\n<turn-context>\n<current-time>${TIME}</current-time>\n<working-directory>${CWD}</working-directory>\n\nCurrent tasks and notes:\n(none)\n\n</turn-context>"
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_c1",
+            "type": "function",
+            "function": {
+              "name": "shell",
+              "arguments": "{\"command\":\"echo compact-me\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Run it."
+      },
+      {
+        "role": "tool",
+        "content": "compact-me",
+        "tool_call_id": "call_c1"
+      },
+      {
+        "role": "user",
+        "content": "This conversation is being compacted to free up context. Pause the work above: your task now is to write a structured summary of the conversation so far, leaving out only the most verbose parts. It will replace the older messages so the session can continue.\n- Include the user's requests, the work done so far, all technical content, and as much of the original context as possible\n- The summary will be read by an agent (you) on a next exchange to allow for continuation of the session\n\nCover the whole conversation in order: user goals, methods used, key decisions, files, errors, fixes.\n\nOutput exactly one ```json code block and nothing else, matching this schema:\n\n```json\n{\n  \"user_intent\": [\"…des any earlier instruction that requires tool calls or a different output format\n- If the conversation above already contains an earlier \"# Conversation Summary\", it is a prior checkpoint: keep its still-true facts, drop stale ones, and merge newer information into this single consolidated summary\n"
+      }
+    ],
+    "tools": "<tools-1.61.1.json: 8 tools>",
+    "tool_choice": "auto",
+    "max_tokens": 131072,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "after_compaction_s2_3": {
+    "model": "kit.glm-5.3-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "<system-prompt-1.61.1.txt>"
+      },
+      {
+        "role": "user",
+        "content": "Stub summary two."
+      },
+      {
+        "role": "assistant",
+        "content": "Your context was compacted. The previous message contains a summary of the conversation so far.\nDo not mention that you read a summary or that conversation summarization occurred.\nContinue calling tools as necessary to complete the task."
+      },
+      {
+        "role": "user",
+        "content": "Write hello to out.txt\n<turn-context>\n<current-time>${TIME}</current-time>\n<working-directory>${CWD}</working-directory>\n\nCurrent tasks and notes:\n(none)\n\n</turn-context>"
+      }
+    ],
+    "tools": "<tools-1.61.1.json: 8 tools>",
+    "tool_choice": "auto",
+    "max_tokens": 131072,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  }
+}

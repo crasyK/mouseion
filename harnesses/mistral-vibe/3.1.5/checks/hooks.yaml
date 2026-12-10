@@ -1,0 +1,36 @@
+handlers:
+  vibe_output_limit:
+    description: >-
+      Core's output-limit recovery (features/output_limit_recovery.rs): a reply that ended at the output limit
+      (`finish: length`) is discarded with its calls, and the model is asked again with a feedback message of its own
+      (`retry`, `wrap: false`): `cut_off`, " after N tokens" when the provider reported N > 0 output tokens, ". ",
+      then by where the reply stopped: inside a call (`after_tool_call` with the reply's last call), in visible text
+      (`after_answer`), else in reasoning (`after_reasoning`). At most `max_retries` per turn; after that the run
+      ends (`end`; Vibe exits with code 3).
+  vibe_compact:
+    description: >-
+      Core's automatic compaction (features/compaction/): before an agent request whose estimated size reaches the
+      threshold (the hook's `when`), the binding sends the summary request (in context, else the standalone summarizer) and the context
+      is replaced by Vibe's rebuilt one (`replace_context` with `messages`) (compaction.py; NOTES.md gap 8).
+hooks:
+  # A reply cut at the output limit (Core: turn.output_limit_recovery, Retry {max_retries: 6} in the app server's
+  # settings). Texts: output_limit_recovery.rs.
+  - id: output-limit
+    on: post_response
+    run: vibe_output_limit
+    with:
+      max_retries: 6
+      cut_off: "Your previous response was discarded because it reached the output token limit"
+      after_reasoning: "Use what you already have. Choose one concrete next step, a tool call or your answer, and do not restart the analysis."
+      after_tool_call: "It stopped inside the arguments of a `{tool}` call, so no tool ran. Split long content or edits into several smaller tool calls."
+      after_answer: "Give a shorter answer; put long content in a file with a tool call if needed."
+  # Compaction before an agent request (Core: features/compaction/). The window is unknown for kit.glm-5.3-flash, so
+  # Vibe assumes 262,144 tokens and compacts at 202,144 (completion_profile/bounds.py): the window less 60,000 for a
+  # window of 110,000 to 316,000 tokens (run.py sets another one's bound); the host's count is Vibe's corrected
+  # estimate of the request (Fausth 0.7.4 §5.5).
+  - id: compaction
+    on: pre_request
+    run: vibe_compact
+    when: {count: tokens, min: {window: 1, less: 60000}}
+    with:
+      window: 262144

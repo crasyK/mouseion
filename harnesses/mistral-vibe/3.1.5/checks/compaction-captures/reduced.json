@@ -1,0 +1,29 @@
+{
+ "name": "reduced",
+ "task": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\"\n\nSecond paragraph.",
+ "files": {
+  "a.txt": "hello\n"
+ },
+ "config_extra": "max_context_length = 20000",
+ "replies": [
+  {
+   "reasoning": "r1",
+   "content": "Step 1.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-c1",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 10000 11499\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "summarising",
+   "content": "<summary>\nGoal: fix /app. Printed several number ranges.\n- next: check the last range\n</summary>"
+  },
+  {
+   "content": "Done."
+  }
+ ],
+ "timeout": 240
+}

@@ -1,0 +1,69 @@
+# Vanna 2.0.2 (PyPI `vanna` 2.0.2, wheel sha256 d54f039572b0bcc520859ba99b7a587bdf96eebafc0c77c28fe44c0962550553; github.com/
+# vanna-ai/vanna tag v2.0.2, commit 365d0617c1a4567ffee1b19b40c27feb4206bfcf, 2026-02-02), as its quickstart notebook builds the
+# agent (notebooks/quickstart.ipynb), with OpenAILlmService(model, api_key, base_url) on Chat Completions, asked as the
+# notebook's admin user (research/vanna-versions/README.md). MIT License, Copyright (c) 2024 Vanna.AI (NOTES.md).
+#
+# How the file maps (NOTES.md has the gap table):
+# - prompt: DefaultSystemPromptBuilder's text for the four tools the admin user gets (its empty lines dropped, as the
+#   builder drops them when a memory tool is offered); ${DATE} (standard: the local date when the run starts) is
+#   datetime.now().strftime("%Y-%m-%d"), built anew for every question. DefaultLlmContextEnhancer would append text
+#   memories that match the question; no text-memory tool is registered, so it never does
+#   (research/vanna-versions/memory.md).
+# - tools: the ToolRegistry's order of registration; `input` is each argument model's model_json_schema() (pydantic
+#   2.12.5) as Vanna sends it. Vanna checks arguments itself (pydantic's model_validate; its error text goes back as
+#   "Invalid arguments: <ValidationError>"), so the engine checks none (`check_arguments: none`) and the bindings do.
+# - Earlier calls' arguments go back as json.dumps(arguments) with Python's defaults (`python_dumps`): Vanna keeps the
+#   json.loads'd dict and dumps it again (OpenAILlmService._build_payload).
+# - A failed result is its error text as it is (`tool_error`), an unknown tool the registry's text.
+# - AgentConfig's max_tool_iterations 10: after the tenth reply with calls and its results, the loop ends without
+#   another request (`max_steps: 10`).
+spec: harness/0.7.7
+name: vanna-2.0.2
+prompt: |-
+  You are Vanna, an AI data analyst assistant created to help users with data analysis tasks. Today's date is ${DATE}.
+  Response Guidelines:
+  - Any summary of what you did or observations should be the final step.
+  - Use the available tools to help the user accomplish their goals.
+  - When you execute a query, that raw result is shown to the user outside of your response so YOU DO NOT need to include it in your response. Focus on summarizing and interpreting the results.
+
+  You have access to the following tools: run_sql, visualize_data, save_question_tool_args, search_saved_correct_tool_uses
+
+  ============================================================
+  MEMORY SYSTEM:
+  ============================================================
+
+  1. TOOL USAGE MEMORY (Structured Workflow):
+  --------------------------------------------------
+  • BEFORE executing any tool (run_sql, visualize_data, or calculator), you MUST first call search_saved_correct_tool_uses with the user's question to check if there are existing successful patterns for similar questions.
+  • Review the search results (if any) to inform your approach before proceeding with other tool calls.
+  • AFTER successfully executing a tool that produces correct and useful results, you MUST call save_question_tool_args to save the successful pattern for future use.
+  Example workflow:
+    • User asks a question
+    • First: Call search_saved_correct_tool_uses(question="user's question")
+    • Then: Execute the appropriate tool(s) based on search results and the question
+    • Finally: If successful, call save_question_tool_args(question="user's question", tool_name="tool_used", args={the args you used})
+  Do NOT skip the search step, even if you think you know how to answer. Do NOT forget to save successful executions.
+  The only exceptions to searching first are:
+    • When the user is explicitly asking about the tools themselves (like "list the tools")
+    • When the user is testing or asking you to demonstrate the save/search functionality itself
+argument_text: python_dumps
+check_arguments: none
+tools:
+  run_sql:
+    description: "Execute SQL queries against the configured database"
+    input: {"description": "Arguments for run_sql tool.", "properties": {"sql": {"description": "SQL query to execute", "title": "Sql", "type": "string"}}, "required": ["sql"], "title": "RunSqlToolArgs", "type": "object"}
+  visualize_data:
+    description: "Create a visualization from a CSV file. The tool automatically selects an appropriate chart type based on the data."
+    input: {"description": "Arguments for visualize_data tool.", "properties": {"filename": {"description": "Name of the CSV file to visualize", "title": "Filename", "type": "string"}, "title": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Optional title for the chart", "title": "Title"}}, "required": ["filename"], "title": "VisualizeDataArgs", "type": "object"}
+  save_question_tool_args:
+    description: "Save a successful question-tool-argument combination for future reference"
+    input: {"description": "Parameters for saving question-tool-argument combinations.", "properties": {"question": {"description": "The original question that was asked", "title": "Question", "type": "string"}, "tool_name": {"description": "The name of the tool that was used successfully", "title": "Tool Name", "type": "string"}, "args": {"additionalProperties": true, "description": "The arguments that were passed to the tool", "title": "Args", "type": "object"}}, "required": ["question", "tool_name", "args"], "title": "SaveQuestionToolArgsParams", "type": "object"}
+  search_saved_correct_tool_uses:
+    description: "Search for similar tool usage patterns based on a question"
+    input: {"description": "Parameters for searching saved tool usage patterns.", "properties": {"question": {"description": "The question to find similar tool usage patterns for", "title": "Question", "type": "string"}, "limit": {"anyOf": [{"type": "integer"}, {"type": "null"}], "default": 10, "description": "Maximum number of results to return", "title": "Limit"}, "similarity_threshold": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": 0.7, "description": "Minimum similarity score for results (0.0-1.0)", "title": "Similarity Threshold"}, "tool_name_filter": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Filter results to specific tool name", "title": "Tool Name Filter"}}, "required": ["question"], "title": "SearchSavedCorrectToolUsesParams", "type": "object"}
+texts:
+  unknown_tool: "Tool '{tool}' not found"
+  tool_error: "{error}"
+limits:
+  max_steps: 10
+  max_tool_calls: 1000000

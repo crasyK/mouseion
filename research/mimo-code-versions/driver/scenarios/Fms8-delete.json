@@ -1,0 +1,54 @@
+{
+ "task": "Delete a file.",
+ "gitInit": false,
+ "files": {
+  "a.txt": "x\n"
+ },
+ "titles": [
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-t0002",
+     "name": "StructuredOutput",
+     "args": "{\"title\": \"Greeting\"}"
+    }
+   ]
+  }
+ ],
+ "replies": [
+  {
+   "reasoning": "rm it.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-d1",
+     "name": "bash",
+     "args": "{\"command\": \"rm a.txt\", \"description\": \"delete\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "text": "ok"
+  }
+ ],
+ "config": {
+  "provider": {
+   "kit": {
+    "models": {
+     "kit.glm-5.3-flash": {
+      "variants": {
+       "high": {
+        "reasoningEffort": "high"
+       }
+      }
+     }
+    },
+    "options": {
+     "baseURL": "http://192.0.2.1:8788/r/SYNTH/v1",
+     "apiKey": "{env:OPENAI_API_KEY}"
+    },
+    "npm": "@ai-sdk/openai-compatible"
+   }
+  }
+ }
+}

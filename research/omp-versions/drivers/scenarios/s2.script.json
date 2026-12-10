@@ -1,0 +1,157 @@
+[
+ {
+  "label": "title",
+  "match": "You name coding-agent sessions",
+  "repeat": true,
+  "reply": {
+   "content": "<title>Stub title</title>",
+   "usage": {
+    "prompt_tokens": 500,
+    "completion_tokens": 5,
+    "total_tokens": 505
+   }
+  }
+ },
+ {
+  "label": "m1",
+  "reply": {
+   "reasoning": "Try several calls.",
+   "content": "Checking.",
+   "tool_calls": [
+    {
+     "id": "call_q1",
+     "name": "nosuchtool",
+     "arguments": "{\"x\": 1}"
+    },
+    {
+     "id": "call_q2",
+     "name": "read",
+     "arguments": "{\"path\": \"a.txt\""
+    },
+    {
+     "id": "call_q3",
+     "name": "read",
+     "arguments": "{\"path\": 5}"
+    },
+    {
+     "id": "call_q4",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo out; echo err 1>&2; exit 3\"}"
+    },
+    {
+     "id": "call_q5",
+     "name": "read",
+     "arguments": "{\"path\": \"missing.txt\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 40,
+    "total_tokens": 9040
+   }
+  }
+ },
+ {
+  "label": "m2",
+  "reply": {
+   "reasoning": "More.",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_q6",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 1 3000\"}"
+    },
+    {
+     "id": "call_q7",
+     "name": "todo",
+     "arguments": "{\"op\": \"init\", \"list\": [{\"phase\": \"Work\", \"items\": [\"Read file\", \"Edit file\"]}]}"
+    },
+    {
+     "id": "call_q8",
+     "name": "bash",
+     "arguments": "{\"command\": \"true\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9400,
+    "completion_tokens": 30,
+    "total_tokens": 9430
+   }
+  }
+ },
+ {
+  "label": "m3",
+  "reply": {
+   "reasoning": "Edit.",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_q9",
+     "name": "edit",
+     "arguments": "{\"input\": \"[a.txt#ZZZZ]\\nPUT 2.=2:\\n+line TWO\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9800,
+    "completion_tokens": 30,
+    "total_tokens": 9830
+   }
+  }
+ },
+ {
+  "label": "m4",
+  "reply": {
+   "reasoning": "Read again.",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_q10",
+     "name": "read",
+     "arguments": "{\"path\": \"a.txt\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 10000,
+    "completion_tokens": 30,
+    "total_tokens": 10030
+   }
+  }
+ },
+ {
+  "label": "m5",
+  "reply": {
+   "reasoning": "done",
+   "content": "Finished.",
+   "usage": {
+    "prompt_tokens": 10200,
+    "completion_tokens": 10,
+    "total_tokens": 10210
+   }
+  }
+ },
+ {
+  "label": "m6",
+  "reply": {
+   "reasoning": "done",
+   "content": "Finished again.",
+   "usage": {
+    "prompt_tokens": 10300,
+    "completion_tokens": 10,
+    "total_tokens": 10310
+   }
+  }
+ },
+ {
+  "label": "m7",
+  "reply": {
+   "reasoning": "done",
+   "content": "Finished thrice.",
+   "usage": {
+    "prompt_tokens": 10400,
+    "completion_tokens": 10,
+    "total_tokens": 10410
+   }
+  }
+ }
+]

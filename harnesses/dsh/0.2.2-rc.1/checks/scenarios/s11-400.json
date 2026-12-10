@@ -1,0 +1,10 @@
+{
+ "note": "A 400 that isn't an overflow ends the run at once (INVALID_REQUEST is not retried).",
+ "task": "Bad request.",
+ "replies": [
+  {
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"invalid tool schema\",\"type\":\"invalid_request_error\"}}"
+  }
+ ]
+}

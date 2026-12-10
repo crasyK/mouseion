@@ -1,0 +1,110 @@
+{
+ "entry": "deerflow/2.2.0",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/deerflow/2.2.0/run.py",
+  "replay"
+ ],
+ "note": "deerflow/2.2.0 recording run 1 (specialized round 3, decision 39; 2026-12-10). Recordings of DeerFlow through the OpenRouter proxy on the PC: the smoke (job deerflow-2.2.0-smoke2) and the 10 BrowseComp-Plus questions (job deerflow-2.2.0-rec1c), with the thread id and message ids in the world logs; recursion limit 100 as shipped (decision 40). The offline reruns of checks/first_check.py (recordings/openrouter/deerflow-offline/, on the first job deerflow-2.2.0-rec1) stepped aside; the static check still reads that first job.",
+ "recordings": [
+  {
+   "recording": "openrouter/smoke__32PmWDj",
+   "args": [
+    "--world",
+    "recordings/openrouter/smoke__32PmWDj.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-244__hl8NRH1",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-244__hl8NRH1.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-413__ydCbGM5",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-413__ydCbGM5.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-481__8lzHTkk",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-481__8lzHTkk.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-502__gw3u3Q6",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-502__gw3u3Q6.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-513__k2Q6tzt",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-513__k2Q6tzt.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-673__5s51vWp",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-673__5s51vWp.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-747__eFA5d3a",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-747__eFA5d3a.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-769__Ub5AzQG",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-769__Ub5AzQG.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-876__bIuMxR8",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-876__bIuMxR8.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bcp-1089__oRfS0ZU",
+   "args": [
+    "--world",
+    "recordings/openrouter/bcp-1089__oRfS0ZU.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

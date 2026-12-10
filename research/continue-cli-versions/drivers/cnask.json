@@ -1,0 +1,1 @@
+[{"match": null, "reply": {"tool_calls": [{"id": "call_q1", "name": "AskQuestion", "arguments": "{\"question\": \"Which?\", \"options\": [\"a\", \"b\"]}"}], "usage": {"prompt_tokens": 9000, "completion_tokens": 50, "total_tokens": 9050}}}, {"match": null, "reply": {"content": "answered", "usage": {"prompt_tokens": 9000, "completion_tokens": 50, "total_tokens": 9050}}}]

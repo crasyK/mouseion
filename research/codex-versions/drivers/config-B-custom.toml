@@ -1,0 +1,7 @@
+model_provider = "mouseion"
+
+[model_providers.mouseion]
+name = "mouseion"
+base_url = "http://192.0.2.1:8788/r/TRIAL/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"

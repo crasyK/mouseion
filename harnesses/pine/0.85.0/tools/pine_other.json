@@ -1,0 +1,187 @@
+{
+  "description": "Other tools of pine. Give \"action\" and the arguments of that action (? marks an optional one). Two actions are two calls, which can go in one answer:\n- cleanup(conversationDays?, runDays?, scratchDays?, cacheMb?, idleDays?, trashDays?, receivedDays?, designDays?, tidy?, sweep?, unsweep?, protect?, unprotect?, now?, remove?, review?, dry?, days?): your cleanup: with nothing, what holds; days (conversationDays, runDays, scratchDays, cacheMb, idleDays, trashDays, receivedDays, designDays; 0 = never) or \"default\" for changes; \"protect\" paths never removed; \"now\" to clean now; \"remove\" to trash own workspace files. Keeping longer applies at once; shortening asks your owner. Main agent: \"agent\" for another agent, \"review\" for all workspaces (\"dry\", \"days\")\n- release_files(remove?, keep?): say which files in your own workspace you no longer need (\"remove\") and which you rely on (\"keep\"), when you are asked to go through your files. It deletes nothing: pine notes it, and tidies a released file away later\n- give_files(files): give files of yours (pictures, documents) to the agent whose task you are doing: it cannot open your files, so it gets copies in its own workspace. A path in your answer is of no use to it\n- stop_program(id?): stop a left-running or background program by id, or list running programs when id is omitted\n- remove_worktree(name?, keepBranch?): list or remove an open sub-task worktree of this conversation (created by subagent/delegate with \"worktree\"); without name, lists them\n- state_get(key): read shared state (facts agents and devices keep)\n- state_set(key, value): store a fact in shared state\nTo do one of these for another agent (your owner wants agent X to watch, to be woken, to have a skill), give \"agent\": X.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "cleanup",
+          "release_files",
+          "give_files",
+          "stop_program",
+          "remove_worktree",
+          "state_get",
+          "state_set"
+        ]
+      },
+      "conversationDays": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "runDays": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "scratchDays": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "cacheMb": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "idleDays": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "trashDays": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "receivedDays": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "designDays": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "tidy": {
+        "type": "string"
+      },
+      "sweep": {
+        "type": "string",
+        "description": "folders emptied by age, with days, e.g. \"audio: 3\""
+      },
+      "unsweep": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "protect": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "paths in your workspace never removed, added"
+      },
+      "unprotect": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "now": {
+        "type": "boolean",
+        "description": "true: clean up now by your settings"
+      },
+      "remove": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "cleanup: files of your own workspace into its trash now. release_files: what you no longer need, names from the top of your workspace"
+      },
+      "review": {
+        "type": "boolean"
+      },
+      "dry": {
+        "type": "boolean",
+        "description": "with review: only show what would go"
+      },
+      "days": {
+        "type": "number",
+        "description": "with review: days without use for this time only, when your owner names a number"
+      },
+      "agent": {
+        "type": "string",
+        "description": "another agent's id: do it for that agent, not for yourself"
+      },
+      "conversation": {
+        "type": "string",
+        "description": "another conversation's name; leave out for this one"
+      },
+      "keep": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "what you rely on and want left alone"
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "id": {
+        "type": "number"
+      },
+      "name": {
+        "type": "string"
+      },
+      "keepBranch": {
+        "type": "boolean"
+      },
+      "key": {
+        "type": "string"
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

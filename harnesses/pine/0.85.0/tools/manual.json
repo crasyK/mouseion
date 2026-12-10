@@ -1,0 +1,36 @@
+{
+  "description": "Search pine's manual: tools, event sources and types, schedules, routes, decision models, MCP servers, browser/Chrome, skills, extensions, ACP, agents, boards/swarms, design, views, cleanup, config keys, security/modes/sandbox, Pine app, TUI, mobile, web, CLI, and control API. \"search\": short plain-word queries; \"read\": part ids in full. Search first, then read the matching part.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "search": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "What to look for."
+      },
+      "read": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Ids of parts to read in full, as a search lists them, e.g."
+      }
+    }
+  }
+}

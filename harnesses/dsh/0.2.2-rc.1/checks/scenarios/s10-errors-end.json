@@ -1,0 +1,29 @@
+{
+ "note": "Six failures in a row (500, 502 text/plain, 503, a stream error frame, a frame that isn't JSON, 500): dsh retries five times, then the run ends.",
+ "task": "Try hard.",
+ "replies": [
+  {
+   "status": 500,
+   "body": "{\"error\":{\"message\":\"boom\"}}"
+  },
+  {
+   "status": 502,
+   "body": "Bad Gateway",
+   "ctype": "text/plain"
+  },
+  {
+   "status": 503,
+   "body": "{\"error\":{\"message\":\"unavailable\"}}"
+  },
+  {
+   "raw": "data: {\"id\":\"x\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"kit.glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"x\"}}]}\n\n\ndata: {\"error\":{\"message\":\"upstream overloaded (503)\",\"code\":503}}\n\n\n"
+  },
+  {
+   "raw": "data: {not json\n\n\n"
+  },
+  {
+   "status": 500,
+   "body": "{\"error\":{\"message\":\"boom again\"}}"
+  }
+ ]
+}

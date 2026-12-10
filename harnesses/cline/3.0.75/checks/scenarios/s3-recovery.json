@@ -1,0 +1,17 @@
+{
+ "note": "Recovery paths: an HTTP 500 (retried), a text reply cut at the output limit (the max-tokens nudge), arguments that aren't JSON, an unknown tool, a bare string for commands, three identical calls (the loop notice), keys out of order with spaces and non-ASCII, then submit_and_exit.",
+ "task": "Check the notes file.",
+ "files": {"notes.txt": "alpha\n"},
+ "replies": [
+  {"status": 500, "body": "{\"error\":{\"message\":\"upstream overloaded\",\"type\":\"server_error\"}}"},
+  {"reasoning": ["Thinking at length."], "content": ["A very long answer that gets cut"], "finish": "length"},
+  {"reasoning": ["Try a command."], "calls": [{"id": "call_m1", "name": "run_commands", "args": "not json at all"}]},
+  {"reasoning": ["Search."], "calls": [{"id": "call_u1", "name": "search_codebase", "args": "{\"query\": \"alpha\"}"}]},
+  {"reasoning": ["Bare string."], "calls": [{"id": "call_s1", "name": "run_commands", "args": "{\"commands\": \"echo one\"}"}]},
+  {"reasoning": ["pwd."], "calls": [{"id": "call_p1", "name": "run_commands", "args": "{\"commands\":[\"pwd\"]}"}]},
+  {"reasoning": ["pwd again."], "calls": [{"id": "call_p2", "name": "run_commands", "args": "{\"commands\":[\"pwd\"]}"}]},
+  {"reasoning": ["pwd once more."], "calls": [{"id": "call_p3", "name": "run_commands", "args": "{\"commands\":[\"pwd\"]}"}]},
+  {"reasoning": ["Write."], "calls": [{"id": "call_e1", "name": "editor", "args": "{ \"new_text\" : \"café ✓\\n\", \"path\" : \"@APP@/out.txt\" }"}]},
+  {"reasoning": ["Submit."], "calls": [{"id": "call_x1", "name": "submit_and_exit", "args": "{\"verified\": true, \"summary\": \"Checked the notes file.\"}"}]}
+ ]
+}

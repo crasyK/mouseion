@@ -1,0 +1,36 @@
+{
+ "name": "s10-goal",
+ "task": "Make a goal and work on it.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_g1",
+     "name": "create_goal",
+     "arguments": "{\"objective\":\"Print a greeting\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_g2",
+     "name": "get_goal",
+     "arguments": "{}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_g3",
+     "name": "update_goal",
+     "arguments": "{\"status\":\"complete\"}"
+    }
+   ]
+  },
+  {
+   "content": "Goal complete."
+  }
+ ]
+}

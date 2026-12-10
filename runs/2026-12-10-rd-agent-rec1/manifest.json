@@ -1,0 +1,147 @@
+{
+ "entry": "rd-agent/1.0.0",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/rd-agent/1.0.0/run.py",
+  "replay"
+ ],
+ "note": "rd-agent/1.0.0 recording run 1 (specialized round 3, decision 39; recorded 2026-12-10 on the gaming PC through the OpenRouter proxy, z-ai/glm-5.3-flash): R&D-Agent's data science loop on scikit-learn datasets, two loops per task; each recording's world log is <recording>.world.jsonl beside it; smoke 1's token supplement is <recording>.tokens.jsonl; expectations are the first replay's verdicts (README: Results).",
+ "recordings": [
+  {
+   "recording": "openrouter/iris__27SqxHa",
+   "args": [
+    "--world",
+    "recordings/openrouter/iris__27SqxHa.world.jsonl",
+    "--tokens",
+    "recordings/openrouter/iris__27SqxHa.tokens.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/iris__0Y4HYXP",
+   "args": [
+    "--world",
+    "recordings/openrouter/iris__0Y4HYXP.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+   "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+  },
+  {
+   "recording": "openrouter/wine__ve9BveQ",
+   "args": [
+    "--world",
+    "recordings/openrouter/wine__ve9BveQ.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/breast_cancer__9N2PjCj",
+   "args": [
+    "--world",
+    "recordings/openrouter/breast_cancer__9N2PjCj.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/digits__EtZndZc",
+   "args": [
+    "--world",
+    "recordings/openrouter/digits__EtZndZc.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/diabetes__S7SsP30",
+   "args": [
+    "--world",
+    "recordings/openrouter/diabetes__S7SsP30.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/linnerud__cp1ALwx",
+   "args": [
+    "--world",
+    "recordings/openrouter/linnerud__cp1ALwx.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/friedman1__IJFn0JM",
+   "args": [
+    "--world",
+    "recordings/openrouter/friedman1__IJFn0JM.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/imbalanced__Q0mEBO8",
+   "args": [
+    "--world",
+    "recordings/openrouter/imbalanced__Q0mEBO8.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/hastie__lAeblPZ",
+   "args": [
+    "--world",
+    "recordings/openrouter/hastie__lAeblPZ.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/moons__ag99BEK",
+   "args": [
+    "--world",
+    "recordings/openrouter/moons__ag99BEK.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/sparse_regression__7fEb2yQ",
+   "args": [
+    "--world",
+    "recordings/openrouter/sparse_regression__7fEb2yQ.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ],
+ "unrecorded": [
+  {
+   "trial": "wine__NJxGlpC",
+   "why": "job rd-agent-1.0.0-rec1: the recording proxy was down (stopped by another agent's pkill, 15:11-15:31 local); no request recorded; the task was recorded again in job rd-agent-1.0.0-rec1b"
+  },
+  {
+   "trial": "breast_cancer__a6NtEh5",
+   "why": "job rd-agent-1.0.0-rec1: the recording proxy was down (stopped by another agent's pkill, 15:11-15:31 local); no request recorded; the task was recorded again in job rd-agent-1.0.0-rec1b"
+  },
+  {
+   "trial": "digits__XD6yw29",
+   "why": "job rd-agent-1.0.0-rec1: the recording proxy was down (stopped by another agent's pkill, 15:11-15:31 local); no request recorded; the task was recorded again in job rd-agent-1.0.0-rec1b"
+  },
+  {
+   "trial": "diabetes__QSxRJVS",
+   "why": "job rd-agent-1.0.0-rec1: the recording proxy was down (stopped by another agent's pkill, 15:11-15:31 local); no request recorded; the task was recorded again in job rd-agent-1.0.0-rec1b"
+  },
+  {
+   "trial": "linnerud__Zjrriil",
+   "why": "job rd-agent-1.0.0-rec1: the recording proxy was down (stopped by another agent's pkill, 15:11-15:31 local); no request recorded; the task was recorded again in job rd-agent-1.0.0-rec1b"
+  },
+  {
+   "trial": "friedman1__DF7mCLw",
+   "why": "job rd-agent-1.0.0-rec1: the recording proxy was down (stopped by another agent's pkill, 15:11-15:31 local); no request recorded; the task was recorded again in job rd-agent-1.0.0-rec1b"
+  }
+ ]
+}

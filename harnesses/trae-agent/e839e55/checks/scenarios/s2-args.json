@@ -1,0 +1,40 @@
+{
+ "name": "s2-args",
+ "task": "Show me unicode output and the notes — then stop.",
+ "files": {
+  "notes.txt": "hello world\nsecond line\n"
+ },
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_b2",
+     "name": "bash",
+     "arguments": "{\"command\":\"echo ü-ok; echo err >&2; exit 3\"}"
+    },
+    {
+     "id": "call_e3",
+     "name": "Str_Replace_Based_Edit_Tool",
+     "arguments": "{\"path\":\"${APP}/notes.txt\",\"command\":\"view\",\"view_range\":[1, 1.0]}"
+    },
+    {
+     "id": "call_s3",
+     "name": "sequential_thinking",
+     "arguments": "{\"thought\": \"été \\ud83d\\ude00\", \"thought_number\": 1, \"total_thoughts\": 1, \"next_thought_needed\": false}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_bad",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo hi\""
+    }
+   ]
+  },
+  {
+   "content": "after the bad call (never asked)"
+  }
+ ]
+}

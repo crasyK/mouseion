@@ -1,0 +1,133 @@
+# little-coder 1.20.0 (github.com/itayinbarr/little-coder, tag v1.20.0, commit cb10cfce17f4b09f2cc08541d9729f16f58b0eee)
+# on pi 0.83.0 (@earendil-works/pi-coding-agent, the version its lock file pins), rebuilt as a Fausth harness.
+# Copyright 2026 Itay Inbar, Apache License 2.0 (skills/LICENSE, skills/NOTICE): the prompt (AGENTS.md), the tool
+# texts and the extensions' messages below are little-coder's; pi's texts (c) 2025 Mario Zechner, MIT.
+#
+# Scope: little-coder's own Terminal-Bench 2.0 adapter (benchmarks/harbor_adapter/little_coder_agent.py):
+# `pi --mode rpc --no-session -e <each of little-coder's 31 extensions> --tools ShellSession,ShellSessionCwd,
+# ShellSessionReset --no-context-files --system-prompt AGENTS.md` with LITTLE_CODER_BENCHMARK=terminal_bench,
+# LITTLE_CODER_TB_MODE=1, LITTLE_CODER_MAX_TURNS=40, one prompt (the adapter's template around the task), a model
+# entry like little-coder's shipped ones (32,768-token window, 4,096 output tokens, reasoning) under its provider
+# `llamacpp`, LITTLE_CODER_PERMISSION_MODE=accept-all (runs/2026-12-10-little-coder-rec1, NOTES.md).
+#
+# The system prompt is AGENTS.md as `--system-prompt` reads it, then pi's working-directory line; no date, no tool
+# list (a custom system prompt replaces pi's). ${CWD} is the standard host value: where pi runs, not the task
+# container (the adapter runs pi beside Harbor and sends each command into the container).
+#
+# The extensions that act in this setting, each a hook below with its handler in tools.ts (the rest only touch the
+# terminal UI, tools this setting filters out, or commands nobody types; NOTES.md lists all 31):
+#   knowledge-inject, skill-inject   before_agent_start: a reference block and a research directive, chosen by the
+#                                    prompt's words, each a user message after the prompt;
+#   quality-monitor                  turn_end: a steer message after an empty or repeated turn (two in a row at most);
+#   output-parser                    turn_end: a follow-up when a reply wrote its tool calls as text;
+#   finalize-warn                    turn_start 36 of 40: a follow-up, delivered once the model stops;
+#   turn-cap                         turn_start 41: abort (limits.max_steps 40);
+#   thinking-budget                  message_update: over 4,096 tokens of reasoning (chars/3.5), abort the reply and
+#                                    send a follow-up (the adapter ends the trial at that agent_end; NOTES.md gap 4);
+#   write-guard                      tool_call: a shell write (>, tee, dd of=) to a path that exists where pi runs;
+#   benchmark-profiles               before_provider_request: temperature 0.3 (the wire, wire.ts).
+# pi itself: a reply cut off at `length` runs none of its calls (each answered with pi's text); unknown tools and
+# argument checks answered as pi's agent loop does; steering before follow-ups, one message at a time.
+spec: harness/0.7.7
+name: little-coder-1.20.0
+
+limits:
+  # turn-cap: LITTLE_CODER_MAX_TURNS=40, pi aborts at the 41st turn_start, before its request.
+  max_steps: 40
+  # pi's loop goes on as long as steer and follow-up messages come (quality-monitor's two in a row, output-parser's
+  # one per reply, finalize-warn's one): no limit of its own.
+  max_continues: 1000
+
+# pi's own words (pi-agent-core agent-loop.js, pi-ai utils/validation.js); every error shows as plain text.
+# {reasons} is pi's validator's list (run.ts), {args_indented} JSON.stringify(arguments, null, 2).
+texts:
+  unknown_tool: "Tool {tool} not found"
+  invalid_arguments: "Validation failed for tool \"{tool}\":\n{reasons}\n\nReceived arguments:\n{args_indented}"
+  malformed_arguments: "Validation failed for tool \"{tool}\":\n  - root: must be object\n\nReceived arguments:\n{text}"
+  tool_error: "{error}"
+
+tools:
+  ShellSession:
+    # The adapter's shell proxy (_HarborShellProxy): the command runs in the task container through Harbor's
+    # environment.exec as `cd <cwd> 2>/dev/null; { <command> ; } ; __rc=$? ; printf '\n<sentinel>:%d:' $__rc ; pwd`,
+    # the cwd tracked from the trailing pwd (starts at /app). The result is _format_output: stdout plus
+    # "\n[stderr]\n<stderr>" when there is any, ANSI codes and \r removed, runs of equal lines collapsed to
+    # "  [... N duplicate line(s) collapsed ...]", over 200 lines the first 100 and last 50 around
+    # "  [... N lines truncated ...]", then the footer "[exit=N cwd=<cwd> timed_out=false(+ output_truncated=true)
+    # backend=harbor-env]" on its own line. The timeout is clamped to 5..600 s (default 30); a blank command gives
+    # "Error: command is required". tools.ts implements the proxy over any exec function.
+    description: "Run a command in a persistent bash session. cd, env vars, and shell state persist across calls. One command per turn. Default timeout 30s (increase to 120-300 for installs/builds). Output is line-capped with head/tail truncation and a trailing [exit=N cwd=… timed_out=…] footer."
+    input:
+      type: object
+      required: [command]
+      properties:
+        command:
+          type: string
+          description: Shell command to run
+        timeout:
+          type: integer
+          description: Seconds (default 30, max 600)
+  ShellSessionCwd:
+    # `pwd` through the same proxy, timeout 5 s.
+    description: Print the current working directory of the shell session.
+    input:
+      type: object
+      properties: {}
+  ShellSessionReset:
+    # The proxy's cwd back to /app; the result is the extension's own text, with the adapter's session id
+    # (LITTLE_CODER_SESSION_ID, "hb-" and 10 hex digits): "Session '<id>' unstuck and reinitialized."
+    description: Kill and restart the bash session. Use only if it becomes unresponsive.
+    input:
+      type: object
+      properties: {}
+
+handlers:
+  lc_knowledge:
+    description: >-
+      knowledge-inject (before_agent_start): the reference entries of skills/knowledge and skills/protocols whose
+      keywords score at least 2 against the prompt (a phrase 2, a word 1), best first within 200 tokens of their
+      token_cost, as "\n\n## Algorithm Reference\n" and "\n### <topic>\n<body>\n" each; else nothing.
+  lc_skills:
+    description: >-
+      skill-inject (before_agent_start): tool cards (none can be chosen on a first prompt with these three tools)
+      and, when the prompt reads like online research, the research-first directive; else nothing.
+  lc_turn_start:
+    description: >-
+      turn_start of every request after the first: finalize-warn queues its follow-up at the 36th turn; a steer
+      message quality-monitor queued at the last turn_end comes before the request, after the tool results.
+  lc_truncated:
+    description: >-
+      pi's agent loop: the calls of a reply cut off at `length` don't run; each gets "Tool call \"<name>\" was not
+      executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call
+      with complete arguments."
+  lc_coerce:
+    description: >-
+      pi-ai's validateToolArguments coerces before it checks: each declared property of a primitive type is
+      converted (null to the type's zero, a numeric string to a number, "true"/"false" to booleans, a number or
+      boolean to a string); the call runs with the converted arguments and later requests show the model's own.
+  lc_write_guard:
+    description: >-
+      write-guard on ShellSession (a beforeToolCall: `pre_tool`, after pi's check): each path a command writes to
+      (>, tee, dd of=; not >>, fd duplications, /dev devices, quoted or heredoc text), resolved against pi's cwd, is
+      refused when it exists where pi runs (the controller image's file list): `deny` with the guard's text as the
+      bare result (`wrap: false`).
+  lc_turn_end:
+    description: >-
+      Each reply: over the thinking budget, the reply is dropped and the follow-up asks again (retry); else
+      quality-monitor's verdict (empty, repeated call) and output-parser's text calls are noted for the next request
+      or the stop.
+  lc_stop:
+    description: >-
+      pi's agent loop where it would stop: a queued steer message (an empty reply) first, then the oldest queued
+      follow-up (finalize-warn, output-parser), one at a time; else stop.
+
+hooks:
+  - {id: knowledge-inject, on: user_prompt, run: lc_knowledge}
+  - {id: skill-inject, on: user_prompt, run: lc_skills}
+  - {id: turn-start, on: pre_request, run: lc_turn_start}
+  - {id: truncated-reply, on: pre_check, run: lc_truncated}
+  - {id: coerce-arguments, on: pre_check, run: lc_coerce}
+  - {id: write-guard, on: pre_tool, match: ShellSession, run: lc_write_guard}
+  - {id: turn-end, on: post_response, run: lc_turn_end}
+  - {id: agent-loop-end, on: stop, run: lc_stop}
+

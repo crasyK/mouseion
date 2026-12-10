@@ -1,0 +1,36 @@
+{
+ "name": "git",
+ "task": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\"\n\nSecond paragraph.",
+ "git": true,
+ "home_agents_md": "Home rule: be brief.\n",
+ "files": {
+  "a.txt": "hello\n",
+  "AGENTS.md": "# Project rules\nUse tabs.\n"
+ },
+ "replies": [
+  {
+   "reasoning_key": "reasoning",
+   "reasoning": "vllm style",
+   "content": "x",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-g001",
+     "name": "bash",
+     "arguments": "{\"command\":\"echo g\"}"
+    }
+   ]
+  },
+  {
+   "status": 500,
+   "error": "boom"
+  },
+  {
+   "status": 429,
+   "error": "slow",
+   "retry_after": "0"
+  },
+  {
+   "content": "Done."
+  }
+ ]
+}

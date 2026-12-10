@@ -1,0 +1,68 @@
+{
+ "name": "s02-errors",
+ "task": "Fix a.txt.\n",
+ "files": {
+  "a.txt": "alpha\nbeta\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Try bash.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-b1b1b1b1b1b1b1b1",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\"}"
+    },
+    {
+     "id": "chatcmpl-tool-b2b2b2b2b2b2b2b2",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"ls\""
+    }
+   ]
+  },
+  {
+   "reasoning": "Different shapes.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-b3b3b3b3b3b3b3b3",
+     "name": "shell",
+     "arguments": "{\"command\": \"echo noaction\"}"
+    },
+    {
+     "id": "chatcmpl-tool-b4b4b4b4b4b4b4b4",
+     "name": "shell",
+     "arguments": "{\"request\": {\"action\": \"run\", \"command\": \"echo wrapped\"}}"
+    },
+    {
+     "id": "call.x:1",
+     "name": "read_file",
+     "arguments": "{\"path\": \"missing.txt\"}"
+    }
+   ]
+  },
+  {
+   "content": "Editing.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-b5b5b5b5b5b5b5b5",
+     "name": "edit_file",
+     "arguments": "{\"path\": \"a.txt\", \"old_string\": \"zzz\", \"new_string\": \"y\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Again.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-b6b6b6b6b6b6b6b6",
+     "name": "edit_file",
+     "arguments": "{\"path\": \"a.txt\", \"old_string\": \"zzz\", \"new_string\": \"y\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Give up.",
+   "content": "I could not find zzz in a.txt."
+  }
+ ]
+}

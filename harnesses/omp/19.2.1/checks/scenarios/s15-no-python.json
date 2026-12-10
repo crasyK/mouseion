@@ -1,0 +1,17 @@
+{
+ "note": "A container without python3: whether omp's prompt or tools change (the eval tool, eval prelude).",
+ "task": "Write hello to out.txt",
+ "hide": [
+  "python3",
+  "python",
+  "python3.12",
+  "pip3"
+ ],
+ "replies": [
+  {
+   "content": [
+    "Nothing to do."
+   ]
+  }
+ ]
+}

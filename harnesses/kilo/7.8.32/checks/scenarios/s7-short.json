@@ -1,0 +1,14 @@
+{
+ "name": "s7-short",
+ "env": {
+  "KILO_TELEMETRY_LEVEL": null
+ },
+ "task": "hi",
+ "tz": "America/Los_Angeles",
+ "replies": [
+  {
+   "reasoning": "Greet.",
+   "content": "Hello! How can I help?"
+  }
+ ]
+}

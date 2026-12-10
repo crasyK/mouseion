@@ -1,0 +1,219 @@
+# pi 1.5.2 (github.com/earendil-works/pi, tag v1.5.2, commit b4afdddf44e059c67ccf5097e5317d913521b470), rebuilt as a
+# Fausth harness. Copyright (c) 2025 Mario Zechner, MIT license: the prompt and tool texts below are pi's.
+#
+# Scope: `pi --print --mode json` with the default tools (read, bash, edit, write), a custom OpenAI Chat
+# Completions provider, no AGENTS.md / CLAUDE.md in the agent dir or the working directory's parents, no skills,
+# no extensions. Under those conditions pi's system prompt is the text below.
+#
+# Two values in the prompt come from the host, and pi has no way to leave them out; they are filled when the file
+# is loaded (spec 0.7 §2.1), the runner (run.ts) supplying them:
+#   ${PKG}  where @earendil-works/pi-coding-agent is installed (pi's own docs live there; declared in host_values)
+#   ${CWD}  the working directory, with "\" replaced by "/" (the standard name)
+#
+# pi also has no step limit, no tool-call limit and no stop hook; Fausth's defaults (1000 steps) are far above what
+# a task uses. pi's context compaction is the pre_request hook below: its handler (host binding, compaction.ts)
+# runs pi's trigger and cut and makes pi's summary request(s); the summary replaces the older messages, unwrapped,
+# and the newest ones stay (replace_context with keep and wrap: false). After a reply cut off at `length` below its
+# output limit, pi drops the reply, compacts and asks again: the post_response hook below (retry with a
+# replace_context, spec 0.7 §5.4).
+#
+# pi writes earlier calls' arguments back with JSON.stringify of the parsed arguments: Fausth's default argument
+# text, `model_order` (spec 0.7 §9.4), so the file names no `argument_text`.
+spec: harness/0.7.7
+name: pi-1.5.2
+host_values: [PKG]
+
+# pi's own words for the errors the engine answers (pi's agent-loop.ts); pi shows every error as plain text.
+# {reasons} is pi-schema's list when the host supplies it (run.ts), else Fausth's §8.1 reasons.
+texts:
+  unknown_tool: "Tool {tool} not found"
+  invalid_arguments: "Validation failed for tool \"{tool}\":\n{reasons}\n\nReceived arguments:\n{args_indented}"
+  malformed_arguments: "Invalid arguments for tool \"{tool}\": {parse_error}\n\nReceived arguments:\n{text}"
+  tool_error: "{error}"
+
+handlers:
+  pi_compact:
+    description: >-
+      pi's automatic compaction before a request, when the hook's `when` holds (host binding, compaction.ts): the
+      summary request(s) for the messages before the hook's `cut`, then replace_context keeping the cut's newest
+      messages.
+  pi_after_answer:
+    description: >-
+      pi's check after each reply (_checkCompaction, case 1; host binding, compaction.ts): a reply cut off at
+      `length` below the request's output limit, without tool calls, is dropped, the conversation it answered is
+      compacted and the model asked again, once (retry with a replace_context); else allow.
+  pi_after_run:
+    description: >-
+      pi's check after the run's last reply (agent_end → _checkCompaction; host binding, compaction.ts): over the
+      threshold (the hook's `when`) it compacts once more at the hook's `cut`, a summary nobody reads in a one-shot
+      run; always allow.
+
+hooks:
+  # pi's trigger: over the model's window less its reserve of 16,384 tokens, by pi's count (the host's: the last
+  # answer's usage and chars/4 of what came after it), not before the run's first request; its cut: about the newest
+  # 20,000 tokens (chars/4 each), cut at a user or assistant message (Fausth 0.7.4 §5.5, §5.6).
+  - id: compaction
+    on: pre_request
+    run: pi_compact
+    when: [{count: steps, min: 1}, {count: tokens, min: {window: 1, less: 16383}}]
+    cut: {tokens: 20000, at: turn}
+  - id: after_answer
+    on: post_response
+    run: pi_after_answer
+    cut: {tokens: 20000, at: turn}
+  # After the last reply pi compares the reply's usage total with the same threshold.
+  - id: after_run
+    on: stop
+    run: pi_after_run
+    when: {count: tokens, min: {window: 1, less: 16383}}
+    cut: {tokens: 20000, at: turn}
+prompt: |-
+  You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.
+
+  <tools>
+  - read: Read file contents
+  - bash: Execute bash commands (ls, grep, find, etc.)
+  - edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call
+  - write: Create or overwrite files
+
+  Additional tools may be available.
+  </tools>
+
+  <rules>
+  - Use bash for file operations like ls, rg, find
+  - Use read to examine files instead of cat or sed.
+  - You can inspect PI_* environment variables for current model and session details.
+  - Use edit for targeted changes. Batch changes to one file in a single call.
+  - Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.
+  - Use write only for new files or complete rewrites.
+  - Be concise in your responses
+  - Show file paths clearly when working with files
+  </rules>
+
+  <docs>
+  Pi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):
+  - Main documentation: ${PKG}/README.md
+  - Additional docs: ${PKG}/docs
+  - Examples: ${PKG}/examples (extensions, custom tools, SDK)
+  - When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory
+  - When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)
+  - Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.
+  </docs>
+
+  <cwd>
+  ${CWD}
+  </cwd>
+
+# The four default tools, in pi's order (read, bash, edit, write): Fausth 0.6 offers tools in the order declared.
+#
+# How pi's own tools answer (the reference environment) is noted at each tool. All of it reaches the model as the
+# tool message's text: pi's isError flag is invisible on Chat Completions, so errors are plain text too. An empty
+# or whitespace-only answer is sent as "(no tool output)". Limits shared by read and bash: 2000 lines or 51200
+# bytes (UTF-8), whichever comes first; the size prints as "50.0KB".
+tools:
+  read:
+    # Reference tool: reads the file at `path` (relative to the working directory, or absolute). Text files come
+    # back verbatim, without line numbers. `offset` is 1-based, `limit` counts lines. Head truncation that never
+    # cuts a line, then a notice after a blank line:
+    #   "[Showing lines <s>-<e> of <total>. Use offset=<next> to continue.]"
+    #   "[Showing lines <s>-<e> of <total> (50.0KB limit). Use offset=<next> to continue.]"
+    #   "[<remaining> more lines in file. Use offset=<next> to continue.]"   (when `limit` stopped early)
+    # <total> counts content.split("\n"), so a trailing newline adds one empty line. A first line over 50 KB is
+    # replaced by "[Line <n> is <size>, exceeds 50.0KB limit. Use bash: sed -n '<n>p' <path> | head -c 51200]".
+    # Offset past the end: "Offset <offset> is beyond end of file (<lines> lines total)". Missing files give
+    # Node's message, e.g. "ENOENT: no such file or directory, access '<abs path>'". Images (sniffed jpg, png,
+    # gif, webp, bmp) give "Read image file [<mime>]" plus the image; for a text-only model 1.5.2 appends
+    # "[Current model does not support images. The image will be omitted from this request.]", and the wire shows
+    # the image as a second line "(tool image omitted: model does not support images)".
+    description: Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.
+    input:
+      type: object
+      required: [path]
+      properties:
+        path:
+          type: string
+          description: Path to the file to read (relative or absolute)
+        offset:
+          type: number
+          description: Line number to start reading from (1-indexed)
+        limit:
+          type: number
+          description: Maximum number of lines to read
+
+  bash:
+    # Reference tool: `bash -c <command>` in the working directory; stdout and stderr interleaved as they arrive,
+    # decoded as UTF-8 (bad bytes become U+FFFD), no ANSI stripping. The environment adds PI_SESSION_ID,
+    # PI_SESSION_FILE, PI_PROVIDER, PI_MODEL, PI_REASONING_LEVEL. No default timeout; `timeout` is in seconds.
+    # Tail truncation (the last 2000 lines or 50 KB); the full output goes to <tmpdir>/pi-bash-<16 hex>.log and a
+    # notice follows after a blank line:
+    #   "[Showing lines <s>-<e> of <total>. Full output: <path>]"
+    #   "[Showing lines <s>-<e> of <total> (50.0KB limit). Full output: <path>]"
+    #   "[Showing last <size> of line <e> (line is <size>). Full output: <path>]"
+    # Empty output: "(no output)". Non-zero exit: "<output or (no output)>\n\nCommand exited with code <n>"
+    # (a signal counts as 128 + its number). Timeout: "<output>\n\nCommand timed out after <n> seconds", plus
+    # ". The shell exited with code <x> after <y> seconds, but background processes it started kept writing
+    # output until the timeout." when the shell had already exited.
+    description: Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.
+    input:
+      type: object
+      required: [command]
+      properties:
+        command:
+          type: string
+          description: Shell command to execute
+        timeout:
+          type: number
+          description: Timeout in seconds (optional, no default timeout)
+
+  edit:
+    # Reference tool: matches every edits[].oldText against the original file (LF-normalised, BOM stripped, with
+    # a fuzzy fallback), then applies all replacements at once. Success: "Successfully replaced <n> block(s) in
+    # <path>." with <path> as the model wrote it. Errors (one edit / several):
+    #   "Could not find the exact text in <path>. The old text must match exactly including all whitespace and newlines."
+    #   "Could not find edits[<i>] in <path>. The oldText must match exactly including all whitespace and newlines."
+    #   "Found <k> occurrences of the text in <path>. The text must be unique. Please provide more context to make it unique."
+    #   "Found <k> occurrences of edits[<i>] in <path>. Each oldText must be unique. Please provide more context to make it unique."
+    #   "oldText must not be empty in <path>." / "edits[<i>].oldText must not be empty in <path>."
+    #   "No changes made to <path>. The replacement produced identical content. This might indicate an issue with special characters or the text not existing as expected."
+    #   "No changes made to <path>. The replacements produced identical content."
+    #   "edits[<a>] and edits[<b>] overlap in <path>. Merge them into one edit or target disjoint regions."
+    #   "Could not edit file: <path>. Error code: <code>."
+    #   "Edit tool input is invalid. edits must contain at least one replacement."
+    # pi repairs arguments before checking them: `edits` sent as a JSON string or a single object, and top-level
+    # oldText/newText, become an `edits` array. Fausth checks arguments against the schema first (NOTES.md, gap 4).
+    description: Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.
+    input:
+      type: object
+      required: [path, edits]
+      properties:
+        path:
+          type: string
+          description: Path to the file to edit (relative or absolute)
+        edits:
+          type: array
+          items:
+            type: object
+            required: [oldText, newText]
+            properties:
+              oldText:
+                type: string
+                description: Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call.
+              newText:
+                type: string
+                description: Replacement text for this targeted edit.
+          description: One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.
+
+  write:
+    # Reference tool: writes `content` to `path`, creating parent directories. Answer: "Successfully wrote to
+    # <path>" with <path> as the model wrote it.
+    description: Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.
+    input:
+      type: object
+      required: [path, content]
+      properties:
+        path:
+          type: string
+          description: Path to the file to write (relative or absolute)
+        content:
+          type: string
+          description: Content to write to the file

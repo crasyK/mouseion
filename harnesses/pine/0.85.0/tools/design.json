@@ -1,0 +1,72 @@
+{
+  "description": "Open, inspect, or export artboards in the Design pane (agents/<id>/designs/<workspace>/), where HTML and image frames sit on one infinite canvas. Actions: \"open\" (open/create workspace, focus/add file or files, optional preset), \"status\" (active workspace, frames, selected element HTML/styles/lines, pinned annotations), \"list\", \"export\" (format \"pdf\" or \"png\", optional workspace/file/scale), \"clear_pins\", \"close\".",
+  "input": {
+    "type": "object",
+    "required": [
+      "action"
+    ],
+    "properties": {
+      "action": {
+        "description": "\"open\", \"status\", \"list\", \"export\", \"clear_pins\", or \"close\"",
+        "type": "string",
+        "enum": [
+          "open",
+          "status",
+          "list",
+          "export",
+          "clear_pins",
+          "close"
+        ]
+      },
+      "workspace": {
+        "type": "string",
+        "description": "Workspace slug or name inside your designs folder (for \"open\" or \"export\"), e.g."
+      },
+      "file": {
+        "type": "string",
+        "description": "Relative path of an HTML or image frame inside the workspace to focus/add/export, e.g."
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Relative paths of multiple HTML or image frames inside the workspace to register and…"
+      },
+      "preset": {
+        "description": "Viewport or print format preset for the focused frame",
+        "type": "string",
+        "enum": [
+          "auto",
+          "desktop",
+          "tablet",
+          "mobile",
+          "flyer-a4",
+          "flyer-letter",
+          "square",
+          "story",
+          "slide"
+        ]
+      },
+      "format": {
+        "description": "Output format for \"export\".",
+        "type": "string",
+        "enum": [
+          "pdf",
+          "png"
+        ]
+      },
+      "scale": {
+        "type": "number",
+        "description": "Pixel scale factor for PNG \"export\" (1–4, default 2)"
+      },
+      "ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Pin IDs to clear (for \"clear_pins\"); leave out to clear all pins"
+      }
+    }
+  }
+}

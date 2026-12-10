@@ -1,0 +1,11 @@
+# local only, never committed
+data
+recordings
+/private
+node_modules/
+.venv/
+venv/
+target/
+__pycache__/
+*.pyc
+research/study-sources

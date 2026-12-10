@@ -1,0 +1,472 @@
+{
+ "task": "Echo many numbers, one per step.",
+ "replies": [
+  {
+   "reasoning": "step 1",
+   "content": "Step 1.",
+   "calls": [
+    {
+     "id": "call_l1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n1\", \"description\": \"Echo 1.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 2",
+   "content": "Step 2.",
+   "calls": [
+    {
+     "id": "call_l2",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n2\", \"description\": \"Echo 2.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 3",
+   "content": "Step 3.",
+   "calls": [
+    {
+     "id": "call_l3",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n3\", \"description\": \"Echo 3.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 4",
+   "content": "Step 4.",
+   "calls": [
+    {
+     "id": "call_l4",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n4\", \"description\": \"Echo 4.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 5",
+   "content": "Step 5.",
+   "calls": [
+    {
+     "id": "call_l5",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n5\", \"description\": \"Echo 5.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 6",
+   "content": "Step 6.",
+   "calls": [
+    {
+     "id": "call_l6",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n6\", \"description\": \"Echo 6.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 7",
+   "content": "Step 7.",
+   "calls": [
+    {
+     "id": "call_l7",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n7\", \"description\": \"Echo 7.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 8",
+   "content": "Step 8.",
+   "calls": [
+    {
+     "id": "call_l8",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n8\", \"description\": \"Echo 8.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 9",
+   "content": "Step 9.",
+   "calls": [
+    {
+     "id": "call_l9",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n9\", \"description\": \"Echo 9.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 10",
+   "content": "Step 10.",
+   "calls": [
+    {
+     "id": "call_l10",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n10\", \"description\": \"Echo 10.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 11",
+   "content": "Step 11.",
+   "calls": [
+    {
+     "id": "call_l11",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n11\", \"description\": \"Echo 11.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 12",
+   "content": "Step 12.",
+   "calls": [
+    {
+     "id": "call_l12",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n12\", \"description\": \"Echo 12.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 13",
+   "content": "Step 13.",
+   "calls": [
+    {
+     "id": "call_l13",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n13\", \"description\": \"Echo 13.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 14",
+   "content": "Step 14.",
+   "calls": [
+    {
+     "id": "call_l14",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n14\", \"description\": \"Echo 14.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 15",
+   "content": "Step 15.",
+   "calls": [
+    {
+     "id": "call_l15",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n15\", \"description\": \"Echo 15.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 16",
+   "content": "Step 16.",
+   "calls": [
+    {
+     "id": "call_l16",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n16\", \"description\": \"Echo 16.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 17",
+   "content": "Step 17.",
+   "calls": [
+    {
+     "id": "call_l17",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n17\", \"description\": \"Echo 17.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 18",
+   "content": "Step 18.",
+   "calls": [
+    {
+     "id": "call_l18",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n18\", \"description\": \"Echo 18.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 19",
+   "content": "Step 19.",
+   "calls": [
+    {
+     "id": "call_l19",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n19\", \"description\": \"Echo 19.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 20",
+   "content": "Step 20.",
+   "calls": [
+    {
+     "id": "call_l20",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n20\", \"description\": \"Echo 20.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 21",
+   "content": "Step 21.",
+   "calls": [
+    {
+     "id": "call_l21",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n21\", \"description\": \"Echo 21.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 22",
+   "content": "Step 22.",
+   "calls": [
+    {
+     "id": "call_l22",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n22\", \"description\": \"Echo 22.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 23",
+   "content": "Step 23.",
+   "calls": [
+    {
+     "id": "call_l23",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n23\", \"description\": \"Echo 23.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 24",
+   "content": "Step 24.",
+   "calls": [
+    {
+     "id": "call_l24",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n24\", \"description\": \"Echo 24.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 25",
+   "content": "Step 25.",
+   "calls": [
+    {
+     "id": "call_l25",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n25\", \"description\": \"Echo 25.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 26",
+   "content": "Step 26.",
+   "calls": [
+    {
+     "id": "call_l26",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n26\", \"description\": \"Echo 26.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 27",
+   "content": "Step 27.",
+   "calls": [
+    {
+     "id": "call_l27",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n27\", \"description\": \"Echo 27.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 28",
+   "content": "Step 28.",
+   "calls": [
+    {
+     "id": "call_l28",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n28\", \"description\": \"Echo 28.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 29",
+   "content": "Step 29.",
+   "calls": [
+    {
+     "id": "call_l29",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n29\", \"description\": \"Echo 29.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 30",
+   "content": "Step 30.",
+   "calls": [
+    {
+     "id": "call_l30",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n30\", \"description\": \"Echo 30.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 31",
+   "content": "Step 31.",
+   "calls": [
+    {
+     "id": "call_l31",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n31\", \"description\": \"Echo 31.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 32",
+   "content": "Step 32.",
+   "calls": [
+    {
+     "id": "call_l32",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n32\", \"description\": \"Echo 32.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 33",
+   "content": "Step 33.",
+   "calls": [
+    {
+     "id": "call_l33",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n33\", \"description\": \"Echo 33.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 34",
+   "content": "Step 34.",
+   "calls": [
+    {
+     "id": "call_l34",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n34\", \"description\": \"Echo 34.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 35",
+   "content": "Step 35.",
+   "calls": [
+    {
+     "id": "call_l35",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n35\", \"description\": \"Echo 35.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 36",
+   "content": "Step 36.",
+   "calls": [
+    {
+     "id": "call_l36",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n36\", \"description\": \"Echo 36.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 37",
+   "content": "Step 37.",
+   "calls": [
+    {
+     "id": "call_l37",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n37\", \"description\": \"Echo 37.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 38",
+   "content": "Step 38.",
+   "calls": [
+    {
+     "id": "call_l38",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n38\", \"description\": \"Echo 38.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 39",
+   "content": "Step 39.",
+   "calls": [
+    {
+     "id": "call_l39",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n39\", \"description\": \"Echo 39.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 40",
+   "content": "Step 40.",
+   "calls": [
+    {
+     "id": "call_l40",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n40\", \"description\": \"Echo 40.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 41",
+   "content": "Step 41.",
+   "calls": [
+    {
+     "id": "call_l41",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n41\", \"description\": \"Echo 41.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 42",
+   "content": "Step 42.",
+   "calls": [
+    {
+     "id": "call_l42",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo n42\", \"description\": \"Echo 42.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Done after many steps."
+  }
+ ],
+ "timeout": 300,
+ "name": "s10-long"
+}

@@ -1,0 +1,89 @@
+{
+  "name": "07-route-ask",
+  "about": "A route with typed questions (yes/no, choice, score) to a decision model (the local System One stub), published as mail/judged.",
+  "pine": {
+    "http": {
+      "hooks": {
+        "mail": {
+          "open": true
+        }
+      }
+    },
+    "decisions": {
+      "decider": {
+        "url": "http://127.0.0.1:9009",
+        "model": "decider",
+        "local": true
+      }
+    },
+    "routes": [
+      {
+        "name": "triage",
+        "on": "hook/mail",
+        "ask": {
+          "model": "decider",
+          "data": "From {{payload.from}}: {{payload.subject}}\n{{payload.text}}",
+          "questions": {
+            "urgent": {
+              "type": "yesno",
+              "question": "Does this need an answer today?"
+            },
+            "kind": {
+              "type": "choice",
+              "question": "What is it?",
+              "options": {
+                "invoice": "A bill to pay",
+                "personal": "From a person I know",
+                "other": "Anything else"
+              }
+            },
+            "tone": {
+              "type": "score",
+              "question": "How upset is the sender?",
+              "levels": [
+                "calm",
+                "annoyed",
+                "angry"
+              ]
+            }
+          }
+        },
+        "publish": {
+          "topic": "mail/judged"
+        }
+      }
+    ]
+  },
+  "decider": {
+    "answers": {
+      "urgent": {
+        "noul": 0.9
+      },
+      "kind": {
+        "choice": "invoice",
+        "confidence": 0.8
+      },
+      "tone": {
+        "score": 1,
+        "confidence": 0.7
+      }
+    }
+  },
+  "steps": [
+    {
+      "sleep": 2000
+    },
+    {
+      "hook": "mail",
+      "body": {
+        "from": "billing@example.org",
+        "subject": "Invoice 0142 overdue",
+        "text": "Please pay invoice 0142 today."
+      }
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

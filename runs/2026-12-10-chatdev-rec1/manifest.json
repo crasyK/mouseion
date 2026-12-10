@@ -1,0 +1,110 @@
+{
+ "entry": "chatdev/2.2.0",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/chatdev/2.2.0/run.py",
+  "replay"
+ ],
+ "note": "chatdev/2.2.0 recording run 1 (specialized round 2, batch 4, decision 35; recorded 2026-12-10 on the gaming PC through the OpenRouter proxy, z-ai/glm-5.3-flash): ChatDev v2.2.0's ChatDev_v1 workflow on a smoke and 10 small CLI tasks; trials over $0.15 were stopped by budget_guard.py (their recordings end there); each recording's world log is <recording>.world.jsonl beside it; expectations are the first replay's verdicts (README: The run).",
+ "recordings": [
+  {
+   "recording": "openrouter/smoke__7YVhcuE",
+   "args": [
+    "--world",
+    "recordings/openrouter/smoke__7YVhcuE.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/bmi__ocX2kzz",
+   "args": [
+    "--world",
+    "recordings/openrouter/bmi__ocX2kzz.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/password__wGzzVqG",
+   "args": [
+    "--world",
+    "recordings/openrouter/password__wGzzVqG.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/units__HAQXZM2",
+   "args": [
+    "--world",
+    "recordings/openrouter/units__HAQXZM2.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+   "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+  },
+  {
+   "recording": "openrouter/wordfreq__lXYFDl6",
+   "args": [
+    "--world",
+    "recordings/openrouter/wordfreq__lXYFDl6.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/todo__vEHdW2k",
+   "args": [
+    "--world",
+    "recordings/openrouter/todo__vEHdW2k.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+   "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+  },
+  {
+   "recording": "openrouter/caesar__fon8AXx",
+   "args": [
+    "--world",
+    "recordings/openrouter/caesar__fon8AXx.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/primes__dKYm22A",
+   "args": [
+    "--world",
+    "recordings/openrouter/primes__dKYm22A.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+   "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+  },
+  {
+   "recording": "openrouter/guess__miZlMVm",
+   "args": [
+    "--world",
+    "recordings/openrouter/guess__miZlMVm.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/calculator__6QvZUQT",
+   "args": [
+    "--world",
+    "recordings/openrouter/calculator__6QvZUQT.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+   "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+  },
+  {
+   "recording": "openrouter/roman__aO4RaZf",
+   "args": [
+    "--world",
+    "recordings/openrouter/roman__aO4RaZf.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+   "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+  }
+ ]
+}

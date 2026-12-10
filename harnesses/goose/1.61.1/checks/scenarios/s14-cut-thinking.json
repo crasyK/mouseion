@@ -1,0 +1,8 @@
+{"name": "s14-cut-thinking", "task": "Cut thinking test.",
+ "replies": [
+  {"cut": true},
+  {"reasoning": "Thinking that breaks off mid", "cut": true},
+  {"reasoning": "Again.", "calls": [{"id": "call_t1", "name": "shell", "arguments": "{\"command\": \"echo t\"}"}]},
+  {"reasoning": "Tool done, thinking cut", "cut": true},
+  {"content": "Done."}
+ ]}

@@ -1,0 +1,46 @@
+{
+ "name": "s01-basic",
+ "task": "Create the file hello.txt in the current folder containing the word hi, then check it.\n",
+ "replies": [
+  {
+   "reasoning": "Let me look at the folder first.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-a1a1a1a1a1a1a1a1",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"echo hello\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Now write the file.",
+   "content": "Writing the file.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-a2a2a2a2a2a2a2a2",
+     "name": "write_file",
+     "arguments": "{\"path\": \"hello.txt\", \"content\": \"hi\\n\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Check it two ways.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-a3a3a3a3a3a3a3a3",
+     "name": "read_file",
+     "arguments": "{\"path\":\"hello.txt\"}"
+    },
+    {
+     "id": "chatcmpl-tool-a4a4a4a4a4a4a4a4",
+     "name": "shell",
+     "arguments": "{\"action\":\"run\",\"command\":\"cat hello.txt; printf 'caf\\u00e9 \\\\u00e9 \\\"q\\\" <t>'\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "All good.",
+   "content": "Done: hello.txt holds `hi`.\n\nNo other changes."
+  }
+ ]
+}

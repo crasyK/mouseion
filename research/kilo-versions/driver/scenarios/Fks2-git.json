@@ -1,0 +1,30 @@
+{
+ "task": "Say hello.",
+ "gitInit": true,
+ "files": {
+  "sub/a.txt": "x\n",
+  "AGENTS.md": "# Project rules\nAlways be brief.\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Simple.",
+   "text": "Hello."
+  }
+ ],
+ "config": {
+  "provider": {
+   "kit": {
+    "npm": "@ai-sdk/openai-compatible",
+    "options": {
+     "baseURL": "http://192.0.2.1:8788/r/SYNTH/v1",
+     "apiKey": "{env:MOUSEION_PROXY_KEY}"
+    },
+    "models": {
+     "kit.glm-5.3-flash": {
+      "reasoning": true
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "task": "Count the lines in notes.txt and write the count to count.txt.",
+ "variant": "high",
+ "files": {
+  "notes.txt": "alpha\nbeta é\ngamma 🙂\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Read it.",
+   "text": "Reading.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-c600000000000001",
+     "name": "read",
+     "args": "{\"path\": \"notes.txt\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 169990,
+    "total_tokens": 169995,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens_details": {
+     "cached_tokens": 160000
+    }
+   }
+  },
+  {
+   "reasoning": "Summarise.",
+   "text": "## Objective\n- Count the lines in notes.txt and save the count.\n\n## Work State\n### Completed\n- Read notes.txt (3 lines)\n\n## Next Move\n1. Write 3 to count.txt"
+  },
+  {
+   "reasoning": "Continue.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-c600000000000002",
+     "name": "write",
+     "args": "{\"path\": \"count.txt\", \"content\": \"3\\n\"}"
+    }
+   ]
+  },
+  {
+   "text": "Done: 3 lines."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "name": "s8-cut",
+ "env": {
+  "KILO_TELEMETRY_LEVEL": null
+ },
+ "task": "Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. é🙂 end.",
+ "files": {
+  "p.txt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Cut stream first.",
+   "content": "partial",
+   "cut": true
+  }
+ ],
+ "title": [
+  {
+   "status": 500,
+   "error": "title overloaded"
+  },
+  {
+   "content": "Parser repair"
+  }
+ ]
+}

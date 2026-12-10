@@ -1,0 +1,27 @@
+{
+ "name": "s2-parallel",
+ "task": "List the files and print a greeting.\r\nThen stop.",
+ "replies": [
+  {
+   "reasoning": "Two commands at once.",
+   "content": "Running two commands.",
+   "pieces": 3,
+   "calls": [
+    {
+     "id": "call_p1",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"ls -a\"}"
+    },
+    {
+     "id": "call_p2",
+     "name": "exec_command",
+     "arguments": "{\"cmd\": \"printf 'h\\u00e9llo \\\"x\\\"\\\\t\\\\n'\", \"yield_time_ms\": 500, \"max_output_tokens\": 2.0e2}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Both ran. Done.",
+   "content": ""
+  }
+ ]
+}

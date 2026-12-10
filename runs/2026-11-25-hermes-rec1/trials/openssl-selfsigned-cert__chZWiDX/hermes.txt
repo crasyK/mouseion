@@ -1,0 +1,270 @@
+│ ssl/verification.txt
+│ @@ -0,0 +1,15 @@
+│ +Certificate verification details
+│ +Generated: 2026-11-25 (UTC)
+│ +
+│ +Subject: O = DevOps Team, CN = dev-internal.company.local
+│ +
+│ +Validity dates (OpenSSL format):
+│ +  notBefore=Nov 25 19:25:28 2026 GMT
+│ +  notAfter =Nov 25 19:25:28 2027 GMT
+│ +
+│ +Validity dates (YYYY-MM-DD):
+│ +  notBefore: 2026-11-25
+│ +  notAfter:  2027-11-25
+│ +
+│ +SHA-256 Fingerprint:
+│ +  7C:DA:BF:60:DC:12:49:BB:97:0A:AE:18:EE:05:4E:60:7E:C0:7C:33:19:74:07:1B:48:C5:72:9C:4B:00:B8:67
+│ check_cert.py
+│ @@ -0,0 +1,84 @@
+│ +#!/usr/bin/env python3
+│ +"""Verify the self-signed TLS certificate at /app/ssl/server.crt.
+│ +
+│ +Checks that the certificate exists, parses correctly, and prints its details.
+│ +"""
+│ +
+│ +import datetime
+│ +import os
+│ +import sys
+│ +
+│ +try:
+│ +    import ssl  # noqa: F401
+│ +except ImportError:
+│ +    pass
+│ +
+│ +from cryptography import x509
+│ +from cryptography.hazmat.primitives import hashes
+│ +
+│ +CERT_PATH = "/app/ssl/server.crt"
+│ +KEY_PATH = "/app/ssl/server.key"
+│ +PEM_PATH = "/app/ssl/server.pem"
+│ +
+│ +
+│ +def main():
+│ +    errors = []
+│ +
+│ +    # Check that required files exist
+│ +    for path in (CERT_PATH, KEY_PATH, PEM_PATH):
+│ +        if not os.path.isfile(path):
+│ +            errors.append(f"Missing file: {path}")
+│ +
+│ +    if errors:
+│ +        for err in errors:
+│ +            print(err)
+│ +        sys.exit(1)
+│ +
+│ +    # Load the certificate
+│ +    try:
+│ +        with open(CERT_PATH, "rb") as f:
+│ +            cert = x509.load_pem_x509_certificate(f.read())
+│ +    except Exception as exc:
+│ +        print(f"Failed to load certificate: {exc}")
+│ +        sys.exit(1)
+│ +
+│ +    # Extract details
+│ +    cn_attrs = cert.subject.get_attributes_for_oid(x509.NameOID.COMMON_NAME)
+│ +    common_name = cn_attrs[0].value if cn_attrs else "N/A"
+│ +    org_attrs = cert.subject.get_attributes_for_oid(x509.NameOID.ORGANIZATION_NAME)
+│ +    organization = org_attrs[0].value if org_attrs else "N/A"
+│ +
+│ +    not_before = cert.not_valid_before_utc
+│ +    not_after = cert.not_valid_after_utc
+│ +    expiry = not_after.strftime("%Y-%m-%d")
+│ +
+│ +    fingerprint = cert.fingerprint(hashes.SHA256()).hex(":").upper()
+│ +
+│ +    print("Certificate details")
+│ +    print(f"  Path:         {CERT_PATH}")
+│ +    print(f"  Common Name:  {common_name}")
+│ +    print(f"  Organization: {organization}")
+│ +    print(f"  Serial:       {cert.serial_number}")
+│ +    print(f"  Not before:   {not_before.strftime('%Y-%m-%d')}")
+│ +    print(f"  Not after:    {expiry}")
+│ +    print(f"  SHA-256 fingerprint: {fingerprint}")
+│ +
+│ +    # Confirm the combined PEM contains both key and certificate
+│ +    with open(PEM_PATH, "rb") as f:
+│ +        pem_content = f.read()
+│ +    if b"BEGIN CERTIFICATE" not in pem_content or b"PRIVATE KEY" not in pem_content:
+│ +        print("Combined PEM file is missing certificate or key block")
+│ +        sys.exit(1)
+│ +
+│ +    # Expired?
+│ +    now = datetime.datetime.now(datetime.timezone.utc)
+│ +    if not_before <= now <= not_after:
+│ +        print(f"Certificate is currently valid (expires {expiry})")
+│ +    else:
+│ +        print(f"Warning: certificate is not currently valid (expires {expiry})")
+│ … omitted 6 diff line(s) across 1 additional file(s)/section(s)
+│ check_cert.py
+│ @@ -1,20 +1,16 @@
+│  #!/usr/bin/env python3
+│  """Verify the self-signed TLS certificate at /app/ssl/server.crt.
+│
+│ -Checks that the certificate exists, parses correctly, and prints its details.
+│ +Checks that the certificate exists and can be loaded, prints certificate
+│ +details (Common Name, expiration date), and prints a success message when
+│ +all checks pass. Uses only the Python standard library.
+│  """
+│
+│  import datetime
+│ +import hashlib
+│  import os
+│ +import ssl
+│  import sys
+│ -
+│ -try:
+│ -    import ssl  # noqa: F401
+│ -except ImportError:
+│ -    pass
+│ -
+│ -from cryptography import x509
+│ -from cryptography.hazmat.primitives import hashes
+│
+│  CERT_PATH = "/app/ssl/server.crt"
+│  KEY_PATH = "/app/ssl/server.key"
+│ @@ -34,36 +30,58 @@
+│              print(err)
+│          sys.exit(1)
+│
+│ -    # Load the certificate
+│ +    # Load / parse the certificate via the ssl module
+│      try:
+│ -        with open(CERT_PATH, "rb") as f:
+│ -            cert = x509.load_pem_x509_certificate(f.read())
+│ +        details = ssl._ssl._test_decode_cert(CERT_PATH)
+│      except Exception as exc:
+│          print(f"Failed to load certificate: {exc}")
+│          sys.exit(1)
+│
+│ +    with open(CERT_PATH, "rb") as f:
+│ +        pem_cert = f.read()
+│ +
+│      # Extract details
+│ -    cn_attrs = cert.subject.get_attributes_for_oid(x509.NameOID.COMMON_NAME)
+│ -    common_name = cn_attrs[0].value if cn_attrs else "N/A"
+│ -    org_attrs = cert.subject.get_attributes_for_oid(x509.NameOID.ORGANIZATION_NAME)
+│ -    organization = org_attrs[0].value if org_attrs else "N/A"
+│ +    subject = " ".join(
+│ +        "=".join((key, value)) for rdn in details["subject"] for key, value in rdn
+│ +    )
+│ +    common_name = next(
+│ +        (value for rdn in details["subject"] for key, value in rdn if key == "commonName"),
+│ +        "N/A",
+│ +    )
+│ +    organization = next(
+│ +        (value for rdn in details["subject"] for key, value in rdn if key == "organizationName"),
+│ +        "N/A",
+│ +    )
+│ +    not_before = details["notBefore"]
+│ +    not_after = details["notAfter"]
+│
+│ -    not_before = cert.not_valid_before_utc
+│ -    not_after = cert.not_valid_after_utc
+│ -    expiry = not_after.strftime("%Y-%m-%d")
+│ +    # OpenSSL dates look like "Nov 25 19:25:28 2026 GMT" -> convert to date
+│ +    expiry_date = None
+│ +    for fmt in ("%b %d %H:%M:%S %Y %Z", "%b %d %H:%M:%S %Y"):
+│ +        try:
+│ +            expiry_date = datetime.datetime.strptime(not_after, fmt)
+│ +            break
+│ +        except ValueError:
+│ +            continue
+│ +    if expiry_date is None:
+│ +        print(f"Could not parse expiration date: {not_after}")
+│ +        sys.exit(1)
+│
+│ -    fingerprint = cert.fingerprint(hashes.SHA256()).hex(":").upper()
+│ +    # SHA-256 fingerprint over the DER encoding
+│ … omitted 37 diff line(s) across 1 additional file(s)/section(s)
+│ check_cert.py
+│ @@ -55,15 +55,9 @@
+│      not_before = details["notBefore"]
+│      not_after = details["notAfter"]
+│
+│ -    # OpenSSL dates look like "Nov 25 19:25:28 2026 GMT" -> convert to date
+│ -    expiry_date = None
+│ -    for fmt in ("%b %d %H:%M:%S %Y %Z", "%b %d %H:%M:%S %Y"):
+│ -        try:
+│ -            expiry_date = datetime.datetime.strptime(not_after, fmt)
+│ -            break
+│ -        except ValueError:
+│ -            continue
+│ -    if expiry_date is None:
+│ +    not_before_date = _parse_openssl_date(not_before)
+│ +    not_after_date = _parse_openssl_date(not_after)
+│ +    if not_after_date is None:
+│          print(f"Could not parse expiration date: {not_after}")
+│          sys.exit(1)
+│
+│ check_cert.py
+│ @@ -15,6 +15,16 @@
+│  CERT_PATH = "/app/ssl/server.crt"
+│  KEY_PATH = "/app/ssl/server.key"
+│  PEM_PATH = "/app/ssl/server.pem"
+│ +
+│ +
+│ +def _parse_openssl_date(value):
+│ +    """Parse OpenSSL date strings like 'Nov 25 19:25:28 2026 GMT'."""
+│ +    for fmt in ("%b %d %H:%M:%S %Y %Z", "%b %d %H:%M:%S %Y"):
+│ +        try:
+│ +            return datetime.datetime.strptime(value, fmt)
+│ +        except ValueError:
+│ +            continue
+│ +    return None
+│
+│
+│  def main():
+│ check_cert.py
+│ @@ -81,8 +81,8 @@
+│      print(f"  Common Name:  {common_name}")
+│      print(f"  Organization: {organization}")
+│      print(f"  Serial:       {details.get('serialNumber', 'N/A')}")
+│ -    print(f"  Not before:   {not_before} ({expiry_date.strftime('%Y-%m-%d')} in YYYY-MM-DD)")
+│ -    print(f"  Not after:    {not_after} (expires {expiry_date.strftime('%Y-%m-%d')})")
+│ +    print(f"  Not before:   {not_before} ({not_before_date.strftime('%Y-%m-%d')} in YYYY-MM-DD)")
+│ +    print(f"  Not after:    {not_after} (expires {not_after_date.strftime('%Y-%m-%d')})")
+│      print(f"  SHA-256 fingerprint: {fingerprint}")
+│
+│      # Confirm the combined PEM contains both the private key and the certificate
+│ check_cert.py
+│ @@ -94,12 +94,12 @@
+│
+│      # Expired?
+│      now = datetime.datetime.now(datetime.timezone.utc)
+│ -    if expiry_date.tzinfo is None:
+│ -        expiry_date = expiry_date.replace(tzinfo=datetime.timezone.utc)
+│ -    if now <= expiry_date:
+│ -        print(f"Certificate is currently valid (expires {expiry_date.strftime('%Y-%m-%d')})")
+│ +    if not_after_date.tzinfo is None:
+│ +        not_after_date = not_after_date.replace(tzinfo=datetime.timezone.utc)
+│ +    if now <= not_after_date:
+│ +        print(f"Certificate is currently valid (expires {not_after_date.strftime('%Y-%m-%d')})")
+│      else:
+│ -        print(f"Warning: certificate expired on {expiry_date.strftime('%Y-%m-%d')}")
+│ +        print(f"Warning: certificate expired on {not_after_date.strftime('%Y-%m-%d')}")
+│
+│      print("Certificate verification successful")
+│
+All done and verified. Files created:
+
+```
+/app/ssl/server.key           2048-bit RSA key, permissions 600
+/app/ssl/server.crt           self-signed cert, 365 days,
+                              O=DevOps Team, CN=dev-internal.company.local
+/app/ssl/server.pem           key + cert combined, permissions 600
+/app/ssl/verification.txt     subject, validity dates, SHA-256 fingerprint
+/app/check_cert.py            verification script (stdlib only)
+```
+
+Verification results (real OpenSSL/script output):
+
+- Certificate subject: `O = DevOps Team, CN = dev-internal.company.local`
+- Validity: `notBefore=Nov 25 19:25:28 2026 GMT` → `notAfter=Nov 25 19:25:28 2027 GMT` (2026-11-25 → 2027-11-25)
+- SHA-256 fingerprint: `7C:DA:BF:60:DC:12:49:BB:97:0A:AE:18:EE:05:4E:60:7E:C0:7C:33:19:74:07:1B:48:C5:72:9C:4B:00:B8:67`
+- `openssl rsa -check` on the key: `RSA key ok`
+- `server.pem` confirmed to contain a valid certificate and key block (OpenSSL parses both from it)
+
+`/app/check_cert.py` runs clean and prints the CN, expiry in `YYYY-MM-DD` (2027-11-25), and "Certificate verification successful". Note: the `cryptography` package isn't installed in this environment, so the script uses the Python stdlib `ssl` module for parsing — it runs on any Python 3 without extra dependencies.
+
+session_id: local-e1049315cebe80bdff6fde95381df1be8fb5d0aa9cf09ac585e739607c6b884e

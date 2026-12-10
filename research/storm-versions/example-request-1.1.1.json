@@ -1,0 +1,12 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": "I'm writing a Wikipedia page for a topic mentioned below. Please identify and recommend some Wikipedia pages on closely related subjects. I'm looking for examples that provide insights into interesting aspects commonly associated with this topic, or examples that help me understand the typical content and structure included in Wikipedia pages for similar topics.\n    Please list the urls in separate lines.\n\n---\n\nFollow the following format.\n\nTopic of interest: ${topic}\nReasoning: Let's think step by step in order to ${produce the related_topics}. We ...\nRelated Topics: ${related_topics}\n\n---\n\nTopic of interest: Luttra Woman\nReasoning: Let's think step by step in order to"
+  }
+ ],
+ "model": "z-ai/glm-5.3-flash",
+ "max_tokens": 4000,
+ "temperature": 1.0,
+ "top_p": 0.9
+}

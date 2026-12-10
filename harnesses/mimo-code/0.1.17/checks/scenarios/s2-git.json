@@ -1,0 +1,37 @@
+{
+ "task": "Look at the repo and say \"done\" when you have read AGENTS.md. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, so nothing depends on the length.",
+ "git": true,
+ "commit": true,
+ "files": {
+  "AGENTS.md": "# Rules\nAlways answer briefly.\n",
+  "src/a.py": "print('hi')\n"
+ },
+ "title": [
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-title1",
+     "name": "StructuredOutput",
+     "arguments": "{\"title\": \"Read AGENTS.md\"}"
+    }
+   ]
+  }
+ ],
+ "replies": [
+  {
+   "reasoning": "Read it.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-g1",
+     "name": "read",
+     "arguments": "{\"file_path\": \"AGENTS.md\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "content": "done"
+  }
+ ],
+ "name": "s2-git"
+}

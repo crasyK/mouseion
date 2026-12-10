@@ -1,0 +1,16 @@
+[
+ {"label":"m1","reply":{"reasoning":"Try several calls.","content":"Checking.","tool_calls":[
+   {"id":"call_q1","name":"nosuchtool","arguments":"{\"x\": 1}"},
+   {"id":"call_q2","name":"python_repl","arguments":"{\"code\": \"print(1)\""},
+   {"id":"call_q3","name":"python_repl","arguments":"{\"code\": 5}"},
+   {"id":"call_q4","name":"python_repl","arguments":"{\"code\": \"1/0\"}"},
+   {"id":"call_q5","name":"python_repl","arguments":"{\"code\": \"print('x'*60000)\"}"}],
+   "usage":{"prompt_tokens":9000,"completion_tokens":40,"total_tokens":9040}}},
+ {"label":"m2","reply":{"reasoning":"More.","content":"","tool_calls":[
+   {"id":"call_q6","name":"python_repl","arguments":"{\"code\": \"import time; time.sleep(2); print('slept')\", \"timeout\": 1}"},
+   {"id":"call_q7","name":"python_repl","arguments":"{}"}],
+   "usage":{"prompt_tokens":9400,"completion_tokens":30,"total_tokens":9430}}},
+ {"label":"m3","reply":{"reasoning":"done","content":"Finished.","usage":{"prompt_tokens":9600,"completion_tokens":10,"total_tokens":9610}}},
+ {"label":"x4","reply":{"content":"extra four"}},
+ {"label":"x5","reply":{"content":"extra five"}}
+]

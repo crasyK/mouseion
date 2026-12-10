@@ -1,0 +1,44 @@
+handlers:
+  dg_step:
+    description: >-
+      ToolCallingReActAgent._load_thinking_messages up to the request: `replace_context` with the earlier turns of the
+      dialogue (user, assistant), the memory fragments' messages (read_memories, at most `buffer_size` fragments) and
+      the user prompt `question`; the context budget (ContextManager) must be in its normal state, else the host ends
+      the run as not rebuilt. After the turn's last round `end`.
+  dg_reply:
+    description: >-
+      ToolCallingReActAgent.act and verify on the reply: no text and no calls gives `empty_reply`; text without calls
+      gives `no_step`; calls run through the ToolPack (unknown tools, undeclared arguments dropped, the failure
+      markers of a result) and their outputs are joined as run_tools_batch does; an empty result gives
+      `empty_result`. The round's memory fragment is written (with the snapshot path when the check passed) and the
+      answer is `retry` (nothing added), or `end` when terminate ran or the round limit is reached.
+hooks:
+  - id: step
+    on: pre_request
+    run: dg_step
+    with:
+      question: "Question: {question}"                 # _REACT_USER_TEMPLATE
+      fragment_question: "Question: {question}"        # read_memories
+      thought: "Thought: {thought}"
+      action: "Action: {action}"
+      action_input: "Action Input: {action_input}"
+      observation: "Observation: {observation}"
+      snapshot: "\n[Full detail available at: {path}]"
+      snapshot_dir: /home/runner/.dbgpt/workspace/op_snapshots
+      buffer_size: 5                                   # AgentMemory's ShortTermMemory(buffer_size=5)
+      context_budget: 115904                           # ContextBudgetConfig: 120,000 less 4,096 reserved
+      warning_threshold: 0.7
+  - id: reply
+    on: post_response
+    run: dg_reply
+    with:
+      max_retry_count: 60                              # ToolCallingReActAgent(max_retry_count=60)
+      empty_reply: "The response is empty."
+      no_step: "No valid ReAct step or native tool call found. Call a supplied function with complete JSON arguments."
+      empty_result: "The current execution result is empty. Please rethink the question and background and generate a new answer.. "
+texts:
+  tool_error: "{error}"
+limits:
+  # The turn ends by terminate or the agent's round limit; the hooks say so.
+  max_steps: 1000000
+  max_tool_calls: 1000000

@@ -1,0 +1,36 @@
+{
+ "name": "s09-malformed3",
+ "task": "Run ls.\n",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-h1h1h1h1h1h1h1h1",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", "
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-h2h2h2h2h2h2h2h2",
+     "name": "shell",
+     "arguments": "not json"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-h3h3h3h3h3h3h3h3",
+     "name": "shell",
+     "arguments": ""
+    }
+   ]
+  },
+  {
+   "content": "never requested"
+  }
+ ]
+}

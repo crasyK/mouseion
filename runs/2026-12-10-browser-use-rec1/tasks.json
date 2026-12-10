@@ -1,0 +1,57 @@
+[
+ {
+  "name": "smoke",
+  "url": "http://127.0.0.1:8000/smoke.html",
+  "task": "Open http://127.0.0.1:8000/smoke.html and report the code word shown on the page."
+ },
+ {
+  "name": "click-button",
+  "url": "http://127.0.0.1:8000/miniwob/click-button.html",
+  "task": "Open http://127.0.0.1:8000/miniwob/click-button.html and do what the instruction in the box at the top of the page says. When it is done, finish with one sentence saying what you did."
+ },
+ {
+  "name": "click-link",
+  "url": "http://127.0.0.1:8000/miniwob/click-link.html",
+  "task": "Open http://127.0.0.1:8000/miniwob/click-link.html and do what the instruction in the box at the top of the page says. When it is done, finish with one sentence saying what you did."
+ },
+ {
+  "name": "enter-text",
+  "url": "http://127.0.0.1:8000/miniwob/enter-text.html",
+  "task": "Open http://127.0.0.1:8000/miniwob/enter-text.html and do what the instruction in the box at the top of the page says. When it is done, finish with one sentence saying what you did."
+ },
+ {
+  "name": "click-checkboxes",
+  "url": "http://127.0.0.1:8000/miniwob/click-checkboxes.html",
+  "task": "Open http://127.0.0.1:8000/miniwob/click-checkboxes.html and do what the instruction in the box at the top of the page says. When it is done, finish with one sentence saying what you did."
+ },
+ {
+  "name": "choose-list",
+  "url": "http://127.0.0.1:8000/miniwob/choose-list.html",
+  "task": "Open http://127.0.0.1:8000/miniwob/choose-list.html and do what the instruction in the box at the top of the page says. When it is done, finish with one sentence saying what you did."
+ },
+ {
+  "name": "login-user",
+  "url": "http://127.0.0.1:8000/miniwob/login-user.html",
+  "task": "Open http://127.0.0.1:8000/miniwob/login-user.html and do what the instruction in the box at the top of the page says. When it is done, finish with one sentence saying what you did."
+ },
+ {
+  "name": "click-tab-2",
+  "url": "http://127.0.0.1:8000/miniwob/click-tab-2.html",
+  "task": "Open http://127.0.0.1:8000/miniwob/click-tab-2.html and do what the instruction in the box at the top of the page says. When it is done, finish with one sentence saying what you did."
+ },
+ {
+  "name": "use-autocomplete",
+  "url": "http://127.0.0.1:8000/miniwob/use-autocomplete.html",
+  "task": "Open http://127.0.0.1:8000/miniwob/use-autocomplete.html and do what the instruction in the box at the top of the page says. When it is done, finish with one sentence saying what you did."
+ },
+ {
+  "name": "navigate-tree",
+  "url": "http://127.0.0.1:8000/miniwob/navigate-tree.html",
+  "task": "Open http://127.0.0.1:8000/miniwob/navigate-tree.html and do what the instruction in the box at the top of the page says. When it is done, finish with one sentence saying what you did."
+ },
+ {
+  "name": "email-inbox",
+  "url": "http://127.0.0.1:8000/miniwob/email-inbox.html",
+  "task": "Open http://127.0.0.1:8000/miniwob/email-inbox.html and do what the instruction in the box at the top of the page says. When it is done, finish with one sentence saying what you did."
+ }
+]

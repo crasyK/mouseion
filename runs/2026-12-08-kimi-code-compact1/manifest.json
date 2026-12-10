@@ -1,0 +1,28 @@
+{
+  "entry": "kimi-code/2.2.0",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/kimi-code/2.2.0/run.ts",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08), not recorded yet: env `KIMI_MODEL_MAX_CONTEXT_SIZE=100000` (shipped 262,144 → trigger 212,144; now 50,000)",
+  "based_on": "2026-11-26-kimi-code-rec1",
+  "batch": 1,
+  "night": 1,
+  "replay_args": [
+    "--window",
+    "100000"
+  ],
+  "copy_needs": "a `--window` flag (when bound and the summary's `max_tokens`); Kimi's estimate made exact (decision 26 (4))",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse"
+  ],
+  "requests_estimate": 220,
+  "recordings": []
+}

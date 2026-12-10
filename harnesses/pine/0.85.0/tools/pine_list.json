@@ -1,0 +1,43 @@
+{
+  "description": "What there is: the lists of what you have and of what pine has. Use it when your owner asks what you are watching, what is scheduled, which servers, skills, models, agents or conversations there are, how pine is set up, or how much disk space it uses. Give \"what\": one of these, or several at once. When your owner asks for a change and a list (\"add this, and show me what else there is\"), call it in the same answer as the tool that makes the change.\n- models: the models your owner has set up, as provider/model, and what each can do: what subagent takes as \"model\". For the main agent also what each model server of your owner's serves that pine does not have yet (add_model adds it)\n- sources: your event sources and subscriptions: the answer to what you are watching or subscribed to\n- mcp_servers: your MCP servers, whom each is for and whether the server's tools are in your tool list\n- schedules: what is scheduled for you, and when each is next due\n- skills: your skills and whom each is for\n- routes: pine's routes: rules for what happens when an event arrives. What agents subscribe to is not here (that is sources)\n- extensions: the extensions installed in pine, where each came from and what it brings\n- agents: pine's agents: what each is for, the model, mode, reach and what each has; with \"id\", one agent in full with the instructions\n- storage: how much disk space pine uses and where, per agent, with what pine removes by itself and after how long; and worktrees nobody works in\n- settings: pine's settings with what is in force: the answer to how pine is set up\n- conversations: the conversations you can reach (yours and agents you may hand work to; for main, every agent): which are pinned, in a group, open in a tab or working, their folder/worktree, and when each was last used; and each agent's groups\n- boards: the boards you can use and how many tasks on each are open, taken and done\nFor what another agent has (its sources, schedules, MCP servers, skills), give \"agent\": X.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "what": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "models",
+            "sources",
+            "mcp_servers",
+            "schedules",
+            "skills",
+            "routes",
+            "extensions",
+            "agents",
+            "storage",
+            "settings",
+            "conversations",
+            "boards"
+          ]
+        }
+      },
+      "agent": {
+        "type": "string",
+        "description": "another agent's id: do it for that agent, not for yourself"
+      },
+      "conversation": {
+        "type": "string",
+        "description": "another conversation's name; leave out for this one"
+      },
+      "id": {
+        "type": "string",
+        "description": "with agents: one agent in full"
+      }
+    },
+    "required": [
+      "what"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "entry": "code-puppy/0.0.971",
+  "runner": [
+    ".venv/bin/python",
+    "harnesses/code-puppy/0.0.971/run.py",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08): extra_models.json `context_length: 20000` + `max_output_tokens: 19200`, puppy.cfg `protected_token_count = 4000` (shipped: 128,000 window → 108,800 trigger, 50,000 protected); recorded 2026-12-08 night. Count R (decision 26 (4)): when to compact and how much to keep come from the recording; the summary requests and compacted contexts are the copy's.",
+  "based_on": "2026-11-27-code-puppy-rec1",
+  "batch": 1,
+  "night": 1,
+  "replay_args": [
+    "--window",
+    "20000",
+    "--protected-tokens",
+    "4000"
+  ],
+  "copy_needs": "flags for window, protected tokens and `when.min` (replay already takes both from the recording)",
+  "count_source": "R",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse"
+  ],
+  "requests_estimate": 220,
+  "recordings": [
+    {
+      "recording": "fix-git__AVF7uip",
+      "args": [
+        "--window",
+        "20000",
+        "--protected-tokens",
+        "4000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 0,
+      "trigger": "none in the recording, none fired",
+      "count_source": "R"
+    },
+    {
+      "recording": "cobol-modernization__dwsZXfA",
+      "args": [
+        "--window",
+        "20000",
+        "--protected-tokens",
+        "4000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 41,
+      "trigger": "read: 41/41 compactions where the recording's next request is a summary request (count R)",
+      "count_source": "R"
+    },
+    {
+      "recording": "make-mips-interpreter__eJ8i435",
+      "args": [
+        "--window",
+        "20000",
+        "--protected-tokens",
+        "4000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 47,
+      "trigger": "read: 47/47 compactions where the recording's next request is a summary request (count R)",
+      "count_source": "R"
+    },
+    {
+      "recording": "path-tracing-reverse__whKpkhk",
+      "args": [
+        "--window",
+        "20000",
+        "--protected-tokens",
+        "4000"
+      ],
+      "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED",
+      "compactions": 75,
+      "trigger": "read: 75/75 compactions where the recording's next request is a summary request (count R)",
+      "count_source": "R",
+      "why": "the recording ends with Code Puppy's run cut off (Harbor's time limit): no further request of the main agent"
+    }
+  ]
+}

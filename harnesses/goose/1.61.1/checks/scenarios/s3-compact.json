@@ -1,0 +1,16 @@
+{
+ "name": "s3-compact",
+ "task": "Count the files.\n",
+ "files": {"a.txt": "x\n"},
+ "replies": [
+  {"reasoning": "Run it.", "calls": [{"id": "call_c1", "name": "shell", "arguments": "{\"command\": \"echo compact-me\"}"}],
+   "usage": {"prompt_tokens": 229960, "completion_tokens": 40, "total_tokens": 230000}},
+  {"reasoning": "Again.", "content": "One more look.", "calls": [{"id": "call_c2", "name": "shell", "arguments": "{\"command\": \"ls\"}"}],
+   "usage": {"prompt_tokens": 9000, "completion_tokens": 20, "total_tokens": 9020}},
+  {"reasoning": "r", "content": "Done: one file.", "usage": {"prompt_tokens": 9100, "completion_tokens": 20, "total_tokens": 9120}}
+ ],
+ "compact": [
+  {"reasoning": "Summarise.", "content": "```json\n{\n  \"user_intent\": [\"Count the files\", \"\"],\n  \"technical_concepts\": [],\n  \"files\": [{\"path\": \"a.txt\", \"summary\": \"one line\", \"key_code\": \"x\\n```inner```\"}, \"b.txt\"],\n  \"errors_and_fixes\": [{\"error\": \"none\", \"fix\": 1}],\n  \"problem_solving\": [],\n  \"user_messages\": [\"Count the files.\"],\n  \"pending_tasks\": [\"report\"],\n  \"current_work\": \"ran echo\",\n  \"next_step\": \"  \"\n}\n```",
+   "usage": {"prompt_tokens": 230100, "completion_tokens": 300, "total_tokens": 230400}}
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "name": "s06-stuck-error",
+ "task": "List the folder.\n",
+ "replies": [
+  {
+   "reasoning": "w0",
+   "calls": [
+    {
+     "id": "call_w0",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo warm 0\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w1",
+   "calls": [
+    {
+     "id": "call_w1",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo warm 1\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w2",
+   "calls": [
+    {
+     "id": "call_w2",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo warm 2\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w3",
+   "calls": [
+    {
+     "id": "call_w3",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo warm 3\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "w4",
+   "calls": [
+    {
+     "id": "call_w4",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo warm 4\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "again",
+   "content": "Trying.",
+   "calls": [
+    {
+     "id": "call_s0",
+     "name": "terminal",
+     "arguments": "{\"command\":\"ls\",\"bogus\":1,\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "again",
+   "content": "Trying.",
+   "calls": [
+    {
+     "id": "call_s1",
+     "name": "terminal",
+     "arguments": "{\"command\":\"ls\",\"bogus\":1,\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "again",
+   "content": "Trying.",
+   "calls": [
+    {
+     "id": "call_s2",
+     "name": "terminal",
+     "arguments": "{\"command\":\"ls\",\"bogus\":1,\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "again",
+   "content": "Trying.",
+   "calls": [
+    {
+     "id": "call_s3",
+     "name": "terminal",
+     "arguments": "{\"command\":\"ls\",\"bogus\":1,\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "again",
+   "content": "Trying.",
+   "calls": [
+    {
+     "id": "call_s4",
+     "name": "terminal",
+     "arguments": "{\"command\":\"ls\",\"bogus\":1,\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "end",
+   "content": "Giving up."
+  }
+ ]
+}

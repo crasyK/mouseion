@@ -1,0 +1,43 @@
+{
+ "note": "Background jobs: a command over its timeout moves to the background; one started in the background; the completion notice arrives while the turn runs; job_output.",
+ "task": "Run the slow build.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_j1",
+     "name": "bash",
+     "args": "{\"description\": \"Slow\", \"command\": \"sleep 2; echo built\", \"timeoutMs\": 500}"
+    },
+    {
+     "id": "call_j2",
+     "name": "bash",
+     "args": "{\"description\": \"Bg\", \"command\": \"echo bg-done\", \"run_in_background\": true}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_j3",
+     "name": "bash",
+     "args": "{\"description\": \"Wait\", \"command\": \"sleep 3\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_j4",
+     "name": "job_list",
+     "args": "{}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Built."
+   ]
+  }
+ ]
+}

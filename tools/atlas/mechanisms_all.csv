@@ -1,0 +1,850 @@
+set,entry,family,mechanism,status,evidence,note
+coding,cline,arguments,AR-aliases,exercised,NOTES gap 6,schema unions accept alias member names
+coding,openclaw,arguments,AR-aliases,exercised,names.ts; NOTES gap 8,
+coding,opencode,arguments,AR-aliases,exercised,harness.yaml tool aliases (bash to shell); NOTES gap 3,note appended to result
+coding,openhands-sdk,arguments,AR-aliases,exercised,harness.yaml hook oh-calls; tools.py normalize_tool_call,
+coding,hermes,arguments,AR-dedupe-calls,exercised,run.py ReplyCheck; NOTES gap 5,duplicate calls removed before running
+coding,cline,arguments,AR-drop-malformed,exercised,NOTES gap 5 / research corrections 5,unrepairable text shown as {} and answered with parse error
+coding,codex,arguments,AR-drop-malformed,exercised,harness.yaml texts malformed_arguments; NOTES gap 5,unparsable text answered with parse error; sent back as is
+coding,fx,arguments,AR-drop-malformed,exercised,harness.yaml texts malformed_arguments; NOTES how it maps (argument text),non-object text answered with failure; sent back as {}
+coding,goose,arguments,AR-drop-malformed,exercised,SPEC-DIFF GO4; NOTES gap 4,"unusable calls, incl. a length reply, shown as fixed name with {}"
+coding,kilo,arguments,AR-drop-malformed,exercised,harness.yaml hooks input/reject (pre_check),non-object text failed; sent back as value wrapper
+coding,mimo-code,arguments,AR-drop-malformed,exercised,harness.yaml hooks invalid-calls/invalid-input,unknown or unparsable call rewritten to hidden invalid tool
+coding,mistral-vibe,arguments,AR-drop-malformed,exercised,NOTES gaps 5 and 6,unparsable or non-object sent back as {}
+coding,omp,arguments,AR-drop-malformed,exercised,NOTES gap 11,calls of a cut-off reply answered not executed
+coding,pi,arguments,AR-drop-malformed,exercised,harness.yaml texts malformed_arguments; NOTES gap 3,unparsable call answered with error; sent back as {}
+specialized,browser-use,arguments,AR-drop-malformed,exercised,NOTES gap 2 (INVALID_JSON),unreadable arguments answered without running
+specialized,vanna,arguments,AR-drop-malformed,exercised,wire; V2,nameless calls dropped
+specialized,chatdev,arguments,AR-empty-on-malformed,exercised,gap 5,a text that isn't a JSON object runs with {}
+coding,code-puppy,arguments,AR-input-normalize,exercised,harness.yaml hook args; SPEC-DIFF PU1,history shows validated arguments (order defaults coercions)
+specialized,nod,arguments,AR-input-normalize,exercised,nod_card_aside (pre_check modify); N4,presentation set aside before the check
+coding,cline,arguments,AR-json-repair,exercised,harness.yaml hook cline-arguments; SPEC-DIFF CL3,jsonrepair; repaired text shown back
+coding,code-puppy,arguments,AR-json-repair,exercised,NOTES gap 2,json_repair; replay from recording; live partial
+coding,dsh,arguments,AR-json-repair,exercised,NOTES gap 8,pi-ai repair; repaired arguments shown
+coding,goose,arguments,AR-json-repair,exercised,harness.yaml hook goose-args; NOTES research corrections,fences tags double encoding control characters repaired
+coding,hermes,arguments,AR-json-repair,documented,NOTES gap 3; SPEC-DIFF D2,repaired argument text for unparseable calls; not rebuilt
+coding,kimi-code,arguments,AR-json-repair,exercised,harness.yaml hook kimi-parse (pre_check),empty or unparsable text becomes {}
+coding,mimo-code,arguments,AR-json-repair,exercised,harness.yaml handler mimo_calls (\u-escape repair),
+coding,minimax-code,arguments,AR-json-repair,exercised,wire.ts parseStreamingJson; NOTES gap 8,partial-JSON completion; {} for non-JSON
+coding,omp,arguments,AR-json-repair,exercised,vendor/json-parse.ts; harness.yaml hook omp-arguments,relaxed parser; diagnostic object when unrepairable
+coding,openhands-sdk,arguments,AR-json-repair,exercised,harness.yaml hook oh-args; tools.py fix_malformed_tool_arguments,JSON in strings; chunked strings; control chars
+coding,prime-agent,arguments,AR-json-repair,exercised,harness.yaml hook arguments; partial_json.rs,
+coding,qwen-code,arguments,AR-json-repair,exercised,harness.yaml hook repair (pre_check),unclosed string; jsonrepair; {}; repaired text sent back
+specialized,gpt-researcher,arguments,AR-json-repair,exercised,gptr.loads (json_repair); gap 5,free-text answer read as JSON
+specialized,little-coder,arguments,AR-json-repair,exercised,pi's JSON repair (minimax-code wire),
+specialized,prospero,arguments,AR-json-repair,exercised,prospero_repair; gap 4,repaired arguments sent back
+specialized,rd-agent,arguments,AR-json-repair,exercised,rd_text.json_parse; gap 4,code blocks and Python booleans fixed before parsing
+coding,code-puppy,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none; NOTES gap 3,nested objects accepted as any object
+coding,codex,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none; SPEC-DIFF X4,no schema check; serde parse into handler structs
+coding,continue-cli,arguments,AR-lenient-check,exercised,harness.yaml check_arguments required; SPEC-DIFF CN3,only required parameters checked
+coding,fx,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none; NOTES gap 4,each tool decodes its own arguments
+coding,goose,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none; SPEC-DIFF GO5,tools deserialise with serde
+coding,hermes,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none; SPEC-DIFF D1,no schema check; tools answer in own words
+coding,mini-swe-agent,arguments,AR-lenient-check,exercised,harness.yaml check_arguments required,only command presence
+coding,minimax-code,arguments,AR-lenient-check,exercised,NOTES Status (validator lets unknown members through),
+coding,swe-agent,arguments,AR-lenient-check,exercised,harness.yaml check_arguments required,names only; types unchecked
+coding,trae-agent,arguments,AR-lenient-check,exercised,harness.yaml check_arguments none,
+specialized,browser-use,arguments,AR-lenient-check,exercised,tools.validate (Pydantic lax),
+specialized,rd-agent,arguments,AR-lenient-check,exercised,rd_text.validate_target; gap 4,pydantic's lax types
+coding,goose,arguments,AR-name-repair,exercised,harness.yaml hook goose-names; NOTES gap 5,mangled prefixed names recovered; unknown names sanitised later
+coding,hermes,arguments,AR-name-repair,exercised,harness.yaml hook reply_check; run.py ReplyCheck; SPEC-DIFF D3,mistyped tool names repaired
+coding,kilo,arguments,AR-name-repair,exercised,harness.yaml hook tool-names (kilo_tool_names),trimmed and lower-cased
+coding,openclaw,arguments,AR-name-repair,exercised,harness.yaml hook openclaw-names; names.ts,trimmed; case; structured names
+coding,openhands-sdk,arguments,AR-name-repair,exercised,tools.py normalize_tool_call / _infer_file_editor_command,XML-tailed names; command prefixes rewritten to another tool
+coding,trae-agent,arguments,AR-name-repair,exercised,harness.yaml name_match normalized; hook trae_reply modify,case and underscores ignored
+coding,cline,arguments,AR-own-wording,exercised,harness.yaml texts unknown_tool; NOTES gap 6,Zod prettified errors and SDK no-such-tool wording
+coding,code-puppy,arguments,AR-own-wording,exercised,harness.yaml hook reject; NOTES gap 3 / gap 13,pydantic error list; repr-quoted unknown tool name
+coding,codex,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 4,serde parse messages
+coding,continue-cli,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 7,required-parameter and tool preprocess errors
+coding,dsh,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES how it maps (engine texts),dsh validator reasons
+coding,fx,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 4,tool's own errors and failure JSON
+coding,gemini-cli,arguments,AR-own-wording,exercised,harness.yaml texts invalid_arguments; NOTES gap 5,ajv first-error message
+coding,goose,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES how it maps (texts),Goose and serde error wording
+coding,hermes,arguments,AR-own-wording,exercised,harness.yaml texts,unknown-tool list and CPython JSON error wording
+coding,kilo,arguments,AR-own-wording,exercised,harness.yaml texts; kilo.ts liveReasons,
+coding,kimi-code,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 11,
+coding,mimo-code,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 6,
+coding,minimax-code,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gap 21,
+coding,mistral-vibe,arguments,AR-own-wording,exercised,harness.yaml texts (JSON envelopes),
+coding,omp,arguments,AR-own-wording,exercised,harness.yaml texts; tools.ts suggestion,unknown-tool suggestion
+coding,openclaw,arguments,AR-own-wording,exercised,harness.yaml texts,
+coding,opencode,arguments,AR-own-wording,exercised,harness.yaml texts (JSON envelopes); NOTES gap 5,
+coding,openhands-sdk,arguments,AR-own-wording,exercised,harness.yaml texts; hook oh-reject; tools.py validate,pydantic-worded errors
+coding,pi,arguments,AR-own-wording,exercised,harness.yaml texts; run.ts reasons,pi-schema reasons
+coding,prime-agent,arguments,AR-own-wording,exercised,validation.rs (reject with Prime's message),
+coding,qwen-code,arguments,AR-own-wording,exercised,harness.yaml texts; NOTES gaps 5 and 6,unknown-tool suggestions by edit distance
+coding,swe-agent,arguments,AR-own-wording,exercised,tools.py parse_reply error texts,
+coding,trae-agent,arguments,AR-own-wording,exercised,harness.yaml texts,
+specialized,browser-use,arguments,AR-own-wording,exercised,tools.validate; NOTES gap 9,Pydantic's validation texts
+specialized,little-coder,arguments,AR-own-wording,exercised,texts.invalid_arguments (pi's),
+specialized,nod,arguments,AR-own-wording,exercised,pi's argument check texts,
+specialized,pine,arguments,AR-own-wording,exercised,pi's argument validation texts (pi entry's),
+specialized,prospero,arguments,AR-own-wording,exercised,prospero_args (argserror),
+specialized,vanna,arguments,AR-own-wording,exercised,pydantic error text; V1,
+coding,fx,arguments,AR-structure-repair,exercised,harness.yaml hook fx-args; NOTES gap 5,missing discriminator inferred or wrapper unwrapped; shown repaired
+specialized,vanna,arguments,AR-structure-repair,exercised,wire; V2,malformed or non-object arguments wrapped
+coding,qwen-code,arguments,AR-text-calls,documented,NOTES gap 10,tool calls written as XML text are parsed and run
+specialized,agentlab,arguments,AR-text-calls,exercised,<action> parsed from text; gap 2,
+specialized,dbgpt,arguments,AR-text-calls,exercised,parse_current_step; D4,a text ReAct fallback when the reply has no native call
+coding,cline,arguments,AR-type-coercion,exercised,NOTES gap 6,strings for lists/numbers accepted; extra keys stripped
+coding,code-puppy,arguments,AR-type-coercion,exercised,NOTES gap 3,pydantic lax coercion
+coding,goose,arguments,AR-type-coercion,exercised,harness.yaml hook goose-args,arguments coerced by the schema; shown modified
+coding,hermes,arguments,AR-type-coercion,documented,NOTES gap 4,string numbers coerced before tools; tools stubbed
+coding,mimo-code,arguments,AR-type-coercion,exercised,harness.yaml hooks zod/zod-strip,members stripped; offset/limit coerced
+coding,omp,arguments,AR-type-coercion,exercised,harness.yaml hook omp-arguments; tools.ts normaliser,nulls; unknown keys; coercions
+coding,openclaw,arguments,AR-type-coercion,exercised,harness.yaml hook openclaw-coerce; coerce.ts,
+coding,opencode,arguments,AR-type-coercion,exercised,harness.yaml hook repair; repair.ts,string numbers/booleans; stringified objects; drops unknown keys
+coding,openhands-sdk,arguments,AR-type-coercion,exercised,tools.py validate (_coerce),pydantic lax coercion
+coding,pi,arguments,AR-type-coercion,documented,NOTES gap 4,type coercion and edit-argument shape repair before check
+coding,prime-agent,arguments,AR-type-coercion,exercised,harness.yaml hook arguments; validation.rs,
+specialized,little-coder,arguments,AR-type-coercion,exercised,lc_coerce; gap 7,
+coding,gemini-cli,arguments,AR-unknown-tool-suggest,exercised,wire.ts toolSuggestion; NOTES gap 6,Levenshtein suggestions after unknown tool
+coding,opencode,compaction-cut,CC-at-user-or-turn,documented,NOTES gap 7 (kept tails not ported),kept tail of turns when several user messages
+coding,pi,compaction-cut,CC-at-user-or-turn,exercised,harness.yaml cut at turn; compaction.ts,cut at nearest user or assistant message
+coding,prime-agent,compaction-cut,CC-at-user-or-turn,exercised,boundary.rs (split-turn prefix),
+coding,dsh,compaction-cut,CC-call-result-intact,exercised,NOTES gap 7,cut moved back to keep a call with its results
+coding,mistral-vibe,compaction-cut,CC-call-result-intact,exercised,compaction.py rebuilt context,in-flight reply and results kept verbatim or reduced
+coding,qwen-code,compaction-cut,CC-call-result-intact,exercised,compaction.ts (in-flight call kept),
+coding,cline,compaction-cut,CC-keep-head,exercised,SPEC-DIFF CL4; NOTES gap 3,task kept as first user message
+coding,code-puppy,compaction-cut,CC-keep-head,exercised,NOTES how it maps (keep 0),first message kept before the summary
+coding,codex,compaction-cut,CC-keep-head,exercised,NOTES gap 1 / gap 6,initial context messages re-sent after compaction
+coding,goose,compaction-cut,CC-keep-head,exercised,harness.yaml hook goose-compact continuation; NOTES how it maps,summary plus continuation line plus the task kept
+coding,hermes,compaction-cut,CC-keep-head,documented,NOTES gap 7; SPEC-DIFF D4,first three messages kept as one-line summaries
+coding,kimi-code,compaction-cut,CC-keep-head,exercised,harness.yaml hook kimi-compaction kept_max_tokens; compaction.ts,user's own messages kept; head and tail with elision
+coding,mistral-vibe,compaction-cut,CC-keep-head,exercised,compaction.py rebuilt context,earlier user messages kept before the summary
+coding,cline,compaction-cut,CC-keep-recent-messages,exercised,NOTES gap 3,last three assistant texts kept
+coding,dsh,compaction-cut,CC-keep-recent-messages,exercised,NOTES gap 7 / research corrections 2,newest message kept
+coding,gemini-cli,compaction-cut,CC-keep-recent-messages,documented,NOTES gap 15,environment plus summary plus ack plus tail; not modelled
+coding,omp,compaction-cut,CC-keep-recent-messages,exercised,harness.yaml hook omp-maintenance,newest turn kept
+specialized,browser-use,compaction-cut,CC-keep-recent-messages,exercised,side.cut_of,keeps the last two responses
+specialized,deerflow,compaction-cut,CC-keep-recent-messages,exercised,keep 10 messages,
+coding,aider,compaction-cut,CC-keep-recent-tokens,exercised,run.py Chat.summarize_real / Replay.split,token split point; tail kept if it fits; recursive
+coding,code-puppy,compaction-cut,CC-keep-recent-tokens,exercised,harness.yaml hook compaction protected_tokens,protected token tail kept
+coding,hermes,compaction-cut,CC-keep-recent-tokens,documented,NOTES gap 7,token-budgeted tail kept
+coding,kilo,compaction-cut,CC-keep-recent-tokens,documented,NOTES gap 12,
+coding,openclaw,compaction-cut,CC-keep-recent-tokens,documented,NOTES gap 14,
+coding,pi,compaction-cut,CC-keep-recent-tokens,exercised,harness.yaml cut tokens 20000,
+coding,prime-agent,compaction-cut,CC-keep-recent-tokens,exercised,boundary.rs,
+coding,codex,compaction-cut,CC-user-messages,exercised,harness.yaml hook codex-compaction user_message_max_tokens; SPEC-DIFF X6,keeps only user messages (newest first) within a token budget
+coding,fx,compaction-cut,CC-user-messages,documented,NOTES gap 14,checkpoint keeps exact user messages and final replies; not built
+specialized,browser-use,compaction-method,CM-archive-pointer,exercised,side.CHECKPOINT; NOTES gap 5,history archived to a file the checkpoint names
+coding,mimo-code,compaction-method,CM-checkpoint-rebuild,documented,NOTES gap 19; hook rebuild description,context rebuilt from a checkpoint file a side agent wrote
+coding,pi,compaction-method,CM-file-lists,exercised,compaction.ts read-files/modified-files lists,summary carries lists of files read and modified
+coding,openclaw,compaction-method,CM-incremental-summary,documented,NOTES gap 14 (merge request),
+coding,opencode,compaction-method,CM-incremental-summary,exercised,compaction.ts prompt_update,
+coding,pi,compaction-method,CM-incremental-summary,exercised,compaction.ts (update prompt with previous summary),
+coding,openclaw,compaction-method,CM-memory-flush,documented,NOTES gap 14,a turn to save notes to memory before compacting
+coding,dsh,compaction-method,CM-prune-old-results,exercised,harness.yaml hook dsh-reply prune; dsh-prune; SPEC-DIFF DS3,large results pruned in place (head and tail) on compaction
+coding,gemini-cli,compaction-method,CM-prune-old-results,exercised,wire.ts mask; SPEC-DIFF GC2; NOTES gap 3,old tool outputs masked or collapsed persistently at turn start
+coding,hermes,compaction-method,CM-prune-old-results,documented,NOTES gap 7,old tool output demoted in the kept tail
+coding,kilo,compaction-method,CM-prune-old-results,documented,NOTES gap 12,old tool outputs replaced by a placeholder
+coding,minimax-code,compaction-method,CM-prune-old-results,documented,NOTES gap 13,large tool results archived in place
+coding,dsh,compaction-method,CM-restore-after,exercised,SPEC-DIFF DS2; NOTES gap 7,runtime snapshot sent again if compacted away
+coding,goose,compaction-method,CM-restore-after,exercised,NOTES research corrections (compaction),current turn context re-added after the summary
+coding,hermes,compaction-method,CM-restore-after,documented,NOTES gap 7,system prompt rebuilt after compaction
+coding,kimi-code,compaction-method,CM-restore-after,exercised,harness.yaml hook kimi-compaction with,TODO list; event-log pointer; reminders restated
+coding,minimax-code,compaction-method,CM-restore-after,exercised,NOTES gap 5; hook mcode-compact with,todo appendix; session folder; task and session reminder re-added
+coding,qwen-code,compaction-method,CM-restore-after,exercised,compaction.ts; wire.ts (restored files),recently read files restored after summary
+coding,cline,compaction-method,CM-rule-summary,exercised,SPEC-DIFF CL4; NOTES gap 3,programmatic notice summarising dropped tool activity; no model call
+specialized,agentlab,compaction-method,CM-shrink-to-budget,documented,fit_tokens; gap 7,prompt shrunk over 40000 tokens (not reached)
+coding,omp,compaction-method,CM-speculative,exercised,harness.yaml hook omp-maintenance; NOTES gap 6,background summary started early; spliced in later or discarded
+coding,codex,compaction-method,CM-summary-check,exercised,NOTES gap 6,overflowing summary request drops oldest item and retries; not provoked
+coding,dsh,compaction-method,CM-summary-check,exercised,NOTES gap 7,a summary not smaller than the span or empty ends the run
+coding,gemini-cli,compaction-method,CM-summary-check,documented,NOTES gap 15,compression verify request; not modelled
+coding,goose,compaction-method,CM-summary-check,documented,NOTES gap 7,"summary without text, with calls or cut falls back to standalone"
+coding,kimi-code,compaction-method,CM-summary-check,exercised,compaction.ts,cut-off or empty summary: drop oldest; ask again
+coding,minimax-code,compaction-method,CM-summary-check,exercised,NOTES gap 5,cut-off summary asked again; empty reply means no compaction
+coding,mistral-vibe,compaction-method,CM-summary-check,exercised,compaction.py cut-off retry; empty summary fallback,
+coding,openclaw,compaction-method,CM-summary-check,documented,NOTES gap 14 (safeguard audits),
+coding,opencode,compaction-method,CM-summary-check,exercised,compaction.ts nudge (headings missing),
+coding,prime-agent,compaction-method,CM-summary-check,exercised,boundary.rs (shorter-summary retry),
+coding,codex,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook codex-compaction prompt; SPEC-DIFF X6,history plus prompt without tools; summary prefixed
+coding,continue-cli,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook cn-compact prompt; NOTES gap 8,conversation plus prompt (tools kept); summary alone remains as assistant message
+coding,dsh,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook dsh-reply instruction/preamble,span summarised into a framed checkpoint; tools sent
+coding,goose,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook goose-compact request,same request plus instruction; JSON summary rendered by template
+coding,kimi-code,compaction-method,CM-summary-in-thread,exercised,compaction.ts; harness.yaml hook kimi-compaction,whole history plus instruction
+coding,minimax-code,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook mcode-compact; NOTES gap 5,checkpoint request is main request plus instruction; nothing kept
+coding,mistral-vibe,compaction-method,CM-summary-in-thread,exercised,compaction.py in-context request,newest results stubbed; instruction last
+coding,omp,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook omp-maintenance,handoff request on the conversation; no tool use
+coding,opencode,compaction-method,CM-summary-in-thread,exercised,compaction.ts (summary prompt appended to unchanged thread),checkpoint replaces all; keep 0
+coding,qwen-code,compaction-method,CM-summary-in-thread,exercised,harness.yaml hook compaction; compaction.ts,cache-sharing request on the main prefix
+coding,aider,compaction-method,CM-summary-side-request,exercised,summary.yaml; run.py Chat.summarize_all,summary from a background thread; applied only if race allows
+coding,cline,compaction-method,CM-summary-side-request,documented,NOTES research corrections 1,agentic summary request for known models; not on this route
+coding,code-puppy,compaction-method,CM-summary-side-request,exercised,compaction.py; NOTES how it maps,host-built summary request over a transcript
+coding,gemini-cli,compaction-method,CM-summary-side-request,documented,NOTES gap 15,compression summary request; unreachable through KIT
+coding,goose,compaction-method,CM-summary-side-request,documented,NOTES gap 7,standalone summary over history as text; also after a bad in-thread summary
+coding,hermes,compaction-method,CM-summary-side-request,documented,NOTES gap 7; SPEC-DIFF D4,summary request without system or tools; not built
+coding,kilo,compaction-method,CM-summary-side-request,documented,NOTES gap 13,only when a window is configured
+coding,mistral-vibe,compaction-method,CM-summary-side-request,exercised,compaction.py standalone summarizer,fallback: transcript; no tools
+coding,openclaw,compaction-method,CM-summary-side-request,documented,NOTES gap 14,
+coding,opencode,compaction-method,CM-summary-side-request,documented,NOTES gap 7 (text-transcript form not ported),shrinking transcript fallback without tools
+coding,pi,compaction-method,CM-summary-side-request,exercised,compaction.ts PiCompactor.compact,own system prompt; no tools; split-turn prefix request
+coding,prime-agent,compaction-method,CM-summary-side-request,exercised,boundary.rs,history and prefix summaries at once
+coding,qwen-code,compaction-method,CM-summary-side-request,documented,NOTES gap 7 (cold form not ported),own system prompt; no tools
+specialized,browser-use,compaction-method,CM-summary-side-request,exercised,side.SUMMARY_PROMPT; Replay.compact,
+specialized,dbgpt,compaction-method,CM-summary-side-request,documented,ContextManager layer 3; D5,not reached
+specialized,deerflow,compaction-method,CM-summary-side-request,exercised,summary.yaml via harness_binding,
+coding,continue-cli,compaction-method,CM-transient-prune,exercised,wire.ts prune; SPEC-DIFF CN4; NOTES gap 9,newest history dropped for one request only when it does not fit
+specialized,open-deep-research,compaction-method,CM-trim-tail,exercised,odr_compress_retry (replace_context),ODR's trim of the latest messages
+coding,qwen-code,compaction-trigger,CT-idle,documented,NOTES gap 7,compaction after a period of user inactivity
+coding,cline,compaction-trigger,CT-length-cutoff,exercised,harness.yaml hook cline-reply; NOTES gap 3,compaction at the first text-only reply cut at the output limit
+coding,pi,compaction-trigger,CT-length-cutoff,exercised,harness.yaml hook after_answer; compaction.ts afterAnswerDecision,reply cut off at output limit: drop it; compact; ask again
+coding,prime-agent,compaction-trigger,CT-model-requested,documented,NOTES gap 9,the model asks for compaction from its tool
+coding,cline,compaction-trigger,CT-overflow,exercised,harness.yaml hook cline-reply; NOTES gap 3,after a provider overflow once per run; replay from recording
+coding,dsh,compaction-trigger,CT-overflow,exercised,harness.yaml hook dsh-reply; NOTES gap 7,after a context overflow; one per reply
+coding,fx,compaction-trigger,CT-overflow,documented,NOTES gap 14,after a provider overflow; not built
+coding,goose,compaction-trigger,CT-overflow,documented,NOTES gap 7,standalone compaction after a context-length error; not built
+coding,hermes,compaction-trigger,CT-overflow,documented,NOTES gap 10,context overflow recovery; not covered
+coding,kimi-code,compaction-trigger,CT-overflow,documented,NOTES gap 6 (not ported),
+coding,mistral-vibe,compaction-trigger,CT-overflow,documented,NOTES gap 8 (refusal path not ported),
+coding,openclaw,compaction-trigger,CT-overflow,documented,NOTES gap 14,
+coding,opencode,compaction-trigger,CT-overflow,documented,NOTES gap 10,overflow compaction after context-too-long error
+coding,pi,compaction-trigger,CT-overflow,documented,NOTES Compaction (not covered: provider overflow recovery),
+coding,prime-agent,compaction-trigger,CT-overflow,documented,NOTES gap 8,compact and re-issue the turn once
+coding,qwen-code,compaction-trigger,CT-overflow,documented,NOTES gap 7 (reactive compaction not ported),
+specialized,open-deep-research,compaction-trigger,CT-overflow,exercised,overflow scenario,a compression's token-limit 400 → trim and resend
+coding,cline,compaction-trigger,CT-tokens,documented,NOTES research corrections 1; gap 14,auto compaction for known models only; never runs on this route
+coding,code-puppy,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction when tokens; NOTES gap 6,token estimate at a fraction of the window; count read from recording
+coding,codex,compaction-trigger,CT-tokens,exercised,harness.yaml hook codex-compaction when tokens; NOTES compaction proof,last total_tokens plus bytes/4 of later items
+coding,continue-cli,compaction-trigger,CT-tokens,exercised,harness.yaml hook cn-compact when tokens; count.ts; NOTES gap 8,o200k count before a request and after tool results
+coding,dsh,compaction-trigger,CT-tokens,documented,NOTES gap 7,pressure trigger before a step at a window fraction; not ported
+coding,fx,compaction-trigger,CT-tokens,documented,NOTES gap 14,only with a known window; not built
+coding,gemini-cli,compaction-trigger,CT-tokens,exercised,run.ts Gemini.turnStart; NOTES gap 3,masking past estimated-token thresholds; collapsing past a history size
+coding,goose,compaction-trigger,CT-tokens,exercised,harness.yaml hook goose-compact threshold/token_limit; NOTES gap 8,reported total plus local estimate above min of fraction and cap
+coding,hermes,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction; run.py Compactor; NOTES gap 7,last usage plus rough count against window share; compaction not built
+coding,kilo,compaction-trigger,CT-tokens,documented,NOTES gap 12,payload size above threshold
+coding,kimi-code,compaction-trigger,CT-tokens,exercised,harness.yaml hook kimi-compaction (when tokens),
+coding,mimo-code,compaction-trigger,CT-tokens,exercised,harness.yaml hook rebuild (when tokens),reported total reaches usable window
+coding,minimax-code,compaction-trigger,CT-tokens,exercised,harness.yaml hook mcode-compact (when tokens),
+coding,mistral-vibe,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction (when tokens),reported total plus corrected byte estimate
+coding,omp,compaction-trigger,CT-tokens,exercised,harness.yaml hook omp-maintenance; NOTES gap 6,blocking handoff past window minus reserve
+coding,openclaw,compaction-trigger,CT-tokens,documented,NOTES gap 14,
+coding,opencode,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction (when tokens window 0.85),reported usage plus chars/4
+coding,pi,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction (pre_request when tokens),usage plus chars/4 above window minus reserve
+coding,qwen-code,compaction-trigger,CT-tokens,exercised,harness.yaml hook compaction (when tokens),
+specialized,browser-use,compaction-trigger,CT-tokens,exercised,side.Trigger,characters or tokens over a threshold
+specialized,dbgpt,compaction-trigger,CT-tokens,documented,ContextManager layers by token share; D5,not reached on BIRD
+specialized,deerflow,compaction-trigger,CT-tokens,exercised,DeerFlowSummarization; gap 1,32000 counted tokens (DeerFlow's own count)
+specialized,little-coder,compaction-trigger,CT-tokens,documented,context-watchdog 80 %; gap 6,not ported (never reached)
+coding,aider,compaction-trigger,CT-turn-boundary,exercised,run.py Chat.summarize_start (move_back); NOTES gap 6,history over a token threshold when the turn moves into history
+coding,pi,compaction-trigger,CT-turn-boundary,exercised,harness.yaml hook after_run (stop when tokens),threshold check after the run's last reply
+coding,prime-agent,compaction-trigger,CT-turn-boundary,exercised,harness.yaml hook turn-boundary (stop); boundary.rs,after the run; also after a failed reply
+coding,minimax-code,end-rule,ER-broken-stream,exercised,harness.yaml hook mcode-reply; NOTES gap 17,stream broken after output ends the run
+coding,cline,end-rule,ER-completion-tool,exercised,harness.yaml post_tool cline-after-tool; SPEC-DIFF CL1,run ends after the turn submit_and_exit succeeded
+coding,continue-cli,end-rule,ER-completion-tool,exercised,harness.yaml hook cn-after; SPEC-DIFF CN6,Exit or AskQuestion ends the run after the batch
+coding,gemini-cli,end-rule,ER-completion-tool,exercised,generalist.yaml hook complete-task,sub-agent ends on a successful complete_task
+coding,openhands-sdk,end-rule,ER-completion-tool,exercised,harness.yaml hook oh-finish (core_end),
+coding,trae-agent,end-rule,ER-completion-tool,exercised,harness.yaml hook trae_reply (task_done end),ends before any call runs
+specialized,browser-use,end-rule,ER-completion-tool,exercised,tools finish / finish_from_repl,
+specialized,open-deep-research,end-rule,ER-completion-tool,exercised,ResearchComplete; gap 10,
+coding,openhands-sdk,end-rule,ER-context-overflow,documented,NOTES gap 9,context-length error ends the run
+coding,swe-agent,end-rule,ER-context-overflow,documented,NOTES Status s06-context,context-length error ends the run
+specialized,dr-tulu2,end-rule,ER-context-overflow,documented,host (overlong prompt),
+specialized,open-deep-research,end-rule,ER-context-overflow,exercised,odr_report_failed,report token-limit 400 → fixed error report
+coding,aider,end-rule,ER-continue-cap,exercised,harness.yaml hook reply max_reflections; limits.max_continues,a cap on host follow-up messages per turn ends the turn
+coding,swe-agent,end-rule,ER-cost-limit,documented,NOTES Status s08-costlimit,
+specialized,gpt-researcher,end-rule,ER-empty-context-abstain,exercised,gptr_report deny,no context → abstention text instead of a report
+coding,aider,end-rule,ER-endpoint-error,exercised,run.py GaveUp; SPEC-DIFF A5,a non-retryable endpoint error ends the turn/run
+coding,cline,end-rule,ER-endpoint-error,exercised,harness.yaml hook cline-reply; NOTES mapping,a failed reply after retries ends the run
+coding,codex,end-rule,ER-endpoint-error,exercised,harness.yaml hook codex-stream; NOTES gap 7 / for the user 1,4xx or Nth failed attempt ends the run; failed compaction too
+coding,continue-cli,end-rule,ER-endpoint-error,exercised,harness.yaml hook cn-reply,failed request not retried ends the run
+coding,dsh,end-rule,ER-endpoint-error,exercised,NOTES gap 6 / gap 15,non-retryable failure or idle stream ends the run
+coding,fx,end-rule,ER-endpoint-error,exercised,NOTES gap 9 / how it maps (run end),other 4xx or rejected stream ends the run
+coding,gemini-cli,end-rule,ER-endpoint-error,exercised,harness.yaml hook gemini-reply; NOTES what it sends,any other error ends the run
+coding,goose,end-rule,ER-endpoint-error,exercised,harness.yaml hook goose-reply,request given up after retries or stream error ends the run
+specialized,open-deep-research,end-rule,ER-endpoint-error,documented,gap 12,any error in research ends the phase; report still written
+specialized,vanna,end-rule,ER-endpoint-error,exercised,HostEnd; V3,other errors end the question
+specialized,agentlab,end-rule,ER-environment-done,exercised,gap 12,the environment ends the episode (reward)
+coding,code-puppy,end-rule,ER-format-error-streak,exercised,harness.yaml hook reply output_retries; NOTES gap 10,the 4th no-output reply ends the run
+coding,dsh,end-rule,ER-format-error-streak,exercised,harness.yaml hook dsh-reply; NOTES gap 8,arguments unparseable even repaired end the run
+coding,fx,end-rule,ER-format-error-streak,exercised,harness.yaml hook fx-malformed-stop,third batch in a row of malformed arguments ends the turn
+coding,mimo-code,end-rule,ER-format-error-streak,exercised,harness.yaml handler mimo_calls (non-object ends session),first non-object input ends the run
+coding,mini-swe-agent,end-rule,ER-format-error-streak,exercised,harness.yaml hook format_error max_consecutive,
+coding,minimax-code,end-rule,ER-format-error-streak,exercised,harness.yaml hook mcode-reply,first non-object arguments end the run
+coding,omp,end-rule,ER-format-error-streak,exercised,harness.yaml hook omp-reply (caps),fourth empty stop ends the run
+coding,openclaw,end-rule,ER-format-error-streak,exercised,harness.yaml hook openclaw-reply; NOTES gap 13,malformed call after text ends the run
+coding,swe-agent,end-rule,ER-format-error-streak,exercised,harness.yaml hook reask max_requeries,
+coding,trae-agent,end-rule,ER-format-error-streak,exercised,harness.yaml hook trae_reply (unparseable arguments end),first unparsable call ends the run
+specialized,agentlab,end-rule,ER-format-error-streak,exercised,end at the 4th failure,
+specialized,aide,end-rule,ER-format-error-streak,exercised,reply → end (AIDE dies); NOTES gap 6,an unreadable review ends the run (k=1)
+coding,aider,end-rule,ER-length-cutoff,exercised,run.py Chat.reply (r.length),reply cut at max tokens ends the turn without applying it
+coding,dsh,end-rule,ER-length-cutoff,exercised,harness.yaml hook dsh-reply; NOTES how it maps,length stop drops the reply's calls and ends the turn
+coding,fx,end-rule,ER-length-cutoff,exercised,NOTES gap 9 / research corrections,length finish ends the run
+coding,hermes,end-rule,ER-length-cutoff,exercised,run.py ReplyCheck; NOTES on Fausth 0.7,arguments cut off mid-stream end the run
+coding,mistral-vibe,end-rule,ER-length-cutoff,exercised,harness.yaml hook output-limit max_retries,k cut-off replies per turn end the run
+coding,mini-swe-agent,end-rule,ER-marker-in-output,exercised,harness.yaml hook submitted (mini_submit),first output line plus exit 0
+coding,swe-agent,end-rule,ER-marker-in-output,exercised,harness.yaml hook submitted (core_end),
+coding,continue-cli,end-rule,ER-policy-block,exercised,harness.yaml hook cn-after; NOTES research corrections 1,a policy-blocked command ends the run after the batch
+coding,swe-agent,end-rule,ER-review-before-end,documented,harness.yaml submit tool comment,first completion call returns a review; a second one ends
+specialized,pr-agent,end-rule,ER-single-reply,exercised,gap 7,one request per command; the reply ends the run
+specialized,stagehand,end-rule,ER-single-reply,exercised,gap 1,no loop: one request per primitive (two for chained calls)
+coding,gemini-cli,end-rule,ER-step-limit,documented,NOTES gap 16,sub-agent turn limit and deadline; not modelled
+coding,goose,end-rule,ER-step-limit,documented,NOTES gap 12,Goose's own turn limit; not built
+coding,kilo,end-rule,ER-step-limit,documented,NOTES gap 15 (MAX_STEPS),
+coding,openhands-sdk,end-rule,ER-step-limit,exercised,harness.yaml limits max_steps,
+coding,qwen-code,end-rule,ER-step-limit,exercised,extraction.yaml limits max_steps,extraction agent only
+coding,trae-agent,end-rule,ER-step-limit,exercised,harness.yaml limits max_steps,
+specialized,agentlab,end-rule,ER-step-limit,exercised,max_steps; gap 12,
+specialized,aide,end-rule,ER-step-limit,exercised,pre_request hook node → end after steps,
+specialized,browser-use,end-rule,ER-step-limit,documented,NOTES untested edges (request_limit),usage limit max_steps+1
+specialized,chatdev,end-rule,ER-step-limit,exercised,tool_loop_limit 50,
+specialized,dbgpt,end-rule,ER-step-limit,documented,max_retry_count 60,not reached
+specialized,deerflow,end-rule,ER-step-limit,exercised,df_recursion; gap 3,recursion limit 100 graph steps (7 model calls)
+specialized,dr-tulu2,end-rule,ER-step-limit,exercised,drtulu_stop; gap 4,stop rules from the counters
+specialized,little-coder,end-rule,ER-step-limit,exercised,limits.max_steps 40,
+specialized,open-deep-research,end-rule,ER-step-limit,exercised,supervisor 3 rounds; researcher 5 calls; gap 10,
+specialized,vanna,end-rule,ER-step-limit,exercised,max_tool_iterations 10,
+coding,swe-agent,end-rule,ER-timeout-streak,exercised,harness.yaml hook timeouts (core_end streak),
+coding,swe-agent,end-rule,ER-total-time,documented,NOTES gap 5; SPEC-DIFF S3,total command time over a limit ends the run before next request
+specialized,dbgpt,end-rule,ER-total-time,documented,900 s per question; D10,not reached
+specialized,rd-agent,end-rule,ER-total-time,exercised,evolve_step; gap 11,CoSTEER stops after the wall clock passes four times the debug timeout
+coding,codex,other,OT-aborted-outputs,documented,NOTES gap 13,calls without outputs get placeholder outputs; not built
+coding,aider,other,OT-adaptive-fence,exercised,harness.yaml host_values FENCE_OPEN/FENCE_CLOSE,code fence chosen per request from file contents
+coding,kimi-code,other,OT-cache-marks,exercised,NOTES gap 4/9 (prompt_cache_key),
+coding,openhands-sdk,other,OT-cache-marks,exercised,NOTES gap 8 (prompt_cache_key); SPEC-DIFF OH1,cache key and static/dynamic system split
+coding,swe-agent,other,OT-cache-marks,exercised,wire.py main_body; NOTES gap 8,
+specialized,gpt-researcher,other,OT-client-deadline,exercised,LLM_TIMEOUT 300 s; gap 12,a slow answer dropped as a failure
+coding,mistral-vibe,other,OT-code-mode,exercised,harness.yaml tool run_typescript; NOTES gap 7,
+coding,opencode,other,OT-code-mode,exercised,harness.yaml tool execute; NOTES gap 13,a tool runs code that calls the other tools
+coding,prime-agent,other,OT-code-mode,exercised,harness.yaml tool python_repl,one REPL tool exposing harness APIs
+specialized,browser-use,other,OT-code-mode,exercised,tools python (REPL); tools.python_text,actions written as Python run in a persistent REPL
+coding,continue-cli,other,OT-command-policy,exercised,tools.ts; NOTES gap 13,dangerous commands refused by policy without running
+specialized,vanna,other,OT-cross-run-memory,exercised,DemoAgentMemory (save/search tool uses); V4,tool memory shared across questions
+coding,mimo-code,other,OT-deferred-tools,exercised,harness.yaml tool mcp_tool_search,offered; no MCP servers in scope
+coding,minimax-code,other,OT-deferred-tools,exercised,harness.yaml hook mcode-catalog; tool tool_search,
+coding,openclaw,other,OT-deferred-tools,exercised,NOTES gap 15 (tool_search/tool_describe/dispatch_action),
+coding,qwen-code,other,OT-deferred-tools,exercised,harness.yaml tools offered false; tool_search/tool_call,deferred tools also callable directly
+specialized,nod,other,OT-deferred-tools,exercised,nod_tool_search; offered ${LOADED_…}; N2,deferred tools offered once loaded in activation order
+coding,minimax-code,other,OT-dynamic-max-tokens,documented,NOTES gap 12,
+coding,omp,other,OT-dynamic-max-tokens,exercised,NOTES gap 12; wire.ts,
+coding,openclaw,other,OT-dynamic-max-tokens,exercised,NOTES gap 9; wire.ts clamp,
+coding,opencode,other,OT-dynamic-max-tokens,documented,NOTES gap 14,
+coding,pi,other,OT-dynamic-max-tokens,exercised,NOTES wire items; wire.ts max_completion_tokens,output limit computed per request from context estimate
+coding,qwen-code,other,OT-dynamic-max-tokens,exercised,NOTES gap 9; wire.ts clamp,
+specialized,little-coder,other,OT-dynamic-max-tokens,exercised,wire clamp; gap 5,
+coding,continue-cli,other,OT-dynamic-toolset,exercised,harness-rg.yaml; SPEC-DIFF CN1; NOTES gap 3,tool set and prompt values recomputed before every request
+coding,aider,other,OT-edit-feedback,exercised,run.py Chat.reply (lint),host lint check after an applied edit sent back as user message
+specialized,nod,other,OT-effort-downgrade,exercised,chat turns at lower effort; N7,
+specialized,pine,other,OT-event-batching,exercised,events.ts debounce/throttle,bursts of events debounced into one task
+specialized,pine,other,OT-event-triggers,exercised,events.ts trigger table; NOTES P1,routes subscriptions schedules goals start or continue conversations
+coding,aider,other,OT-file-mention,exercised,run.py Chat.reply (reply_mentions) / Chat.message,repo files named by task or reply are added to the context
+coding,cline,other,OT-file-mention,documented,NOTES gap 16,@/path in the task inlined as file parts; not ported
+coding,gemini-cli,other,OT-file-mention,documented,NOTES gap 16,@path in the task included before the first request; not modelled
+coding,hermes,other,OT-file-mention,documented,NOTES not verified,@ references in the task expanded; live not built
+specialized,browser-use,other,OT-graceful-end,exercised,run.Run.settle; NOTES gap 12,calls after a final output answered without running
+specialized,aide,other,OT-model-per-stage,documented,NOTES gap 14,different models for code and feedback requests
+coding,goose,other,OT-parallel-tools,exercised,SPEC-DIFF GO2; NOTES gap 2,results in completion order
+coding,trae-agent,other,OT-parallel-tools,exercised,NOTES gap 12,calls run concurrently
+specialized,dbgpt,other,OT-parallel-tools,exercised,run_tools_batch,
+specialized,open-deep-research,other,OT-parallel-tools,exercised,tool_concurrency: parallel,
+specialized,storm,other,OT-parallel-tools,exercised,threads; gap 6,conversations and sections run concurrently
+specialized,open-deep-research,other,OT-per-reply-call-limit,exercised,max_per_reply; gap 4,first 3 ConductResearch run; the rest get a fixed text
+coding,aider,other,OT-reasoning-policy,exercised,wire.py parse_stream; NOTES gap 8,reasoning cut from kept text; reasoning-only reply kept as text
+coding,cline,other,OT-reasoning-policy,exercised,NOTES gap 13,reasoning_content sent back only when non-empty
+coding,code-puppy,other,OT-reasoning-policy,exercised,SPEC-DIFF PU4,sent back under its field; empty back-fill on current turn
+coding,codex,other,OT-reasoning-policy,exercised,NOTES how it maps (reasoning),every reasoning item re-sent
+coding,continue-cli,other,OT-reasoning-policy,exercised,NOTES gap 5,reasoning never stored or sent back
+coding,dsh,other,OT-reasoning-policy,exercised,NOTES gap 13,reasoning sent back under the field it streamed in
+coding,fx,other,OT-reasoning-policy,exercised,SPEC-DIFF F3; NOTES gap 3,provider reasoning fields sent back as received
+coding,gemini-cli,other,OT-reasoning-policy,exercised,NOTES how it maps (thoughts),thoughts never sent back
+coding,goose,other,OT-reasoning-policy,exercised,NOTES gap 1,thinking-only replies dropped by the formatter
+coding,hermes,other,OT-reasoning-policy,exercised,NOTES gap 8,reasoning sent back under two keys; thinking-only turns dropped
+coding,kilo,other,OT-reasoning-policy,exercised,NOTES gap 1,reasoning_content on every turn
+coding,kimi-code,other,OT-reasoning-policy,exercised,NOTES gap 9,reasoning back under its arrival field
+coding,mimo-code,other,OT-reasoning-policy,exercised,NOTES gap 1,reasoning_content on every earlier turn
+coding,mini-swe-agent,other,OT-reasoning-policy,exercised,NOTES How it maps (reasoning sent back every turn),
+coding,mistral-vibe,other,OT-reasoning-policy,exercised,NOTES gap 3; wire.py Notes,sent back only under the provider's reasoning field
+coding,omp,other,OT-reasoning-policy,exercised,NOTES gap 17; correction 9,reasoning back only to a local base URL
+coding,openclaw,other,OT-reasoning-policy,exercised,NOTES gap 9,no reasoning back
+coding,opencode,other,OT-reasoning-policy,exercised,NOTES gap 8,reasoning on every earlier turn; dropped after failed reply
+coding,pi,other,OT-reasoning-policy,exercised,wire.ts (reasoning back for every assistant message),
+coding,prime-agent,other,OT-reasoning-policy,exercised,NOTES What Prime Agent sends,reasoning back under its streamed field; reasoning-only turns kept
+coding,qwen-code,other,OT-reasoning-policy,exercised,NOTES gap 13,reasoning_content on every earlier turn until compaction
+coding,swe-agent,other,OT-reasoning-policy,exercised,NOTES How it maps (never sent back),
+coding,trae-agent,other,OT-reasoning-policy,exercised,NOTES How it maps (no reasoning back),
+specialized,agentlab,other,OT-reasoning-policy,exercised,gap 9,reasoning never sent back
+specialized,browser-use,other,OT-reasoning-policy,exercised,wire.backfill,reasoning sent back and backfilled
+specialized,chatdev,other,OT-reasoning-policy,exercised,gap 6,reasoning items sent back within the tool loop
+specialized,dbgpt,other,OT-reasoning-policy,exercised,reasoning_replay none,
+specialized,deerflow,other,OT-reasoning-policy,exercised,wire reasoning_content,reasoning sent back on assistant turns
+specialized,dr-tulu2,other,OT-reasoning-policy,exercised,gap 7,reasoning_content read not sent back
+specialized,little-coder,other,OT-reasoning-policy,exercised,reasoning_details,
+specialized,nod,other,OT-reasoning-policy,exercised,reasoning_details replayed; N6,
+specialized,pine,other,OT-reasoning-policy,exercised,static check scenario 2,reasoning sent back
+specialized,prospero,other,OT-reasoning-policy,exercised,wire applychunk reasoning fields,
+specialized,rd-agent,other,OT-reasoning-policy,exercised,reasoning_effort high,
+specialized,vanna,other,OT-reasoning-policy,exercised,reasoning_replay none,
+coding,code-puppy,other,OT-reply-text-filter,exercised,wire.py; SPEC-DIFF PU3,reply text altered (emoji stripped) before entering history
+specialized,storm,other,OT-request-cache,exercised,Pool.cache; gap 5,an identical request answered from the cache
+specialized,dbgpt,other,OT-session-of-runs,exercised,earlier turns as question/final pairs; D9,a conversation's earlier answers before the memory
+specialized,gpt-researcher,other,OT-stage-pipeline,exercised,agent → queries → report; gap 1,
+specialized,open-deep-research,other,OT-stage-pipeline,exercised,brief → supervisor → report; gap 1,each stage's output the next one's input
+specialized,rd-agent,other,OT-stage-pipeline,exercised,rd_loop.Loop; R1,problems hypotheses ranking task coder runner feedback
+specialized,storm,other,OT-stage-pipeline,exercised,Storm program of calls; gap 2,personas conversations outline sections lead
+specialized,open-deep-research,other,OT-structured-output,exercised,brief response_format json_schema; gap 8,
+specialized,stagehand,other,OT-structured-output,exercised,response_format json_schema strict; gap 3,
+specialized,pr-agent,other,OT-token-clip,exercised,command_values (description clipped to 500 o200k tokens); gap 2,inputs clipped by a token count
+specialized,dr-tulu2,other,OT-tool-call-budget,exercised,drtulu_check; gap 2,excess calls over a budget answered with a text; the run goes on
+coding,omp,other,OT-tool-narrowing,exercised,harness-nopy.yaml; NOTES gap 20,tool schema narrowed mid-run after a capability probe fails
+specialized,browser-use,other,OT-tool-narrowing,exercised,wire.main_body(deliver_only); SPEC-DIFF B3,at budget only delivery tools offered and a call required
+specialized,aide,other,OT-tree-search,exercised,run.py Aide.next_plan; tree.search_policy,next request from a node chosen by a search policy (draft/debug/improve)
+specialized,pine,other,OT-trust-mode,exercised,untrusted route wake (five tools; other prompt),untrusted input → another prompt and a reduced tool set
+coding,hermes,other,OT-unanswered-call-prune,exercised,wire.py main_body; SPEC-DIFF D8,id-less calls and their results left out of later requests
+specialized,chatdev,other,OT-workflow-graph,exercised,graph.py; gap 1,agent nodes with cycles keyword edges loop counters and queues
+specialized,little-coder,other,OT-write-guard,exercised,lc_write_guard; gap 1,writes outside allowed paths refused
+specialized,agentlab,prompt-assembly,PA-action-history,exercised,${HISTORY}; gap 3,earlier actions listed per step
+specialized,pr-agent,prompt-assembly,PA-command-templates,exercised,with.<command>; gap 2,one prompt per command (review/describe/improve/ask)
+specialized,gpt-researcher,prompt-assembly,PA-context-selection,exercised,gptr.select_context; gap 6,BM25 selection of retrieved pages into the prompt
+specialized,dbgpt,prompt-assembly,PA-database-block,exercised,${DATABASE}; D8,the database schema rendered into the system prompt
+coding,cline,prompt-assembly,PA-date,exercised,harness.yaml host_values CLINE_DATE,locale date
+coding,codex,prompt-assembly,PA-date,exercised,harness.yaml hook codex-environment DATE,date in environment context
+coding,continue-cli,prompt-assembly,PA-date,exercised,harness.yaml host_values DATE_UTC; SPEC-DIFF CN8,UTC date
+coding,fx,prompt-assembly,PA-date,exercised,harness.yaml host_values DATE_UTC,UTC date in turn context
+coding,gemini-cli,prompt-assembly,PA-date,exercised,harness.yaml host_values LOCALE_DATE,locale date
+coding,goose,prompt-assembly,PA-date,exercised,harness.yaml host_values GOOSE_TIME,current time in turn context
+coding,hermes,prompt-assembly,PA-date,exercised,harness.yaml host_values LONG_DATE/ZONE_NAME,long date and zone
+coding,kilo,prompt-assembly,PA-date,exercised,harness.yaml prompt ${DATE_STRING}; hook environment ${MESSAGE_TIME},
+coding,kimi-code,prompt-assembly,PA-date,exercised,harness.yaml hook kimi-date (user_prompt core_context),own user message
+coding,minimax-code,prompt-assembly,PA-date,exercised,harness.yaml hook mcode-context ${DATE_TIME},
+coding,omp,prompt-assembly,PA-date,exercised,harness.yaml hook omp-date-cwd ${DATE},
+coding,openclaw,prompt-assembly,PA-date,exercised,harness.yaml hooks openclaw-task (stamp) and openclaw-runtime-context,
+coding,opencode,prompt-assembly,PA-date,exercised,harness.yaml prompt ${DATE_STRING}; websearch ${YEAR},
+coding,openhands-sdk,prompt-assembly,PA-date,exercised,harness.yaml hook oh-datetime (session_start core_context),date block as separate system part
+coding,prime-agent,prompt-assembly,PA-date,exercised,harness.yaml prompt ${UTC_DATE},
+coding,qwen-code,prompt-assembly,PA-date,exercised,harness.yaml hook context ${DATE_LONG},session context and date reminder
+specialized,deerflow,prompt-assembly,PA-date,exercised,${DF_DATE},
+specialized,gpt-researcher,prompt-assembly,PA-date,exercised,DATE_UTC / DATE_LOCAL; gap 9,
+specialized,nod,prompt-assembly,PA-date,exercised,Current local time / Local times lines,
+specialized,open-deep-research,prompt-assembly,PA-date,exercised,${ODR_DATE},
+specialized,pine,prompt-assembly,PA-date,exercised,note HH:MM and day,
+specialized,pr-agent,prompt-assembly,PA-date,exercised,gap 5,
+specialized,vanna,prompt-assembly,PA-date,exercised,${DATE}; V4,
+coding,gemini-cli,prompt-assembly,PA-dir-listing,exercised,harness.yaml host_values FOLDER_STRUCTURE; NOTES gap 12,workspace tree up to an item limit
+coding,kimi-code,prompt-assembly,PA-dir-listing,exercised,harness.yaml prompt ${CWD_LISTING},two-level tree
+coding,qwen-code,prompt-assembly,PA-dir-listing,exercised,harness.yaml hook context ${FOLDER_STRUCTURE},
+specialized,aide,prompt-assembly,PA-dir-listing,exercised,world.py generate (file tree),data folder listing
+specialized,deerflow,prompt-assembly,PA-durable-context,exercised,df_context replace_context,summary active skills and artifact registry in one transient message before the question
+coding,cline,prompt-assembly,PA-env-block,exercised,harness.yaml prompt env block,OS shell cwd
+coding,codex,prompt-assembly,PA-env-block,exercised,harness.yaml hook codex-environment,cwd shell timezone
+coding,continue-cli,prompt-assembly,PA-env-block,exercised,harness.yaml prompt CWD,cwd in prompt and Bash description
+coding,dsh,prompt-assembly,PA-env-block,exercised,harness.yaml hook dsh-runtime-context; SPEC-DIFF DS2,runtime snapshot with cwd; re-sent when changed
+coding,fx,prompt-assembly,PA-env-block,exercised,harness.yaml hook fx-turn-context; host_values KERNEL_RELEASE/SHELL_PATH,workspace cwd OS kernel shell home
+coding,gemini-cli,prompt-assembly,PA-env-block,exercised,harness.yaml hook gemini-session-context; host_values PLATFORM/PROJECT_TEMP_DIR,platform workspace temp dir
+coding,goose,prompt-assembly,PA-env-block,exercised,harness.yaml hook goose-turn-context CWD,cwd in turn context
+coding,hermes,prompt-assembly,PA-env-block,exercised,harness.yaml host_values HOST/WSL/TOOLCHAIN,host OS home cwd WSL toolchain paths
+coding,kilo,prompt-assembly,PA-env-block,exercised,harness.yaml hook environment (user_prompt); prompt,environment details on every user message
+coding,kimi-code,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${KIMI_OS} ${KIMI_SHELL} ${CWD},
+coding,mimo-code,prompt-assembly,PA-env-block,exercised,harness.yaml hook message (session environment reminder),
+coding,mini-swe-agent,prompt-assembly,PA-env-block,exercised,harness.yaml hook instance (uname; OS-specific text),
+coding,minimax-code,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD} ${SHELL_VERSION} ${OS_RELEASE},
+coding,mistral-vibe,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD},
+coding,omp,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${OS_RELEASE}; hook omp-date-cwd ${CWD},prompt varies with tools on PATH
+coding,openclaw,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD}; hook openclaw-task runtime line,host; OS; kernel; shell
+coding,opencode,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD} ${ROOT},
+coding,openhands-sdk,prompt-assembly,PA-env-block,exercised,harness.yaml file_editor description ${CWD},cwd in a tool description
+coding,pi,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD},cwd only
+coding,prime-agent,prompt-assembly,PA-env-block,exercised,harness.yaml prompt ${CWD} ${SESSION_DIR},
+coding,qwen-code,prompt-assembly,PA-env-block,exercised,harness.yaml hook context ${CWD}; prompt ${HOME},
+coding,swe-agent,prompt-assembly,PA-env-block,exercised,harness.yaml host_values WORKING_DIR,cwd only
+coding,trae-agent,prompt-assembly,PA-env-block,exercised,harness.yaml hook trae_task ${CWD},cwd only
+specialized,aide,prompt-assembly,PA-env-block,exercised,host value packages (tree.packages),installed packages listed (shuffled)
+specialized,browser-use,prompt-assembly,PA-env-block,exercised,session_start core_context ${WORKSPACE:json},workspace path as a system message
+specialized,little-coder,prompt-assembly,PA-env-block,exercised,Current working directory line,
+specialized,nod,prompt-assembly,PA-env-block,exercised,owner context and workspace (port log); N1,request message built from the server's state
+specialized,pine,prompt-assembly,PA-env-block,exercised,system prompt <pine> block,
+specialized,prospero,prompt-assembly,PA-env-block,exercised,${CWD} ${SCRATCH} ${HOME},
+coding,aider,prompt-assembly,PA-fewshot,exercised,harness.yaml hook chunks (example_user/assistant),scripted example exchange and canned assistant replies in every request
+coding,aider,prompt-assembly,PA-file-contents,exercised,run.py Chat.render (ordered_files); NOTES gap 4,files in the chat re-read and inlined each request
+specialized,aide,prompt-assembly,PA-file-contents,exercised,world.py preview_csv/preview_json,data preview of the task's files
+specialized,pr-agent,prompt-assembly,PA-file-contents,exercised,prdiff.py; gap 3,the diff (filtered sorted extended hunks) as the main input
+coding,continue-cli,prompt-assembly,PA-git,exercised,harness.yaml host_values GIT_REPO/GIT_STATUS,git flag and status
+coding,fx,prompt-assembly,PA-git,exercised,harness.yaml host_values GIT_BRANCH/GIT_STATE,branch and worktree state
+coding,gemini-cli,prompt-assembly,PA-git,exercised,harness.yaml prompt ${if GIT_REPO},git section when in a repository
+coding,hermes,prompt-assembly,PA-git,exercised,NOTES gap 6,git snapshot in code workspaces
+coding,kilo,prompt-assembly,PA-git,exercised,harness.yaml prompt ${GIT},
+coding,mimo-code,prompt-assembly,PA-git,exercised,harness.yaml hook message ${GIT_ROOT}/${NO_GIT},
+coding,minimax-code,prompt-assembly,PA-git,exercised,harness.yaml prompt ${GIT_REPO},
+coding,mistral-vibe,prompt-assembly,PA-git,exercised,harness.yaml prompt ${GIT_CONTEXT}; prompt_values.py,branch and recent commits
+coding,opencode,prompt-assembly,PA-git,exercised,harness.yaml prompt ${GIT},
+coding,qwen-code,prompt-assembly,PA-git,exercised,harness.yaml prompt ${if GIT}; hook context ${GIT_SNAPSHOT},
+specialized,little-coder,prompt-assembly,PA-keyword-knowledge,exercised,knowledge-inject (lc_knowledge); gap 9,keyword-scored reference entries in the first turn
+coding,aider,prompt-assembly,PA-locale-language,exercised,harness.yaml host_values FINAL_REMINDERS; commit.yaml COMMIT_LANGUAGE,reply language line from the system locale
+coding,gemini-cli,prompt-assembly,PA-memory,exercised,harness.yaml host_values SESSION_MEMORY; run.ts,session memory after the tree; from recording
+coding,hermes,prompt-assembly,PA-memory,documented,NOTES gap table footer,memory and skills between trials; not in scope
+coding,mimo-code,prompt-assembly,PA-memory,exercised,harness.yaml prompt memory section; hook message memory paths,memory file paths; notes read via tool
+coding,prime-agent,prompt-assembly,PA-memory,exercised,harness.yaml hook harness-digest (session_start),persistent memories as a message before the task
+coding,qwen-code,prompt-assembly,PA-memory,exercised,harness.yaml hook memory-catalog (pre_request),catalog attached to the newest user content each request only
+specialized,aide,prompt-assembly,PA-memory,exercised,tree.Journal.summary; host value MEMORY,summaries of earlier good nodes in the prompt
+specialized,dbgpt,prompt-assembly,PA-memory,exercised,tools.Memory; D3,a window of five memory fragments with a snapshot path
+specialized,prospero,prompt-assembly,PA-memory,exercised,${MEMDIR}; memory tool,
+specialized,rd-agent,prompt-assembly,PA-memory,exercised,CoSTEER knowledge base; gap 6,earlier solved tasks and failures in the coder prompts
+coding,dsh,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt MODEL,model name in prompt
+coding,hermes,prompt-assembly,PA-model-identity,exercised,SPEC-DIFF D6; NOTES gap 6,model name in prompt
+coding,kilo,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt ${MODEL} ${PROVIDER},
+coding,minimax-code,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt ${MODEL},
+coding,omp,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt ${PROVIDER}/${MODEL},
+coding,openclaw,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt ${PROVIDER}/${MODEL},
+coding,opencode,prompt-assembly,PA-model-identity,exercised,harness.yaml prompt ${MODEL_NAME} ${PROVIDER} ${MODEL},
+coding,opencode,prompt-assembly,PA-model-variants,documented,NOTES gap 17,tool set chosen by model id
+specialized,agentlab,prompt-assembly,PA-observation-serialize,exercised,side.py serialize; gap 5,DOM/AXTree flattened and pruned into the prompt
+specialized,stagehand,prompt-assembly,PA-observation-serialize,exercised,hybrid snapshot ${DOM}; gap 7,page tree as text
+coding,cline,prompt-assembly,PA-project-files,exercised,harness.yaml host_values CLINE_RULES; NOTES gap 4,AGENTS.md and rules files
+coding,code-puppy,prompt-assembly,PA-project-files,exercised,harness.yaml host_values PUPPY_RULES,global and project AGENTS.md
+coding,codex,prompt-assembly,PA-project-files,exercised,harness.yaml hook codex-agents-md,AGENTS.md
+coding,continue-cli,prompt-assembly,PA-project-files,exercised,harness.yaml host_values USER_RULES; NOTES gap 3,AGENTS.md/CLAUDE.md and rules re-read before every request
+coding,dsh,prompt-assembly,PA-project-files,exercised,harness.yaml hook dsh-instructions; NOTES gap 4,AGENTS.md/CLAUDE.md reminder with a byte budget
+coding,goose,prompt-assembly,PA-project-files,exercised,harness.yaml host_values GOOSE_HINTS,AGENTS.md project hints
+coding,hermes,prompt-assembly,PA-project-files,exercised,harness.yaml host_values PROJECT_CONTEXT/PROJECT_CONTEXT_EARLY,project context files placed by workspace kind
+coding,kilo,prompt-assembly,PA-project-files,exercised,harness.yaml host value INSTRUCTIONS; NOTES gap 14,
+coding,kimi-code,prompt-assembly,PA-project-files,exercised,harness.yaml prompt ${AGENTS_MD},
+coding,mimo-code,prompt-assembly,PA-project-files,exercised,harness.yaml ${INSTRUCTIONS},
+coding,mistral-vibe,prompt-assembly,PA-project-files,exercised,harness.yaml prompt AGENTS.md block; prompt_values.py,
+coding,omp,prompt-assembly,PA-project-files,exercised,harness.yaml prompt ${CONTEXT_FILES}; NOTES gap 4,cwd and ancestors; nested dir-context not built
+coding,openclaw,prompt-assembly,PA-project-files,exercised,harness.yaml prompt (workspace files); NOTES gaps 4 and 17,workspace state decides sections; may change between attempts
+coding,opencode,prompt-assembly,PA-project-files,documented,NOTES Scope (no AGENTS.md),
+coding,pi,prompt-assembly,PA-project-files,documented,NOTES Scope (AGENTS.md/CLAUDE.md out of scope),
+coding,prime-agent,prompt-assembly,PA-project-files,exercised,harness.yaml prompt ${if CONTEXT_FILES},
+specialized,little-coder,prompt-assembly,PA-project-files,exercised,AGENTS.md prompt,
+specialized,pine,prompt-assembly,PA-project-files,exercised,head message with instruction files; NOTES P3,with a fixed assistant acknowledgement
+specialized,prospero,prompt-assembly,PA-project-files,exercised,${INSTRUCTIONS},
+coding,aider,prompt-assembly,PA-repo-map,exercised,run.py Replay.repo_map; NOTES gap 3,token-budgeted repo map (from recording in replay)
+coding,aider,prompt-assembly,PA-rerender,exercised,harness.yaml hook chunks; run.py Chat.render; SPEC-DIFF A1,every request rebuilt from harness state rather than a transcript
+specialized,agentlab,prompt-assembly,PA-rerender,exercised,step hook replace_context; gap 1,each step a fresh request rebuilt from the observation and history
+specialized,aide,prompt-assembly,PA-rerender,exercised,node.yaml; pre_request hook node (replace_context),every request rebuilt from the solution tree; no conversation
+specialized,dbgpt,prompt-assembly,PA-rerender,exercised,pre_request hook step; D1,every request rendered afresh from the agent's memory
+specialized,stagehand,prompt-assembly,PA-rerender,exercised,call hook replace_context; gap 2,every request built afresh: one system and one user message
+coding,codex,prompt-assembly,PA-sandbox-permissions,exercised,harness.yaml hook codex-permissions,sandbox permissions
+coding,fx,prompt-assembly,PA-sandbox-permissions,exercised,harness.yaml hook fx-permissions,permission mode note
+coding,kimi-code,prompt-assembly,PA-sandbox-permissions,exercised,harness.yaml hook kimi-permission,permission-mode reminder
+coding,codex,prompt-assembly,PA-skills,exercised,harness.yaml hook codex-skills,skills list
+coding,continue-cli,prompt-assembly,PA-skills,exercised,harness.yaml host_values SKILLS,skills in a tool description
+coding,gemini-cli,prompt-assembly,PA-skills,exercised,harness.yaml prompt PKG,built-in skill locations
+coding,kilo,prompt-assembly,PA-skills,exercised,NOTES What Kilo sends (skills in system prompt),
+coding,mimo-code,prompt-assembly,PA-skills,exercised,NOTES What MiMo sends (21 built-in skills),
+coding,minimax-code,prompt-assembly,PA-skills,exercised,harness.yaml prompt (${if MCODE_TOOLS} skill line),
+coding,openclaw,prompt-assembly,PA-skills,exercised,harness.yaml prompt ${SKILLS},eligible skills filtered by installed binaries
+coding,openhands-sdk,prompt-assembly,PA-skills,documented,SPEC-DIFF OH1 (dynamic part holds skills),
+coding,pi,prompt-assembly,PA-skills,documented,NOTES Scope (no skills),
+coding,prime-agent,prompt-assembly,PA-skills,exercised,harness.yaml prompt ${INSTALL_DIR} (bundled skills),
+coding,qwen-code,prompt-assembly,PA-skills,exercised,harness.yaml hook context (first-message parts),
+specialized,deerflow,prompt-assembly,PA-skills,exercised,system prompt skill list; read_file of SKILL.md,
+specialized,little-coder,prompt-assembly,PA-skills,exercised,skill-inject (lc_skills),
+specialized,nod,prompt-assembly,PA-skills,exercised,skills tool,
+coding,code-puppy,prompt-assembly,PA-task-flatten,exercised,harness.yaml hook task; NOTES gap 8,task text tokenised and flattened to one line
+coding,mimo-code,prompt-assembly,PA-task-template,exercised,harness.yaml hook message (mimo_message),task quoted plus reminder parts
+coding,mini-swe-agent,prompt-assembly,PA-task-template,exercised,harness.yaml hook instance (user_prompt replace),
+coding,minimax-code,prompt-assembly,PA-task-template,exercised,harness.yaml hook mcode-context (user_prompt replace),agent-context reminder wraps the task
+coding,openclaw,prompt-assembly,PA-task-template,exercised,harness.yaml hook openclaw-task (user_prompt replace),time stamp plus relocated runtime line
+coding,swe-agent,prompt-assembly,PA-task-template,exercised,harness.yaml hook instance (user_prompt replace),
+coding,trae-agent,prompt-assembly,PA-task-template,exercised,harness.yaml hook trae_task (user_prompt replace),
+specialized,aide,prompt-assembly,PA-task-template,exercised,node.yaml texts; tree.task_desc,task description compiled into the system text
+specialized,open-deep-research,prompt-assembly,PA-task-template,exercised,brief prompt (Human: question),
+specialized,pr-agent,prompt-assembly,PA-task-template,exercised,Jinja2 templates rendered by the host; gap 1,
+specialized,rd-agent,prompt-assembly,PA-task-template,exercised,rd_text.Templates; gap 1,Jinja templates over the loop's objects
+specialized,storm,prompt-assembly,PA-task-template,exercised,dspy TemplateV2; gap 1,typed field template
+coding,goose,prompt-assembly,PA-todo-state,exercised,harness.yaml hook goose-turn-context GOOSE_NOTES,turn context with todo notes; re-sent when it changes
+coding,minimax-code,prompt-assembly,PA-tool-catalog,exercised,harness.yaml hook mcode-catalog (session_start),deferred-tool catalog as own message
+coding,openclaw,prompt-assembly,PA-tool-catalog,exercised,harness.yaml prompt ${DEFERRED_TOOLS},
+coding,opencode,prompt-assembly,PA-tool-catalog,exercised,harness.yaml prompt (Code Mode catalog),
+coding,pi,prompt-assembly,PA-tool-catalog,exercised,harness.yaml prompt tools block,
+coding,qwen-code,prompt-assembly,PA-tool-catalog,exercised,harness.yaml hook context (deferred-tool catalog),
+specialized,deerflow,prompt-assembly,PA-untrusted-framing,exercised,df_frame (user_prompt replace),the question framed as untrusted input
+coding,aider,prompt-assembly,PA-url-fetch,exercised,harness.yaml hook message; run.py Chat.message,URLs in the task fetched and their page added to the message
+coding,hermes,prompt-assembly,PA-workspace-variant,exercised,harness.yaml host_values CODING/WORKSPACE; NOTES gap 6,coding brief included only for code workspaces
+coding,dsh,reminder,RM-background-notice,exercised,harness.yaml hooks dsh-context-k; NOTES gap 11,background job completion notices; replay from recording
+coding,fx,reminder,RM-background-notice,documented,NOTES gap 11,persistent children's results arrive later as messages; not built
+coding,kimi-code,reminder,RM-background-notice,documented,NOTES gap 12,
+coding,minimax-code,reminder,RM-background-notice,exercised,harness.yaml hook mcode-notices,
+coding,mistral-vibe,reminder,RM-background-notice,documented,NOTES gap 13,
+coding,omp,reminder,RM-background-notice,exercised,harness.yaml hook omp-maintenance; NOTES gap 10,
+coding,opencode,reminder,RM-background-notice,documented,NOTES gap 9,
+coding,prime-agent,reminder,RM-background-notice,exercised,harness.yaml hooks harness-messages and wake,steered after a tool batch or wakes the run after its answer
+specialized,prospero,reminder,RM-background-notice,exercised,deliver() notices; gap 8,
+coding,cline,reminder,RM-completion,exercised,harness.yaml hooks cline-completion-reminder / -again,after the task and after every reply without calls; no limit
+specialized,little-coder,reminder,RM-completion,exercised,finalize-warn follow-up (lc_stop),
+coding,codex,reminder,RM-date-env-change,documented,NOTES gap 10,environment context re-sent when the date changes; not built
+coding,dsh,reminder,RM-date-env-change,exercised,SPEC-DIFF DS2; NOTES gap 11,changed working directory note and new snapshot
+coding,fx,reminder,RM-date-env-change,documented,SPEC-DIFF F4; NOTES gap 6,context update appended to a result when cwd/date/permissions change; not built live
+coding,kimi-code,reminder,RM-date-env-change,exercised,harness.yaml hook kimi-date-change (pre_request),
+coding,opencode,reminder,RM-date-env-change,documented,NOTES gap 9; SPEC-DIFF O4,
+specialized,nod,reminder,RM-date-env-change,exercised,owner context re-sent when changed; N3,
+specialized,pine,reminder,RM-date-env-change,exercised,<pine-note> when: changed; NOTES P4,note leads a message only when what it says changed
+coding,dsh,reminder,RM-file-changed,exercised,NOTES gap 4 / gap 11,changed instruction file adds a new reminder; replay from recording
+coding,hermes,reminder,RM-goal,documented,NOTES gap 7; SPEC-DIFF D4,task restated after the kept tail
+coding,omp,reminder,RM-leftover-processes,exercised,harness.yaml hook omp-stop,after a final answer: still-running processes reminder
+specialized,little-coder,reminder,RM-long-reasoning,exercised,thinking-budget abort and follow-up; gap 3,reply aborted mid-stream at a reasoning budget then continued
+coding,continue-cli,reminder,RM-no-tool-nudge,exercised,harness.yaml hook cn-continue; NOTES gap 10,reply without calls after a compaction gets continue; once per compaction
+coding,omp,reminder,RM-no-tool-nudge,exercised,harness.yaml hook omp-reply,reasoning-only stop kept; notice
+coding,openclaw,reminder,RM-no-tool-nudge,exercised,harness.yaml hook openclaw-reply; NOTES gap 6,reasoning-only reply: new attempt with instruction
+coding,openhands-sdk,reminder,RM-no-tool-nudge,exercised,harness.yaml hook oh-no-content (stop),reply with neither calls nor text
+coding,qwen-code,reminder,RM-no-tool-nudge,exercised,extraction.yaml hook nudge,in the extraction agent
+coding,trae-agent,reminder,RM-no-tool-nudge,exercised,harness.yaml hook trae_reply (retry wrap false),reply kept only if it has text
+coding,aider,reminder,RM-periodic,exercised,harness.yaml hook chunks (reminder); SPEC-DIFF A6,every request; appended to last user message; not stored
+coding,kilo,reminder,RM-plan-mode,documented,NOTES gap 15,mode reminders
+coding,kimi-code,reminder,RM-plan-mode,documented,NOTES gap 12,
+coding,mimo-code,reminder,RM-plan-mode,documented,NOTES gap 17,
+specialized,deerflow,reminder,RM-plan-mode,documented,NOTES for the user 2,plan mode off by default
+specialized,little-coder,reminder,RM-quality-steer,exercised,quality-monitor (lc_turn_end/lc_turn_start),steer message after tool results
+coding,fx,reminder,RM-scoped-instructions,documented,SPEC-DIFF F4; NOTES gap 6,instruction file first reached by a tool appended to its result
+coding,goose,reminder,RM-scoped-instructions,exercised,harness.yaml hook goose-hints; SPEC-DIFF GO6,subfolder AGENTS.md joins the system prompt after a call reaches it
+coding,kimi-code,reminder,RM-scoped-instructions,documented,NOTES gap 12,AGENTS.md reminder on entering a subdirectory
+coding,opencode,reminder,RM-scoped-instructions,documented,NOTES gap 9,instruction file found by a read is injected mid-run
+coding,gemini-cli,reminder,RM-step-budget,documented,NOTES gap 16,sub-agent final warning turn at its limit; not modelled
+coding,goose,reminder,RM-step-budget,documented,NOTES gap 12,turn budget shown once half the turn limit is used; not built
+specialized,browser-use,reminder,RM-step-budget,exercised,pre_request hook deliver (DELIVER_NOW),budget reached → deliver-now message
+specialized,dr-tulu2,reminder,RM-step-budget,exercised,drtulu_budget; gap 3,notices at thresholds of summed tokens and of turns
+specialized,prospero,reminder,RM-stop-phrase-continue,exercised,prospero_stop stop-phrase test,a reply announcing work without doing it gets an automatic reminder
+coding,minimax-code,reminder,RM-todo-stale,exercised,harness.yaml hook mcode-steps; tools.ts todoReminderOf,
+coding,omp,reminder,RM-todo-stale,exercised,harness.yaml hook omp-maintenance; NOTES gap 10,mid-run todo reminder; from recording
+specialized,prospero,reminder,RM-todo-stale,exercised,prospero_stop / pre slots (todo items left),
+coding,mimo-code,reminder,RM-uncommitted-changes,documented,NOTES gap 17,reminder about uncommitted changes
+coding,openhands-sdk,repeat-guard,RG-alternating,exercised,StuckDetector.is_stuck (alternating),alternating A-B-A-B call/result pattern ends the run
+coding,cline,repeat-guard,RG-failed-streak-end,exercised,harness.yaml hook cline-mistakes; SPEC-DIFF CL2,3 turns whose calls all fail end the run
+coding,code-puppy,repeat-guard,RG-failed-streak-end,exercised,harness.yaml hook reply tool_retries; NOTES gap 10,consecutive failing steps per tool name end the run
+coding,fx,repeat-guard,RG-failed-streak-end,documented,NOTES gap 10,repeated shell validation correction ends the turn; not built
+coding,hermes,repeat-guard,RG-failed-streak-end,exercised,run.py ReplyCheck; NOTES on Fausth 0.7,three replies with only unknown tool names end the run
+coding,mistral-vibe,repeat-guard,RG-failed-streak-end,documented,NOTES gap 13,repeated identical failure; end; off by default
+coding,openclaw,repeat-guard,RG-failed-streak-end,documented,NOTES gap 16,unknown-tool calls in a row
+coding,openhands-sdk,repeat-guard,RG-failed-streak-end,exercised,harness.yaml hook oh-stuck-end; StuckDetector.is_stuck,action-error loop; end
+coding,minimax-code,repeat-guard,RG-failed-streak-nudge,documented,NOTES gap 14 (same error family),nudge
+coding,openhands-sdk,repeat-guard,RG-failed-streak-nudge,exercised,harness.yaml hook oh-stuck; tools.py StuckDetector.nudge,same failing call repeated; nudge
+coding,gemini-cli,repeat-guard,RG-llm-loop-check,exercised,harness.yaml hook gemini-turn after_turns/interval; NOTES gap 10 / gap 13,side request judges looping from a turn count; fails at KIT
+coding,openhands-sdk,repeat-guard,RG-monologue,exercised,StuckDetector.is_stuck (monologue),k replies in a row without calls end the run
+coding,minimax-code,repeat-guard,RG-no-progress,documented,NOTES gap 14 (unchanged progress; polling),steer when progress signal stalls or the model polls
+coding,qwen-code,repeat-guard,RG-no-progress,documented,NOTES gap 15,stagnation; end
+coding,cline,repeat-guard,RG-same-call-end,exercised,harness.yaml hook cline-loop-guard,Nth identical call in a row ends the run
+coding,fx,repeat-guard,RG-same-call-end,exercised,harness.yaml hook fx-loop-stop; SPEC-DIFF F5,shell call failing again with last batch arguments ends the turn
+coding,gemini-cli,repeat-guard,RG-same-call-end,exercised,harness.yaml hook gemini-reply; NOTES how it maps,second loop detection ends the run
+coding,openclaw,repeat-guard,RG-same-call-end,documented,NOTES gap 16,
+coding,qwen-code,repeat-guard,RG-same-call-end,documented,NOTES gap 15,
+specialized,prospero,repeat-guard,RG-same-call-end,exercised,prospero_guard end past its cap,
+coding,dsh,repeat-guard,RG-same-call-nudge,exercised,harness.yaml hooks dsh-context-k; tools.ts; NOTES gap 10,reminders at the 3rd 5th and 8th identical consecutive call
+coding,fx,repeat-guard,RG-same-call-nudge,documented,SPEC-DIFF F4; NOTES gap 6,identical failed call gets a suffix on its result; recording only
+coding,gemini-cli,repeat-guard,RG-same-call-nudge,exercised,harness.yaml hook gemini-reply feedback; loop.ts,identical calls in a row: reply dropped and loop feedback added
+coding,mimo-code,repeat-guard,RG-same-call-nudge,exercised,harness.yaml hook loop-streak (when streak same call),first time only; joins user message
+coding,minimax-code,repeat-guard,RG-same-call-nudge,exercised,harness.yaml hook mcode-steps; tools.ts runaway guard,exact repeat; once per turn
+coding,omp,repeat-guard,RG-same-call-nudge,exercised,harness.yaml hook omp-maintenance; NOTES gap 10,from recording
+coding,openclaw,repeat-guard,RG-same-call-nudge,documented,NOTES gap 16,answered instead of running
+specialized,prospero,repeat-guard,RG-same-call-nudge,exercised,prospero_guard; gap 3,same call set 5×
+coding,openhands-sdk,repeat-guard,RG-same-call-result,exercised,harness.yaml hook oh-stuck-end; StuckDetector.is_stuck,action-observation loop; end
+coding,qwen-code,repeat-guard,RG-text-repeat-end,documented,NOTES gap 15,repeated content or thoughts; end
+coding,gemini-cli,repeat-guard,RG-text-repeat-nudge,exercised,loop.ts; NOTES what it sends,repeating (chanting) reply text dropped with loop feedback
+coding,mimo-code,repeat-guard,RG-text-repeat-nudge,documented,NOTES gap 17,repeated reply text triggers a reminder
+coding,omp,repeat-guard,RG-text-repeat-nudge,exercised,harness.yaml hook omp-reply; NOTES gap 10,repeating reasoning: reply cut and dropped; interrupt notice
+specialized,gpt-researcher,reply-retry,RR-attempt-loop,exercised,retry hook attempts 10,a failed completion re-sent up to 10 times
+specialized,rd-agent,reply-retry,RR-attempt-loop,exercised,post_response hook reply; gap 3,one budget of 10 tries across HTTP errors parse failures and continuations
+coding,swe-agent,reply-retry,RR-blocked-command,exercised,harness.yaml hook reask blocklist; tools.should_block,command on a blocklist is re-asked instead of run
+coding,codex,reply-retry,RR-content-filter,documented,NOTES gap 11,content-filter stop gets a guidance message then re-ask; not built
+coding,hermes,reply-retry,RR-dropped-call,documented,NOTES gap 10,tool_calls finish with no call left gets a nudge asking for it
+coding,aider,reply-retry,RR-empty-reply,exercised,run.py Chat.auto_commit / summarize_all,empty side answer asks the next model (same model): resend
+coding,cline,reply-retry,RR-empty-reply,exercised,NOTES gap 7 / research corrections 4,empty reply resent unchanged (3 attempts)
+coding,code-puppy,reply-retry,RR-empty-reply,exercised,harness.yaml hook reply no_output; SPEC-DIFF PU2,no text and no calls: re-ask as a system message
+coding,dsh,reply-retry,RR-empty-reply,exercised,run.ts; NOTES gap 6,empty reply re-sent identically within the retry budget
+coding,fx,reply-retry,RR-empty-reply,exercised,harness.yaml hook fx-reply silent_steps; NOTES gap 8,textless reply after N silent tool steps asked to summarise
+coding,gemini-cli,reply-retry,RR-empty-reply,exercised,harness.yaml hook gemini-reply thinking_only/no_response; SPEC-DIFF GC3,thoughts-only or empty reply re-sent with a nudge in that request only
+coding,goose,reply-retry,RR-empty-reply,exercised,harness.yaml hook goose-empty empty/thinking/max_attempts,empty or thinking-only reply nudged; ends run after successful results
+coding,hermes,reply-retry,RR-empty-reply,documented,NOTES gap 10,empty or thinking-only replies re-sent; not covered
+coding,kimi-code,reply-retry,RR-empty-reply,exercised,NOTES Research corrections 3,empty or thinking-only reply resent unchanged
+coding,minimax-code,reply-retry,RR-empty-reply,exercised,NOTES gap 7,reply with nothing in it resent unchanged
+coding,omp,reply-retry,RR-empty-reply,exercised,harness.yaml hook omp-reply,empty stop dropped; notice
+coding,openclaw,reply-retry,RR-empty-reply,exercised,harness.yaml hook openclaw-reply; NOTES gap 6,new attempt with instruction
+coding,qwen-code,reply-retry,RR-empty-reply,exercised,harness.yaml hook reply-check,empty or no-progress reply asked again; up to four
+specialized,pr-agent,reply-retry,RR-empty-reply,exercised,wire.send; gap 4,an empty answer one more try
+specialized,prospero,reply-retry,RR-empty-reply,exercised,prospero_stop (finalstep),
+specialized,rd-agent,reply-retry,RR-error-in-prompt,exercised,build_cls / wait_retry / same-code retry; gap 5,a new call with the failure appended to the prompt
+coding,aider,reply-retry,RR-format-reask,exercised,harness.yaml hook reply; run.py Chat.apply_updates,edit-format error text sent back as a reflection
+coding,mini-swe-agent,reply-retry,RR-format-reask,exercised,harness.yaml hook format_error; FormatCheck,no/invalid/unparsable call or cut-off; reply dropped; plain user message
+coding,swe-agent,reply-retry,RR-format-reask,exercised,harness.yaml hook reask; run.py swe_reask,no/several calls; unknown tool; bad JSON; arg names; transient pair
+specialized,agentlab,reply-retry,RR-format-reask,exercised,reply → retry with ParseError; max_retry 4,
+specialized,aide,reply-retry,RR-format-reask,exercised,post_response hook reply → retry; NOTES gap 4,no plan or code extracted → same request again (3 tries)
+specialized,browser-use,reply-retry,RR-format-reask,exercised,post_response hook reply → retry,text replies with call markup or no output re-asked
+specialized,little-coder,reply-retry,RR-format-reask,exercised,output-parser follow-up (lc_stop),
+specialized,open-deep-research,reply-retry,RR-format-reask,exercised,brief_retry scenario,a brief that isn't JSON is re-sent
+specialized,rd-agent,reply-retry,RR-format-reask,exercised,JSON hint; gap 3,after a JSON failure every message ends with a hint
+coding,omp,reply-retry,RR-interrupted,exercised,NOTES Research corrections 6,stream cut after text: text kept; continue notice
+coding,openclaw,reply-retry,RR-interrupted,exercised,harness.yaml hook openclaw-reply; NOTES gaps 6 and 10,failed reply kept as marker; new attempt instruction
+coding,opencode,reply-retry,RR-interrupted,documented,NOTES gap 10; SPEC-DIFF O5,stream broken mid-output: message says interrupted; ask again
+coding,cline,reply-retry,RR-length-cutoff-continue,exercised,harness.yaml hook cline-reply nudge,cut-off reply kept plus nudge; 3 in a row at most
+coding,hermes,reply-retry,RR-length-cutoff-continue,documented,NOTES gap 10,length cut gets continuation nudges; not covered
+coding,minimax-code,reply-retry,RR-length-cutoff-continue,exercised,harness.yaml hook mcode-reply; NOTES gap 17,cut-off reply without text dropped; reminder; at most three
+coding,mistral-vibe,reply-retry,RR-length-cutoff-continue,exercised,harness.yaml hook output-limit,cut-off reply discarded; feedback message
+coding,omp,reply-retry,RR-length-cutoff-continue,exercised,harness.yaml hook omp-reply,reasoning-only cut-off dropped; notice with output tokens
+coding,opencode,reply-retry,RR-length-cutoff-continue,documented,NOTES gap 10; SPEC-DIFF O5,
+coding,qwen-code,reply-retry,RR-length-cutoff-continue,documented,NOTES gap 10 (recovery turns not ported),
+specialized,prospero,reply-retry,RR-length-cutoff-continue,exercised,prospero_stop (finalstep),
+specialized,rd-agent,reply-retry,RR-length-cutoff-continue,exercised,continuation parts; gap 3,a cut reply continued with its parts as assistant messages
+specialized,storm,reply-retry,RR-length-cutoff-continue,exercised,_generate completeness check → retry with max_tokens; gap 3,
+coding,qwen-code,reply-retry,RR-length-cutoff-raise,exercised,harness.yaml hook reply-check,
+specialized,little-coder,reply-retry,RR-length-discard,exercised,lc_truncated; gap 2,a cut-off reply's calls answered without running
+coding,gemini-cli,reply-retry,RR-malformed-call,exercised,harness.yaml hook gemini-reply max_attempts; NOTES what it sends,malformed call or empty text at MAX_TOKENS re-sent; attempts per turn
+coding,hermes,reply-retry,RR-malformed-call,exercised,run.py ReplyCheck; NOTES on Fausth 0.7,invalid JSON re-sent twice then other calls skipped
+coding,openclaw,reply-retry,RR-malformed-call,exercised,harness.yaml hook openclaw-reply; NOTES gap 13,malformed call fails reply; retry after settled tools
+specialized,browser-use,reply-retry,RR-output-check,exercised,tools.placeholder_or_missing; split_delivery,final output checked by rules; refused with a reason
+specialized,dbgpt,reply-retry,RR-output-check,exercised,verify; terminate placeholder check; D2,the answer checked and refused with a text
+specialized,stagehand,reply-retry,RR-self-heal,documented,gap 11,a third act call after a failed action (off by default)
+coding,swe-agent,reply-retry,RR-syntax-check,exercised,run.py swe_reask (bash -n verdict); NOTES gap 4,command failing a shell syntax check is re-asked
+specialized,pine,side-request,SR-agentless-call,exercised,call.yaml; NOTES P5,a route's model call without an agent or tools
+coding,mimo-code,side-request,SR-checkpoint,exercised,harness.yaml hook checkpoint; writer.yaml; mimo.ts,forks parent context at token-threshold ladder; validation nudges
+coding,aider,side-request,SR-commit-message,exercised,commit.yaml; run.py Chat.auto_commit; SPEC-DIFF A2,after every applied edit with the diff
+specialized,nod,side-request,SR-curator-review,exercised,curator.yaml; N5,tool-less curator calls beside the agent (review before an app call; access check of fetched content)
+coding,openclaw,side-request,SR-embeddings,exercised,harness.yaml hook openclaw-memory; memory.ts,embeddings requests at the model endpoint to index memory files
+specialized,dbgpt,side-request,SR-embeddings,exercised,datasource summaries; D7,embedding requests of the schema at start-up
+specialized,rd-agent,side-request,SR-embeddings,exercised,LLM.embed; gap 6,embedding requests for the knowledge base's search
+coding,gemini-cli,side-request,SR-fetch-summary,exercised,NOTES gap 10 / gap 11,web_fetch asks a model; fallback summary not rebuilt
+coding,qwen-code,side-request,SR-fetch-summary,documented,NOTES Scope (web_fetch summariser),fetched page summarised by a side request
+specialized,storm,side-request,SR-fetch-summary,exercised,Wikipedia fetches for personas; gap 7,
+coding,openclaw,side-request,SR-final-answer,exercised,run.ts finalize; NOTES gap 11,isolated request asks for a final answer; its text ends the run
+specialized,aide,side-request,SR-final-answer,documented,NOTES gap 12,final report request (not built)
+specialized,gpt-researcher,side-request,SR-final-answer,exercised,report request,
+specialized,open-deep-research,side-request,SR-final-answer,exercised,report.yaml,
+specialized,stagehand,side-request,SR-follow-up-call,exercised,post_response reply → retry; gap 5,Metadata after Extraction; step two of a two-step act
+specialized,browser-use,side-request,SR-goal-evaluation,exercised,stop hook; side.cached_body/run_body; NOTES gap 6,post-run judge of task success
+specialized,pine,side-request,SR-goal-evaluation,exercised,judge.yaml between goal rounds; NOTES P7,
+coding,qwen-code,side-request,SR-memory-extraction,exercised,harness.yaml hook memory-extraction (stop); extraction.yaml,starts from parent's last entries; skipped if memory written
+specialized,deerflow,side-request,SR-memory-extraction,documented,NOTES gap 5,memory update queued after the run; never sent
+coding,qwen-code,side-request,SR-memory-recall,documented,NOTES gap 17,side query picks memory files before a user query
+specialized,rd-agent,side-request,SR-output-filter,exercised,Loop.filter_redundant_text; gap 10,the model asked for regexes that trim a long stdout before it goes into a prompt
+specialized,aide,side-request,SR-output-review,exercised,reply → retry with request tools submit_review; tree.review,model reviews an execution's output: buggy or metric
+coding,goose,side-request,SR-probe,exercised,src/main.rs (probe); NOTES research corrections,GET models probe at start without a context limit
+coding,hermes,side-request,SR-probe,exercised,run.py Replay.start; NOTES probes,model metadata waterfall and models lookups with caches
+coding,minimax-code,side-request,SR-probe,exercised,run.ts probeBody; NOTES gap 9,token-count probe once per process
+coding,prime-agent,side-request,SR-refine-review,exercised,boundary.rs; SPEC-DIFF P3,review then refine request fed by its verdict
+specialized,open-deep-research,side-request,SR-result-compression,exercised,compress.yaml; gap 5,a researcher's answer is a compression of its history
+coding,trae-agent,side-request,SR-step-summary,documented,NOTES Not modelled (Lakeview off),two side calls per step
+coding,code-puppy,side-request,SR-subagent,exercised,agents/*.yaml; SPEC-DIFF PU6,model picks one of several agents by name
+coding,dsh,side-request,SR-subagent,documented,SPEC-DIFF DS9; NOTES gap 12,subagent/fork/workflow tools; not built
+coding,fx,side-request,SR-subagent,exercised,subagent-run.yaml; NOTES gap 11,child with parent's first context messages
+coding,gemini-cli,side-request,SR-subagent,exercised,generalist.yaml; SPEC-DIFF GC9,generalist sub-agent; other agents not built
+coding,hermes,side-request,SR-subagent,documented,NOTES gap table footer,delegate_task; not in scope
+coding,kilo,side-request,SR-subagent,documented,NOTES Scope (task tool not rebuilt),
+coding,kimi-code,side-request,SR-subagent,exercised,subagent-coder.yaml; run.ts harnessBinding,
+coding,mimo-code,side-request,SR-subagent,documented,NOTES gap 18 (actor tool),
+coding,minimax-code,side-request,SR-subagent,documented,NOTES gap 11,
+coding,mistral-vibe,side-request,SR-subagent,documented,NOTES gap 13,child agents inside run_typescript
+coding,omp,side-request,SR-subagent,documented,NOTES gap 15,
+coding,openclaw,side-request,SR-subagent,documented,NOTES Scope (sessions_spawn),
+coding,opencode,side-request,SR-subagent,documented,NOTES gap 12,child session not rebuilt
+coding,prime-agent,side-request,SR-subagent,documented,NOTES gap 11 (rlm.spawn),
+coding,qwen-code,side-request,SR-subagent,documented,NOTES gap 16,
+specialized,dbgpt,side-request,SR-subagent,documented,D10,sub-agents and the report agent not rebuilt
+specialized,deerflow,side-request,SR-subagent,documented,NOTES for the user 2,sub-agents off by default
+specialized,nod,side-request,SR-subagent,exercised,delegate / task tools,
+specialized,open-deep-research,side-request,SR-subagent,exercised,ConductResearch → researcher.yaml; gap 2,up to 3 researchers at once
+specialized,pine,side-request,SR-subagent,exercised,subagent / delegate tools; NOTES P8,
+specialized,prospero,side-request,SR-subagent,documented,gap 10,task sub-agent (not ported)
+specialized,storm,side-request,SR-subagent,exercised,simulated conversations (personas); gap 2,persona-driven expert conversations
+coding,dsh,side-request,SR-title,exercised,title.yaml; harness.yaml hook dsh-title; NOTES gap 5,concurrent; skipped when input too large
+coding,hermes,side-request,SR-title,exercised,title.yaml; harness.yaml hook title,after the turn; unstreamed with its own parameters
+coding,kilo,side-request,SR-title,exercised,harness.yaml hook title (stop); title.yaml,after the last reply; often cut off by exit
+coding,mimo-code,side-request,SR-title,exercised,harness.yaml hook title; title.yaml,structured-output call; at first prompt
+coding,omp,side-request,SR-title,exercised,harness.yaml hook omp-title; title.yaml; card.yaml,on todo init; plus a title-card request
+coding,opencode,side-request,SR-title,exercised,harness.yaml hook title; title.yaml,background launch at first user message
+specialized,pine,side-request,SR-typed-decision,exercised,POST /v1/systemone; NOTES P6,typed decisions on a non-chat API
+coding,gemini-cli,side-request,SR-web-search,exercised,NOTES gap 10,google_web_search asks a model; fails at KIT
+specialized,gpt-researcher,side-request,SR-web-search,exercised,Gptr.search; gap 4,searches made by the program not the model
+specialized,storm,side-request,SR-web-search,exercised,retrieve (world log); gap 6,
+coding,dsh,tool-output,TO-auto-background,documented,NOTES gap 9,long-running command promoted to a background job
+specialized,prospero,tool-output,TO-auto-background,exercised,gap 8,a shell command over its timeout moved to a background job
+coding,dsh,tool-output,TO-empty-placeholder,exercised,wire.ts; NOTES gap 13,fixed text for empty output
+coding,openclaw,tool-output,TO-empty-placeholder,exercised,wire.ts convertMessages,
+coding,opencode,tool-output,TO-empty-placeholder,documented,harness.yaml tool comments,
+coding,pi,tool-output,TO-empty-placeholder,exercised,wire.ts / harness.yaml tool comments,
+coding,swe-agent,tool-output,TO-empty-placeholder,exercised,tools.py NEXT_STEP_NO_OUTPUT_TEMPLATE,
+coding,cline,tool-output,TO-exit-code-meta,documented,NOTES research corrections 5,failing command record carries exit code; tools stubbed
+coding,codex,tool-output,TO-exit-code-meta,documented,NOTES gap 9,exec header with wall time exit code token count; from recording
+coding,dsh,tool-output,TO-exit-code-meta,documented,NOTES gap 9,bash exit markers; tools stubbed
+coding,fx,tool-output,TO-exit-code-meta,documented,NOTES gap 7,shell envelope with measured duration; from recording
+coding,kimi-code,tool-output,TO-exit-code-meta,exercised,NOTES gap 10,wall time in results
+coding,mini-swe-agent,tool-output,TO-exit-code-meta,exercised,tools.py observation template (returncode),
+coding,opencode,tool-output,TO-exit-code-meta,documented,harness.yaml shell comment,
+coding,pi,tool-output,TO-exit-code-meta,exercised,tools.ts bash status,non-zero exit and timeout noted
+specialized,aide,tool-output,TO-exit-code-meta,exercised,tree.naturaldelta; NOTES gap 5,execution time appended
+specialized,prospero,tool-output,TO-exit-code-meta,exercised,shellresult elapsed/exit,
+coding,cline,tool-output,TO-head-tail,exercised,wire.ts; SPEC-DIFF CL5,every request cuts result strings in the middle
+coding,mini-swe-agent,tool-output,TO-head-tail,exercised,tools.py observation template,
+coding,openhands-sdk,tool-output,TO-head-tail,documented,NOTES gap 7,middle-cut of long tool texts
+specialized,aide,tool-output,TO-head-tail,exercised,tree.trim_long_string,execution output keeps start and end
+specialized,deerflow,tool-output,TO-head-tail,exercised,df_tool_output preview,head 2000 and tail 1000 with a synopsis
+coding,opencode,tool-output,TO-keep-tail,documented,harness.yaml shell comment,
+coding,pi,tool-output,TO-keep-tail,exercised,tools.ts truncateTail (bash),output cut to its last lines/bytes instead of first
+coding,cline,tool-output,TO-prune-old,documented,SPEC-DIFF CL5; NOTES gap 8,superseded full-file reads replaced at request time; not ported
+coding,omp,tool-output,TO-prune-old,exercised,wire.ts; NOTES gap 8,superseded reads and uneventful results elided per turn
+specialized,deerflow,tool-output,TO-sanitize,exercised,df_tool_output (web_search / web_fetch),blocked tags and boundary tokens in web results
+coding,code-puppy,tool-output,TO-save-to-file,documented,NOTES gap 16,results past a size limit spilled to a handle tool
+coding,fx,tool-output,TO-save-to-file,documented,NOTES gap 7,full output handle readable by a tool; from recording
+coding,gemini-cli,tool-output,TO-save-to-file,exercised,wire.ts mask; NOTES gap 3,masked output saved to a file named in its place
+coding,goose,tool-output,TO-save-to-file,documented,NOTES gap 14,oversized results and long shell output spilled to files; from recording
+coding,mimo-code,tool-output,TO-save-to-file,documented,harness.yaml bash description,
+coding,mistral-vibe,tool-output,TO-save-to-file,documented,NOTES gap 7,
+coding,omp,tool-output,TO-save-to-file,documented,NOTES gap 9,spills to a log the model can page
+coding,opencode,tool-output,TO-save-to-file,documented,harness.yaml tool comments,
+coding,pi,tool-output,TO-save-to-file,exercised,tools.ts bash (full output temp file),
+specialized,dbgpt,tool-output,TO-save-to-file,documented,results over 100000 characters persisted; D5,not reached
+specialized,deerflow,tool-output,TO-save-to-file,exercised,df_tool_output; ToolOutputBudgetMiddleware,results over 12000 characters written to a file the model can read back
+coding,continue-cli,tool-output,TO-shared-budget,documented,SPEC-DIFF CN5; NOTES research corrections 4,output limits divided by the reply's number of calls
+specialized,browser-use,tool-output,TO-traceback-filter,exercised,tools.error_of,tracebacks without installed-package frames
+coding,kimi-code,tool-output,TO-truncate-chars,documented,harness.yaml Read description,
+coding,mistral-vibe,tool-output,TO-truncate-chars,documented,NOTES gap 7,excerpt past a size
+coding,opencode,tool-output,TO-truncate-chars,documented,harness.yaml tool comments,50 KiB; line clamp
+coding,pi,tool-output,TO-truncate-chars,exercised,tools.ts truncateHead/truncateTail,51200 bytes
+coding,swe-agent,tool-output,TO-truncate-chars,exercised,tools.py observation TRUNCATED_TEMPLATE,
+specialized,browser-use,tool-output,TO-truncate-chars,exercised,tools clip (12000 chars),
+specialized,dbgpt,tool-output,TO-truncate-chars,exercised,sql_query 20000-character cut,
+specialized,little-coder,tool-output,TO-truncate-chars,exercised,adapter _format_output,
+coding,continue-cli,tool-output,TO-truncate-lines,documented,tools.ts header; SPEC-DIFF CN5,Bash tail truncation by lines and characters; tools stubbed
+coding,opencode,tool-output,TO-truncate-lines,documented,harness.yaml tool comments,2000 lines
+coding,pi,tool-output,TO-truncate-lines,exercised,tools.ts truncateHead/truncateTail,2000 lines; continuation hint
+coding,mimo-code,tool-output,TO-truncate-tokens,documented,harness.yaml bash description,
+specialized,chatdev,transport-retry,TR-api-fallback,documented,gap 8,fallback from Responses to Chat Completions
+coding,cline,transport-retry,TR-broken-stream,exercised,NOTES gap 7,stream without a finish reason resent
+coding,codex,transport-retry,TR-broken-stream,exercised,harness.yaml hook codex-stream max_retries; NOTES gap 7,items before a broken stream kept; asked again
+coding,continue-cli,transport-retry,TR-broken-stream,exercised,NOTES gap 14 / research corrections 3,stream retried into the same reply; text concatenated
+coding,dsh,transport-retry,TR-broken-stream,exercised,NOTES gap 6,stream without finish_reason re-sent
+coding,fx,transport-retry,TR-broken-stream,exercised,SPEC-DIFF F6; NOTES gap 9,broken stream re-sent once with a recovery prompt for that request only
+coding,goose,transport-retry,TR-broken-stream,exercised,NOTES gap 11,stream failing before its first item retried
+coding,hermes,transport-retry,TR-broken-stream,documented,NOTES gap 10,dropped stream re-sent with a nudge; not covered
+coding,minimax-code,transport-retry,TR-broken-stream,exercised,NOTES gap 7,failure before output resent unchanged
+coding,mistral-vibe,transport-retry,TR-broken-stream,exercised,NOTES gaps 4 and 11,stalls; empty streams; nameless calls resent
+coding,omp,transport-retry,TR-broken-stream,exercised,NOTES gaps 14 and 19,cut before text; first-event timeout
+coding,opencode,transport-retry,TR-broken-stream,exercised,NOTES gap 10,stream broken before output resent
+specialized,dbgpt,transport-retry,TR-broken-stream,documented,null stream resent 3 times; D6,
+coding,opencode,transport-retry,TR-fallback-model,exercised,NOTES gap 11; run.ts title host,title retried with session model
+specialized,gpt-researcher,transport-retry,TR-fallback-model,exercised,gap 7,fallbacks with a changed request then the SMART model
+specialized,dr-tulu2,transport-retry,TR-rollout-retry,exercised,gap 6,a new attempt from the start after a model error (3)
+coding,aider,transport-retry,TR-status-backoff,exercised,run.py Replay.exchange; NOTES gap 10,SDK retries inside Aider's loop
+coding,cline,transport-retry,TR-status-backoff,exercised,NOTES gap 7,AI SDK retries inside runtime retries
+coding,code-puppy,transport-retry,TR-status-backoff,exercised,NOTES gap 14,transport and SDK retries incl. read timeouts
+coding,codex,transport-retry,TR-status-backoff,exercised,NOTES how it maps (stream failures),5xx and item-less broken streams retried unchanged by host
+coding,continue-cli,transport-retry,TR-status-backoff,exercised,NOTES gap 14 / research corrections 6,SDK retries inside cn's backoff incl. header timeout
+coding,dsh,transport-retry,TR-status-backoff,exercised,run.ts; SPEC-DIFF DS6,429/5xx/timeout re-sent with backoff
+coding,fx,transport-retry,TR-status-backoff,exercised,NOTES gap 9,429/5xx and abandoned calls re-sent unchanged
+coding,gemini-cli,transport-retry,TR-status-backoff,exercised,NOTES what it sends / gap 17,429/5xx and header timeouts re-sent unchanged
+coding,goose,transport-retry,TR-status-backoff,exercised,SPEC-DIFF GO7; NOTES gap 11,same body re-sent after HTTP errors
+coding,hermes,transport-retry,TR-status-backoff,documented,NOTES gap 10,API errors retried with backoff; not covered
+coding,kilo,transport-retry,TR-status-backoff,exercised,NOTES gap 9,
+coding,kimi-code,transport-retry,TR-status-backoff,exercised,NOTES Status (HTTP 500/429 retried),
+coding,mimo-code,transport-retry,TR-status-backoff,exercised,NOTES gap 16,
+coding,mini-swe-agent,transport-retry,TR-status-backoff,exercised,NOTES gap 9; run.py live.Retry,tenacity attempts; identical body
+coding,minimax-code,transport-retry,TR-status-backoff,exercised,NOTES gap 7,
+coding,mistral-vibe,transport-retry,TR-status-backoff,exercised,NOTES gap 11; wire.py retryable,
+coding,omp,transport-retry,TR-status-backoff,exercised,NOTES gap 14,
+coding,openclaw,transport-retry,TR-status-backoff,exercised,NOTES Status (HTTP 500/429),
+coding,opencode,transport-retry,TR-status-backoff,exercised,NOTES gap 10,
+coding,openhands-sdk,transport-retry,TR-status-backoff,exercised,NOTES gap 9; run.py live.Retry,
+coding,qwen-code,transport-retry,TR-status-backoff,exercised,NOTES gap 14,
+coding,swe-agent,transport-retry,TR-status-backoff,exercised,NOTES gap 10; run.py live Retry,
+coding,trae-agent,transport-retry,TR-status-backoff,exercised,NOTES gap 9; run.py retry_with,any error incl. 400 retried
+specialized,agentlab,transport-retry,TR-status-backoff,exercised,SDK retries; gap 10,
+specialized,aide,transport-retry,TR-status-backoff,exercised,wire.retried; NOTES gap 10,unbounded backoff on 429/5xx
+specialized,browser-use,transport-retry,TR-status-backoff,exercised,NOTES scenario errors,SDK resends a 500
+specialized,chatdev,transport-retry,TR-status-backoff,documented,gap 8,SDK and tenacity retries
+specialized,dbgpt,transport-retry,TR-status-backoff,documented,SDK retries 2; D6,
+specialized,dr-tulu2,transport-retry,TR-status-backoff,exercised,SDK resends (10),
+specialized,gpt-researcher,transport-retry,TR-status-backoff,exercised,SDK re-sends,
+specialized,open-deep-research,transport-retry,TR-status-backoff,exercised,two 500s re-sent by the SDK; gap 16,
+specialized,pr-agent,transport-retry,TR-status-backoff,exercised,wire.send; gap 4,429/5xx/connection up to 4 more
+specialized,rd-agent,transport-retry,TR-status-backoff,exercised,trouble scenario (HTTP 500),
+specialized,stagehand,transport-retry,TR-status-backoff,documented,gap 10,AI SDK retries (not in the run)
+specialized,storm,transport-retry,TR-status-backoff,exercised,Pool.send; gap 4,
+specialized,vanna,transport-retry,TR-status-backoff,exercised,SDK retries 2; V3,
+specialized,aide,transport-retry,TR-tools-fallback,exercised,wire.falls_back; NOTES gap 10,a 400 naming tools → resend without tools

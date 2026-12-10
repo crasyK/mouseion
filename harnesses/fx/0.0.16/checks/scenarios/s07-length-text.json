@@ -1,0 +1,21 @@
+{
+ "name": "s07-length-text",
+ "task": "Say hi with a command.\n",
+ "replies": [
+  {
+   "reasoning": "Run it.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-f2f2f2f2f2f2f2f2",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"echo hi\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Answer.",
+   "content": "The command printed hi and then I",
+   "finish": "length"
+  }
+ ]
+}

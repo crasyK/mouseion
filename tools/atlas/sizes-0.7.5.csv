@@ -1,0 +1,26 @@
+entry,language,fausth_lines,runner_lines,library_lines,library_modules
+aider,Python,204,1113,514,cli compare harness host live recording replay verdict
+cline,TypeScript,138,789,553,cli compare harness host live recording replay verdict
+code-puppy,Python,259,1325,402,cli compare harness host live recording verdict
+codex,Rust,301,1443,881,cli compare harness json live recording replay verdict
+continue-cli,TypeScript,292,1049,553,cli compare harness host live recording replay verdict
+dsh,TypeScript,259,1033,553,cli compare harness host live recording replay verdict
+fx,Python,512,888,514,cli compare harness host live recording replay verdict
+gemini-cli,TypeScript,688,1194,553,cli compare harness host live recording replay verdict
+goose,Rust,73,1766,911,chat cli harness json live recording replay verdict
+hermes,Python,908,1187,514,cli compare harness host live recording replay verdict
+kilo,TypeScript,1077,878,634,chat cli compare harness host live recording replay verdict
+kimi-code,TypeScript,501,987,553,cli compare harness host live recording replay verdict
+mimo-code,TypeScript,3448,1128,553,cli compare harness host live recording replay verdict
+mini-swe-agent,Python,185,536,617,chat cli compare harness host live recording replay verdict
+minimax-code,TypeScript,578,1260,553,cli compare harness host live recording replay verdict
+mistral-vibe,Python,341,1742,514,cli compare harness host live recording replay verdict
+omp,TypeScript,1003,1159,553,cli compare harness host live recording replay verdict
+openclaw,TypeScript,586,1341,553,cli compare harness host live recording replay verdict
+opencode,TypeScript,677,817,634,chat cli compare harness host live recording replay verdict
+openhands-sdk,Python,289,1168,514,cli compare harness host live recording replay verdict
+pi,TypeScript,207,1113,634,chat cli compare harness host live recording replay verdict
+prime-agent,Rust,417,2518,988,chat cli compare harness json live recording replay verdict
+qwen-code,TypeScript,1228,1540,553,cli compare harness host live recording replay verdict
+swe-agent,Python,177,580,617,chat cli compare harness host live recording replay verdict
+trae-agent,Python,193,470,514,cli compare harness host live recording replay verdict

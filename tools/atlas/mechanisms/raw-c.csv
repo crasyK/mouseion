@@ -1,0 +1,229 @@
+entry,family,mechanism,status,evidence,note
+aide,prompt-assembly,PA-rerender,exercised,node.yaml; pre_request hook node (replace_context),every request rebuilt from the solution tree; no conversation
+aide,other,NEW-other-tree-search,exercised,run.py Aide.next_plan; tree.search_policy,next request from a node chosen by a search policy (draft/debug/improve)
+aide,prompt-assembly,PA-memory,exercised,tree.Journal.summary; host value MEMORY,summaries of earlier good nodes in the prompt
+aide,prompt-assembly,PA-dir-listing,exercised,world.py generate (file tree),data folder listing
+aide,prompt-assembly,PA-file-contents,exercised,world.py preview_csv/preview_json,data preview of the task's files
+aide,prompt-assembly,PA-env-block,exercised,host value packages (tree.packages),installed packages listed (shuffled)
+aide,prompt-assembly,PA-task-template,exercised,node.yaml texts; tree.task_desc,task description compiled into the system text
+aide,reply-retry,RR-format-reask,exercised,post_response hook reply → retry; NOTES gap 4,no plan or code extracted → same request again (3 tries)
+aide,side-request,NEW-side-request-output-review,exercised,reply → retry with request tools submit_review; tree.review,model reviews an execution's output: buggy or metric
+aide,end-rule,ER-step-limit,exercised,pre_request hook node → end after steps,
+aide,end-rule,ER-format-error-streak,exercised,reply → end (AIDE dies); NOTES gap 6,an unreadable review ends the run (k=1)
+aide,tool-output,TO-head-tail,exercised,tree.trim_long_string,execution output keeps start and end
+aide,tool-output,TO-exit-code-meta,exercised,tree.naturaldelta; NOTES gap 5,execution time appended
+aide,transport-retry,TR-status-backoff,exercised,wire.retried; NOTES gap 10,unbounded backoff on 429/5xx
+aide,transport-retry,NEW-transport-retry-tools-fallback,exercised,wire.falls_back; NOTES gap 10,a 400 naming tools → resend without tools
+aide,side-request,SR-final-answer,documented,NOTES gap 12,final report request (not built)
+aide,other,NEW-other-model-per-stage,documented,NOTES gap 14,different models for code and feedback requests
+browser-use,prompt-assembly,PA-env-block,exercised,session_start core_context ${WORKSPACE:json},workspace path as a system message
+browser-use,other,OT-code-mode,exercised,tools python (REPL); tools.python_text,actions written as Python run in a persistent REPL
+browser-use,end-rule,ER-completion-tool,exercised,tools finish / finish_from_repl,
+browser-use,end-rule,ER-step-limit,documented,NOTES untested edges (request_limit),usage limit max_steps+1
+browser-use,reminder,RM-step-budget,exercised,pre_request hook deliver (DELIVER_NOW),budget reached → deliver-now message
+browser-use,other,OT-tool-narrowing,exercised,wire.main_body(deliver_only); SPEC-DIFF B3,at budget only delivery tools offered and a call required
+browser-use,reply-retry,RR-format-reask,exercised,post_response hook reply → retry,text replies with call markup or no output re-asked
+browser-use,reply-retry,NEW-reply-retry-output-check,exercised,tools.placeholder_or_missing; split_delivery,final output checked by rules; refused with a reason
+browser-use,arguments,AR-lenient-check,exercised,tools.validate (Pydantic lax),
+browser-use,arguments,AR-own-wording,exercised,tools.validate; NOTES gap 9,Pydantic's validation texts
+browser-use,arguments,AR-drop-malformed,exercised,NOTES gap 2 (INVALID_JSON),unreadable arguments answered without running
+browser-use,other,NEW-other-graceful-end,exercised,run.Run.settle; NOTES gap 12,calls after a final output answered without running
+browser-use,compaction-trigger,CT-tokens,exercised,side.Trigger,characters or tokens over a threshold
+browser-use,compaction-cut,CC-keep-recent-messages,exercised,side.cut_of,keeps the last two responses
+browser-use,compaction-method,CM-summary-side-request,exercised,side.SUMMARY_PROMPT; Replay.compact,
+browser-use,compaction-method,NEW-compaction-method-archive-pointer,exercised,side.CHECKPOINT; NOTES gap 5,history archived to a file the checkpoint names
+browser-use,side-request,SR-goal-evaluation,exercised,stop hook; side.cached_body/run_body; NOTES gap 6,post-run judge of task success
+browser-use,other,OT-reasoning-policy,exercised,wire.backfill,reasoning sent back and backfilled
+browser-use,tool-output,TO-truncate-chars,exercised,tools clip (12000 chars),
+browser-use,tool-output,NEW-tool-output-traceback-filter,exercised,tools.error_of,tracebacks without installed-package frames
+browser-use,transport-retry,TR-status-backoff,exercised,NOTES scenario errors,SDK resends a 500
+pine,other,NEW-other-event-triggers,exercised,events.ts trigger table; NOTES P1,routes subscriptions schedules goals start or continue conversations
+pine,other,NEW-other-event-batching,exercised,events.ts debounce/throttle,bursts of events debounced into one task
+pine,prompt-assembly,PA-env-block,exercised,system prompt <pine> block,
+pine,prompt-assembly,PA-project-files,exercised,head message with instruction files; NOTES P3,with a fixed assistant acknowledgement
+pine,prompt-assembly,PA-date,exercised,note HH:MM and day,
+pine,reminder,RM-date-env-change,exercised,<pine-note> when: changed; NOTES P4,note leads a message only when what it says changed
+pine,other,NEW-other-trust-mode,exercised,untrusted route wake (five tools; other prompt),untrusted input → another prompt and a reduced tool set
+pine,side-request,SR-subagent,exercised,subagent / delegate tools; NOTES P8,
+pine,side-request,SR-goal-evaluation,exercised,judge.yaml between goal rounds; NOTES P7,
+pine,side-request,NEW-side-request-agentless-call,exercised,call.yaml; NOTES P5,a route's model call without an agent or tools
+pine,side-request,NEW-side-request-typed-decision,exercised,POST /v1/systemone; NOTES P6,typed decisions on a non-chat API
+pine,other,OT-reasoning-policy,exercised,static check scenario 2,reasoning sent back
+pine,arguments,AR-own-wording,exercised,pi's argument validation texts (pi entry's),
+open-deep-research,other,NEW-other-stage-pipeline,exercised,brief → supervisor → report; gap 1,each stage's output the next one's input
+open-deep-research,side-request,SR-subagent,exercised,ConductResearch → researcher.yaml; gap 2,up to 3 researchers at once
+open-deep-research,other,OT-parallel-tools,exercised,tool_concurrency: parallel,
+open-deep-research,other,NEW-other-per-reply-call-limit,exercised,max_per_reply; gap 4,first 3 ConductResearch run; the rest get a fixed text
+open-deep-research,end-rule,ER-step-limit,exercised,supervisor 3 rounds; researcher 5 calls; gap 10,
+open-deep-research,end-rule,ER-completion-tool,exercised,ResearchComplete; gap 10,
+open-deep-research,other,NEW-other-structured-output,exercised,brief response_format json_schema; gap 8,
+open-deep-research,reply-retry,RR-format-reask,exercised,brief_retry scenario,a brief that isn't JSON is re-sent
+open-deep-research,side-request,NEW-side-request-result-compression,exercised,compress.yaml; gap 5,a researcher's answer is a compression of its history
+open-deep-research,compaction-trigger,CT-overflow,exercised,overflow scenario,a compression's token-limit 400 → trim and resend
+open-deep-research,compaction-method,NEW-compaction-method-trim-tail,exercised,odr_compress_retry (replace_context),ODR's trim of the latest messages
+open-deep-research,end-rule,ER-context-overflow,exercised,odr_report_failed,report token-limit 400 → fixed error report
+open-deep-research,side-request,SR-final-answer,exercised,report.yaml,
+open-deep-research,prompt-assembly,PA-date,exercised,${ODR_DATE},
+open-deep-research,prompt-assembly,PA-task-template,exercised,brief prompt (Human: question),
+open-deep-research,transport-retry,TR-status-backoff,exercised,two 500s re-sent by the SDK; gap 16,
+open-deep-research,end-rule,ER-endpoint-error,documented,gap 12,any error in research ends the phase; report still written
+nod,prompt-assembly,PA-date,exercised,Current local time / Local times lines,
+nod,prompt-assembly,PA-env-block,exercised,owner context and workspace (port log); N1,request message built from the server's state
+nod,reminder,RM-date-env-change,exercised,owner context re-sent when changed; N3,
+nod,other,OT-deferred-tools,exercised,nod_tool_search; offered ${LOADED_…}; N2,deferred tools offered once loaded in activation order
+nod,arguments,AR-input-normalize,exercised,nod_card_aside (pre_check modify); N4,presentation set aside before the check
+nod,side-request,NEW-side-request-curator-review,exercised,curator.yaml; N5,tool-less curator calls beside the agent (review before an app call; access check of fetched content)
+nod,other,OT-reasoning-policy,exercised,reasoning_details replayed; N6,
+nod,other,OT-effort-downgrade,exercised,chat turns at lower effort; N7,
+nod,side-request,SR-subagent,exercised,delegate / task tools,
+nod,prompt-assembly,PA-skills,exercised,skills tool,
+nod,arguments,AR-own-wording,exercised,pi's argument check texts,
+pr-agent,prompt-assembly,PA-task-template,exercised,Jinja2 templates rendered by the host; gap 1,
+pr-agent,prompt-assembly,NEW-prompt-assembly-command-templates,exercised,with.<command>; gap 2,one prompt per command (review/describe/improve/ask)
+pr-agent,prompt-assembly,PA-file-contents,exercised,prdiff.py; gap 3,the diff (filtered sorted extended hunks) as the main input
+pr-agent,prompt-assembly,PA-date,exercised,gap 5,
+pr-agent,transport-retry,TR-status-backoff,exercised,wire.send; gap 4,429/5xx/connection up to 4 more
+pr-agent,reply-retry,RR-empty-reply,exercised,wire.send; gap 4,an empty answer one more try
+pr-agent,end-rule,NEW-end-rule-single-reply,exercised,gap 7,one request per command; the reply ends the run
+pr-agent,other,NEW-other-token-clip,exercised,command_values (description clipped to 500 o200k tokens); gap 2,inputs clipped by a token count
+little-coder,prompt-assembly,PA-project-files,exercised,AGENTS.md prompt,
+little-coder,prompt-assembly,PA-env-block,exercised,Current working directory line,
+little-coder,prompt-assembly,PA-skills,exercised,skill-inject (lc_skills),
+little-coder,prompt-assembly,NEW-prompt-assembly-keyword-knowledge,exercised,knowledge-inject (lc_knowledge); gap 9,keyword-scored reference entries in the first turn
+little-coder,reminder,NEW-reminder-quality-steer,exercised,quality-monitor (lc_turn_end/lc_turn_start),steer message after tool results
+little-coder,reply-retry,RR-format-reask,exercised,output-parser follow-up (lc_stop),
+little-coder,reminder,RM-completion,exercised,finalize-warn follow-up (lc_stop),
+little-coder,reminder,RM-long-reasoning,exercised,thinking-budget abort and follow-up; gap 3,reply aborted mid-stream at a reasoning budget then continued
+little-coder,end-rule,ER-step-limit,exercised,limits.max_steps 40,
+little-coder,reply-retry,RR-length-discard,exercised,lc_truncated; gap 2,a cut-off reply's calls answered without running
+little-coder,arguments,AR-type-coercion,exercised,lc_coerce; gap 7,
+little-coder,arguments,AR-own-wording,exercised,texts.invalid_arguments (pi's),
+little-coder,arguments,AR-json-repair,exercised,pi's JSON repair (minimax-code wire),
+little-coder,other,NEW-other-write-guard,exercised,lc_write_guard; gap 1,writes outside allowed paths refused
+little-coder,other,OT-dynamic-max-tokens,exercised,wire clamp; gap 5,
+little-coder,other,OT-reasoning-policy,exercised,reasoning_details,
+little-coder,compaction-trigger,CT-tokens,documented,context-watchdog 80 %; gap 6,not ported (never reached)
+little-coder,tool-output,TO-truncate-chars,exercised,adapter _format_output,
+vanna,prompt-assembly,PA-date,exercised,${DATE}; V4,
+vanna,arguments,AR-own-wording,exercised,pydantic error text; V1,
+vanna,arguments,AR-structure-repair,exercised,wire; V2,malformed or non-object arguments wrapped
+vanna,arguments,AR-drop-malformed,exercised,wire; V2,nameless calls dropped
+vanna,end-rule,ER-step-limit,exercised,max_tool_iterations 10,
+vanna,transport-retry,TR-status-backoff,exercised,SDK retries 2; V3,
+vanna,end-rule,ER-endpoint-error,exercised,HostEnd; V3,other errors end the question
+vanna,other,NEW-other-cross-run-memory,exercised,DemoAgentMemory (save/search tool uses); V4,tool memory shared across questions
+vanna,other,OT-reasoning-policy,exercised,reasoning_replay none,
+agentlab,prompt-assembly,PA-rerender,exercised,step hook replace_context; gap 1,each step a fresh request rebuilt from the observation and history
+agentlab,prompt-assembly,NEW-prompt-assembly-observation-serialize,exercised,side.py serialize; gap 5,DOM/AXTree flattened and pruned into the prompt
+agentlab,prompt-assembly,NEW-prompt-assembly-action-history,exercised,${HISTORY}; gap 3,earlier actions listed per step
+agentlab,arguments,AR-text-calls,exercised,<action> parsed from text; gap 2,
+agentlab,reply-retry,RR-format-reask,exercised,reply → retry with ParseError; max_retry 4,
+agentlab,end-rule,ER-format-error-streak,exercised,end at the 4th failure,
+agentlab,end-rule,ER-step-limit,exercised,max_steps; gap 12,
+agentlab,end-rule,NEW-end-rule-environment-done,exercised,gap 12,the environment ends the episode (reward)
+agentlab,transport-retry,TR-status-backoff,exercised,SDK retries; gap 10,
+agentlab,other,OT-reasoning-policy,exercised,gap 9,reasoning never sent back
+agentlab,compaction-method,NEW-compaction-method-shrink-to-budget,documented,fit_tokens; gap 7,prompt shrunk over 40000 tokens (not reached)
+stagehand,prompt-assembly,PA-rerender,exercised,call hook replace_context; gap 2,every request built afresh: one system and one user message
+stagehand,prompt-assembly,NEW-prompt-assembly-observation-serialize,exercised,hybrid snapshot ${DOM}; gap 7,page tree as text
+stagehand,other,NEW-other-structured-output,exercised,response_format json_schema strict; gap 3,
+stagehand,end-rule,NEW-end-rule-single-reply,exercised,gap 1,no loop: one request per primitive (two for chained calls)
+stagehand,side-request,NEW-side-request-follow-up-call,exercised,post_response reply → retry; gap 5,Metadata after Extraction; step two of a two-step act
+stagehand,transport-retry,TR-status-backoff,documented,gap 10,AI SDK retries (not in the run)
+stagehand,reply-retry,NEW-reply-retry-self-heal,documented,gap 11,a third act call after a failed action (off by default)
+gpt-researcher,other,NEW-other-stage-pipeline,exercised,agent → queries → report; gap 1,
+gpt-researcher,side-request,SR-web-search,exercised,Gptr.search; gap 4,searches made by the program not the model
+gpt-researcher,prompt-assembly,NEW-prompt-assembly-context-selection,exercised,gptr.select_context; gap 6,BM25 selection of retrieved pages into the prompt
+gpt-researcher,prompt-assembly,PA-date,exercised,DATE_UTC / DATE_LOCAL; gap 9,
+gpt-researcher,reply-retry,NEW-reply-retry-attempt-loop,exercised,retry hook attempts 10,a failed completion re-sent up to 10 times
+gpt-researcher,transport-retry,TR-fallback-model,exercised,gap 7,fallbacks with a changed request then the SMART model
+gpt-researcher,arguments,AR-json-repair,exercised,gptr.loads (json_repair); gap 5,free-text answer read as JSON
+gpt-researcher,end-rule,NEW-end-rule-empty-context-abstain,exercised,gptr_report deny,no context → abstention text instead of a report
+gpt-researcher,transport-retry,TR-status-backoff,exercised,SDK re-sends,
+gpt-researcher,other,NEW-other-client-deadline,exercised,LLM_TIMEOUT 300 s; gap 12,a slow answer dropped as a failure
+gpt-researcher,side-request,SR-final-answer,exercised,report request,
+storm,other,NEW-other-stage-pipeline,exercised,Storm program of calls; gap 2,personas conversations outline sections lead
+storm,prompt-assembly,PA-task-template,exercised,dspy TemplateV2; gap 1,typed field template
+storm,reply-retry,RR-length-cutoff-continue,exercised,_generate completeness check → retry with max_tokens; gap 3,
+storm,transport-retry,TR-status-backoff,exercised,Pool.send; gap 4,
+storm,other,NEW-other-request-cache,exercised,Pool.cache; gap 5,an identical request answered from the cache
+storm,side-request,SR-web-search,exercised,retrieve (world log); gap 6,
+storm,side-request,SR-subagent,exercised,simulated conversations (personas); gap 2,persona-driven expert conversations
+storm,other,OT-parallel-tools,exercised,threads; gap 6,conversations and sections run concurrently
+storm,side-request,SR-fetch-summary,exercised,Wikipedia fetches for personas; gap 7,
+dr-tulu2,other,NEW-other-tool-call-budget,exercised,drtulu_check; gap 2,excess calls over a budget answered with a text; the run goes on
+dr-tulu2,reminder,RM-step-budget,exercised,drtulu_budget; gap 3,notices at thresholds of summed tokens and of turns
+dr-tulu2,end-rule,ER-step-limit,exercised,drtulu_stop; gap 4,stop rules from the counters
+dr-tulu2,transport-retry,TR-status-backoff,exercised,SDK resends (10),
+dr-tulu2,transport-retry,NEW-transport-retry-rollout-retry,exercised,gap 6,a new attempt from the start after a model error (3)
+dr-tulu2,end-rule,ER-context-overflow,documented,host (overlong prompt),
+dr-tulu2,other,OT-reasoning-policy,exercised,gap 7,reasoning_content read not sent back
+chatdev,other,NEW-other-workflow-graph,exercised,graph.py; gap 1,agent nodes with cycles keyword edges loop counters and queues
+chatdev,end-rule,ER-step-limit,exercised,tool_loop_limit 50,
+chatdev,arguments,NEW-arguments-empty-on-malformed,exercised,gap 5,a text that isn't a JSON object runs with {}
+chatdev,other,OT-reasoning-policy,exercised,gap 6,reasoning items sent back within the tool loop
+chatdev,transport-retry,TR-status-backoff,documented,gap 8,SDK and tenacity retries
+chatdev,transport-retry,NEW-transport-retry-api-fallback,documented,gap 8,fallback from Responses to Chat Completions
+prospero,prompt-assembly,PA-env-block,exercised,${CWD} ${SCRATCH} ${HOME},
+prospero,prompt-assembly,PA-project-files,exercised,${INSTRUCTIONS},
+prospero,prompt-assembly,PA-memory,exercised,${MEMDIR}; memory tool,
+prospero,repeat-guard,RG-same-call-nudge,exercised,prospero_guard; gap 3,same call set 5×
+prospero,repeat-guard,RG-same-call-end,exercised,prospero_guard end past its cap,
+prospero,arguments,AR-json-repair,exercised,prospero_repair; gap 4,repaired arguments sent back
+prospero,arguments,AR-own-wording,exercised,prospero_args (argserror),
+prospero,reply-retry,RR-empty-reply,exercised,prospero_stop (finalstep),
+prospero,reply-retry,RR-length-cutoff-continue,exercised,prospero_stop (finalstep),
+prospero,reminder,NEW-reminder-stop-phrase-continue,exercised,prospero_stop stop-phrase test,a reply announcing work without doing it gets an automatic reminder
+prospero,reminder,RM-todo-stale,exercised,prospero_stop / pre slots (todo items left),
+prospero,reminder,RM-background-notice,exercised,deliver() notices; gap 8,
+prospero,tool-output,TO-auto-background,exercised,gap 8,a shell command over its timeout moved to a background job
+prospero,tool-output,TO-exit-code-meta,exercised,shellresult elapsed/exit,
+prospero,side-request,SR-subagent,documented,gap 10,task sub-agent (not ported)
+prospero,other,OT-reasoning-policy,exercised,wire applychunk reasoning fields,
+rd-agent,other,OT-stage-pipeline,exercised,rd_loop.Loop; R1,problems hypotheses ranking task coder runner feedback
+rd-agent,prompt-assembly,PA-task-template,exercised,rd_text.Templates; gap 1,Jinja templates over the loop's objects
+rd-agent,prompt-assembly,PA-memory,exercised,CoSTEER knowledge base; gap 6,earlier solved tasks and failures in the coder prompts
+rd-agent,side-request,SR-embeddings,exercised,LLM.embed; gap 6,embedding requests for the knowledge base's search
+rd-agent,reply-retry,RR-attempt-loop,exercised,post_response hook reply; gap 3,one budget of 10 tries across HTTP errors parse failures and continuations
+rd-agent,reply-retry,RR-format-reask,exercised,JSON hint; gap 3,after a JSON failure every message ends with a hint
+rd-agent,reply-retry,RR-length-cutoff-continue,exercised,continuation parts; gap 3,a cut reply continued with its parts as assistant messages
+rd-agent,arguments,AR-json-repair,exercised,rd_text.json_parse; gap 4,code blocks and Python booleans fixed before parsing
+rd-agent,arguments,AR-lenient-check,exercised,rd_text.validate_target; gap 4,pydantic's lax types
+rd-agent,reply-retry,NEW-reply-retry-error-in-prompt,exercised,build_cls / wait_retry / same-code retry; gap 5,a new call with the failure appended to the prompt
+rd-agent,side-request,NEW-side-request-output-filter,exercised,Loop.filter_redundant_text; gap 10,the model asked for regexes that trim a long stdout before it goes into a prompt
+rd-agent,end-rule,ER-total-time,exercised,evolve_step; gap 11,CoSTEER stops after the wall clock passes four times the debug timeout
+rd-agent,transport-retry,TR-status-backoff,exercised,trouble scenario (HTTP 500),
+rd-agent,other,OT-reasoning-policy,exercised,reasoning_effort high,
+deerflow,prompt-assembly,PA-date,exercised,${DF_DATE},
+deerflow,prompt-assembly,PA-skills,exercised,system prompt skill list; read_file of SKILL.md,
+deerflow,prompt-assembly,NEW-prompt-assembly-untrusted-framing,exercised,df_frame (user_prompt replace),the question framed as untrusted input
+deerflow,prompt-assembly,NEW-prompt-assembly-durable-context,exercised,df_context replace_context,summary active skills and artifact registry in one transient message before the question
+deerflow,tool-output,TO-save-to-file,exercised,df_tool_output; ToolOutputBudgetMiddleware,results over 12000 characters written to a file the model can read back
+deerflow,tool-output,TO-head-tail,exercised,df_tool_output preview,head 2000 and tail 1000 with a synopsis
+deerflow,tool-output,NEW-tool-output-sanitize,exercised,df_tool_output (web_search / web_fetch),blocked tags and boundary tokens in web results
+deerflow,compaction-trigger,CT-tokens,exercised,DeerFlowSummarization; gap 1,32000 counted tokens (DeerFlow's own count)
+deerflow,compaction-cut,CC-keep-recent-messages,exercised,keep 10 messages,
+deerflow,compaction-method,CM-summary-side-request,exercised,summary.yaml via harness_binding,
+deerflow,end-rule,ER-step-limit,exercised,df_recursion; gap 3,recursion limit 100 graph steps (7 model calls)
+deerflow,other,OT-reasoning-policy,exercised,wire reasoning_content,reasoning sent back on assistant turns
+deerflow,side-request,SR-subagent,documented,NOTES for the user 2,sub-agents off by default
+deerflow,side-request,SR-memory-extraction,documented,NOTES gap 5,memory update queued after the run; never sent
+deerflow,reminder,RM-plan-mode,documented,NOTES for the user 2,plan mode off by default
+dbgpt,prompt-assembly,PA-rerender,exercised,pre_request hook step; D1,every request rendered afresh from the agent's memory
+dbgpt,prompt-assembly,PA-memory,exercised,tools.Memory; D3,a window of five memory fragments with a snapshot path
+dbgpt,prompt-assembly,NEW-prompt-assembly-database-block,exercised,${DATABASE}; D8,the database schema rendered into the system prompt
+dbgpt,arguments,AR-text-calls,exercised,parse_current_step; D4,a text ReAct fallback when the reply has no native call
+dbgpt,other,OT-parallel-tools,exercised,run_tools_batch,
+dbgpt,reply-retry,RR-output-check,exercised,verify; terminate placeholder check; D2,the answer checked and refused with a text
+dbgpt,end-rule,ER-step-limit,documented,max_retry_count 60,not reached
+dbgpt,end-rule,ER-total-time,documented,900 s per question; D10,not reached
+dbgpt,tool-output,TO-truncate-chars,exercised,sql_query 20000-character cut,
+dbgpt,tool-output,TO-save-to-file,documented,results over 100000 characters persisted; D5,not reached
+dbgpt,compaction-trigger,CT-tokens,documented,ContextManager layers by token share; D5,not reached on BIRD
+dbgpt,compaction-method,CM-summary-side-request,documented,ContextManager layer 3; D5,not reached
+dbgpt,side-request,SR-embeddings,exercised,datasource summaries; D7,embedding requests of the schema at start-up
+dbgpt,side-request,SR-subagent,documented,D10,sub-agents and the report agent not rebuilt
+dbgpt,transport-retry,TR-status-backoff,documented,SDK retries 2; D6,
+dbgpt,transport-retry,TR-broken-stream,documented,null stream resent 3 times; D6,
+dbgpt,other,OT-reasoning-policy,exercised,reasoning_replay none,
+dbgpt,other,NEW-other-session-of-runs,exercised,earlier turns as question/final pairs; D9,a conversation's earlier answers before the memory

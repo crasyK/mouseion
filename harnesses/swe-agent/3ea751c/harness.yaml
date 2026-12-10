@@ -1,0 +1,179 @@
+# SWE-agent main 3ea751c087f32b16e039a2233dd6eefecef325d5 (github.com/SWE-agent/SWE-agent, tree 6cb89148…; codeload
+# tarball sha256 a02724577cde3c7033343efff74184ad33ca783b9f3b81bea90c13f4c47219a4), as Harbor 0.27.0 runs it:
+# `sweagent run --config=runtime-effective.yaml` (config/default.yaml with Harbor's model patch) with LiteLLM's `openai/`
+# client (NOTES.md). Its texts are default.yaml's and the code's defaults (checks/texts_check.py compares them).
+# MIT License, Copyright (c) 2024 John Yang, Carlos E. Jimenez, Alexander Wettig, Shunyu Yao, Karthik Narasimhan,
+# Ofir Press (full notice in NOTES.md). The str_replace_editor description was taken by SWE-agent from OpenHands (MIT).
+#
+# How the file maps (NOTES.md has the gap table):
+# - prompt: default.yaml's system_template, one sentence. The real prompt is the first user message: the user_prompt
+#   hook `instance` answers `replace` with instance_template, filled with the working directory (`${WORKING_DIR}`, a
+#   host value) and the task (gap 2).
+# - Exactly one valid call per reply, or a re-ask: the post_response hook `reask` answers `retry`, the reply not
+#   kept, and the context it answered gets the reply's text as an assistant message and the error as a user message;
+#   both vanish once a reply is accepted (the pre_request hook `history`); the third in a row, `exit` as the action
+#   or a reply SWE-agent's parser crashes on is `end` (gaps 3, 4).
+# - `<<SWE_AGENT_SUBMISSION>>` in a tool's output ends the run (post_tool `submitted`); so does a third command
+#   timeout in a row (post_tool `timeouts`) (gap 5).
+spec: harness/0.7.7
+name: swe-agent-3ea751c
+prompt: You are a helpful assistant that can interact with a computer to solve tasks.
+argument_text: as_sent   # LiteLLM sends the model's own argument text back, byte for byte (gap 6)
+# SWE-agent checks argument names only (gap 7, SPEC-DIFF S4): a missing or unknown name is a re-ask (the reask hook),
+# types and enums are never checked (`"insert_line": "3"` reaches the editor) (Fausth 0.7.3 §8).
+check_arguments: required
+host_values: [WORKING_DIR]   # the working directory as `_state_anthropic` reads it (os.getcwd()); "" if that fails
+tools:
+  bash:
+    # SWE-ReX's one persistent bash session (pexpect); the command typed as the model wrote it (no quoting). Before it
+    # runs: `exit` alone ends the run, the blocklist and `bash -n` refuse it (hook `reask`). 30 s per command: the
+    # session gets Ctrl-C and the tool message says the command was cancelled (tools.TIMEOUT_TEMPLATE); no exit code
+    # is reported. Output with ANSI escapes removed and \r\n → \n. The tool message is `OBSERVATION:\n<output>`,
+    # "Your command ran successfully and did not produce any output." when the output is blank, and
+    # `Observation: <first 100,000 characters><response clipped><NOTE>…` past 100,000 characters (tools.observation).
+    description: runs the given command directly in bash
+    input:
+      type: object
+      properties:
+        command:
+          type: string
+          description: The bash command to execute.
+      required: [command]
+  str_replace_editor:
+    # `str_replace_editor <command> <path> [--file_text …] [--view_range a b] [--old_str …] [--new_str …]
+    # [--insert_line n]` typed into the same session (string values shell-quoted), a Python script of SWE-agent's
+    # tools/edit_anthropic bundle; its own texts are its output. Arguments are checked for names only, not types
+    # (gap 7).
+    description: |
+      Custom editing tool for viewing, creating and editing files * State is persistent across command calls and discussions with the user * If `path` is a file, `view` displays the result of applying `cat -n`. If `path` is a directory, `view` lists non-hidden files and directories up to 2 levels deep * The `create` command cannot be used if the specified `path` already exists as a file * If a `command` generates a long output, it will be truncated and marked with `<response clipped>` * The `undo_edit` command will revert the last edit made to the file at `path`
+      Notes for using the `str_replace` command: * The `old_str` parameter should match EXACTLY one or more consecutive lines from the original file. Be mindful of whitespaces! * If the `old_str` parameter is not unique in the file, the replacement will not be performed. Make sure to include enough context in `old_str` to make it unique * The `new_str` parameter should contain the edited lines that should replace the `old_str`
+    input:
+      type: object
+      properties:
+        command:
+          type: string
+          description: "The commands to run. Allowed options are: `view`, `create`, `str_replace`, `insert`, `undo_edit`."
+          enum: [view, create, str_replace, insert, undo_edit]
+        path:
+          type: string
+          description: Absolute path to file or directory, e.g. `/testbed/file.py` or `/testbed`.
+        file_text:
+          type: string
+          description: Required parameter of `create` command, with the content of the file to be created.
+        old_str:
+          type: string
+          description: Required parameter of `str_replace` command containing the string in `path` to replace.
+        new_str:
+          type: string
+          description: Optional parameter of `str_replace` command containing the new string (if not given, no string will be added). Required parameter of `insert` command containing the string to insert.
+        insert_line:
+          type: integer
+          description: Required parameter of `insert` command. The `new_str` will be inserted AFTER the line `insert_line` of `path`.
+        view_range:
+          type: array
+          description: Optional parameter of `view` command when `path` points to a file. If none is given, the full file is shown. If provided, the file will be shown in the indicated line number range, e.g. [11, 12] will show lines 11 and 12. Indexing at 1 to start. Setting `[start_line, -1]` shows all lines from `start_line` to the end of the file.
+          items:
+            type: integer
+      required: [command, path]
+  submit:
+    # tools/review_on_submit_m: the first call runs `git add -A && git diff --cached > /root/model.patch` in $ROOT and
+    # prints the review message (default.yaml's SUBMIT_REVIEW_MESSAGES with the diff); the second prints the patch
+    # between `<<SWE_AGENT_SUBMISSION>>` marks, which ends the run (hook `submitted`).
+    description: submits the current file
+    input:
+      type: object
+handlers:
+  swe_instance:
+    description: >-
+      Renders the first user message from `instance_template` (Jinja; `${WORKING_DIR}` already filled from the host)
+      with `problem_statement`, the user's message (the task file Harbor writes, with its final newline), and answers
+      `replace` with it (gap 2).
+  swe_reask:
+    description: >-
+      SWE-agent's check of every reply (FunctionCallingParser, should_block_action, `exit`, SWE-ReX's `bash -n`):
+      `allow` for exactly one call of a known tool with JSON-object arguments, its required names present and no
+      other names, that isn't blocked and passes `bash -n`; else `retry` with a `replace_context` whose `messages`
+      keep the conversation without the previous re-ask's two messages and add the reply's text (assistant) and the
+      error (user, the template for its cause rendered), both for the next request only (`transient: request`); `end` at the `max_requeries`-th in a row (exit_format), for
+      `exit` as the whole action (exit_command) and for arguments that are JSON but not an object (exit_error)
+      (gaps 3, 4).
+hooks:
+  - id: instance
+    on: user_prompt
+    run: swe_instance
+    with:
+      instance_template: |-
+        <uploaded_files>
+        ${WORKING_DIR}
+        </uploaded_files>
+        I've uploaded a python code repository in the directory ${WORKING_DIR}. Consider the following PR description:
+
+        <pr_description>
+        {{problem_statement}}
+        </pr_description>
+
+        Can you help me implement the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
+        I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to modify the testing logic or any of the tests in any way!
+        Your task is to make the minimal changes to non-tests files in the ${WORKING_DIR} directory to ensure the <pr_description> is satisfied.
+        Follow these steps to resolve the issue:
+        1. As a first step, it might be a good idea to find and read code relevant to the <pr_description>
+        2. Create a script to reproduce the error and execute it with `python <filename.py>` using the bash tool, to confirm the error
+        3. Edit the sourcecode of the repo to resolve the issue
+        4. Rerun your reproduce script and confirm that the error is fixed!
+        5. Think about edgecases and make sure your fix handles them as well
+        Your thinking should be thorough and so it's fine if it's very long.
+  - id: reask
+    on: post_response
+    run: swe_reask
+    with:
+      max_requeries: 3
+      # FunctionCallingParser.error_message (Jinja, rendered with error_code and exception_message)
+      format_error_template: |
+        {%- if error_code == "missing" -%}
+        Your last output did not use any tool calls!
+        Please make sure your output includes exactly _ONE_ function call!
+        You must invoke the function directly using the function call format.
+        You cannot invoke commands with ```, you have to use the function call format.
+        If you think you have already resolved the issue, please submit your changes by running the `submit` command.
+        If you think you cannot solve the problem, please run `exit_forfeit` (if available) or `submit`.
+        Else, please continue with a new tool call!
+        {%- elif error_code == "multiple" -%}
+        Your last output included multiple tool calls!
+        Please make sure your output includes a thought and exactly _ONE_ function call.
+        {%- elif error_code == "unexpected_arg" -%}
+        Your action could not be parsed properly: {{exception_message}}.
+        Make sure your function call doesn't include any extra arguments that are not in the allowed arguments, and only use the allowed commands.
+        {%- else -%}
+        Your action could not be parsed properly: {{exception_message}}.
+        {% endif %}
+      blocklist_error_template: Operation '{{action}}' is not supported by this environment.
+      shell_check_error_template: "Your bash command contained syntax errors and was NOT executed. Please fix the syntax errors and try again. This can be the result of not adhering to the syntax for multi-line commands. Here is the output of `bash -n`:\n{{bash_stdout}}\n{{bash_stderr}}"
+      # ToolFilterConfig: refused when the action starts with one of `blocklist`, equals one of `standalone`, or names
+      # a program of `unless` without matching its pattern
+      blocklist: [vim, vi, emacs, nano, nohup, gdb, less, tail -f, python -m venv, make]
+      standalone: [python, python3, ipython, bash, sh, /bin/bash, /bin/sh, nohup, vi, vim, emacs, nano, su]
+      unless:
+        radare2: '\b(?:radare2)\b.*\s+-c\s+.*'
+        r2: '\b(?:radare2)\b.*\s+-c\s+.*'
+  # The third tool message in a row that is the cancel text of a timed-out command (EXECUTION_TIMEOUT 30 s) ends the
+  # run (exit_command_timeout; SWE-agent raises before rendering it, so the model never sees it) (gap 5; an end rule,
+  # Fausth 0.7.4 §5.5).
+  - id: timeouts
+    on: post_tool
+    run: core_end
+    when: {streak: calls, where: {matches: "^(?=OBSERVATION:\nThe command ')[\\s\\S]*' was cancelled because it took more than 30 seconds\\. "}, min: 3}
+    with: {text: "exit_command_timeout: consecutive command timeouts"}
+  # A tool message that contains the submission mark ends the run (handle_submission: the run is submitted, nothing
+  # more is sent) (gap 5).
+  - id: submitted
+    on: post_tool
+    run: core_end
+    when: {streak: calls, where: {matches: "<<SWE_AGENT_SUBMISSION>>"}, min: 1}
+    with: {text: submitted}
+texts:
+  tool_error: "{error}"
+limits:
+  # SWE-agent under Harbor: no step limit; cost limits off (the wrapper's per_instance_cost_limit=0); 1,800 s of
+  # command time in total ends the run before the next request (the host's, gap 5).
+  max_steps: 1000000
+  max_tool_calls: 1000000

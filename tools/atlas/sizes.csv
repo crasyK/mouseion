@@ -1,0 +1,44 @@
+harness,runner,category,group,fausth_files,fausth_lines,runner_files,runner_lines,library_lines,library_modules,runner_lines_lib1,library_lines_lib1,runner_lines_0_7_2,fausth_lines_0_7_2
+Hermes,Python,coding,coding,2,908,4,1187,514,cli compare harness host live recording replay verdict,1239,250,1314,907
+mini-swe-agent,Python,coding,coding,1,185,3,536,617,chat cli compare harness host live recording replay verdict,595,408,704,186
+OpenCode,TypeScript,coding,coding,2,677,6,817,634,chat cli compare harness host live recording replay verdict,850,315,930,670
+pi,TypeScript,coding,coding,1,207,4,1116,634,chat cli compare harness host live recording replay verdict,1170,315,1284,187
+Codex,Rust,coding,coding,1,301,5,1443,881,cli compare harness json live recording replay verdict,1510,458,1726,300
+Kimi Code,TypeScript,coding,coding,2,501,5,987,553,cli compare harness host live recording replay verdict,1008,234,1101,493
+OpenClaw,TypeScript,coding,coding,1,586,7,1341,553,cli compare harness host live recording replay verdict,1375,234,1467,586
+Qwen Code,TypeScript,coding,coding,2,1228,5,1540,553,cli compare harness host live recording replay verdict,1621,234,1704,1205
+dsh,TypeScript,coding,coding,2,259,4,1033,553,cli compare harness host live recording replay verdict,1076,234,1144,255
+fx,Python,coding,coding,2,512,3,888,514,cli compare harness host live recording replay verdict,942,250,1011,478
+Aider,Python,coding,coding,3,204,3,1113,514,cli compare harness host live recording replay verdict,1159,250,1239,204
+Cline,TypeScript,coding,coding,1,138,4,789,553,cli compare harness host live recording replay verdict,916,234,980,113
+Gemini CLI,TypeScript,coding,coding,2,688,4,1194,553,cli compare harness host live recording replay verdict,1224,234,1279,688
+OpenHands SDK,Python,coding,coding,1,289,3,1168,514,cli compare harness host live recording replay verdict,1218,250,1327,277
+Goose,Rust,coding,coding,1,73,6,1766,911,chat cli harness json live recording replay verdict,1887,565,2070,71
+Kilo,TypeScript,coding,coding,2,1077,5,878,634,chat cli compare harness host live recording replay verdict,918,234,994,1071
+MiMo Code,TypeScript,coding,coding,3,3448,5,1128,553,cli compare harness host live recording replay verdict,1070,234,1139,3428
+omp,TypeScript,coding,coding,4,1003,4,1159,553,cli compare harness host live recording replay verdict,1188,234,1260,1003
+Prime Agent,Rust,coding,coding,1,417,8,2518,988,chat cli compare harness json live recording replay verdict,2597,565,2771,415
+MiniMax Code,TypeScript,coding,coding,1,578,4,1260,553,cli compare harness host live recording replay verdict,1017,234,1107,564
+Mistral Vibe,Python,coding,coding,1,341,5,1742,514,cli compare harness host live recording replay verdict,1772,250,1845,338
+SWE-agent,Python,coding,coding,1,177,3,580,617,chat cli compare harness host live recording replay verdict,654,408,772,188
+Code Puppy,Python,coding,coding,9,3455,5,1325,402,cli compare harness host live recording verdict,1314,250,1401,250
+Continue CLI,TypeScript,coding,coding,2,292,4,1049,553,cli compare harness host live recording replay verdict,877,234,971,284
+Trae Agent,Python,coding,coding,1,193,3,470,514,cli compare harness host live recording replay verdict,516,250,602,190
+AgentLab,Python,browser,specialized,2,147,4,906,514,cli compare harness host live recording replay verdict,,,,
+AIDE,Python,ML engineering,specialized,2,204,4,890,514,cli compare harness host live recording replay verdict,,,,
+browser-use,Python,browser,specialized,1,139,5,1360,617,chat cli compare harness host live recording replay verdict,,,,
+ChatDev,Python,multi-agent,specialized,9,516,5,1481,497,cli compare harness live recording replay verdict,,,,
+DB-GPT,Python,data / SQL,specialized,1,409,3,1023,658,chat cli compare harness host live recording replay sse verdict,,,,
+DeerFlow,Python,deep research,specialized,2,130,4,1849,555,cli compare harness host live recording replay sse verdict,,,,
+DR Tulu 2,Python,deep research,specialized,1,57,3,654,617,chat cli compare harness host live recording replay verdict,,,,
+GPT-Researcher,Python,deep research,specialized,3,150,3,774,600,chat cli compare harness live recording replay verdict,,,,
+little-coder,TypeScript,coding,specialized,1,176,3,1415,634,chat cli compare harness host live recording replay verdict,,,,
+Nod,TypeScript,assistant,specialized,31,3821,2,360,613,chat cli compare harness live recording replay verdict,,,,
+Open Deep Research,Python,deep research,specialized,5,208,3,765,497,cli compare harness live recording replay verdict,,,,
+pine,TypeScript,event assistant,specialized,39,2012,3,866,613,chat cli compare harness live recording replay verdict,,,,
+PR-Agent,Python,code review,specialized,3,2121,3,801,514,cli compare harness host live recording replay verdict,,,,
+Prospero,Python,coding,specialized,1,143,3,1343,658,chat cli compare harness host live recording replay sse verdict,,,,
+R&D-Agent,Python,ML engineering,specialized,2,620,4,2229,392,cli compare harness host recording sse verdict,,,,
+Stagehand,TypeScript,browser,specialized,2,60,2,365,303,cli compare harness recording verdict,,,,
+STORM,Python,deep research,specialized,2,369,4,1127,351,cli compare harness host recording verdict,,,,
+Vanna,Python,data / SQL,specialized,1,66,3,630,658,chat cli compare harness host live recording replay sse verdict,,,,

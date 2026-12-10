@@ -1,0 +1,72 @@
+{
+ "name": "s13-kit-chunks",
+ "task": "Find what changed in this folder and tell me.\n",
+ "files": {
+  "a.txt": "line one\nline two\n",
+  "b.txt": "other\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Look at the files.",
+   "content": "I'll start by examining the folder.",
+   "pieces": 4,
+   "kit_merge": true,
+   "calls": [
+    {
+     "id": "chatcmpl-tool-s13a",
+     "name": "shell",
+     "arguments": "{\"command\": \"ls\"}"
+    },
+    {
+     "id": "chatcmpl-tool-s13b",
+     "name": "shell",
+     "arguments": "{\"command\": \"cat a.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "One more.",
+   "content": "Found it. Let me inspect it:",
+   "pieces": 3,
+   "kit_merge": true,
+   "text_in_calls": " (and talking on)",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-s13c",
+     "name": "shell",
+     "arguments": "{\"command\": \"cat b.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Again.",
+   "content": "Last check ",
+   "kit_merge": true,
+   "text_after": " then done.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-s13d",
+     "name": "shell",
+     "arguments": "{\"command\": \"wc -l a.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "And one more.",
+   "content": "Counting b.",
+   "kit_merge": true,
+   "text_after": "  \n",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-s13e",
+     "name": "shell",
+     "arguments": "{\"command\": \"wc -l b.txt\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "content": "Done: a.txt has two lines, b.txt one."
+  }
+ ]
+}

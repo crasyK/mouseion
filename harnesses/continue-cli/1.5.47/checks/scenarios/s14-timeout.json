@@ -1,0 +1,41 @@
+{
+ "note": "A model that stalls past the OpenAI SDK's timeout before any response header (a 2 s timeout set through requestOptions.timeout, which the SDK reads in milliseconds; cn's default is the SDK's 600 s): the SDK abandons the request and sends it again unchanged with x-stainless-retry-count 1, then 2 after a second stall; the retries are answered and the run goes on (as the real fix-git__aZXiJ7n, seq 6-7). Each abandoned request still takes a reply from the stub's queue.",
+ "task": "Look around.",
+ "model_extra": [
+  "      timeout: 2000"
+ ],
+ "replies": [
+  {
+   "delay_ms": 3500,
+   "content": [
+    "(never seen: cn gave up waiting)"
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_w1",
+     "name": "Bash",
+     "args": "{\"command\": \"echo waited #K:w1\"}"
+    }
+   ]
+  },
+  {
+   "delay_ms": 3500,
+   "content": [
+    "(never seen: cn gave up waiting)"
+   ]
+  },
+  {
+   "delay_ms": 3500,
+   "content": [
+    "(never seen: cn gave up waiting)"
+   ]
+  },
+  {
+   "content": [
+    "Done after two retries."
+   ]
+  }
+ ]
+}

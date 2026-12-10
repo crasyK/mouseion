@@ -1,0 +1,5 @@
+{"name": "s8-hints", "task": "Use the hints.\n", "files": {"AGENTS.md": "Use tabs.\nNo spaces.\n", "a.txt": "x\n"},
+ "replies": [
+  {"calls": [{"id": "call_a1", "name": "shell", "arguments": "{\"command\": \"cat AGENTS.md\"}"}]},
+  {"content": "ok"}
+ ]}

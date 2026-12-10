@@ -1,0 +1,380 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "todo",
+   "description": "Track tasks for the current session. Use for multi-step work. Write the list as soon as the steps are known, then keep it current as work progresses: after each step finishes, mark it completed and the next one in_progress — never save updates for the end. `action: \"write\"` replaces the full list — include every item you want to keep. Inside a long-running `run_typescript` program, do the same through `tools.vibe.todo` so the list advances while the program runs.\n",
+   "parameters": {
+    "$defs": {
+     "TodoItem": {
+      "properties": {
+       "id": {
+        "description": "Stable unique identifier for the task, reused across updates",
+        "title": "Id",
+        "type": "string"
+       },
+       "content": {
+        "description": "Brief description of the task",
+        "title": "Content",
+        "type": "string"
+       },
+       "status": {
+        "$ref": "#/$defs/TodoStatus",
+        "default": "pending",
+        "description": "Current status of the task: pending, in_progress, completed, cancelled"
+       },
+       "priority": {
+        "$ref": "#/$defs/TodoPriority",
+        "default": "medium",
+        "description": "Priority level of the task: high, medium, low"
+       }
+      },
+      "required": [
+       "id",
+       "content"
+      ],
+      "title": "TodoItem",
+      "type": "object"
+     },
+     "TodoPriority": {
+      "enum": [
+       "low",
+       "medium",
+       "high"
+      ],
+      "title": "TodoPriority",
+      "type": "string"
+     },
+     "TodoStatus": {
+      "enum": [
+       "pending",
+       "in_progress",
+       "completed",
+       "cancelled"
+      ],
+      "title": "TodoStatus",
+      "type": "string"
+     }
+    },
+    "properties": {
+     "action": {
+      "description": "Required on every call: 'read' to view the current list, or 'write' to replace it",
+      "enum": [
+       "read",
+       "write"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "todos": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/$defs/TodoItem"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Required when action='write': the full todo list, which replaces the previous one",
+      "title": "Todos"
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "title": "TodoArgs",
+    "type": "object"
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "unified_harness_scratchpad",
+   "description": "Read and write files in your scratchpad: a private, per-session directory for working notes, findings, and fetched data.\n\nUse it for anything you will need later in a long task. Files kept here outlive the messages that produced them: after the conversation is summarised, list and read them back to recover what you saved.\n\nPaths are relative to the scratchpad directory; nested paths such as 'research/api-notes.md' are fine. A write replaces the file's whole contents. Do not use this for files that belong to the user's project -- use the filesystem tools for those.",
+   "parameters": {
+    "properties": {
+     "action": {
+      "description": "Required on every call: 'write' to save a file, 'read' to fetch one back, or 'list' to see what the scratchpad holds",
+      "enum": [
+       "read",
+       "write",
+       "list"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Required for 'read' and 'write': a path relative to the scratchpad directory, for example 'findings.md'",
+      "title": "Path"
+     },
+     "content": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Required for 'write': the file's full new contents",
+      "title": "Content"
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "title": "ScratchpadArgs",
+    "type": "object"
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_tool_functions",
+   "description": "Discover callable tool functions for run_typescript.\n\nUse mode=\"best_match\" first with a capability query; it returns up to 20 ranked exact function names, without declarations.\nIf a returned name fits, call mode=\"details\" with that exact name before using it.\nUse mode=\"all_connector_capabilities\" with connectors set to exact connector names only when best_match returned moreCandidatesAvailable: true and no candidate fits, or when explicitly listing a connector inventory.\n\nFor query, use short tool-capability keywords, not the full user request.\nIf the user shares a URL from an online service, first check whether there is a connector for that service. Include the service name or domain plus the needed operation in the best_match query, for example \"google docs open url\", before falling back to generic web URL tools.\nFor named connector + capability requests, pass both connectors and query in one best_match call.\nIf no returned function name matches after the available discovery path, answer unsupported instead of probing adjacent tools.\nTreat auth as unavailable only when connector guidance or a tool error says so.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "best_match",
+       "details",
+       "all_connector_capabilities"
+      ],
+      "description": "best_match returns ranked names; details returns declarations for exact functions; all_connector_capabilities lists exact connector inventories.",
+      "default": "best_match"
+     },
+     "query": {
+      "type": "string",
+      "description": "Rewrite the needed operation into short tool keywords, e.g. \"list issues\"; do not pass the full user request."
+     },
+     "functions": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "Exact {connector}.{function} names for details; required in details mode.",
+      "maxItems": 10,
+      "default": []
+     },
+     "functionNames": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "Deprecated alias for functions.",
+      "maxItems": 10
+     },
+     "connectors": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "Exact connector names; required in all_connector_capabilities mode, optional filter in best_match, unused in details.",
+      "maxItems": 10,
+      "default": []
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "run_typescript",
+   "description": "\nExecutes TypeScript code in a sandbox environment.\n\n## How to use run_typescript\n\nThe `run_typescript` tool executes TypeScript code in a sandbox environment. This sandbox has access to ES2015 - ES2022 language features, but doesn't have access to NodeJS, browser APIs, or network I/O.\n\n### Sandbox capabilities and durability model\n\n- The sandbox is a replayable TypeScript workflow environment, not a general-purpose Node.js runtime. Use it for orchestration, tool-call wiring, and local data transformation.\n- It supports standard JavaScript/TypeScript computation such as async/await, Promises, JSON, Array/Object/Map/Set operations, RegExp, and console output for debugging.\n- It does not provide ambient filesystem access, Node.js packages, browser APIs, DOM APIs, or direct network I/O. Reach external systems only through the provided `tools.<group>.<function>` functions.\n- Execution may pause while tool calls are pending and later replay from the beginning. Local code can therefore run more than once; keep it to pure orchestration, pure data transforms, and tool-call wiring.\n- Time, randomness, and promise-selection APIs are recorded automatically and replay deterministically. This includes `Date()`, `new Date()`, `Date.now()`, `performance.now()`, `Math.random()`, `crypto.randomUUID()`, `crypto.getRandomValues()`, `Promise.race()`, and `Promise.any()`.\n- Each program has a time budget, paused while waiting for approvals or hooks. When it runs out, sleeps end early and the program stops before its next tool call.\n\n### The `main` function\n\n**IMPORTANT:** The sandboxed environment expects a `main` function that will be run automatically.\n- You MUST always define an `async function main() { /* ... */ }` containing all your code\n- You MUST NOT call `main()` yourself - the sandbox calls it automatically\n- The result of the `main` function will be visible as a { type: \"success\", value } object.\n- The input must contain inline `code`.\n- A failed tool call throws a `ToolError`, a subclass of `Error`: `name` is `\"ToolError\"`, `message` explains the failure, `code` is a stable error code, `tool` names the called function (`tools.<group>.<function>`), and `details` or `structuredContent` hold extra data when the tool gives it, such as a failed command's output. Codes include:\n  - `invalid_arguments`: the arguments are invalid; the call did not run.\n  - `permission_denied`, `tool_denied` or `policy_rejected`: a policy, the user or the file system refused the call.\n  - `approval_failed`: nobody answered the approval request in time.\n  - `tool_skipped`: a hook skipped the call.\n  - `subagent_not_found`: no agent at that `agent_path` (for `interrupt`, no direct child there).\n  - `ProgramBudgetExceeded`: the program's time budget ran out.\n  - Any other code: the tool itself failed; `message` says why.\n- Use `try/catch` or `.catch(...)` and branch on `error.code` to recover or keep partial results; otherwise let errors propagate to the tool result.\n- AVOID using console.log or console.error to read the output of functions. Rely on the main function's returned value instead. Only use console for debugging.\n- For independent calls, prefer `Promise.allSettled(...)`. Use `Promise.all(...)` only when all must succeed; avoid sequential awaits when calls can run concurrently.\n- You MUST NOT use `fetch()`, `setInterval()`, `atob()`, `btoa()`, `DOMParser`, `Buffer`, `require()`, `import()`, or `export` — they do not exist. Tool functions are already available under the `tools` namespace.\n- When a string contains double quotes, you MUST use single quotes for the outer string.\n  WRONG: `await tools.web_search.web_search({ query: \"\"Sample Topic\" TV date\" });`\n  CORRECT: `await tools.web_search.web_search({ query: '\"Sample Topic\" TV date' });`\n\n### Available tool functions\n\nTool functions are available under `tools.<group>.<function>`; no imports needed. A tool that declares no group lives in the `client` group, so it is called as `tools.client.<function>`.\n\nBefore calling an unfamiliar tool function, use `search_tool_functions` to load details for the exact function name. Use only documented function paths and argument shapes.\n\n\n### Example\n\n1. Discover the appropriate tool function signature. Assuming you found the following type definition:\n\n```typescript\ndeclare namespace tools.someGroup {\n  function someFunction(args: { timestamp: number, someQuery: string }): Promise<{ someOutput: number }>;\n}\n```\n\n2. Run TypeScript code. You can call `run_typescript` with code like:\n\n```json\n{\"code\": \"async function main() {\\n  const timestamp = Date.now();\\n  const { someOutput } = await tools.someGroup.someFunction({ timestamp, someQuery: '...' });\\n  return someOutput;\\n}\"}\n```\n\n",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "wait",
+   "description": "Wait until new input arrives, such as a result from a child you started, a background task, a user follow up or until the timeout ends. wait returns as soon as input arrives, so use a timeout relevant to expected timeframe. Call wait alone. The input arrives in normal model context, not in the result.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "timeout_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600000
+     }
+    },
+    "required": [
+     "timeout_ms"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "read_file",
+   "description": "Read a text file with optional zero-indexed line offset and limit. When `was_truncated` is true, read on from `next_offset`. An offset past the end of the file is an error. A directory reads as a listing of its entries, one per line with `/` after each subdirectory, at most 500 at a time.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "offset": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0
+     },
+     "limit": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "default": null,
+      "minimum": 1
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "write_file",
+   "description": "Create or overwrite a UTF-8 file. Line breaks in `content` can be `\\n`, `\\r\\n` or `\\r`: the file keeps the line endings of the file it replaces, and a new file uses the repository's line endings when they can be found, or the platform default otherwise. To change a file's line endings, run a command such as `unix2dos` or `dos2unix`.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "content": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path",
+     "content"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "edit",
+   "description": "Exact string replacement in a file.\n\nRead the current file first. `old_string` must match exactly, including whitespace and indentation. Line endings don't need to match: the file keeps its own. With `replace_all=false` (the default), `old_string` must occur exactly once; set `replace_all=true` only to replace every occurrence. If an edit fails, re-read the file before retrying.\n\nExample:\n{\"file_path\":\"src/config.ts\",\"old_string\":\"const mode = \\\"old\\\";\",\"new_string\":\"const mode = \\\"new\\\";\",\"replace_all\":false}",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "file_path": {
+      "type": "string",
+      "description": "Path to the existing text file to edit. Use `file_path`; `path` is not accepted."
+     },
+     "old_string": {
+      "type": "string",
+      "description": "Exact text to find, including whitespace and indentation. It must occur exactly once unless `replace_all` is true.",
+      "minLength": 1
+     },
+     "new_string": {
+      "type": "string",
+      "description": "Exact replacement text for `old_string`. It may be empty to delete the matched text, but it must differ from `old_string`."
+     },
+     "replace_all": {
+      "type": "boolean",
+      "description": "When false (the default), replace the single `old_string` match. When true, replace every occurrence of `old_string`.",
+      "default": false
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "bash",
+   "description": "Run a shell command and capture stdout, stderr, and its return code.\n\nThe call blocks until the command exits, and a command still running after `timeout_seconds` is stopped. Start long-running commands, such as servers and long builds, with `tools.process.start` and read their output with `tools.process.output`.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "command": {
+      "type": "string"
+     },
+     "timeout_seconds": {
+      "type": "integer",
+      "default": 120,
+      "description": "Seconds the command may run: 120 by default, at most 300. A command that runs longer is stopped, and the result keeps the output it wrote so far with `timed_out` set. For longer work, use `tools.process.start` instead.",
+      "minimum": 1,
+      "maximum": 300
+     }
+    },
+    "required": [
+     "command"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "skill",
+   "description": "Load a specialized skill that provides domain-specific instructions and workflows. When a task matches one of the available skills listed in your system prompt, call this tool with the exact skill name to load the full skill instructions. Only listed names are valid. Call exactly with {\"name\":\"<exact name>\"}; no other argument keys are accepted.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The exact name of the skill to load from the available skills.",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  }
+ }
+]

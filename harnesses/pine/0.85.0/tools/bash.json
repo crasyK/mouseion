@@ -1,0 +1,23 @@
+{
+  "description": "Run a bash command in the current folder; returns stdout and stderr (long output is cut to the last 2000 lines, the whole is saved to a file). For a command that takes long or does not end by itself (a build, tests, an install, a server) set background: true: the call returns at once and pine tells you when the command has ended.",
+  "input": {
+    "type": "object",
+    "required": [
+      "command"
+    ],
+    "properties": {
+      "command": {
+        "type": "string",
+        "description": "Shell command to execute"
+      },
+      "timeout": {
+        "type": "number",
+        "description": "Timeout in seconds (optional, no default timeout)"
+      },
+      "background": {
+        "type": "boolean",
+        "description": "true."
+      }
+    }
+  }
+}

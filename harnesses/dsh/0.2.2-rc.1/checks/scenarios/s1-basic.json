@@ -1,0 +1,14 @@
+{
+ "note": "A plain run: reasoning, text and one bash call; a write; a read; then a final answer.",
+ "task": "Create hello.txt containing the word hello, then show it.",
+ "files": {"notes.txt": "first line\nsecond line\n"},
+ "replies": [
+  {"reasoning": ["I should look ", "at the directory first."], "content": ["Let me look around."],
+   "calls": [{"id": "call_b1", "name": "bash", "args": ["{\"description\": \"List files\", ", "\"command\": \"ls -la #K:b1\"}"]}]},
+  {"reasoning": ["Now write the file."],
+   "calls": [{"id": "call_w1", "name": "write", "args": "{\"file_path\": \"hello.txt\", \"content\": \"hello\\n\"}"}]},
+  {"calls": [{"id": "call_r1", "name": "read", "args": "{\"file_path\": \"hello.txt\"}"},
+             {"id": "call_r2", "name": "read", "args": "{\"file_path\": \"notes.txt\", \"offset\": 2}"}]},
+  {"reasoning": ["Done."], "content": ["Created hello.txt with ", "the word hello."]}
+ ]
+}

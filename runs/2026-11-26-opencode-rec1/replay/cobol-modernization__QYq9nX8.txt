@@ -1,0 +1,48 @@
+recording: recordings/cobol-modernization__QYq9nX8.jsonl
+requests: 43 (main 41, title 2, other 0)
+host values: {"MODEL_NAME":"kit.glm-5.3-flash","PROVIDER_ID":"openai","MODEL_ID":"kit.glm-5.3-flash","DATE":"Thu Nov 26 2026","CWD":"/app","ROOT":"/app","GIT":"no","YEAR":"2026"}
+title 1 (seq 1): identical, same bytes [HTTP 400]
+title 2 (fallback) (seq 3): identical, same bytes
+main 1 (seq 2): identical, same bytes
+main 2 (seq 4): identical, same bytes
+main 3 (seq 5): identical, same bytes
+main 4 (seq 6): identical, same bytes
+main 5 (seq 7): identical, same bytes
+main 6 (seq 8): identical, same bytes
+main 7 (seq 9): identical, same bytes
+main 8 (seq 10): identical, same bytes
+main 9 (seq 11): identical, same bytes
+main 10 (seq 12): identical, same bytes
+main 11 (seq 13): identical, same bytes
+main 12 (seq 14): identical, same bytes
+main 13 (seq 15): identical, same bytes
+main 14 (seq 16): identical, same bytes
+main 15 (seq 17): identical, same bytes
+main 16 (seq 18): identical, same bytes
+main 17 (seq 19): identical, same bytes
+main 18 (seq 20): identical, same bytes
+main 19 (seq 21): identical, same bytes
+main 20 (seq 22): identical, same bytes
+main 21 (seq 23): identical, same bytes
+main 22 (seq 24): identical, same bytes
+main 23 (seq 25): identical, same bytes
+main 24 (seq 26): identical, same bytes
+main 25 (seq 27): identical, same bytes
+main 26 (seq 28): identical, same bytes
+main 27 (seq 29): identical, same bytes
+main 28 (seq 30): identical, same bytes
+main 29 (seq 31): identical, same bytes
+main 30 (seq 32): identical, same bytes
+main 31 (seq 33): identical, same bytes
+main 32 (seq 34): identical, same bytes
+main 33 (seq 35): identical, same bytes
+main 34 (seq 36): identical, same bytes
+main 35 (seq 37): identical, same bytes
+main 36 (seq 38): identical, same bytes
+main 37 (seq 39): identical, same bytes
+main 38 (seq 40): identical, same bytes
+main 39 (seq 41): identical, same bytes
+main 40 (seq 42): identical, same bytes
+main 41 (seq 43): identical, same bytes
+TOKEN-IDENTICAL (43 of 43 requests also byte-identical)
+WIRE-IDENTICAL (every recorded request is one the copy sent)

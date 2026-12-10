@@ -1,0 +1,34 @@
+{
+ "name": "s03-retry",
+ "task": "Say hi.\n",
+ "replies": [
+  {
+   "status": 500,
+   "error": "upstream exploded"
+  },
+  {
+   "status": 503,
+   "error": "busy",
+   "headers": {
+    "retry-after": "1"
+   }
+  },
+  {
+   "reasoning": "Run echo.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-c1c1c1c1c1c1c1c1",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"echo hi\"}"
+    }
+   ]
+  },
+  {
+   "status": 502,
+   "error": "bad gateway"
+  },
+  {
+   "content": "hi"
+  }
+ ]
+}

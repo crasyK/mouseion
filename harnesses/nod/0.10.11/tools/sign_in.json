@@ -1,0 +1,56 @@
+{
+  "offered": "${LOADED_SIGN_IN}",
+  "description": "Sign in on the current exact origin. When a saved Vault login applies (savedLoginId from manage_apps list, or the only saved login for this site), the server checks consent and types it privately: choose the password method on the page first, then pass the visible fields as current refs or CSS selectors: usernameSelector, passwordSelector or both, and submitSelector if required; omit it for automatic submission. For an authenticator-app code after Nod entered a saved login, use kind:otp with its field as passwordSelector, an ordered array for split codes; Nod enters the code itself. For a code sent by email or text, hand off. Otherwise, or when the saved login is already used or fails, Nod hands the real page to the owner to sign in or enter the code, and message tells them in one short sentence why. Never read codes with apps or ask for passwords or codes in chat. The result includes the page when available; inspect it without submitting again. Reload only when entry was refused because a script changed the document.\n\nCodemode: `tools.sign_in(args)` resolves to a string.",
+  "input": {
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "origin",
+      "message"
+    ],
+    "properties": {
+      "origin": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "savedLoginId": {
+        "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+        "type": "string"
+      },
+      "message": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "otp"
+        ]
+      },
+      "usernameSelector": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "passwordSelector": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "submitSelector": {
+        "minLength": 1,
+        "type": "string"
+      }
+    }
+  }
+}

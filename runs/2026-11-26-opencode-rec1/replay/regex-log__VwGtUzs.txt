@@ -1,0 +1,15 @@
+recording: recordings/regex-log__VwGtUzs.jsonl
+requests: 10 (main 8, title 2, other 0)
+host values: {"MODEL_NAME":"kit.glm-5.3-flash","PROVIDER_ID":"openai","MODEL_ID":"kit.glm-5.3-flash","DATE":"Thu Nov 26 2026","CWD":"/app","ROOT":"/app","GIT":"no","YEAR":"2026"}
+title 1 (seq 1): identical, same bytes [HTTP 400]
+title 2 (fallback) (seq 3): identical, same bytes
+main 1 (seq 2): identical, same bytes
+main 2 (seq 4): identical, same bytes
+main 3 (seq 5): identical, same bytes
+main 4 (seq 6): identical, same bytes
+main 5 (seq 7): identical, same bytes
+main 6 (seq 8): identical, same bytes
+main 7 (seq 9): identical, same bytes
+main 8 (seq 10): identical, same bytes
+TOKEN-IDENTICAL (10 of 10 requests also byte-identical)
+WIRE-IDENTICAL (every recorded request is one the copy sent)

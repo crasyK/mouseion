@@ -1,0 +1,110 @@
+{
+ "entry": "agentlab/0.4.2",
+ "runner": [
+  ".venv/bin/python",
+  "harnesses/agentlab/0.4.2/run.py",
+  "replay"
+ ],
+ "note": "agentlab/0.4.2 recording run 1 (specialized round 2, decision 35, recorded 2026-12-10 on the gaming PC through the OpenRouter proxy): smoke (miniwob.click-test), then 10 MiniWoB++ tasks; expectations are the first replay's verdicts (README: The run). The replay finds its side Python in harnesses/agentlab/0.4.2/data/side (checks/side-python.sh); without it the observation texts and parses come from the world log.",
+ "recordings": [
+  {
+   "recording": "openrouter/smoke__Wa38kld",
+   "args": [
+    "--world",
+    "recordings/openrouter/smoke__Wa38kld.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/choose-list__CqescZC",
+   "args": [
+    "--world",
+    "recordings/openrouter/choose-list__CqescZC.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/click-button__ym7naYQ",
+   "args": [
+    "--world",
+    "recordings/openrouter/click-button__ym7naYQ.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/click-checkboxes__B3AkuUR",
+   "args": [
+    "--world",
+    "recordings/openrouter/click-checkboxes__B3AkuUR.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/click-link__MTFrtPA",
+   "args": [
+    "--world",
+    "recordings/openrouter/click-link__MTFrtPA.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/click-tab-2__J8ewQse",
+   "args": [
+    "--world",
+    "recordings/openrouter/click-tab-2__J8ewQse.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/email-inbox__YQ4sxOw",
+   "args": [
+    "--world",
+    "recordings/openrouter/email-inbox__YQ4sxOw.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/enter-text__KCqEIUm",
+   "args": [
+    "--world",
+    "recordings/openrouter/enter-text__KCqEIUm.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/login-user__asg0M6x",
+   "args": [
+    "--world",
+    "recordings/openrouter/login-user__asg0M6x.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/navigate-tree__LNSD3I6",
+   "args": [
+    "--world",
+    "recordings/openrouter/navigate-tree__LNSD3I6.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  },
+  {
+   "recording": "openrouter/use-autocomplete__OfwcaI8",
+   "args": [
+    "--world",
+    "recordings/openrouter/use-autocomplete__OfwcaI8.world.jsonl"
+   ],
+   "expect": "TOKEN-IDENTICAL",
+   "expect_wire": "WIRE-IDENTICAL"
+  }
+ ]
+}

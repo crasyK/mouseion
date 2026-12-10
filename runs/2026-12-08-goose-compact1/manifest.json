@@ -1,0 +1,31 @@
+{
+  "entry": "goose/1.61.1",
+  "runner": [
+    "cargo",
+    "run",
+    "--release",
+    "-q",
+    "--manifest-path",
+    "harnesses/goose/1.61.1/Cargo.toml",
+    "--",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08), not recorded yet: env `GOOSE_AUTO_COMPACT_TOKEN_LIMIT=16000` (shipped 225,000)",
+  "based_on": "2026-11-27-goose-rec1",
+  "batch": 1,
+  "night": 1,
+  "replay_args": [
+    "--token-limit",
+    "16000"
+  ],
+  "copy_needs": "a `--token-limit` override of `with.token_limit` (host.rs:268); o200k in `lib/` (decision 26 (4))",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse"
+  ],
+  "requests_estimate": 220,
+  "recordings": []
+}

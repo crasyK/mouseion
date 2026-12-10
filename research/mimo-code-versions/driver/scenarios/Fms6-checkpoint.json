@@ -1,0 +1,96 @@
+{
+ "task": "Count the lines in notes.txt and report. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, which matters for when the title is made by the harness.",
+ "files": {
+  "notes.txt": "a\nb\n"
+ },
+ "titles": [
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-t7",
+     "name": "StructuredOutput",
+     "args": "{\"title\": \"Count lines\"}"
+    }
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "marker": "checkpoint writer subagent",
+   "replies": [
+    {
+     "reasoning": "Write the checkpoint.",
+     "text": "Checkpoint updated."
+    }
+   ]
+  }
+ ],
+ "replies": [
+  {
+   "reasoning": "Look.",
+   "usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 61000,
+    "total_tokens": 61050,
+    "completion_tokens_details": {
+     "reasoning_tokens": 20
+    },
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "calls": [
+    {
+     "id": "chatcmpl-tool-c1",
+     "name": "bash",
+     "args": "{\"command\": \"wc -l notes.txt\", \"description\": \"count\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Look again.",
+   "usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 61000,
+    "total_tokens": 61050,
+    "completion_tokens_details": {
+     "reasoning_tokens": 20
+    },
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "calls": [
+    {
+     "id": "chatcmpl-tool-c2",
+     "name": "bash",
+     "args": "{\"command\": \"cat notes.txt\", \"description\": \"show\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "text": "2 lines."
+  }
+ ],
+ "config": {
+  "provider": {
+   "kit": {
+    "models": {
+     "kit.glm-5.3-flash": {
+      "variants": {
+       "high": {
+        "reasoningEffort": "high"
+       }
+      }
+     }
+    },
+    "options": {
+     "baseURL": "http://192.0.2.1:8788/r/SYNTH/v1",
+     "apiKey": "{env:OPENAI_API_KEY}"
+    },
+    "npm": "@ai-sdk/openai-compatible"
+   }
+  }
+ }
+}

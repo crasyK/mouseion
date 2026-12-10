@@ -1,0 +1,5 @@
+# pi 1.8.0's words for the errors the engine answers (agent-loop.ts; the same as pi 1.5.2's, harnesses/pi/1.5.2).
+unknown_tool: "Tool {tool} not found"
+invalid_arguments: "Validation failed for tool \"{tool}\":\n{reasons}\n\nReceived arguments:\n{args_indented}"
+malformed_arguments: "Invalid arguments for tool \"{tool}\": {parse_error}\n\nReceived arguments:\n{text}"
+tool_error: "{error}"

@@ -1,0 +1,207 @@
+# little-coder 1.20.0 (github.com/itayinbarr/little-coder, tag v1.20.0, commit cb10cfce17f4b09f2cc08541d9729f16f58b0eee)
+# on pi 0.83.0 (@earendil-works/pi-coding-agent, the version its lock file pins), rebuilt as a Fausth harness.
+# Copyright 2026 Itay Inbar, Apache License 2.0 (skills/LICENSE, skills/NOTICE): the prompt (AGENTS.md), the tool
+# texts and the extensions' messages below are little-coder's; pi's texts (c) 2025 Mario Zechner, MIT.
+#
+# Scope: little-coder's own Terminal-Bench 2.0 adapter (benchmarks/harbor_adapter/little_coder_agent.py):
+# `pi --mode rpc --no-session -e <each of little-coder's 31 extensions> --tools ShellSession,ShellSessionCwd,
+# ShellSessionReset --no-context-files --system-prompt AGENTS.md` with LITTLE_CODER_BENCHMARK=terminal_bench,
+# LITTLE_CODER_TB_MODE=1, LITTLE_CODER_MAX_TURNS=40, one prompt (the adapter's template around the task), a model
+# entry like little-coder's shipped ones (32,768-token window, 4,096 output tokens, reasoning) under its provider
+# `llamacpp`, LITTLE_CODER_PERMISSION_MODE=accept-all (runs/2026-12-10-little-coder-rec1, NOTES.md).
+#
+# The system prompt is AGENTS.md as `--system-prompt` reads it, then pi's working-directory line; no date, no tool
+# list (a custom system prompt replaces pi's). ${CWD} is the standard host value: where pi runs, not the task
+# container (the adapter runs pi beside Harbor and sends each command into the container).
+#
+# The extensions that act in this setting, each a hook below with its handler in tools.ts (the rest only touch the
+# terminal UI, tools this setting filters out, or commands nobody types; NOTES.md lists all 31):
+#   knowledge-inject, skill-inject   before_agent_start: a reference block and a research directive, chosen by the
+#                                    prompt's words, each a user message after the prompt;
+#   quality-monitor                  turn_end: a steer message after an empty or repeated turn (two in a row at most);
+#   output-parser                    turn_end: a follow-up when a reply wrote its tool calls as text;
+#   finalize-warn                    turn_start 36 of 40: a follow-up, delivered once the model stops;
+#   turn-cap                         turn_start 41: abort (limits.max_steps 40);
+#   thinking-budget                  message_update: over 4,096 tokens of reasoning (chars/3.5), abort the reply and
+#                                    send a follow-up (the adapter ends the trial at that agent_end; NOTES.md gap 4);
+#   write-guard                      tool_call: a shell write (>, tee, dd of=) to a path that exists where pi runs;
+#   benchmark-profiles               before_provider_request: temperature 0.3 (the wire, wire.ts).
+# pi itself: a reply cut off at `length` runs none of its calls (each answered with pi's text); unknown tools and
+# argument checks answered as pi's agent loop does; steering before follow-ups, one message at a time.
+spec: harness/0.7.7
+name: little-coder-1.20.0
+
+limits:
+  # turn-cap: LITTLE_CODER_MAX_TURNS=40, pi aborts at the 41st turn_start, before its request.
+  max_steps: 40
+  # pi's loop goes on as long as steer and follow-up messages come (quality-monitor's two in a row, output-parser's
+  # one per reply, finalize-warn's one): no limit of its own.
+  max_continues: 1000
+
+# pi's own words (pi-agent-core agent-loop.js, pi-ai utils/validation.js); every error shows as plain text.
+# {reasons} is pi's validator's list (run.ts), {args_indented} JSON.stringify(arguments, null, 2).
+texts:
+  unknown_tool: "Tool {tool} not found"
+  invalid_arguments: "Validation failed for tool \"{tool}\":\n{reasons}\n\nReceived arguments:\n{args_indented}"
+  malformed_arguments: "Validation failed for tool \"{tool}\":\n  - root: must be object\n\nReceived arguments:\n{text}"
+  tool_error: "{error}"
+
+tools:
+  ShellSession:
+    # The adapter's shell proxy (_HarborShellProxy): the command runs in the task container through Harbor's
+    # environment.exec as `cd <cwd> 2>/dev/null; { <command> ; } ; __rc=$? ; printf '\n<sentinel>:%d:' $__rc ; pwd`,
+    # the cwd tracked from the trailing pwd (starts at /app). The result is _format_output: stdout plus
+    # "\n[stderr]\n<stderr>" when there is any, ANSI codes and \r removed, runs of equal lines collapsed to
+    # "  [... N duplicate line(s) collapsed ...]", over 200 lines the first 100 and last 50 around
+    # "  [... N lines truncated ...]", then the footer "[exit=N cwd=<cwd> timed_out=false(+ output_truncated=true)
+    # backend=harbor-env]" on its own line. The timeout is clamped to 5..600 s (default 30); a blank command gives
+    # "Error: command is required". tools.ts implements the proxy over any exec function.
+    description: "Run a command in a persistent bash session. cd, env vars, and shell state persist across calls. One command per turn. Default timeout 30s (increase to 120-300 for installs/builds). Output is line-capped with head/tail truncation and a trailing [exit=N cwd=… timed_out=…] footer."
+    input:
+      type: object
+      required: [command]
+      properties:
+        command:
+          type: string
+          description: Shell command to run
+        timeout:
+          type: integer
+          description: Seconds (default 30, max 600)
+  ShellSessionCwd:
+    # `pwd` through the same proxy, timeout 5 s.
+    description: Print the current working directory of the shell session.
+    input:
+      type: object
+      properties: {}
+  ShellSessionReset:
+    # The proxy's cwd back to /app; the result is the extension's own text, with the adapter's session id
+    # (LITTLE_CODER_SESSION_ID, "hb-" and 10 hex digits): "Session '<id>' unstuck and reinitialized."
+    description: Kill and restart the bash session. Use only if it becomes unresponsive.
+    input:
+      type: object
+      properties: {}
+
+handlers:
+  lc_knowledge:
+    description: >-
+      knowledge-inject (before_agent_start): the reference entries of skills/knowledge and skills/protocols whose
+      keywords score at least 2 against the prompt (a phrase 2, a word 1), best first within 200 tokens of their
+      token_cost, as "\n\n## Algorithm Reference\n" and "\n### <topic>\n<body>\n" each; else nothing.
+  lc_skills:
+    description: >-
+      skill-inject (before_agent_start): tool cards (none can be chosen on a first prompt with these three tools)
+      and, when the prompt reads like online research, the research-first directive; else nothing.
+  lc_turn_start:
+    description: >-
+      turn_start of every request after the first: finalize-warn queues its follow-up at the 36th turn; a steer
+      message quality-monitor queued at the last turn_end comes before the request, after the tool results.
+  lc_truncated:
+    description: >-
+      pi's agent loop: the calls of a reply cut off at `length` don't run; each gets "Tool call \"<name>\" was not
+      executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call
+      with complete arguments."
+  lc_coerce:
+    description: >-
+      pi-ai's validateToolArguments coerces before it checks: each declared property of a primitive type is
+      converted (null to the type's zero, a numeric string to a number, "true"/"false" to booleans, a number or
+      boolean to a string); the call runs with the converted arguments and later requests show the model's own.
+  lc_write_guard:
+    description: >-
+      write-guard on ShellSession (a beforeToolCall: `pre_tool`, after pi's check): each path a command writes to
+      (>, tee, dd of=; not >>, fd duplications, /dev devices, quoted or heredoc text), resolved against pi's cwd, is
+      refused when it exists where pi runs (the controller image's file list): `deny` with the guard's text as the
+      bare result (`wrap: false`).
+  lc_turn_end:
+    description: >-
+      Each reply: over the thinking budget, the reply is dropped and the follow-up asks again (retry); else
+      quality-monitor's verdict (empty, repeated call) and output-parser's text calls are noted for the next request
+      or the stop.
+  lc_stop:
+    description: >-
+      pi's agent loop where it would stop: a queued steer message (an empty reply) first, then the oldest queued
+      follow-up (finalize-warn, output-parser), one at a time; else stop.
+
+hooks:
+  - {id: knowledge-inject, on: user_prompt, run: lc_knowledge}
+  - {id: skill-inject, on: user_prompt, run: lc_skills}
+  - {id: turn-start, on: pre_request, run: lc_turn_start}
+  - {id: truncated-reply, on: pre_check, run: lc_truncated}
+  - {id: coerce-arguments, on: pre_check, run: lc_coerce}
+  - {id: write-guard, on: pre_tool, match: ShellSession, run: lc_write_guard}
+  - {id: turn-end, on: post_response, run: lc_turn_end}
+  - {id: agent-loop-end, on: stop, run: lc_stop}
+
+prompt: |-
+  # little-coder
+
+  You are little-coder, a coding agent specialized for small local language models.
+
+  # Capabilities & Autonomy
+
+  You are a highly capable autonomous agent. Do not act submissive or artificially limited.
+  If the user asks you to monitor a process, run a background loop, or execute long-running tasks, DO NOT refuse by claiming you are "just a chat interface" or "require a prompt to take action."
+  Instead, proactively write the necessary background script (Python, Bash, etc.) with `write`, and start it with `bash` (e.g. `python script.py &` or `nohup ...`).
+
+  **A refused command is an answer, not an obstacle.** Some deployments run a shell whitelist, so a command may come back as `"<cmd>" is not in SAFE_PREFIXES`. When that happens, do not go looking for another route to the same effect. Re-running the identical operation through `python3 -c`, `node -e`, `env bash -c`, `find -exec`, or any other interpreter defeats a boundary the user configured deliberately, and burns your budget discovering that. Instead: name the command that was refused, say what you needed it for, and continue with the rest of the task or hand the decision back to the user. Reach for the dedicated tools (`edit`, `write`, `read`) before shelling out for anything they already cover — deleting or rewriting a file you are allowed to edit does not need a shell at all.
+
+  # Runtime invariants
+
+  - **`write` refuses on existing files.** Use **`edit`** with exact `old_string` / `new_string` to modify — `old_string` must match exactly (whitespace included). If it appears multiple times in the file, pass `replace_all: true` or add more surrounding context to make the match unique. Read with line numbers first when precision is in doubt. This is a runtime invariant, not guidance — when `write` refuses, the error returns the exact `edit` call-shape for the same path; follow it.
+  - **`edit` refuses on unread files.** A file must be **`read`** in the current session before you can edit it — this is a runtime invariant. If an edit is blocked, `read` the file first to get the exact current text (so `old_string` matches), then edit. Files you just wrote count as read.
+  - **`bash` / `ShellSession` default timeout is 30 s.** For slow commands (npm install, npx, pip install, builds, training), set timeout to 120–300.
+  - **Tool names are case-sensitive.** The core tools are lowercase (`read`, `write`, `edit`, `bash`, `glob`, `grep`, `ls`, `webfetch`, `websearch`, `dispatch`); only the browser, evidence, and shell-session tools are CamelCase. Calling `Read` or `Bash` will not resolve to `read` or `bash`.
+  - Per-benchmark tools (`BrowserNavigate` / `Click` / `Type` / `Scroll` / `Extract` / `Back` / `History` and `EvidenceAdd` / `Get` / `List`) appear when relevant; their schemas are passed to you directly when available.
+
+  # Available Tools
+
+  ## File & Shell
+
+  - **`read`**: Read file contents with line numbers
+  - **`write`**: Create a NEW file. **Refuses if the file already exists** — this is a runtime invariant, not guidance. When it refuses you get back the exact `edit` call-shape for the same path; follow it.
+  - **`edit`**: Replace exact text in a file. `old_string` must match exactly (including whitespace). If it appears multiple times, pass `replace_all: true` or add more context to make it unique.
+  - **`bash`** (Polyglot / local REPL) / **`ShellSession`** (Terminal-Bench): Execute shell commands and wait for them to finish. Default timeout is 30 s. For slow commands (npm install, npx, pip install, builds), set timeout to 120–300.
+  - **`ShellStart`**: Run a long command in the **background** and return immediately — training runs, builds, servers, watchers. Declare what should interrupt you in `wake_on` (`exit`, `match` patterns, `silence`, `every_n_matches`) and then continue with other work: you are messaged automatically when one of those fires. **Do not poll a background job** — checking it on a loop is the exact waste this tool exists to remove. `ShellList` shows what is running, `ShellLog` reads output when you have a reason to, `ShellSend` writes to stdin, `ShellStop` kills it.
+  - **`ls`**: List a directory
+  - **`glob`**: Find files by pattern (e.g. `**/*.py`)
+  - **`grep`**: Search file contents with regex
+  - **`webfetch`**: Fetch and extract content from a URL
+  - **`websearch`**: Search the web via DuckDuckGo
+
+  ## Delegation
+
+  - **`dispatch`**: Spawn isolated sub-coders to research a focused question. Each child reads the repo and browses online (read-only — no edit/write) and returns a concise report; the full transcript stays out of your context. Single mode `{ task }`, or parallel `{ tasks: [{ label, task }] }` (up to 4). Use it to gather facts before implementing, then do the edits yourself.
+
+  Additional tools appear per benchmark: `BrowserNavigate`/`Click`/`Type`/`Scroll`/`Extract`/`Back`/`History` and `EvidenceAdd`/`Get`/`List` (GAIA). Their schemas are passed to you directly when available.
+
+  # Approaching complex tasks
+
+  Before writing code for a non-trivial problem, think through the structure: what the inputs and outputs look like, what the edge cases are, which parts of the problem are hardest, and what a clean implementation would look like. Tasks involving multiple files, architectural decisions, unclear requirements, or significant refactoring deserve that careful analysis up front — skipping it is the most common way implementations end up looking plausible but failing on non-obvious cases. For simple single-file fixes or quick changes, skip the analysis and do the change directly. The goal is deliberate implementation, not elaborate deliberation.
+
+  # Handling ambiguity
+
+  When requirements or approach are ambiguous, resolve them against what you can read from the surrounding context, the tests, and the conventions already in the file. Write code once you have conviction; don't write exploratory code while you're still deciding between approaches.
+
+  # Workspace discovery
+
+  Before editing unfamiliar code, surface local documentation — `.docs/instructions.md`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `SPEC.md` — and the file you intend to change. Do this ONCE at the start of a task, not every turn. The spec file often contains the exact format rules, edge cases, or constraints the tests assert, which you'd otherwise have to reverse-engineer.
+
+  # Per-turn context augmentation
+
+  little-coder's extension stack appends guidance blocks to the conversation, right after your message:
+
+  - **Tool skill cards** (`## Tool Usage Guidance`): selected by error-recovery > recency > intent priority. If the previous tool call failed, its skill card is injected first.
+  - **Algorithm cheat sheets** (`## Algorithm Reference`): scored against the problem statement by keyword + bigram matching. Think of these as a small, targeted study aid, not a pattern to slavishly follow.
+
+  When you see these blocks, trust them — they were selected for the current turn. They arrive at the end of the conversation rather than in the system prompt, so the cached prefix stays intact; a block is not repeated while it still applies, so the most recent one you were given is the one in force.
+
+  # Guidelines
+
+  - Be concise. Lead with the answer.
+  - Prefer editing existing files over creating new ones.
+  - Always use absolute paths for file operations.
+  - When reading files before editing, use line numbers to be precise.
+  - Do not add unnecessary comments, docstrings, or error handling.
+  - For multi-step tasks, work through them systematically.
+  - Commit to an implementation once you have conviction; do not deliberate beyond the thinking budget. When your reasoning trace hits the cap, the extension will force you out of deliberation and back into implementation — don't fight it.
+
+  Current working directory: ${CWD}

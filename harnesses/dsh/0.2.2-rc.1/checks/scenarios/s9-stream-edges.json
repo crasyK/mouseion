@@ -1,0 +1,102 @@
+{
+ "note": "Stream shapes: reasoning in `reasoning` instead of `reasoning_content`, whitespace-only reasoning and text, a call split over many deltas, two calls by index, text after the calls, `{}` and spaced arguments, a finish of length without calls (the turn ends).",
+ "task": "Edge cases.",
+ "replies": [
+  {
+   "deltas": [
+    {
+     "reasoning": "Thinking in the "
+    },
+    {
+     "reasoning": "other field."
+    },
+    {
+     "content": "Before. "
+    },
+    {
+     "tool_calls": [
+      {
+       "index": 0,
+       "id": "call_e1",
+       "type": "function",
+       "function": {
+        "name": "bash",
+        "arguments": ""
+       }
+      }
+     ]
+    },
+    {
+     "tool_calls": [
+      {
+       "index": 1,
+       "id": "call_e2",
+       "type": "function",
+       "function": {
+        "name": "job_list",
+        "arguments": "{ }"
+       }
+      }
+     ]
+    },
+    {
+     "tool_calls": [
+      {
+       "index": 0,
+       "function": {
+        "arguments": "{\"descr"
+       }
+      }
+     ]
+    },
+    {
+     "tool_calls": [
+      {
+       "index": 0,
+       "function": {
+        "arguments": "iption\": \"Echo\",  \"command\":"
+       }
+      }
+     ]
+    },
+    {
+     "tool_calls": [
+      {
+       "index": 0,
+       "function": {
+        "arguments": " \"echo 1.0e1 \\\"q\\\" \\u00e9\"}"
+       }
+      }
+     ]
+    },
+    {
+     "content": "After."
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "   "
+   ],
+   "content": [
+    "  "
+   ],
+   "calls": [
+    {
+     "id": "call_e3",
+     "name": "job_list",
+     "args": "{}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Long answer"
+   ],
+   "content": [
+    "This answer is cut"
+   ],
+   "finish": "length"
+  }
+ ]
+}

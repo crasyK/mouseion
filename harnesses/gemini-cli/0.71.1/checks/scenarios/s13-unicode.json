@@ -1,0 +1,30 @@
+{
+ "task": "Write a file with unusual text: é, 🙂, \"quotes\" and a tab\t.",
+ "replies": [
+  {
+   "reasoning": "Unicode ✓",
+   "content": "Écriture… 🙂",
+   "calls": [
+    {
+     "id": "call_u1",
+     "name": "write_file",
+     "arguments": "{\"file_path\": \"u.txt\", \"content\": \"é 🙂 \\\"q\\\" \\u00e9 \\t end\\n\"}"
+    },
+    {
+     "id": "call_u2",
+     "name": "run_shell_command",
+     "arguments": "{\"description\": \"order\", \"command\": \"cat u.txt\", \"is_background\": false, \"delay_ms\": 1.0}"
+    },
+    {
+     "id": "call_u3",
+     "name": "read_file",
+     "arguments": "{\"start_line\": 1, \"file_path\": \"u.txt\", \"end_line\": 2}"
+    }
+   ]
+  },
+  {
+   "content": "Wrote it. <!-- hidden --> ✓"
+  }
+ ],
+ "name": "s13-unicode"
+}

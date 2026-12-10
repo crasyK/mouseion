@@ -1,0 +1,11 @@
+recording: recordings/polyglot-c-py__zkBZtBU.jsonl
+calls: 7 (0 summary requests; 0 failed and retried)
+context window 200000, max tokens 16384
+request 1 (seq 1): identical, same bytes
+request 2 (seq 2): identical, same bytes
+request 3 (seq 3): identical, same bytes
+request 4 (seq 4): identical, same bytes
+request 5 (seq 5): identical, same bytes
+request 6 (seq 6): identical, same bytes
+request 7 (seq 7): identical, same bytes
+TOKEN-IDENTICAL (7 of 7 requests also byte-identical; 0 compactions)

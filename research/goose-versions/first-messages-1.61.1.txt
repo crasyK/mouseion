@@ -1,0 +1,13 @@
+# The first user message (JSON), then its text: the recipe's prompt + a <turn-context> block
+
+{"role": "user", "content": "Write hello to out.txt\n<turn-context>\n<current-time>${TIME}</current-time>\n<working-directory>${CWD}</working-directory>\n\nCurrent tasks and notes:\n(none)\n\n</turn-context>"}
+
+Write hello to out.txt
+<turn-context>
+<current-time>${TIME}</current-time>
+<working-directory>${CWD}</working-directory>
+
+Current tasks and notes:
+(none)
+
+</turn-context>

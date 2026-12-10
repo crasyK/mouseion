@@ -1,0 +1,61 @@
+{
+ "name": "s9-edges",
+ "env": {
+  "KILO_TELEMETRY_LEVEL": null
+ },
+ "task": "Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. Repair the parser so that the test suite passes. é🙂 end.",
+ "files": {
+  "p.txt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Parallel, one finishes early.",
+   "content": "Two at once.",
+   "calls": [
+    {
+     "id": "call_e1",
+     "name": "read",
+     "arguments": "{\"filePath\": \"p.txt\", \"limit\": 1e1}",
+     "pieces": 3
+    },
+    {
+     "id": "call_e2",
+     "name": "bash",
+     "arguments": "{\"command\": \"printf 'a\\\\tb\\\\n'\", \"description\": \"tab \\\"q\\\" \\\\ back\"}"
+    }
+   ]
+  },
+  {
+   "deltas": [
+    [
+     "reasoning",
+     "Explicit deltas: "
+    ],
+    [
+     "content",
+     "x"
+    ],
+    [
+     "reasoning",
+     "more reasoning."
+    ]
+   ],
+   "calls": [
+    {
+     "id": "call_e3",
+     "name": "glob",
+     "arguments": "{\"pattern\":\"*.txt\",\"path\":\".\"}"
+    }
+   ]
+  },
+  {
+   "content": "Done without reasoning.",
+   "finish": "length"
+  }
+ ],
+ "title": [
+  {
+   "content": "Parser repair"
+  }
+ ]
+}

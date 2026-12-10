@@ -1,0 +1,51 @@
+{
+  "name": "11-feed",
+  "about": "A feed source (RSS served inside the container) polled every minute: the first poll sets the baseline, a new entry wakes the subscribed conversation.",
+  "pine": {
+    "sources": {
+      "news": {
+        "type": "feed",
+        "url": "http://127.0.0.1:8001/feed.xml",
+        "every": "1m",
+        "description": "the office news feed"
+      }
+    }
+  },
+  "agent": {
+    "subscribe": [
+      {
+        "source": "news",
+        "note": "Say in one line whether this concerns me.",
+        "session": "news"
+      }
+    ]
+  },
+  "feed": [
+    {
+      "title": "Office closed on the 24th",
+      "link": "http://127.0.0.1:8001/1",
+      "date": "Mon, 07 Dec 2026 09:00:00 GMT",
+      "summary": "The office is closed on December 24."
+    }
+  ],
+  "steps": [
+    {
+      "sleep": 10000
+    },
+    {
+      "feed": {
+        "title": "New printer on floor 2",
+        "link": "http://127.0.0.1:8001/2",
+        "date": "Wed, 09 Dec 2026 09:00:00 GMT",
+        "summary": "The old printer is gone; use the new one by the stairs."
+      }
+    },
+    {
+      "sleep": 75000
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

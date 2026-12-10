@@ -1,0 +1,12 @@
+{
+  "task": "List the files, then write a note.\nUse /app conventions.",
+  "files": {"README.md": "hello\n", "src/main.py": "print('hi')\n"},
+  "replies": [
+    {"reasoning": ["Let me", " look at the files."], "content": ["I'll list the files first."],
+     "calls": [{"id": "chatcmpl-tool-a1b2c3d4e5f60001", "name": "Bash", "args": ["{\"command\": \"ls -la #K:b1\", ", "\"description\": \"List files\"}"]}]},
+    {"reasoning": ["Now write ", "the note with \u00e9 and \"quotes\"."],
+     "calls": [{"id": "chatcmpl-tool-a1b2c3d4e5f60002", "name": "Write", "args": ["{\"path\": \"notes.txt\", \"content\": \"caf\u00e9 \\\"x\\\"\\n\"}"]}]},
+    {"reasoning": ["Done."], "content": ["The note is written."]}
+  ],
+  "bash": {"b1": {"stdout": "total 8\nREADME.md\nsrc\n", "code": 0, "delay": 20}}
+}

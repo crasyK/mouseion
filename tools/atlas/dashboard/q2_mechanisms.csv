@@ -1,0 +1,850 @@
+set,harness,family,mechanism,status
+coding,Cline,arguments,AR-aliases,exercised
+coding,OpenClaw,arguments,AR-aliases,exercised
+coding,OpenCode,arguments,AR-aliases,exercised
+coding,OpenHands SDK,arguments,AR-aliases,exercised
+coding,Hermes,arguments,AR-dedupe-calls,exercised
+coding,Cline,arguments,AR-drop-malformed,exercised
+coding,Codex,arguments,AR-drop-malformed,exercised
+coding,fx,arguments,AR-drop-malformed,exercised
+coding,Goose,arguments,AR-drop-malformed,exercised
+coding,Kilo,arguments,AR-drop-malformed,exercised
+coding,MiMo Code,arguments,AR-drop-malformed,exercised
+coding,Mistral Vibe,arguments,AR-drop-malformed,exercised
+coding,omp,arguments,AR-drop-malformed,exercised
+coding,pi,arguments,AR-drop-malformed,exercised
+specialized,browser-use,arguments,AR-drop-malformed,exercised
+specialized,Vanna,arguments,AR-drop-malformed,exercised
+specialized,ChatDev,arguments,AR-empty-on-malformed,exercised
+coding,Code Puppy,arguments,AR-input-normalize,exercised
+specialized,Nod,arguments,AR-input-normalize,exercised
+coding,Cline,arguments,AR-json-repair,exercised
+coding,Code Puppy,arguments,AR-json-repair,exercised
+coding,dsh,arguments,AR-json-repair,exercised
+coding,Goose,arguments,AR-json-repair,exercised
+coding,Hermes,arguments,AR-json-repair,documented
+coding,Kimi Code,arguments,AR-json-repair,exercised
+coding,MiMo Code,arguments,AR-json-repair,exercised
+coding,MiniMax Code,arguments,AR-json-repair,exercised
+coding,omp,arguments,AR-json-repair,exercised
+coding,OpenHands SDK,arguments,AR-json-repair,exercised
+coding,Prime Agent,arguments,AR-json-repair,exercised
+coding,Qwen Code,arguments,AR-json-repair,exercised
+specialized,GPT-Researcher,arguments,AR-json-repair,exercised
+specialized,little-coder,arguments,AR-json-repair,exercised
+specialized,Prospero,arguments,AR-json-repair,exercised
+specialized,R&D-Agent,arguments,AR-json-repair,exercised
+coding,Code Puppy,arguments,AR-lenient-check,exercised
+coding,Codex,arguments,AR-lenient-check,exercised
+coding,Continue CLI,arguments,AR-lenient-check,exercised
+coding,fx,arguments,AR-lenient-check,exercised
+coding,Goose,arguments,AR-lenient-check,exercised
+coding,Hermes,arguments,AR-lenient-check,exercised
+coding,mini-swe-agent,arguments,AR-lenient-check,exercised
+coding,MiniMax Code,arguments,AR-lenient-check,exercised
+coding,SWE-agent,arguments,AR-lenient-check,exercised
+coding,Trae Agent,arguments,AR-lenient-check,exercised
+specialized,browser-use,arguments,AR-lenient-check,exercised
+specialized,R&D-Agent,arguments,AR-lenient-check,exercised
+coding,Goose,arguments,AR-name-repair,exercised
+coding,Hermes,arguments,AR-name-repair,exercised
+coding,Kilo,arguments,AR-name-repair,exercised
+coding,OpenClaw,arguments,AR-name-repair,exercised
+coding,OpenHands SDK,arguments,AR-name-repair,exercised
+coding,Trae Agent,arguments,AR-name-repair,exercised
+coding,Cline,arguments,AR-own-wording,exercised
+coding,Code Puppy,arguments,AR-own-wording,exercised
+coding,Codex,arguments,AR-own-wording,exercised
+coding,Continue CLI,arguments,AR-own-wording,exercised
+coding,dsh,arguments,AR-own-wording,exercised
+coding,fx,arguments,AR-own-wording,exercised
+coding,Gemini CLI,arguments,AR-own-wording,exercised
+coding,Goose,arguments,AR-own-wording,exercised
+coding,Hermes,arguments,AR-own-wording,exercised
+coding,Kilo,arguments,AR-own-wording,exercised
+coding,Kimi Code,arguments,AR-own-wording,exercised
+coding,MiMo Code,arguments,AR-own-wording,exercised
+coding,MiniMax Code,arguments,AR-own-wording,exercised
+coding,Mistral Vibe,arguments,AR-own-wording,exercised
+coding,omp,arguments,AR-own-wording,exercised
+coding,OpenClaw,arguments,AR-own-wording,exercised
+coding,OpenCode,arguments,AR-own-wording,exercised
+coding,OpenHands SDK,arguments,AR-own-wording,exercised
+coding,pi,arguments,AR-own-wording,exercised
+coding,Prime Agent,arguments,AR-own-wording,exercised
+coding,Qwen Code,arguments,AR-own-wording,exercised
+coding,SWE-agent,arguments,AR-own-wording,exercised
+coding,Trae Agent,arguments,AR-own-wording,exercised
+specialized,browser-use,arguments,AR-own-wording,exercised
+specialized,little-coder,arguments,AR-own-wording,exercised
+specialized,Nod,arguments,AR-own-wording,exercised
+specialized,pine,arguments,AR-own-wording,exercised
+specialized,Prospero,arguments,AR-own-wording,exercised
+specialized,Vanna,arguments,AR-own-wording,exercised
+coding,fx,arguments,AR-structure-repair,exercised
+specialized,Vanna,arguments,AR-structure-repair,exercised
+coding,Qwen Code,arguments,AR-text-calls,documented
+specialized,AgentLab,arguments,AR-text-calls,exercised
+specialized,DB-GPT,arguments,AR-text-calls,exercised
+coding,Cline,arguments,AR-type-coercion,exercised
+coding,Code Puppy,arguments,AR-type-coercion,exercised
+coding,Goose,arguments,AR-type-coercion,exercised
+coding,Hermes,arguments,AR-type-coercion,documented
+coding,MiMo Code,arguments,AR-type-coercion,exercised
+coding,omp,arguments,AR-type-coercion,exercised
+coding,OpenClaw,arguments,AR-type-coercion,exercised
+coding,OpenCode,arguments,AR-type-coercion,exercised
+coding,OpenHands SDK,arguments,AR-type-coercion,exercised
+coding,pi,arguments,AR-type-coercion,documented
+coding,Prime Agent,arguments,AR-type-coercion,exercised
+specialized,little-coder,arguments,AR-type-coercion,exercised
+coding,Gemini CLI,arguments,AR-unknown-tool-suggest,exercised
+coding,OpenCode,compaction-cut,CC-at-user-or-turn,documented
+coding,pi,compaction-cut,CC-at-user-or-turn,exercised
+coding,Prime Agent,compaction-cut,CC-at-user-or-turn,exercised
+coding,dsh,compaction-cut,CC-call-result-intact,exercised
+coding,Mistral Vibe,compaction-cut,CC-call-result-intact,exercised
+coding,Qwen Code,compaction-cut,CC-call-result-intact,exercised
+coding,Cline,compaction-cut,CC-keep-head,exercised
+coding,Code Puppy,compaction-cut,CC-keep-head,exercised
+coding,Codex,compaction-cut,CC-keep-head,exercised
+coding,Goose,compaction-cut,CC-keep-head,exercised
+coding,Hermes,compaction-cut,CC-keep-head,documented
+coding,Kimi Code,compaction-cut,CC-keep-head,exercised
+coding,Mistral Vibe,compaction-cut,CC-keep-head,exercised
+coding,Cline,compaction-cut,CC-keep-recent-messages,exercised
+coding,dsh,compaction-cut,CC-keep-recent-messages,exercised
+coding,Gemini CLI,compaction-cut,CC-keep-recent-messages,documented
+coding,omp,compaction-cut,CC-keep-recent-messages,exercised
+specialized,browser-use,compaction-cut,CC-keep-recent-messages,exercised
+specialized,DeerFlow,compaction-cut,CC-keep-recent-messages,exercised
+coding,Aider,compaction-cut,CC-keep-recent-tokens,exercised
+coding,Code Puppy,compaction-cut,CC-keep-recent-tokens,exercised
+coding,Hermes,compaction-cut,CC-keep-recent-tokens,documented
+coding,Kilo,compaction-cut,CC-keep-recent-tokens,documented
+coding,OpenClaw,compaction-cut,CC-keep-recent-tokens,documented
+coding,pi,compaction-cut,CC-keep-recent-tokens,exercised
+coding,Prime Agent,compaction-cut,CC-keep-recent-tokens,exercised
+coding,Codex,compaction-cut,CC-user-messages,exercised
+coding,fx,compaction-cut,CC-user-messages,documented
+specialized,browser-use,compaction-method,CM-archive-pointer,exercised
+coding,MiMo Code,compaction-method,CM-checkpoint-rebuild,documented
+coding,pi,compaction-method,CM-file-lists,exercised
+coding,OpenClaw,compaction-method,CM-incremental-summary,documented
+coding,OpenCode,compaction-method,CM-incremental-summary,exercised
+coding,pi,compaction-method,CM-incremental-summary,exercised
+coding,OpenClaw,compaction-method,CM-memory-flush,documented
+coding,dsh,compaction-method,CM-prune-old-results,exercised
+coding,Gemini CLI,compaction-method,CM-prune-old-results,exercised
+coding,Hermes,compaction-method,CM-prune-old-results,documented
+coding,Kilo,compaction-method,CM-prune-old-results,documented
+coding,MiniMax Code,compaction-method,CM-prune-old-results,documented
+coding,dsh,compaction-method,CM-restore-after,exercised
+coding,Goose,compaction-method,CM-restore-after,exercised
+coding,Hermes,compaction-method,CM-restore-after,documented
+coding,Kimi Code,compaction-method,CM-restore-after,exercised
+coding,MiniMax Code,compaction-method,CM-restore-after,exercised
+coding,Qwen Code,compaction-method,CM-restore-after,exercised
+coding,Cline,compaction-method,CM-rule-summary,exercised
+specialized,AgentLab,compaction-method,CM-shrink-to-budget,documented
+coding,omp,compaction-method,CM-speculative,exercised
+coding,Codex,compaction-method,CM-summary-check,exercised
+coding,dsh,compaction-method,CM-summary-check,exercised
+coding,Gemini CLI,compaction-method,CM-summary-check,documented
+coding,Goose,compaction-method,CM-summary-check,documented
+coding,Kimi Code,compaction-method,CM-summary-check,exercised
+coding,MiniMax Code,compaction-method,CM-summary-check,exercised
+coding,Mistral Vibe,compaction-method,CM-summary-check,exercised
+coding,OpenClaw,compaction-method,CM-summary-check,documented
+coding,OpenCode,compaction-method,CM-summary-check,exercised
+coding,Prime Agent,compaction-method,CM-summary-check,exercised
+coding,Codex,compaction-method,CM-summary-in-thread,exercised
+coding,Continue CLI,compaction-method,CM-summary-in-thread,exercised
+coding,dsh,compaction-method,CM-summary-in-thread,exercised
+coding,Goose,compaction-method,CM-summary-in-thread,exercised
+coding,Kimi Code,compaction-method,CM-summary-in-thread,exercised
+coding,MiniMax Code,compaction-method,CM-summary-in-thread,exercised
+coding,Mistral Vibe,compaction-method,CM-summary-in-thread,exercised
+coding,omp,compaction-method,CM-summary-in-thread,exercised
+coding,OpenCode,compaction-method,CM-summary-in-thread,exercised
+coding,Qwen Code,compaction-method,CM-summary-in-thread,exercised
+coding,Aider,compaction-method,CM-summary-side-request,exercised
+coding,Cline,compaction-method,CM-summary-side-request,documented
+coding,Code Puppy,compaction-method,CM-summary-side-request,exercised
+coding,Gemini CLI,compaction-method,CM-summary-side-request,documented
+coding,Goose,compaction-method,CM-summary-side-request,documented
+coding,Hermes,compaction-method,CM-summary-side-request,documented
+coding,Kilo,compaction-method,CM-summary-side-request,documented
+coding,Mistral Vibe,compaction-method,CM-summary-side-request,exercised
+coding,OpenClaw,compaction-method,CM-summary-side-request,documented
+coding,OpenCode,compaction-method,CM-summary-side-request,documented
+coding,pi,compaction-method,CM-summary-side-request,exercised
+coding,Prime Agent,compaction-method,CM-summary-side-request,exercised
+coding,Qwen Code,compaction-method,CM-summary-side-request,documented
+specialized,browser-use,compaction-method,CM-summary-side-request,exercised
+specialized,DB-GPT,compaction-method,CM-summary-side-request,documented
+specialized,DeerFlow,compaction-method,CM-summary-side-request,exercised
+coding,Continue CLI,compaction-method,CM-transient-prune,exercised
+specialized,Open Deep Research,compaction-method,CM-trim-tail,exercised
+coding,Qwen Code,compaction-trigger,CT-idle,documented
+coding,Cline,compaction-trigger,CT-length-cutoff,exercised
+coding,pi,compaction-trigger,CT-length-cutoff,exercised
+coding,Prime Agent,compaction-trigger,CT-model-requested,documented
+coding,Cline,compaction-trigger,CT-overflow,exercised
+coding,dsh,compaction-trigger,CT-overflow,exercised
+coding,fx,compaction-trigger,CT-overflow,documented
+coding,Goose,compaction-trigger,CT-overflow,documented
+coding,Hermes,compaction-trigger,CT-overflow,documented
+coding,Kimi Code,compaction-trigger,CT-overflow,documented
+coding,Mistral Vibe,compaction-trigger,CT-overflow,documented
+coding,OpenClaw,compaction-trigger,CT-overflow,documented
+coding,OpenCode,compaction-trigger,CT-overflow,documented
+coding,pi,compaction-trigger,CT-overflow,documented
+coding,Prime Agent,compaction-trigger,CT-overflow,documented
+coding,Qwen Code,compaction-trigger,CT-overflow,documented
+specialized,Open Deep Research,compaction-trigger,CT-overflow,exercised
+coding,Cline,compaction-trigger,CT-tokens,documented
+coding,Code Puppy,compaction-trigger,CT-tokens,exercised
+coding,Codex,compaction-trigger,CT-tokens,exercised
+coding,Continue CLI,compaction-trigger,CT-tokens,exercised
+coding,dsh,compaction-trigger,CT-tokens,documented
+coding,fx,compaction-trigger,CT-tokens,documented
+coding,Gemini CLI,compaction-trigger,CT-tokens,exercised
+coding,Goose,compaction-trigger,CT-tokens,exercised
+coding,Hermes,compaction-trigger,CT-tokens,exercised
+coding,Kilo,compaction-trigger,CT-tokens,documented
+coding,Kimi Code,compaction-trigger,CT-tokens,exercised
+coding,MiMo Code,compaction-trigger,CT-tokens,exercised
+coding,MiniMax Code,compaction-trigger,CT-tokens,exercised
+coding,Mistral Vibe,compaction-trigger,CT-tokens,exercised
+coding,omp,compaction-trigger,CT-tokens,exercised
+coding,OpenClaw,compaction-trigger,CT-tokens,documented
+coding,OpenCode,compaction-trigger,CT-tokens,exercised
+coding,pi,compaction-trigger,CT-tokens,exercised
+coding,Qwen Code,compaction-trigger,CT-tokens,exercised
+specialized,browser-use,compaction-trigger,CT-tokens,exercised
+specialized,DB-GPT,compaction-trigger,CT-tokens,documented
+specialized,DeerFlow,compaction-trigger,CT-tokens,exercised
+specialized,little-coder,compaction-trigger,CT-tokens,documented
+coding,Aider,compaction-trigger,CT-turn-boundary,exercised
+coding,pi,compaction-trigger,CT-turn-boundary,exercised
+coding,Prime Agent,compaction-trigger,CT-turn-boundary,exercised
+coding,MiniMax Code,end-rule,ER-broken-stream,exercised
+coding,Cline,end-rule,ER-completion-tool,exercised
+coding,Continue CLI,end-rule,ER-completion-tool,exercised
+coding,Gemini CLI,end-rule,ER-completion-tool,exercised
+coding,OpenHands SDK,end-rule,ER-completion-tool,exercised
+coding,Trae Agent,end-rule,ER-completion-tool,exercised
+specialized,browser-use,end-rule,ER-completion-tool,exercised
+specialized,Open Deep Research,end-rule,ER-completion-tool,exercised
+coding,OpenHands SDK,end-rule,ER-context-overflow,documented
+coding,SWE-agent,end-rule,ER-context-overflow,documented
+specialized,DR Tulu 2,end-rule,ER-context-overflow,documented
+specialized,Open Deep Research,end-rule,ER-context-overflow,exercised
+coding,Aider,end-rule,ER-continue-cap,exercised
+coding,SWE-agent,end-rule,ER-cost-limit,documented
+specialized,GPT-Researcher,end-rule,ER-empty-context-abstain,exercised
+coding,Aider,end-rule,ER-endpoint-error,exercised
+coding,Cline,end-rule,ER-endpoint-error,exercised
+coding,Codex,end-rule,ER-endpoint-error,exercised
+coding,Continue CLI,end-rule,ER-endpoint-error,exercised
+coding,dsh,end-rule,ER-endpoint-error,exercised
+coding,fx,end-rule,ER-endpoint-error,exercised
+coding,Gemini CLI,end-rule,ER-endpoint-error,exercised
+coding,Goose,end-rule,ER-endpoint-error,exercised
+specialized,Open Deep Research,end-rule,ER-endpoint-error,documented
+specialized,Vanna,end-rule,ER-endpoint-error,exercised
+specialized,AgentLab,end-rule,ER-environment-done,exercised
+coding,Code Puppy,end-rule,ER-format-error-streak,exercised
+coding,dsh,end-rule,ER-format-error-streak,exercised
+coding,fx,end-rule,ER-format-error-streak,exercised
+coding,MiMo Code,end-rule,ER-format-error-streak,exercised
+coding,mini-swe-agent,end-rule,ER-format-error-streak,exercised
+coding,MiniMax Code,end-rule,ER-format-error-streak,exercised
+coding,omp,end-rule,ER-format-error-streak,exercised
+coding,OpenClaw,end-rule,ER-format-error-streak,exercised
+coding,SWE-agent,end-rule,ER-format-error-streak,exercised
+coding,Trae Agent,end-rule,ER-format-error-streak,exercised
+specialized,AgentLab,end-rule,ER-format-error-streak,exercised
+specialized,AIDE,end-rule,ER-format-error-streak,exercised
+coding,Aider,end-rule,ER-length-cutoff,exercised
+coding,dsh,end-rule,ER-length-cutoff,exercised
+coding,fx,end-rule,ER-length-cutoff,exercised
+coding,Hermes,end-rule,ER-length-cutoff,exercised
+coding,Mistral Vibe,end-rule,ER-length-cutoff,exercised
+coding,mini-swe-agent,end-rule,ER-marker-in-output,exercised
+coding,SWE-agent,end-rule,ER-marker-in-output,exercised
+coding,Continue CLI,end-rule,ER-policy-block,exercised
+coding,SWE-agent,end-rule,ER-review-before-end,documented
+specialized,PR-Agent,end-rule,ER-single-reply,exercised
+specialized,Stagehand,end-rule,ER-single-reply,exercised
+coding,Gemini CLI,end-rule,ER-step-limit,documented
+coding,Goose,end-rule,ER-step-limit,documented
+coding,Kilo,end-rule,ER-step-limit,documented
+coding,OpenHands SDK,end-rule,ER-step-limit,exercised
+coding,Qwen Code,end-rule,ER-step-limit,exercised
+coding,Trae Agent,end-rule,ER-step-limit,exercised
+specialized,AgentLab,end-rule,ER-step-limit,exercised
+specialized,AIDE,end-rule,ER-step-limit,exercised
+specialized,browser-use,end-rule,ER-step-limit,documented
+specialized,ChatDev,end-rule,ER-step-limit,exercised
+specialized,DB-GPT,end-rule,ER-step-limit,documented
+specialized,DeerFlow,end-rule,ER-step-limit,exercised
+specialized,DR Tulu 2,end-rule,ER-step-limit,exercised
+specialized,little-coder,end-rule,ER-step-limit,exercised
+specialized,Open Deep Research,end-rule,ER-step-limit,exercised
+specialized,Vanna,end-rule,ER-step-limit,exercised
+coding,SWE-agent,end-rule,ER-timeout-streak,exercised
+coding,SWE-agent,end-rule,ER-total-time,documented
+specialized,DB-GPT,end-rule,ER-total-time,documented
+specialized,R&D-Agent,end-rule,ER-total-time,exercised
+coding,Codex,other,OT-aborted-outputs,documented
+coding,Aider,other,OT-adaptive-fence,exercised
+coding,Kimi Code,other,OT-cache-marks,exercised
+coding,OpenHands SDK,other,OT-cache-marks,exercised
+coding,SWE-agent,other,OT-cache-marks,exercised
+specialized,GPT-Researcher,other,OT-client-deadline,exercised
+coding,Mistral Vibe,other,OT-code-mode,exercised
+coding,OpenCode,other,OT-code-mode,exercised
+coding,Prime Agent,other,OT-code-mode,exercised
+specialized,browser-use,other,OT-code-mode,exercised
+coding,Continue CLI,other,OT-command-policy,exercised
+specialized,Vanna,other,OT-cross-run-memory,exercised
+coding,MiMo Code,other,OT-deferred-tools,exercised
+coding,MiniMax Code,other,OT-deferred-tools,exercised
+coding,OpenClaw,other,OT-deferred-tools,exercised
+coding,Qwen Code,other,OT-deferred-tools,exercised
+specialized,Nod,other,OT-deferred-tools,exercised
+coding,MiniMax Code,other,OT-dynamic-max-tokens,documented
+coding,omp,other,OT-dynamic-max-tokens,exercised
+coding,OpenClaw,other,OT-dynamic-max-tokens,exercised
+coding,OpenCode,other,OT-dynamic-max-tokens,documented
+coding,pi,other,OT-dynamic-max-tokens,exercised
+coding,Qwen Code,other,OT-dynamic-max-tokens,exercised
+specialized,little-coder,other,OT-dynamic-max-tokens,exercised
+coding,Continue CLI,other,OT-dynamic-toolset,exercised
+coding,Aider,other,OT-edit-feedback,exercised
+specialized,Nod,other,OT-effort-downgrade,exercised
+specialized,pine,other,OT-event-batching,exercised
+specialized,pine,other,OT-event-triggers,exercised
+coding,Aider,other,OT-file-mention,exercised
+coding,Cline,other,OT-file-mention,documented
+coding,Gemini CLI,other,OT-file-mention,documented
+coding,Hermes,other,OT-file-mention,documented
+specialized,browser-use,other,OT-graceful-end,exercised
+specialized,AIDE,other,OT-model-per-stage,documented
+coding,Goose,other,OT-parallel-tools,exercised
+coding,Trae Agent,other,OT-parallel-tools,exercised
+specialized,DB-GPT,other,OT-parallel-tools,exercised
+specialized,Open Deep Research,other,OT-parallel-tools,exercised
+specialized,STORM,other,OT-parallel-tools,exercised
+specialized,Open Deep Research,other,OT-per-reply-call-limit,exercised
+coding,Aider,other,OT-reasoning-policy,exercised
+coding,Cline,other,OT-reasoning-policy,exercised
+coding,Code Puppy,other,OT-reasoning-policy,exercised
+coding,Codex,other,OT-reasoning-policy,exercised
+coding,Continue CLI,other,OT-reasoning-policy,exercised
+coding,dsh,other,OT-reasoning-policy,exercised
+coding,fx,other,OT-reasoning-policy,exercised
+coding,Gemini CLI,other,OT-reasoning-policy,exercised
+coding,Goose,other,OT-reasoning-policy,exercised
+coding,Hermes,other,OT-reasoning-policy,exercised
+coding,Kilo,other,OT-reasoning-policy,exercised
+coding,Kimi Code,other,OT-reasoning-policy,exercised
+coding,MiMo Code,other,OT-reasoning-policy,exercised
+coding,mini-swe-agent,other,OT-reasoning-policy,exercised
+coding,Mistral Vibe,other,OT-reasoning-policy,exercised
+coding,omp,other,OT-reasoning-policy,exercised
+coding,OpenClaw,other,OT-reasoning-policy,exercised
+coding,OpenCode,other,OT-reasoning-policy,exercised
+coding,pi,other,OT-reasoning-policy,exercised
+coding,Prime Agent,other,OT-reasoning-policy,exercised
+coding,Qwen Code,other,OT-reasoning-policy,exercised
+coding,SWE-agent,other,OT-reasoning-policy,exercised
+coding,Trae Agent,other,OT-reasoning-policy,exercised
+specialized,AgentLab,other,OT-reasoning-policy,exercised
+specialized,browser-use,other,OT-reasoning-policy,exercised
+specialized,ChatDev,other,OT-reasoning-policy,exercised
+specialized,DB-GPT,other,OT-reasoning-policy,exercised
+specialized,DeerFlow,other,OT-reasoning-policy,exercised
+specialized,DR Tulu 2,other,OT-reasoning-policy,exercised
+specialized,little-coder,other,OT-reasoning-policy,exercised
+specialized,Nod,other,OT-reasoning-policy,exercised
+specialized,pine,other,OT-reasoning-policy,exercised
+specialized,Prospero,other,OT-reasoning-policy,exercised
+specialized,R&D-Agent,other,OT-reasoning-policy,exercised
+specialized,Vanna,other,OT-reasoning-policy,exercised
+coding,Code Puppy,other,OT-reply-text-filter,exercised
+specialized,STORM,other,OT-request-cache,exercised
+specialized,DB-GPT,other,OT-session-of-runs,exercised
+specialized,GPT-Researcher,other,OT-stage-pipeline,exercised
+specialized,Open Deep Research,other,OT-stage-pipeline,exercised
+specialized,R&D-Agent,other,OT-stage-pipeline,exercised
+specialized,STORM,other,OT-stage-pipeline,exercised
+specialized,Open Deep Research,other,OT-structured-output,exercised
+specialized,Stagehand,other,OT-structured-output,exercised
+specialized,PR-Agent,other,OT-token-clip,exercised
+specialized,DR Tulu 2,other,OT-tool-call-budget,exercised
+coding,omp,other,OT-tool-narrowing,exercised
+specialized,browser-use,other,OT-tool-narrowing,exercised
+specialized,AIDE,other,OT-tree-search,exercised
+specialized,pine,other,OT-trust-mode,exercised
+coding,Hermes,other,OT-unanswered-call-prune,exercised
+specialized,ChatDev,other,OT-workflow-graph,exercised
+specialized,little-coder,other,OT-write-guard,exercised
+specialized,AgentLab,prompt-assembly,PA-action-history,exercised
+specialized,PR-Agent,prompt-assembly,PA-command-templates,exercised
+specialized,GPT-Researcher,prompt-assembly,PA-context-selection,exercised
+specialized,DB-GPT,prompt-assembly,PA-database-block,exercised
+coding,Cline,prompt-assembly,PA-date,exercised
+coding,Codex,prompt-assembly,PA-date,exercised
+coding,Continue CLI,prompt-assembly,PA-date,exercised
+coding,fx,prompt-assembly,PA-date,exercised
+coding,Gemini CLI,prompt-assembly,PA-date,exercised
+coding,Goose,prompt-assembly,PA-date,exercised
+coding,Hermes,prompt-assembly,PA-date,exercised
+coding,Kilo,prompt-assembly,PA-date,exercised
+coding,Kimi Code,prompt-assembly,PA-date,exercised
+coding,MiniMax Code,prompt-assembly,PA-date,exercised
+coding,omp,prompt-assembly,PA-date,exercised
+coding,OpenClaw,prompt-assembly,PA-date,exercised
+coding,OpenCode,prompt-assembly,PA-date,exercised
+coding,OpenHands SDK,prompt-assembly,PA-date,exercised
+coding,Prime Agent,prompt-assembly,PA-date,exercised
+coding,Qwen Code,prompt-assembly,PA-date,exercised
+specialized,DeerFlow,prompt-assembly,PA-date,exercised
+specialized,GPT-Researcher,prompt-assembly,PA-date,exercised
+specialized,Nod,prompt-assembly,PA-date,exercised
+specialized,Open Deep Research,prompt-assembly,PA-date,exercised
+specialized,pine,prompt-assembly,PA-date,exercised
+specialized,PR-Agent,prompt-assembly,PA-date,exercised
+specialized,Vanna,prompt-assembly,PA-date,exercised
+coding,Gemini CLI,prompt-assembly,PA-dir-listing,exercised
+coding,Kimi Code,prompt-assembly,PA-dir-listing,exercised
+coding,Qwen Code,prompt-assembly,PA-dir-listing,exercised
+specialized,AIDE,prompt-assembly,PA-dir-listing,exercised
+specialized,DeerFlow,prompt-assembly,PA-durable-context,exercised
+coding,Cline,prompt-assembly,PA-env-block,exercised
+coding,Codex,prompt-assembly,PA-env-block,exercised
+coding,Continue CLI,prompt-assembly,PA-env-block,exercised
+coding,dsh,prompt-assembly,PA-env-block,exercised
+coding,fx,prompt-assembly,PA-env-block,exercised
+coding,Gemini CLI,prompt-assembly,PA-env-block,exercised
+coding,Goose,prompt-assembly,PA-env-block,exercised
+coding,Hermes,prompt-assembly,PA-env-block,exercised
+coding,Kilo,prompt-assembly,PA-env-block,exercised
+coding,Kimi Code,prompt-assembly,PA-env-block,exercised
+coding,MiMo Code,prompt-assembly,PA-env-block,exercised
+coding,mini-swe-agent,prompt-assembly,PA-env-block,exercised
+coding,MiniMax Code,prompt-assembly,PA-env-block,exercised
+coding,Mistral Vibe,prompt-assembly,PA-env-block,exercised
+coding,omp,prompt-assembly,PA-env-block,exercised
+coding,OpenClaw,prompt-assembly,PA-env-block,exercised
+coding,OpenCode,prompt-assembly,PA-env-block,exercised
+coding,OpenHands SDK,prompt-assembly,PA-env-block,exercised
+coding,pi,prompt-assembly,PA-env-block,exercised
+coding,Prime Agent,prompt-assembly,PA-env-block,exercised
+coding,Qwen Code,prompt-assembly,PA-env-block,exercised
+coding,SWE-agent,prompt-assembly,PA-env-block,exercised
+coding,Trae Agent,prompt-assembly,PA-env-block,exercised
+specialized,AIDE,prompt-assembly,PA-env-block,exercised
+specialized,browser-use,prompt-assembly,PA-env-block,exercised
+specialized,little-coder,prompt-assembly,PA-env-block,exercised
+specialized,Nod,prompt-assembly,PA-env-block,exercised
+specialized,pine,prompt-assembly,PA-env-block,exercised
+specialized,Prospero,prompt-assembly,PA-env-block,exercised
+coding,Aider,prompt-assembly,PA-fewshot,exercised
+coding,Aider,prompt-assembly,PA-file-contents,exercised
+specialized,AIDE,prompt-assembly,PA-file-contents,exercised
+specialized,PR-Agent,prompt-assembly,PA-file-contents,exercised
+coding,Continue CLI,prompt-assembly,PA-git,exercised
+coding,fx,prompt-assembly,PA-git,exercised
+coding,Gemini CLI,prompt-assembly,PA-git,exercised
+coding,Hermes,prompt-assembly,PA-git,exercised
+coding,Kilo,prompt-assembly,PA-git,exercised
+coding,MiMo Code,prompt-assembly,PA-git,exercised
+coding,MiniMax Code,prompt-assembly,PA-git,exercised
+coding,Mistral Vibe,prompt-assembly,PA-git,exercised
+coding,OpenCode,prompt-assembly,PA-git,exercised
+coding,Qwen Code,prompt-assembly,PA-git,exercised
+specialized,little-coder,prompt-assembly,PA-keyword-knowledge,exercised
+coding,Aider,prompt-assembly,PA-locale-language,exercised
+coding,Gemini CLI,prompt-assembly,PA-memory,exercised
+coding,Hermes,prompt-assembly,PA-memory,documented
+coding,MiMo Code,prompt-assembly,PA-memory,exercised
+coding,Prime Agent,prompt-assembly,PA-memory,exercised
+coding,Qwen Code,prompt-assembly,PA-memory,exercised
+specialized,AIDE,prompt-assembly,PA-memory,exercised
+specialized,DB-GPT,prompt-assembly,PA-memory,exercised
+specialized,Prospero,prompt-assembly,PA-memory,exercised
+specialized,R&D-Agent,prompt-assembly,PA-memory,exercised
+coding,dsh,prompt-assembly,PA-model-identity,exercised
+coding,Hermes,prompt-assembly,PA-model-identity,exercised
+coding,Kilo,prompt-assembly,PA-model-identity,exercised
+coding,MiniMax Code,prompt-assembly,PA-model-identity,exercised
+coding,omp,prompt-assembly,PA-model-identity,exercised
+coding,OpenClaw,prompt-assembly,PA-model-identity,exercised
+coding,OpenCode,prompt-assembly,PA-model-identity,exercised
+coding,OpenCode,prompt-assembly,PA-model-variants,documented
+specialized,AgentLab,prompt-assembly,PA-observation-serialize,exercised
+specialized,Stagehand,prompt-assembly,PA-observation-serialize,exercised
+coding,Cline,prompt-assembly,PA-project-files,exercised
+coding,Code Puppy,prompt-assembly,PA-project-files,exercised
+coding,Codex,prompt-assembly,PA-project-files,exercised
+coding,Continue CLI,prompt-assembly,PA-project-files,exercised
+coding,dsh,prompt-assembly,PA-project-files,exercised
+coding,Goose,prompt-assembly,PA-project-files,exercised
+coding,Hermes,prompt-assembly,PA-project-files,exercised
+coding,Kilo,prompt-assembly,PA-project-files,exercised
+coding,Kimi Code,prompt-assembly,PA-project-files,exercised
+coding,MiMo Code,prompt-assembly,PA-project-files,exercised
+coding,Mistral Vibe,prompt-assembly,PA-project-files,exercised
+coding,omp,prompt-assembly,PA-project-files,exercised
+coding,OpenClaw,prompt-assembly,PA-project-files,exercised
+coding,OpenCode,prompt-assembly,PA-project-files,documented
+coding,pi,prompt-assembly,PA-project-files,documented
+coding,Prime Agent,prompt-assembly,PA-project-files,exercised
+specialized,little-coder,prompt-assembly,PA-project-files,exercised
+specialized,pine,prompt-assembly,PA-project-files,exercised
+specialized,Prospero,prompt-assembly,PA-project-files,exercised
+coding,Aider,prompt-assembly,PA-repo-map,exercised
+coding,Aider,prompt-assembly,PA-rerender,exercised
+specialized,AgentLab,prompt-assembly,PA-rerender,exercised
+specialized,AIDE,prompt-assembly,PA-rerender,exercised
+specialized,DB-GPT,prompt-assembly,PA-rerender,exercised
+specialized,Stagehand,prompt-assembly,PA-rerender,exercised
+coding,Codex,prompt-assembly,PA-sandbox-permissions,exercised
+coding,fx,prompt-assembly,PA-sandbox-permissions,exercised
+coding,Kimi Code,prompt-assembly,PA-sandbox-permissions,exercised
+coding,Codex,prompt-assembly,PA-skills,exercised
+coding,Continue CLI,prompt-assembly,PA-skills,exercised
+coding,Gemini CLI,prompt-assembly,PA-skills,exercised
+coding,Kilo,prompt-assembly,PA-skills,exercised
+coding,MiMo Code,prompt-assembly,PA-skills,exercised
+coding,MiniMax Code,prompt-assembly,PA-skills,exercised
+coding,OpenClaw,prompt-assembly,PA-skills,exercised
+coding,OpenHands SDK,prompt-assembly,PA-skills,documented
+coding,pi,prompt-assembly,PA-skills,documented
+coding,Prime Agent,prompt-assembly,PA-skills,exercised
+coding,Qwen Code,prompt-assembly,PA-skills,exercised
+specialized,DeerFlow,prompt-assembly,PA-skills,exercised
+specialized,little-coder,prompt-assembly,PA-skills,exercised
+specialized,Nod,prompt-assembly,PA-skills,exercised
+coding,Code Puppy,prompt-assembly,PA-task-flatten,exercised
+coding,MiMo Code,prompt-assembly,PA-task-template,exercised
+coding,mini-swe-agent,prompt-assembly,PA-task-template,exercised
+coding,MiniMax Code,prompt-assembly,PA-task-template,exercised
+coding,OpenClaw,prompt-assembly,PA-task-template,exercised
+coding,SWE-agent,prompt-assembly,PA-task-template,exercised
+coding,Trae Agent,prompt-assembly,PA-task-template,exercised
+specialized,AIDE,prompt-assembly,PA-task-template,exercised
+specialized,Open Deep Research,prompt-assembly,PA-task-template,exercised
+specialized,PR-Agent,prompt-assembly,PA-task-template,exercised
+specialized,R&D-Agent,prompt-assembly,PA-task-template,exercised
+specialized,STORM,prompt-assembly,PA-task-template,exercised
+coding,Goose,prompt-assembly,PA-todo-state,exercised
+coding,MiniMax Code,prompt-assembly,PA-tool-catalog,exercised
+coding,OpenClaw,prompt-assembly,PA-tool-catalog,exercised
+coding,OpenCode,prompt-assembly,PA-tool-catalog,exercised
+coding,pi,prompt-assembly,PA-tool-catalog,exercised
+coding,Qwen Code,prompt-assembly,PA-tool-catalog,exercised
+specialized,DeerFlow,prompt-assembly,PA-untrusted-framing,exercised
+coding,Aider,prompt-assembly,PA-url-fetch,exercised
+coding,Hermes,prompt-assembly,PA-workspace-variant,exercised
+coding,dsh,reminder,RM-background-notice,exercised
+coding,fx,reminder,RM-background-notice,documented
+coding,Kimi Code,reminder,RM-background-notice,documented
+coding,MiniMax Code,reminder,RM-background-notice,exercised
+coding,Mistral Vibe,reminder,RM-background-notice,documented
+coding,omp,reminder,RM-background-notice,exercised
+coding,OpenCode,reminder,RM-background-notice,documented
+coding,Prime Agent,reminder,RM-background-notice,exercised
+specialized,Prospero,reminder,RM-background-notice,exercised
+coding,Cline,reminder,RM-completion,exercised
+specialized,little-coder,reminder,RM-completion,exercised
+coding,Codex,reminder,RM-date-env-change,documented
+coding,dsh,reminder,RM-date-env-change,exercised
+coding,fx,reminder,RM-date-env-change,documented
+coding,Kimi Code,reminder,RM-date-env-change,exercised
+coding,OpenCode,reminder,RM-date-env-change,documented
+specialized,Nod,reminder,RM-date-env-change,exercised
+specialized,pine,reminder,RM-date-env-change,exercised
+coding,dsh,reminder,RM-file-changed,exercised
+coding,Hermes,reminder,RM-goal,documented
+coding,omp,reminder,RM-leftover-processes,exercised
+specialized,little-coder,reminder,RM-long-reasoning,exercised
+coding,Continue CLI,reminder,RM-no-tool-nudge,exercised
+coding,omp,reminder,RM-no-tool-nudge,exercised
+coding,OpenClaw,reminder,RM-no-tool-nudge,exercised
+coding,OpenHands SDK,reminder,RM-no-tool-nudge,exercised
+coding,Qwen Code,reminder,RM-no-tool-nudge,exercised
+coding,Trae Agent,reminder,RM-no-tool-nudge,exercised
+coding,Aider,reminder,RM-periodic,exercised
+coding,Kilo,reminder,RM-plan-mode,documented
+coding,Kimi Code,reminder,RM-plan-mode,documented
+coding,MiMo Code,reminder,RM-plan-mode,documented
+specialized,DeerFlow,reminder,RM-plan-mode,documented
+specialized,little-coder,reminder,RM-quality-steer,exercised
+coding,fx,reminder,RM-scoped-instructions,documented
+coding,Goose,reminder,RM-scoped-instructions,exercised
+coding,Kimi Code,reminder,RM-scoped-instructions,documented
+coding,OpenCode,reminder,RM-scoped-instructions,documented
+coding,Gemini CLI,reminder,RM-step-budget,documented
+coding,Goose,reminder,RM-step-budget,documented
+specialized,browser-use,reminder,RM-step-budget,exercised
+specialized,DR Tulu 2,reminder,RM-step-budget,exercised
+specialized,Prospero,reminder,RM-stop-phrase-continue,exercised
+coding,MiniMax Code,reminder,RM-todo-stale,exercised
+coding,omp,reminder,RM-todo-stale,exercised
+specialized,Prospero,reminder,RM-todo-stale,exercised
+coding,MiMo Code,reminder,RM-uncommitted-changes,documented
+coding,OpenHands SDK,repeat-guard,RG-alternating,exercised
+coding,Cline,repeat-guard,RG-failed-streak-end,exercised
+coding,Code Puppy,repeat-guard,RG-failed-streak-end,exercised
+coding,fx,repeat-guard,RG-failed-streak-end,documented
+coding,Hermes,repeat-guard,RG-failed-streak-end,exercised
+coding,Mistral Vibe,repeat-guard,RG-failed-streak-end,documented
+coding,OpenClaw,repeat-guard,RG-failed-streak-end,documented
+coding,OpenHands SDK,repeat-guard,RG-failed-streak-end,exercised
+coding,MiniMax Code,repeat-guard,RG-failed-streak-nudge,documented
+coding,OpenHands SDK,repeat-guard,RG-failed-streak-nudge,exercised
+coding,Gemini CLI,repeat-guard,RG-llm-loop-check,exercised
+coding,OpenHands SDK,repeat-guard,RG-monologue,exercised
+coding,MiniMax Code,repeat-guard,RG-no-progress,documented
+coding,Qwen Code,repeat-guard,RG-no-progress,documented
+coding,Cline,repeat-guard,RG-same-call-end,exercised
+coding,fx,repeat-guard,RG-same-call-end,exercised
+coding,Gemini CLI,repeat-guard,RG-same-call-end,exercised
+coding,OpenClaw,repeat-guard,RG-same-call-end,documented
+coding,Qwen Code,repeat-guard,RG-same-call-end,documented
+specialized,Prospero,repeat-guard,RG-same-call-end,exercised
+coding,dsh,repeat-guard,RG-same-call-nudge,exercised
+coding,fx,repeat-guard,RG-same-call-nudge,documented
+coding,Gemini CLI,repeat-guard,RG-same-call-nudge,exercised
+coding,MiMo Code,repeat-guard,RG-same-call-nudge,exercised
+coding,MiniMax Code,repeat-guard,RG-same-call-nudge,exercised
+coding,omp,repeat-guard,RG-same-call-nudge,exercised
+coding,OpenClaw,repeat-guard,RG-same-call-nudge,documented
+specialized,Prospero,repeat-guard,RG-same-call-nudge,exercised
+coding,OpenHands SDK,repeat-guard,RG-same-call-result,exercised
+coding,Qwen Code,repeat-guard,RG-text-repeat-end,documented
+coding,Gemini CLI,repeat-guard,RG-text-repeat-nudge,exercised
+coding,MiMo Code,repeat-guard,RG-text-repeat-nudge,documented
+coding,omp,repeat-guard,RG-text-repeat-nudge,exercised
+specialized,GPT-Researcher,reply-retry,RR-attempt-loop,exercised
+specialized,R&D-Agent,reply-retry,RR-attempt-loop,exercised
+coding,SWE-agent,reply-retry,RR-blocked-command,exercised
+coding,Codex,reply-retry,RR-content-filter,documented
+coding,Hermes,reply-retry,RR-dropped-call,documented
+coding,Aider,reply-retry,RR-empty-reply,exercised
+coding,Cline,reply-retry,RR-empty-reply,exercised
+coding,Code Puppy,reply-retry,RR-empty-reply,exercised
+coding,dsh,reply-retry,RR-empty-reply,exercised
+coding,fx,reply-retry,RR-empty-reply,exercised
+coding,Gemini CLI,reply-retry,RR-empty-reply,exercised
+coding,Goose,reply-retry,RR-empty-reply,exercised
+coding,Hermes,reply-retry,RR-empty-reply,documented
+coding,Kimi Code,reply-retry,RR-empty-reply,exercised
+coding,MiniMax Code,reply-retry,RR-empty-reply,exercised
+coding,omp,reply-retry,RR-empty-reply,exercised
+coding,OpenClaw,reply-retry,RR-empty-reply,exercised
+coding,Qwen Code,reply-retry,RR-empty-reply,exercised
+specialized,PR-Agent,reply-retry,RR-empty-reply,exercised
+specialized,Prospero,reply-retry,RR-empty-reply,exercised
+specialized,R&D-Agent,reply-retry,RR-error-in-prompt,exercised
+coding,Aider,reply-retry,RR-format-reask,exercised
+coding,mini-swe-agent,reply-retry,RR-format-reask,exercised
+coding,SWE-agent,reply-retry,RR-format-reask,exercised
+specialized,AgentLab,reply-retry,RR-format-reask,exercised
+specialized,AIDE,reply-retry,RR-format-reask,exercised
+specialized,browser-use,reply-retry,RR-format-reask,exercised
+specialized,little-coder,reply-retry,RR-format-reask,exercised
+specialized,Open Deep Research,reply-retry,RR-format-reask,exercised
+specialized,R&D-Agent,reply-retry,RR-format-reask,exercised
+coding,omp,reply-retry,RR-interrupted,exercised
+coding,OpenClaw,reply-retry,RR-interrupted,exercised
+coding,OpenCode,reply-retry,RR-interrupted,documented
+coding,Cline,reply-retry,RR-length-cutoff-continue,exercised
+coding,Hermes,reply-retry,RR-length-cutoff-continue,documented
+coding,MiniMax Code,reply-retry,RR-length-cutoff-continue,exercised
+coding,Mistral Vibe,reply-retry,RR-length-cutoff-continue,exercised
+coding,omp,reply-retry,RR-length-cutoff-continue,exercised
+coding,OpenCode,reply-retry,RR-length-cutoff-continue,documented
+coding,Qwen Code,reply-retry,RR-length-cutoff-continue,documented
+specialized,Prospero,reply-retry,RR-length-cutoff-continue,exercised
+specialized,R&D-Agent,reply-retry,RR-length-cutoff-continue,exercised
+specialized,STORM,reply-retry,RR-length-cutoff-continue,exercised
+coding,Qwen Code,reply-retry,RR-length-cutoff-raise,exercised
+specialized,little-coder,reply-retry,RR-length-discard,exercised
+coding,Gemini CLI,reply-retry,RR-malformed-call,exercised
+coding,Hermes,reply-retry,RR-malformed-call,exercised
+coding,OpenClaw,reply-retry,RR-malformed-call,exercised
+specialized,browser-use,reply-retry,RR-output-check,exercised
+specialized,DB-GPT,reply-retry,RR-output-check,exercised
+specialized,Stagehand,reply-retry,RR-self-heal,documented
+coding,SWE-agent,reply-retry,RR-syntax-check,exercised
+specialized,pine,side-request,SR-agentless-call,exercised
+coding,MiMo Code,side-request,SR-checkpoint,exercised
+coding,Aider,side-request,SR-commit-message,exercised
+specialized,Nod,side-request,SR-curator-review,exercised
+coding,OpenClaw,side-request,SR-embeddings,exercised
+specialized,DB-GPT,side-request,SR-embeddings,exercised
+specialized,R&D-Agent,side-request,SR-embeddings,exercised
+coding,Gemini CLI,side-request,SR-fetch-summary,exercised
+coding,Qwen Code,side-request,SR-fetch-summary,documented
+specialized,STORM,side-request,SR-fetch-summary,exercised
+coding,OpenClaw,side-request,SR-final-answer,exercised
+specialized,AIDE,side-request,SR-final-answer,documented
+specialized,GPT-Researcher,side-request,SR-final-answer,exercised
+specialized,Open Deep Research,side-request,SR-final-answer,exercised
+specialized,Stagehand,side-request,SR-follow-up-call,exercised
+specialized,browser-use,side-request,SR-goal-evaluation,exercised
+specialized,pine,side-request,SR-goal-evaluation,exercised
+coding,Qwen Code,side-request,SR-memory-extraction,exercised
+specialized,DeerFlow,side-request,SR-memory-extraction,documented
+coding,Qwen Code,side-request,SR-memory-recall,documented
+specialized,R&D-Agent,side-request,SR-output-filter,exercised
+specialized,AIDE,side-request,SR-output-review,exercised
+coding,Goose,side-request,SR-probe,exercised
+coding,Hermes,side-request,SR-probe,exercised
+coding,MiniMax Code,side-request,SR-probe,exercised
+coding,Prime Agent,side-request,SR-refine-review,exercised
+specialized,Open Deep Research,side-request,SR-result-compression,exercised
+coding,Trae Agent,side-request,SR-step-summary,documented
+coding,Code Puppy,side-request,SR-subagent,exercised
+coding,dsh,side-request,SR-subagent,documented
+coding,fx,side-request,SR-subagent,exercised
+coding,Gemini CLI,side-request,SR-subagent,exercised
+coding,Hermes,side-request,SR-subagent,documented
+coding,Kilo,side-request,SR-subagent,documented
+coding,Kimi Code,side-request,SR-subagent,exercised
+coding,MiMo Code,side-request,SR-subagent,documented
+coding,MiniMax Code,side-request,SR-subagent,documented
+coding,Mistral Vibe,side-request,SR-subagent,documented
+coding,omp,side-request,SR-subagent,documented
+coding,OpenClaw,side-request,SR-subagent,documented
+coding,OpenCode,side-request,SR-subagent,documented
+coding,Prime Agent,side-request,SR-subagent,documented
+coding,Qwen Code,side-request,SR-subagent,documented
+specialized,DB-GPT,side-request,SR-subagent,documented
+specialized,DeerFlow,side-request,SR-subagent,documented
+specialized,Nod,side-request,SR-subagent,exercised
+specialized,Open Deep Research,side-request,SR-subagent,exercised
+specialized,pine,side-request,SR-subagent,exercised
+specialized,Prospero,side-request,SR-subagent,documented
+specialized,STORM,side-request,SR-subagent,exercised
+coding,dsh,side-request,SR-title,exercised
+coding,Hermes,side-request,SR-title,exercised
+coding,Kilo,side-request,SR-title,exercised
+coding,MiMo Code,side-request,SR-title,exercised
+coding,omp,side-request,SR-title,exercised
+coding,OpenCode,side-request,SR-title,exercised
+specialized,pine,side-request,SR-typed-decision,exercised
+coding,Gemini CLI,side-request,SR-web-search,exercised
+specialized,GPT-Researcher,side-request,SR-web-search,exercised
+specialized,STORM,side-request,SR-web-search,exercised
+coding,dsh,tool-output,TO-auto-background,documented
+specialized,Prospero,tool-output,TO-auto-background,exercised
+coding,dsh,tool-output,TO-empty-placeholder,exercised
+coding,OpenClaw,tool-output,TO-empty-placeholder,exercised
+coding,OpenCode,tool-output,TO-empty-placeholder,documented
+coding,pi,tool-output,TO-empty-placeholder,exercised
+coding,SWE-agent,tool-output,TO-empty-placeholder,exercised
+coding,Cline,tool-output,TO-exit-code-meta,documented
+coding,Codex,tool-output,TO-exit-code-meta,documented
+coding,dsh,tool-output,TO-exit-code-meta,documented
+coding,fx,tool-output,TO-exit-code-meta,documented
+coding,Kimi Code,tool-output,TO-exit-code-meta,exercised
+coding,mini-swe-agent,tool-output,TO-exit-code-meta,exercised
+coding,OpenCode,tool-output,TO-exit-code-meta,documented
+coding,pi,tool-output,TO-exit-code-meta,exercised
+specialized,AIDE,tool-output,TO-exit-code-meta,exercised
+specialized,Prospero,tool-output,TO-exit-code-meta,exercised
+coding,Cline,tool-output,TO-head-tail,exercised
+coding,mini-swe-agent,tool-output,TO-head-tail,exercised
+coding,OpenHands SDK,tool-output,TO-head-tail,documented
+specialized,AIDE,tool-output,TO-head-tail,exercised
+specialized,DeerFlow,tool-output,TO-head-tail,exercised
+coding,OpenCode,tool-output,TO-keep-tail,documented
+coding,pi,tool-output,TO-keep-tail,exercised
+coding,Cline,tool-output,TO-prune-old,documented
+coding,omp,tool-output,TO-prune-old,exercised
+specialized,DeerFlow,tool-output,TO-sanitize,exercised
+coding,Code Puppy,tool-output,TO-save-to-file,documented
+coding,fx,tool-output,TO-save-to-file,documented
+coding,Gemini CLI,tool-output,TO-save-to-file,exercised
+coding,Goose,tool-output,TO-save-to-file,documented
+coding,MiMo Code,tool-output,TO-save-to-file,documented
+coding,Mistral Vibe,tool-output,TO-save-to-file,documented
+coding,omp,tool-output,TO-save-to-file,documented
+coding,OpenCode,tool-output,TO-save-to-file,documented
+coding,pi,tool-output,TO-save-to-file,exercised
+specialized,DB-GPT,tool-output,TO-save-to-file,documented
+specialized,DeerFlow,tool-output,TO-save-to-file,exercised
+coding,Continue CLI,tool-output,TO-shared-budget,documented
+specialized,browser-use,tool-output,TO-traceback-filter,exercised
+coding,Kimi Code,tool-output,TO-truncate-chars,documented
+coding,Mistral Vibe,tool-output,TO-truncate-chars,documented
+coding,OpenCode,tool-output,TO-truncate-chars,documented
+coding,pi,tool-output,TO-truncate-chars,exercised
+coding,SWE-agent,tool-output,TO-truncate-chars,exercised
+specialized,browser-use,tool-output,TO-truncate-chars,exercised
+specialized,DB-GPT,tool-output,TO-truncate-chars,exercised
+specialized,little-coder,tool-output,TO-truncate-chars,exercised
+coding,Continue CLI,tool-output,TO-truncate-lines,documented
+coding,OpenCode,tool-output,TO-truncate-lines,documented
+coding,pi,tool-output,TO-truncate-lines,exercised
+coding,MiMo Code,tool-output,TO-truncate-tokens,documented
+specialized,ChatDev,transport-retry,TR-api-fallback,documented
+coding,Cline,transport-retry,TR-broken-stream,exercised
+coding,Codex,transport-retry,TR-broken-stream,exercised
+coding,Continue CLI,transport-retry,TR-broken-stream,exercised
+coding,dsh,transport-retry,TR-broken-stream,exercised
+coding,fx,transport-retry,TR-broken-stream,exercised
+coding,Goose,transport-retry,TR-broken-stream,exercised
+coding,Hermes,transport-retry,TR-broken-stream,documented
+coding,MiniMax Code,transport-retry,TR-broken-stream,exercised
+coding,Mistral Vibe,transport-retry,TR-broken-stream,exercised
+coding,omp,transport-retry,TR-broken-stream,exercised
+coding,OpenCode,transport-retry,TR-broken-stream,exercised
+specialized,DB-GPT,transport-retry,TR-broken-stream,documented
+coding,OpenCode,transport-retry,TR-fallback-model,exercised
+specialized,GPT-Researcher,transport-retry,TR-fallback-model,exercised
+specialized,DR Tulu 2,transport-retry,TR-rollout-retry,exercised
+coding,Aider,transport-retry,TR-status-backoff,exercised
+coding,Cline,transport-retry,TR-status-backoff,exercised
+coding,Code Puppy,transport-retry,TR-status-backoff,exercised
+coding,Codex,transport-retry,TR-status-backoff,exercised
+coding,Continue CLI,transport-retry,TR-status-backoff,exercised
+coding,dsh,transport-retry,TR-status-backoff,exercised
+coding,fx,transport-retry,TR-status-backoff,exercised
+coding,Gemini CLI,transport-retry,TR-status-backoff,exercised
+coding,Goose,transport-retry,TR-status-backoff,exercised
+coding,Hermes,transport-retry,TR-status-backoff,documented
+coding,Kilo,transport-retry,TR-status-backoff,exercised
+coding,Kimi Code,transport-retry,TR-status-backoff,exercised
+coding,MiMo Code,transport-retry,TR-status-backoff,exercised
+coding,mini-swe-agent,transport-retry,TR-status-backoff,exercised
+coding,MiniMax Code,transport-retry,TR-status-backoff,exercised
+coding,Mistral Vibe,transport-retry,TR-status-backoff,exercised
+coding,omp,transport-retry,TR-status-backoff,exercised
+coding,OpenClaw,transport-retry,TR-status-backoff,exercised
+coding,OpenCode,transport-retry,TR-status-backoff,exercised
+coding,OpenHands SDK,transport-retry,TR-status-backoff,exercised
+coding,Qwen Code,transport-retry,TR-status-backoff,exercised
+coding,SWE-agent,transport-retry,TR-status-backoff,exercised
+coding,Trae Agent,transport-retry,TR-status-backoff,exercised
+specialized,AgentLab,transport-retry,TR-status-backoff,exercised
+specialized,AIDE,transport-retry,TR-status-backoff,exercised
+specialized,browser-use,transport-retry,TR-status-backoff,exercised
+specialized,ChatDev,transport-retry,TR-status-backoff,documented
+specialized,DB-GPT,transport-retry,TR-status-backoff,documented
+specialized,DR Tulu 2,transport-retry,TR-status-backoff,exercised
+specialized,GPT-Researcher,transport-retry,TR-status-backoff,exercised
+specialized,Open Deep Research,transport-retry,TR-status-backoff,exercised
+specialized,PR-Agent,transport-retry,TR-status-backoff,exercised
+specialized,R&D-Agent,transport-retry,TR-status-backoff,exercised
+specialized,Stagehand,transport-retry,TR-status-backoff,documented
+specialized,STORM,transport-retry,TR-status-backoff,exercised
+specialized,Vanna,transport-retry,TR-status-backoff,exercised
+specialized,AIDE,transport-retry,TR-tools-fallback,exercised

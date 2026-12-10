@@ -1,0 +1,115 @@
+{
+ "note": "Plain directory with two files, the wrapper's settings (effort high, usage statistics off). Shell call with text, parallel read_file + glob with non-ASCII, a failing command, the answer; then the memory extraction globs once and ends.",
+ "task": "Read notes.txt and tell me what it says about the café.\n",
+ "settings": {
+  "model": {
+   "generationConfig": {
+    "samplingParams": {
+     "reasoning_effort": "high"
+    }
+   }
+  },
+  "privacy": {
+   "usageStatisticsEnabled": false
+  }
+ },
+ "files": {
+  "notes.txt": "first line\nThe café opens at 8.\nlast line\n",
+  "src/main.py": "print('hi')\n"
+ },
+ "replies": [
+  {
+   "reasoning": "I should look at the file first.",
+   "text": "Let me look.",
+   "calls": [
+    {
+     "id": "call_a1b2c3d4e5f6a7b8c9d0e1f2",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"cat notes.txt\", \"description\": \"Show the notes\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 40,
+    "prompt_tokens": 16000,
+    "total_tokens": 16040,
+    "completion_tokens_details": {
+     "reasoning_tokens": 12
+    },
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "reasoning": "Now read it with the tool and list python files — «both».",
+   "calls": [
+    {
+     "id": "call_0000000000000000000000r1",
+     "name": "read_file",
+     "args": "{\"file_path\":\"__APP__/notes.txt\"}"
+    },
+    {
+     "id": "call_0000000000000000000000g2",
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.py\", \"path\": \"__APP__\"}",
+     "pieces": 5
+    }
+   ],
+   "usage": {
+    "completion_tokens": 60,
+    "prompt_tokens": 16500,
+    "total_tokens": 16560
+   }
+  },
+  {
+   "reasoning": "Try a failing command.",
+   "calls": [
+    {
+     "id": "call_failfailfailfailfailfail",
+     "name": "run_shell_command",
+     "args": "{\"command\":\"ls does-not-exist\",\"is_background\":false}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 17000,
+    "total_tokens": 17030
+   }
+  },
+  {
+   "reasoning": "Done; answer.",
+   "text": "The notes say the café opens at 8.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 17400,
+    "total_tokens": 17420
+   }
+  }
+ ],
+ "extraction": [
+  {
+   "reasoning": "Check what exists.",
+   "calls": [
+    {
+     "id": "call_ext000000000000000000001",
+     "name": "glob",
+     "args": "{\"pattern\":\"**/*.md\",\"path\":\"__HOME__/.qwen/projects\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 25,
+    "prompt_tokens": 9000,
+    "total_tokens": 9025
+   }
+  },
+  {
+   "reasoning": "Nothing durable to save.",
+   "text": "No durable memory to save.",
+   "usage": {
+    "completion_tokens": 10,
+    "prompt_tokens": 9200,
+    "total_tokens": 9210
+   }
+  }
+ ]
+}

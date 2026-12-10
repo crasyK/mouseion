@@ -1,0 +1,7 @@
+Reminder: commit your changes in this workspace after edits.
+## Bootstrap Pending
+BOOTSTRAP.md below; follow before normal reply.
+Can finish BOOTSTRAP.md here: do it.
+Cannot: brief blocker, possible steps, simplest next step.
+Never claim completion early. No generic greeting/normal reply before BOOTSTRAP.md handling.
+First visible reply must follow BOOTSTRAP.md; no generic greeting.

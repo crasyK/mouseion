@@ -1,0 +1,77 @@
+{
+ "note": "Stream edges: reasoning in `reasoning` instead of `reasoning_content`; whitespace-only text with a call; non-ASCII and escaped arguments in spaced form; a lone surrogate in text; numbers 1.50 and 1e2; a call id reused; split argument fragments; a cut stream before any text (retried).",
+ "task": "Check unicode: \u00e9 \ud83d\ude42 \u00e9.",
+ "files": {
+  "u.txt": "\u00e9\n"
+ },
+ "replies": [
+  {
+   "deltas": [
+    {
+     "reasoning": "Using the other field."
+    },
+    {
+     "content": "  "
+    },
+    {
+     "tool_calls": [
+      {
+       "index": 0,
+       "id": "call_u1",
+       "type": "function",
+       "function": {
+        "name": "bash",
+        "arguments": "{\"command\": "
+       }
+      }
+     ]
+    },
+    {
+     "tool_calls": [
+      {
+       "index": 0,
+       "type": "function",
+       "function": {
+        "arguments": "\"printf '%s' \\\"\u00e9 \ud83d\ude42 \\\\u00e9\\\"\", \"timeout\": 1.50}"
+       }
+      }
+     ]
+    },
+    {
+     "tool_calls": [
+      {
+       "index": 1,
+       "id": "call_u2",
+       "type": "function",
+       "function": {
+        "name": "read",
+        "arguments": "{\"path\": \"u.txt\"}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "half"
+   ],
+   "finish": null,
+   "usage": false,
+   "done": false
+  },
+  {
+   "raw": "data: {\"id\":\"chatcmpl-mouseion-raw\",\"object\":\"chat.completion.chunk\",\"created\":1795700000,\"model\":\"kit.glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}\n\n\ndata: {\"id\":\"chatcmpl-mouseion-raw\",\"created\":1795700000,\"model\":\"kit.glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"Lone \\ud800 surrogate.\"}}]}\n\n\ndata: {\"id\":\"chatcmpl-mouseion-raw\",\"created\":1795700000,\"model\":\"kit.glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Text with \\ud800 lone and \\u00e9.\"}}]}\n\n\ndata: {\"id\":\"chatcmpl-mouseion-raw\",\"created\":1795700000,\"model\":\"kit.glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"call_u3\",\"function\":{\"arguments\":\"{\\\"pattern\\\": \\\"\\u00e9\\\", \\\"skip\\\": 1e2}\",\"name\":\"grep\"},\"type\":\"function\",\"index\":0}]}}]}\n\n\ndata: {\"id\":\"chatcmpl-mouseion-raw\",\"object\":\"chat.completion.chunk\",\"created\":1795700000,\"model\":\"kit.glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\n\ndata: {\"id\":\"chatcmpl-mouseion-raw\",\"created\":1795700000,\"model\":\"kit.glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[],\"usage\":{\"completion_tokens\":50,\"prompt_tokens\":20000,\"total_tokens\":20050}}\n\n\ndata: [DONE]\n\n\n"
+  },
+  {
+   "content": [
+    "Done \u2713."
+   ]
+  },
+  {
+   "content": [
+    "Done again."
+   ]
+  }
+ ]
+}

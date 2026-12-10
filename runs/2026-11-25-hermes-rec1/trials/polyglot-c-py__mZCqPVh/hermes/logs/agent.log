@@ -1,0 +1,121 @@
+2026-11-25 19:29:38,381 INFO hermes_cli.main: Checkout changed since last launch (unknown -> git:HEAD:f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab): cleared 51 stale __pycache__ directories
+2026-11-25 19:29:38,589 INFO hermes_cli.boot_bootstrap: home maintenance: code changed to f0d94882e89a, running steps
+2026-11-25 19:29:38,600 WARNING hermes_cli.post_update: config migration skipped: This config predates version 12 (~2 years old) and can no longer be auto-migrated. Back up /tmp/hermes/config.yaml and run `hermes setup` to regenerate, or manually set _config_version: 12 after reviewing the changelog.
+2026-11-25 19:29:43,124 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-25 19:29:43,142 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-25 19:29:43,153 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-25 19:29:43,473 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-25 19:29:43,492 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-25 19:29:43,505 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-25 19:29:43,518 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-25 19:29:43,534 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-25 19:29:43,542 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-25 19:29:43,556 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-25 19:29:43,576 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-25 19:29:43,576 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-25 19:29:43,600 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-25 19:29:43,763 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-25 19:29:43,786 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-25 19:29:43,807 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-25 19:29:43,830 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-25 19:29:43,864 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-25 19:29:43,901 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-25 19:29:43,913 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-25 19:29:43,948 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-25 19:29:43,981 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-25 19:29:44,012 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-25 19:29:44,035 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-25 19:29:44,071 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-25 19:29:44,099 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-25 19:29:44,126 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-25 19:29:44,154 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-25 19:29:44,162 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-25 19:29:44,255 INFO hermes_cli.gateway_multiplex_mode: Single-profile install: gateway.multiplex_profiles unset, serving the default profile only.
+2026-11-25 19:29:44,377 WARNING hermes.security_audit: Security posture audit found 2 issue(s) — review your deployment:
+2026-11-25 19:29:44,378 WARNING hermes.security_audit:   [security 1/2] Running as ROOT. The agent's terminal/file tools execute with full root privileges — a single prompt-injection or exposed endpoint is a full host compromise. Run Hermes as an unprivileged user (or in a sandboxed terminal backend / container with a non-root user).
+2026-11-25 19:29:44,378 WARNING hermes.security_audit:   [security 2/2] Running in a container but the data dir (/tmp/hermes) is NOT on a persistent volume mount — sessions, memory, skills, and API keys are ephemeral and lost on container restart. Mount a host volume over the HERMES_HOME data directory.
+2026-11-25 19:29:44,026 INFO gateway.control_socket: Gateway control socket listening at /tmp/hermes/gateway.sock
+2026-11-25 19:29:44,291 INFO gateway.run: Starting Hermes Gateway...
+2026-11-25 19:29:44,293 INFO gateway.run: Session storage: /tmp/hermes/sessions
+2026-11-25 19:29:44,298 INFO gateway.run: Agent budget: max_iterations=unlimited (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-11-25 19:29:44,298 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-11-25 19:29:44,348 WARNING gateway.run: No messaging platforms enabled.
+2026-11-25 19:29:44,348 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-11-25 19:29:44,484 INFO run_agent: No .env file found. Using system environment variables.
+2026-11-25 19:29:44,747 INFO gateway.run: Channel directory built: 0 target(s)
+2026-11-25 19:29:45,510 INFO tools.registry: check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:45,510 INFO tools.registry: check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:46,043 INFO tools.registry: check_fn check_computer_use_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:46,051 INFO tools.registry: check_fn check_image_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:46,102 INFO agent.auxiliary_client: Vision auto-detect: using main provider custom:runtime (kit.glm-5.3-flash)
+2026-11-25 19:29:48,085 INFO agent.model_metadata: Could not detect context length for model 'kit.glm-5.3-flash' at http://192.0.2.1:8788/r/polyglot-c-py__mZCqPVh/v1 — defaulting to 256,000 tokens (probe-down). Set model.context_length in config.yaml to override.
+2026-11-25 19:29:48,086 INFO agent.model_metadata: Using hardcoded context length 1,310,720 for model 'kit.glm-5.3-flash' (custom endpoint, catalog match on 'glm-5.3-flash')
+2026-11-25 19:29:48,095 INFO tools.tool_search: tool_search activated (tier 1): 17 core/visible tools kept, 5 deferred (~3935 tokens), listing full (budget ~4000 tokens)
+2026-11-25 19:29:49,601 INFO agent.model_metadata: Could not detect context length for model 'kit.glm-5.3-flash' at http://192.0.2.1:8788/r/polyglot-c-py__mZCqPVh/v1 — defaulting to 256,000 tokens (probe-down). Set model.context_length in config.yaml to override.
+2026-11-25 19:29:49,602 INFO agent.model_metadata: Using hardcoded context length 1,310,720 for model 'kit.glm-5.3-flash' (custom endpoint, catalog match on 'glm-5.3-flash')
+2026-11-25 19:29:49,602 INFO gateway.run: Model context warmed: kit.glm-5.3-flash -> 1310720 tokens (detected)
+2026-11-25 19:29:49,603 INFO gateway.run: Turn machinery warmed in 5.1s (20 tool schema(s) materialized)
+2026-11-25 19:29:49,635 INFO gateway.run: Press Ctrl+C to stop
+2026-11-25 19:29:49,643 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/tmp/hermes/kanban/.dispatcher.lock)
+2026-11-25 19:29:49,643 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-11-25 19:29:49,651 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-11-25 19:29:49,657 INFO cron.scheduler_provider: In-process cron scheduler started (interval=60s)
+2026-11-25 19:29:49,663 INFO cron.scheduler_provider: Multiplex cron scheduler started for 1 profile(s): ['default'] (re-enumerated every cycle)
+2026-11-25 19:29:49,664 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-11-25 19:29:49,677 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-11-25 19:29:50,247 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=198260->190028 rss_anon_kib=173696->165464 threads=14 duration_ms=3.8
+2026-11-25 19:29:51,181 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:44830
+2026-11-25 19:29:53,319 INFO agent.model_metadata: Could not detect context length for model 'kit.glm-5.3-flash' at http://192.0.2.1:8788/r/polyglot-c-py__mZCqPVh/v1 — defaulting to 256,000 tokens (probe-down). Set model.context_length in config.yaml to override.
+2026-11-25 19:29:53,319 INFO agent.model_metadata: Using hardcoded context length 1,310,720 for model 'kit.glm-5.3-flash' (custom endpoint, catalog match on 'glm-5.3-flash')
+2026-11-25 19:29:53,320 INFO tools.tool_search: tool_search activated (tier 1): 16 core/visible tools kept, 5 deferred (~3935 tokens), listing full (budget ~4000 tokens)
+2026-11-25 19:29:53,321 INFO tools.registry: check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:53,322 INFO tools.registry: check_fn check_discord_tool_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:53,323 INFO tools.registry: check_fn _check_feishu returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:53,378 INFO tools.registry: check_fn _check_yuanbao returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:53,389 INFO agent.auxiliary_client: Vision auto-detect: using main provider custom:runtime (kit.glm-5.3-flash)
+2026-11-25 19:29:53,395 INFO agent.credential_pool: credential pool: no available entries (all exhausted or empty)
+2026-11-25 19:29:53,396 INFO tools.registry: check_fn check_video_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:53,397 INFO tools.registry: check_fn _check_xai_video_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:53,398 INFO agent.credential_pool: credential pool: no available entries (all exhausted or empty)
+2026-11-25 19:29:53,400 INFO tools.registry: check_fn check_x_search_requirements returned False; dependent tools will be unavailable this turn
+2026-11-25 19:29:53,672 INFO hermes_cli.active_sessions: Pruned 1 stale active session lease(s)
+2026-11-25 19:29:53,675 INFO gateway.run: inbound message: platform=local user=uid:0 chat=local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456 msg='Write me a single file in /app/polyglot/main.py.c which is a polyglot, that is, ' reply_to_id=None reply_to_text=''
+2026-11-25 19:29:54,651 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-11-25 19:29:54,963 INFO run_agent: OpenAI client created (agent_init, shared=True) thread=hermes-gateway_1:130282693146304 provider=custom base_url=http://192.0.2.1:8788/r/polyglot-c-py__mZCqPVh/v1 model=kit.glm-5.3-flash
+2026-11-25 19:29:55,830 INFO agent.model_metadata: Could not detect context length for model 'kit.glm-5.3-flash' at http://192.0.2.1:8788/r/polyglot-c-py__mZCqPVh/v1 — defaulting to 256,000 tokens (probe-down). Set model.context_length in config.yaml to override.
+2026-11-25 19:29:55,831 INFO agent.model_metadata: Using hardcoded context length 1,310,720 for model 'kit.glm-5.3-flash' (custom endpoint, catalog match on 'glm-5.3-flash')
+2026-11-25 19:29:55,998 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.turn_context: conversation turn: session=local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456 model=kit.glm-5.3-flash provider=custom platform=cli history=0 msg='Write me a single file in /app/polyglot/main.py.c which is a polyglot, that is, ...'
+2026-11-25 19:29:56,268 INFO run_agent: OpenAI client created (chat_completion_stream_request, shared=False) thread=Thread-8 (<lambda>):130282463815360 provider=custom base_url=http://192.0.2.1:8788/r/polyglot-c-py__mZCqPVh/v1 model=kit.glm-5.3-flash
+2026-11-25 19:30:46,896 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=302212->291232 rss_anon_kib=260168->249188 threads=25 duration_ms=1.7
+2026-11-25 19:31:18,961 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.conversation_loop: API call #1: model=kit.glm-5.3-flash provider=custom in=11084 out=5008 total=16092 latency=82.8s cache=10954/11084 (99%) id=chatcmpl-c9e98faf-1492-4b8e-be80-16ba4cf7bb24
+2026-11-25 19:31:19,044 INFO tools.file_tools: Creating new local environment for task session:...
+2026-11-25 19:31:19,098 INFO tools.environments.base: Session snapshot created (session=64e803621638, cwd=/app)
+2026-11-25 19:31:19,099 INFO tools.file_tools: local environment ready for task session:
+2026-11-25 19:31:19,116 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.tool_executor: tool write_file completed (0.10s, 222 chars)
+2026-11-25 19:31:24,558 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.conversation_loop: API call #2: model=kit.glm-5.3-flash provider=custom in=16166 out=350 total=16516 latency=5.4s cache=10954/16166 (68%) id=chatcmpl-046cb1bf-46e4-4172-8943-f7d5969dbd2d
+2026-11-25 19:31:25,445 WARNING [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.tool_executor: Tool terminal returned error (0.87s): {"output": "Python 3.14.9\ngcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0\n/app/polyglot/main.py.c:2:4: warning: missing terminating \" character\n    2 | r\"\"\"\n      |    ^\n/app/polyglot/main.py.c: In
+2026-11-25 19:31:45,197 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=297604->292232 rss_anon_kib=255536->250164 threads=29 duration_ms=1.3
+2026-11-25 19:31:56,500 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.conversation_loop: API call #3: model=kit.glm-5.3-flash provider=custom in=17025 out=1037 total=18062 latency=31.0s cache=16091/17025 (95%) id=chatcmpl-06fe1ae7-883d-4f49-b0c9-ea8916f00118
+2026-11-25 19:31:56,503 WARNING [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.message_sanitization: Normalized provider-minted parallel tool-call ids for replay compatibility
+2026-11-25 19:31:56,529 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.tool_executor: tool patch completed (0.02s, 350 chars)
+2026-11-25 19:31:56,551 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.tool_executor: tool patch completed (0.02s, 573 chars)
+2026-11-25 19:31:56,567 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.tool_executor: tool patch completed (0.01s, 339 chars)
+2026-11-25 19:32:01,704 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.conversation_loop: API call #4: model=kit.glm-5.3-flash provider=custom in=18557 out=172 total=18729 latency=5.1s cache=10954/18557 (59%) id=chatcmpl-86facdff-676a-43ca-a9e2-9dfb3e10914a
+2026-11-25 19:32:01,727 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.tool_executor: tool patch completed (0.01s, 560 chars)
+2026-11-25 19:32:41,649 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=294852->292100 rss_anon_kib=252840->250088 threads=26 duration_ms=0.8
+2026-11-25 19:32:55,101 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.conversation_loop: API call #5: model=kit.glm-5.3-flash provider=custom in=18955 out=340 total=19295 latency=53.4s cache=16515/18955 (87%) id=chatcmpl-f17d9c0d-715f-4cb9-b483-5fa66cdb9530
+2026-11-25 19:32:55,106 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.conversation_loop: Repaired 1 message-alternation violations before request (session=local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456)
+2026-11-25 19:33:10,413 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.conversation_loop: API call #6: model=kit.glm-5.3-flash provider=custom in=18971 out=289 total=19260 latency=15.3s cache=18955/18971 (100%) id=chatcmpl-65b54ac3-f8cd-4ec4-89c5-446118ca749a
+2026-11-25 19:33:11,073 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.tool_executor: tool terminal completed (0.65s, 727 chars)
+2026-11-25 19:33:38,235 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=294304->292180 rss_anon_kib=252292->250168 threads=29 duration_ms=0.5
+2026-11-25 19:33:41,045 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.conversation_loop: API call #7: model=kit.glm-5.3-flash provider=custom in=19638 out=480 total=20118 latency=30.0s cache=18728/19638 (95%) id=chatcmpl-1fdc453e-a853-4114-851a-34fd0c4da717
+2026-11-25 19:33:41,063 INFO [local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=kit.glm-5.3-flash api_calls=7/9223372036854775807 budget=7/9223372036854775807 tool_turns=5 last_msg_role=assistant response_len=1468 session=local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456
+2026-11-25 19:33:41,069 INFO agent.auxiliary_client: Auxiliary auto-detect: using main provider custom (kit.glm-5.3-flash)
+2026-11-25 19:33:41,070 INFO agent.auxiliary_client: Auxiliary title_generation: using custom (kit.glm-5.3-flash) at http://192.0.2.1:8788/r/polyglot-c-py__mZCqPVh/v1/
+2026-11-25 19:33:41,946 INFO gateway.run: response ready: platform=local chat=local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456 session=agent:main:local:dm:local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456 time=228.3s api_calls=7 response=1468 chars
+2026-11-25 19:33:42,004 INFO gateway.platforms.base: [Local] Sending response (1468 chars) to local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456
+2026-11-25 19:33:42,121 INFO run_agent: Shared OpenAI client retired (cache_evict, tcp_shutdown=0, fd_release=deferred_to_gc) thread=agent-evict-agent:main:local:dm:loca:130282463815360 provider=custom base_url=http://192.0.2.1:8788/r/polyglot-c-py__mZCqPVh/v1 model=kit.glm-5.3-flash
+2026-11-25 19:33:42,121 INFO run_agent: OpenAI client closed (cache_evict, shared=False, tcp_force_closed=0) thread=agent-evict-agent:main:local:dm:loca:130282463815360 provider=custom base_url=http://192.0.2.1:8788/r/polyglot-c-py__mZCqPVh/v1 model=kit.glm-5.3-flash
+2026-11-25 19:33:42,124 INFO cli: CLI cleanup calling memory shutdown for session local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456 with 16 message(s)
+2026-11-25 19:33:42,156 INFO cli: CLI cleanup calling memory shutdown for session local-e96e04f577a3925a36c3f397d7e37ac65489aa8cb87d6d212efc427b1ceba456 with 16 message(s)
+2026-11-25 19:33:42,377 INFO tui_gateway.ws: ws closed peer=127.0.0.1:44830 reason=client_disconnect(code=1005,reason=) messages=16 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=0 detached_sessions=0

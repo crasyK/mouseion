@@ -1,0 +1,50 @@
+{
+ "config_toml": "active_model = \"kit.glm-5.3-flash\"\nenable_telemetry = false\nenable_update_checks = false\nenable_auto_update = false\nenable_notifications = false\n\n[[providers]]\nname = \"runtime-openai\"\napi_base = \"http://192.0.2.1:8788/r/fix-git__AbCdEfG/v1\"\napi_key_env_var = \"MOUSEION_PROXY_KEY\"\nbackend = \"generic\"\napi_style = \"openai\"\n\n[[models]]\nname = \"kit.glm-5.3-flash\"\nprovider = \"runtime-openai\"\nalias = \"kit.glm-5.3-flash\"\ntemperature = 0.2\nthinking = \"high\"\n\n",
+ "base_url": "http://192.0.2.1:8788/r/fix-git__AbCdEfG/v1",
+ "instruction": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\"\n\nSecond paragraph.",
+ "files": {
+  "a.txt": "hello\n",
+  "AGENTS.md": "# Project rules\nUse tabs.\n"
+ },
+ "answers": [
+  {
+   "reasoning_key": "reasoning",
+   "reasoning_pieces": [
+    "vllm ",
+    "style"
+   ],
+   "content_pieces": [
+    "x"
+   ],
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-g001",
+     "name": "bash",
+     "arguments": "{\"command\":\"echo g\"}"
+    }
+   ]
+  },
+  {
+   "status": 500,
+   "json": {
+    "error": {
+     "message": "boom"
+    }
+   }
+  },
+  {
+   "status": 429,
+   "json": {
+    "error": {
+     "message": "slow"
+    }
+   }
+  },
+  {
+   "content_pieces": [
+    "Done."
+   ]
+  }
+ ],
+ "git": true
+}

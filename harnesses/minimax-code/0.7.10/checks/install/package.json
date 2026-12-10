@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@minimax-ai/code": "^0.7.10"
+  }
+}

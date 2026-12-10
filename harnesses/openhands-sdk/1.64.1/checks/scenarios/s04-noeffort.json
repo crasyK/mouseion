@@ -1,0 +1,23 @@
+{
+ "name": "s04-noeffort",
+ "task": "Check the folder.\n",
+ "env": {
+  "LLM_CONFIG": "{\"api_mode\": \"chat\"}"
+ },
+ "replies": [
+  {
+   "reasoning": "look",
+   "calls": [
+    {
+     "id": "call_n1",
+     "name": "terminal",
+     "arguments": "{\"command\":\"ls\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "done",
+   "content": "The folder is empty."
+  }
+ ]
+}

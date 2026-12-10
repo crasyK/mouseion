@@ -1,0 +1,81 @@
+{
+  "entry": "mimo-code/0.1.17",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/mimo-code/0.1.17/run.ts",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08): env `MIMOCODE_COMPACTION_MAX_CONTEXT=70000` (shipped: 1,000,000 → usable 900,000; now 63,000: checkpoint ladder 12,600 / 25,200 / 37,800 / 50,000, rebuild at 63,000); recorded 2026-12-08 night (qemu-startup not yet). The count is MiMo's own: the last reply's reported total (provider usage), as the copy receives it with the reply. A \"compaction\" here is a rebuild from checkpoint.md.",
+  "based_on": "2026-11-27-mimo-code-rec1",
+  "batch": 2,
+  "night": 3,
+  "replay_args": [
+    "--max-context",
+    "70000"
+  ],
+  "copy_needs": "the rebuild (gap 19) and `defaultThresholdsFor(usable)` with a `--max-context` flag",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse",
+    "qemu-startup"
+  ],
+  "requests_estimate": 260,
+  "recordings": [
+    {
+      "recording": "fix-git__G4fMTb5",
+      "args": [
+        "--max-context",
+        "70000"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL",
+      "compactions": 0,
+      "trigger": "no rebuild due, none fired; 1 checkpoint writer (12,600 crossed), launched before the same request",
+      "count_source": "C"
+    },
+    {
+      "recording": "cobol-modernization__7HbthBo",
+      "args": [
+        "--max-context",
+        "70000"
+      ],
+      "expect": "NOT TOKEN-IDENTICAL",
+      "expect_wire": "NOT WIRE-IDENTICAL",
+      "compactions": 1,
+      "trigger": "same request: the rebuild before main request 18 (seq 52, reported total 63,526 ≥ 63,000); 4 of 4 checkpoint writers before it on the same requests",
+      "count_source": "C",
+      "why": "MiMo rebuilds its context from checkpoint.md 1 time(s) (first at seq 52); the rebuilt message isn't built (NOTES.md gap 19), so the copy's rebuild hook ends the run there: every request before it is identical (main and checkpoint writers), and the requests after it are unsent"
+    },
+    {
+      "recording": "make-mips-interpreter__2nchFSZ",
+      "args": [
+        "--max-context",
+        "70000"
+      ],
+      "expect": "NOT TOKEN-IDENTICAL",
+      "expect_wire": "NOT WIRE-IDENTICAL",
+      "compactions": 4,
+      "trigger": "same request for the first rebuild: before main request 18 (seq 41, 63,058 ≥ 63,000); 1 of 1 checkpoint writer before it on the same request; the other 3 rebuilds and 18 writers come after the copy's end",
+      "count_source": "C",
+      "why": "MiMo rebuilds its context from checkpoint.md 4 time(s) (first at seq 41); the rebuilt message isn't built (NOTES.md gap 19), so the copy's rebuild hook ends the run there: every request before it is identical (main and checkpoint writers), and the requests after it are unsent"
+    },
+    {
+      "recording": "path-tracing-reverse__xVSGMdN",
+      "args": [
+        "--max-context",
+        "70000"
+      ],
+      "expect": "NOT TOKEN-IDENTICAL",
+      "expect_wire": "NOT WIRE-IDENTICAL",
+      "compactions": 12,
+      "trigger": "same request for the first rebuild: before main request 22 (seq 44, 71,184 ≥ 63,000); 2 of 2 checkpoint writers before it on the same requests; the other 11 rebuilds and 4 writers come after the copy's end",
+      "count_source": "C",
+      "why": "MiMo rebuilds its context from checkpoint.md 12 time(s) (first at seq 44); the rebuilt message isn't built (NOTES.md gap 19), so the copy's rebuild hook ends the run there: every request before it is identical (main and checkpoint writers), and the requests after it are unsent"
+    }
+  ]
+}

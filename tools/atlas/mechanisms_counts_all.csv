@@ -1,0 +1,202 @@
+family,mechanism,harnesses_coding,harnesses_specialized,harnesses_all,entries
+arguments,AR-own-wording,23,6,29,browser-use cline code-puppy codex continue-cli dsh fx gemini-cli goose hermes kilo kimi-code little-coder mimo-code minimax-code mistral-vibe nod omp openclaw opencode openhands-sdk pi pine prime-agent prospero qwen-code swe-agent trae-agent vanna
+arguments,AR-json-repair,12,4,16,cline code-puppy dsh goose gpt-researcher hermes kimi-code little-coder mimo-code minimax-code omp openhands-sdk prime-agent prospero qwen-code rd-agent
+arguments,AR-lenient-check,10,2,12,browser-use code-puppy codex continue-cli fx goose hermes mini-swe-agent minimax-code rd-agent swe-agent trae-agent
+arguments,AR-type-coercion,11,1,12,cline code-puppy goose hermes little-coder mimo-code omp openclaw opencode openhands-sdk pi prime-agent
+arguments,AR-drop-malformed,9,2,11,browser-use cline codex fx goose kilo mimo-code mistral-vibe omp pi vanna
+arguments,AR-name-repair,6,0,6,goose hermes kilo openclaw openhands-sdk trae-agent
+arguments,AR-aliases,4,0,4,cline openclaw opencode openhands-sdk
+arguments,AR-text-calls,1,2,3,agentlab dbgpt qwen-code
+arguments,AR-input-normalize,1,1,2,code-puppy nod
+arguments,AR-structure-repair,1,1,2,fx vanna
+arguments,AR-dedupe-calls,1,0,1,hermes
+arguments,AR-empty-on-malformed,0,1,1,chatdev
+arguments,AR-unknown-tool-suggest,1,0,1,gemini-cli
+compaction-cut,CC-keep-head,7,0,7,cline code-puppy codex goose hermes kimi-code mistral-vibe
+compaction-cut,CC-keep-recent-tokens,7,0,7,aider code-puppy hermes kilo openclaw pi prime-agent
+compaction-cut,CC-keep-recent-messages,4,2,6,browser-use cline deerflow dsh gemini-cli omp
+compaction-cut,CC-at-user-or-turn,3,0,3,opencode pi prime-agent
+compaction-cut,CC-call-result-intact,3,0,3,dsh mistral-vibe qwen-code
+compaction-cut,CC-user-messages,2,0,2,codex fx
+compaction-method,CM-summary-side-request,13,3,16,aider browser-use cline code-puppy dbgpt deerflow gemini-cli goose hermes kilo mistral-vibe openclaw opencode pi prime-agent qwen-code
+compaction-method,CM-summary-check,10,0,10,codex dsh gemini-cli goose kimi-code minimax-code mistral-vibe openclaw opencode prime-agent
+compaction-method,CM-summary-in-thread,10,0,10,codex continue-cli dsh goose kimi-code minimax-code mistral-vibe omp opencode qwen-code
+compaction-method,CM-restore-after,6,0,6,dsh goose hermes kimi-code minimax-code qwen-code
+compaction-method,CM-prune-old-results,5,0,5,dsh gemini-cli hermes kilo minimax-code
+compaction-method,CM-incremental-summary,3,0,3,openclaw opencode pi
+compaction-method,CM-archive-pointer,0,1,1,browser-use
+compaction-method,CM-checkpoint-rebuild,1,0,1,mimo-code
+compaction-method,CM-file-lists,1,0,1,pi
+compaction-method,CM-memory-flush,1,0,1,openclaw
+compaction-method,CM-rule-summary,1,0,1,cline
+compaction-method,CM-shrink-to-budget,0,1,1,agentlab
+compaction-method,CM-speculative,1,0,1,omp
+compaction-method,CM-transient-prune,1,0,1,continue-cli
+compaction-method,CM-trim-tail,0,1,1,open-deep-research
+compaction-trigger,CT-tokens,19,4,23,browser-use cline code-puppy codex continue-cli dbgpt deerflow dsh fx gemini-cli goose hermes kilo kimi-code little-coder mimo-code minimax-code mistral-vibe omp openclaw opencode pi qwen-code
+compaction-trigger,CT-overflow,12,1,13,cline dsh fx goose hermes kimi-code mistral-vibe open-deep-research openclaw opencode pi prime-agent qwen-code
+compaction-trigger,CT-turn-boundary,3,0,3,aider pi prime-agent
+compaction-trigger,CT-length-cutoff,2,0,2,cline pi
+compaction-trigger,CT-idle,1,0,1,qwen-code
+compaction-trigger,CT-model-requested,1,0,1,prime-agent
+end-rule,ER-step-limit,6,10,16,agentlab aide browser-use chatdev dbgpt deerflow dr-tulu2 gemini-cli goose kilo little-coder open-deep-research openhands-sdk qwen-code trae-agent vanna
+end-rule,ER-format-error-streak,10,2,12,agentlab aide code-puppy dsh fx mimo-code mini-swe-agent minimax-code omp openclaw swe-agent trae-agent
+end-rule,ER-endpoint-error,8,2,10,aider cline codex continue-cli dsh fx gemini-cli goose open-deep-research vanna
+end-rule,ER-completion-tool,5,2,7,browser-use cline continue-cli gemini-cli open-deep-research openhands-sdk trae-agent
+end-rule,ER-length-cutoff,5,0,5,aider dsh fx hermes mistral-vibe
+end-rule,ER-context-overflow,2,2,4,dr-tulu2 open-deep-research openhands-sdk swe-agent
+end-rule,ER-total-time,1,2,3,dbgpt rd-agent swe-agent
+end-rule,ER-marker-in-output,2,0,2,mini-swe-agent swe-agent
+end-rule,ER-single-reply,0,2,2,pr-agent stagehand
+end-rule,ER-broken-stream,1,0,1,minimax-code
+end-rule,ER-continue-cap,1,0,1,aider
+end-rule,ER-cost-limit,1,0,1,swe-agent
+end-rule,ER-empty-context-abstain,0,1,1,gpt-researcher
+end-rule,ER-environment-done,0,1,1,agentlab
+end-rule,ER-policy-block,1,0,1,continue-cli
+end-rule,ER-review-before-end,1,0,1,swe-agent
+end-rule,ER-timeout-streak,1,0,1,swe-agent
+other,OT-reasoning-policy,23,12,35,agentlab aider browser-use chatdev cline code-puppy codex continue-cli dbgpt deerflow dr-tulu2 dsh fx gemini-cli goose hermes kilo kimi-code little-coder mimo-code mini-swe-agent mistral-vibe nod omp openclaw opencode pi pine prime-agent prospero qwen-code rd-agent swe-agent trae-agent vanna
+other,OT-dynamic-max-tokens,6,1,7,little-coder minimax-code omp openclaw opencode pi qwen-code
+other,OT-deferred-tools,4,1,5,mimo-code minimax-code nod openclaw qwen-code
+other,OT-parallel-tools,2,3,5,dbgpt goose open-deep-research storm trae-agent
+other,OT-code-mode,3,1,4,browser-use mistral-vibe opencode prime-agent
+other,OT-file-mention,4,0,4,aider cline gemini-cli hermes
+other,OT-stage-pipeline,0,4,4,gpt-researcher open-deep-research rd-agent storm
+other,OT-cache-marks,3,0,3,kimi-code openhands-sdk swe-agent
+other,OT-structured-output,0,2,2,open-deep-research stagehand
+other,OT-tool-narrowing,1,1,2,browser-use omp
+other,OT-aborted-outputs,1,0,1,codex
+other,OT-adaptive-fence,1,0,1,aider
+other,OT-client-deadline,0,1,1,gpt-researcher
+other,OT-command-policy,1,0,1,continue-cli
+other,OT-cross-run-memory,0,1,1,vanna
+other,OT-dynamic-toolset,1,0,1,continue-cli
+other,OT-edit-feedback,1,0,1,aider
+other,OT-effort-downgrade,0,1,1,nod
+other,OT-event-batching,0,1,1,pine
+other,OT-event-triggers,0,1,1,pine
+other,OT-graceful-end,0,1,1,browser-use
+other,OT-model-per-stage,0,1,1,aide
+other,OT-per-reply-call-limit,0,1,1,open-deep-research
+other,OT-reply-text-filter,1,0,1,code-puppy
+other,OT-request-cache,0,1,1,storm
+other,OT-session-of-runs,0,1,1,dbgpt
+other,OT-token-clip,0,1,1,pr-agent
+other,OT-tool-call-budget,0,1,1,dr-tulu2
+other,OT-tree-search,0,1,1,aide
+other,OT-trust-mode,0,1,1,pine
+other,OT-unanswered-call-prune,1,0,1,hermes
+other,OT-workflow-graph,0,1,1,chatdev
+other,OT-write-guard,0,1,1,little-coder
+prompt-assembly,PA-env-block,23,6,29,aide browser-use cline codex continue-cli dsh fx gemini-cli goose hermes kilo kimi-code little-coder mimo-code mini-swe-agent minimax-code mistral-vibe nod omp openclaw opencode openhands-sdk pi pine prime-agent prospero qwen-code swe-agent trae-agent
+prompt-assembly,PA-date,16,7,23,cline codex continue-cli deerflow fx gemini-cli goose gpt-researcher hermes kilo kimi-code minimax-code nod omp open-deep-research openclaw opencode openhands-sdk pine pr-agent prime-agent qwen-code vanna
+prompt-assembly,PA-project-files,16,3,19,cline code-puppy codex continue-cli dsh goose hermes kilo kimi-code little-coder mimo-code mistral-vibe omp openclaw opencode pi pine prime-agent prospero
+prompt-assembly,PA-skills,11,3,14,codex continue-cli deerflow gemini-cli kilo little-coder mimo-code minimax-code nod openclaw openhands-sdk pi prime-agent qwen-code
+prompt-assembly,PA-task-template,6,5,11,aide mimo-code mini-swe-agent minimax-code open-deep-research openclaw pr-agent rd-agent storm swe-agent trae-agent
+prompt-assembly,PA-git,10,0,10,continue-cli fx gemini-cli hermes kilo mimo-code minimax-code mistral-vibe opencode qwen-code
+prompt-assembly,PA-memory,5,4,9,aide dbgpt gemini-cli hermes mimo-code prime-agent prospero qwen-code rd-agent
+prompt-assembly,PA-model-identity,7,0,7,dsh hermes kilo minimax-code omp openclaw opencode
+prompt-assembly,PA-rerender,1,4,5,agentlab aide aider dbgpt stagehand
+prompt-assembly,PA-tool-catalog,5,0,5,minimax-code openclaw opencode pi qwen-code
+prompt-assembly,PA-dir-listing,3,1,4,aide gemini-cli kimi-code qwen-code
+prompt-assembly,PA-file-contents,1,2,3,aide aider pr-agent
+prompt-assembly,PA-sandbox-permissions,3,0,3,codex fx kimi-code
+prompt-assembly,PA-observation-serialize,0,2,2,agentlab stagehand
+prompt-assembly,PA-action-history,0,1,1,agentlab
+prompt-assembly,PA-command-templates,0,1,1,pr-agent
+prompt-assembly,PA-context-selection,0,1,1,gpt-researcher
+prompt-assembly,PA-database-block,0,1,1,dbgpt
+prompt-assembly,PA-durable-context,0,1,1,deerflow
+prompt-assembly,PA-fewshot,1,0,1,aider
+prompt-assembly,PA-keyword-knowledge,0,1,1,little-coder
+prompt-assembly,PA-locale-language,1,0,1,aider
+prompt-assembly,PA-model-variants,1,0,1,opencode
+prompt-assembly,PA-repo-map,1,0,1,aider
+prompt-assembly,PA-task-flatten,1,0,1,code-puppy
+prompt-assembly,PA-todo-state,1,0,1,goose
+prompt-assembly,PA-untrusted-framing,0,1,1,deerflow
+prompt-assembly,PA-url-fetch,1,0,1,aider
+prompt-assembly,PA-workspace-variant,1,0,1,hermes
+reminder,RM-background-notice,8,1,9,dsh fx kimi-code minimax-code mistral-vibe omp opencode prime-agent prospero
+reminder,RM-date-env-change,5,2,7,codex dsh fx kimi-code nod opencode pine
+reminder,RM-no-tool-nudge,6,0,6,continue-cli omp openclaw openhands-sdk qwen-code trae-agent
+reminder,RM-plan-mode,3,1,4,deerflow kilo kimi-code mimo-code
+reminder,RM-scoped-instructions,4,0,4,fx goose kimi-code opencode
+reminder,RM-step-budget,2,2,4,browser-use dr-tulu2 gemini-cli goose
+reminder,RM-todo-stale,2,1,3,minimax-code omp prospero
+reminder,RM-completion,1,1,2,cline little-coder
+reminder,RM-file-changed,1,0,1,dsh
+reminder,RM-goal,1,0,1,hermes
+reminder,RM-leftover-processes,1,0,1,omp
+reminder,RM-long-reasoning,0,1,1,little-coder
+reminder,RM-periodic,1,0,1,aider
+reminder,RM-quality-steer,0,1,1,little-coder
+reminder,RM-stop-phrase-continue,0,1,1,prospero
+reminder,RM-uncommitted-changes,1,0,1,mimo-code
+repeat-guard,RG-same-call-nudge,7,1,8,dsh fx gemini-cli mimo-code minimax-code omp openclaw prospero
+repeat-guard,RG-failed-streak-end,7,0,7,cline code-puppy fx hermes mistral-vibe openclaw openhands-sdk
+repeat-guard,RG-same-call-end,5,1,6,cline fx gemini-cli openclaw prospero qwen-code
+repeat-guard,RG-text-repeat-nudge,3,0,3,gemini-cli mimo-code omp
+repeat-guard,RG-failed-streak-nudge,2,0,2,minimax-code openhands-sdk
+repeat-guard,RG-no-progress,2,0,2,minimax-code qwen-code
+repeat-guard,RG-alternating,1,0,1,openhands-sdk
+repeat-guard,RG-llm-loop-check,1,0,1,gemini-cli
+repeat-guard,RG-monologue,1,0,1,openhands-sdk
+repeat-guard,RG-same-call-result,1,0,1,openhands-sdk
+repeat-guard,RG-text-repeat-end,1,0,1,qwen-code
+reply-retry,RR-empty-reply,13,2,15,aider cline code-puppy dsh fx gemini-cli goose hermes kimi-code minimax-code omp openclaw pr-agent prospero qwen-code
+reply-retry,RR-length-cutoff-continue,7,3,10,cline hermes minimax-code mistral-vibe omp opencode prospero qwen-code rd-agent storm
+reply-retry,RR-format-reask,3,6,9,agentlab aide aider browser-use little-coder mini-swe-agent open-deep-research rd-agent swe-agent
+reply-retry,RR-interrupted,3,0,3,omp openclaw opencode
+reply-retry,RR-malformed-call,3,0,3,gemini-cli hermes openclaw
+reply-retry,RR-attempt-loop,0,2,2,gpt-researcher rd-agent
+reply-retry,RR-output-check,0,2,2,browser-use dbgpt
+reply-retry,RR-blocked-command,1,0,1,swe-agent
+reply-retry,RR-content-filter,1,0,1,codex
+reply-retry,RR-dropped-call,1,0,1,hermes
+reply-retry,RR-error-in-prompt,0,1,1,rd-agent
+reply-retry,RR-length-cutoff-raise,1,0,1,qwen-code
+reply-retry,RR-length-discard,0,1,1,little-coder
+reply-retry,RR-self-heal,0,1,1,stagehand
+reply-retry,RR-syntax-check,1,0,1,swe-agent
+side-request,SR-subagent,15,7,22,code-puppy dbgpt deerflow dsh fx gemini-cli hermes kilo kimi-code mimo-code minimax-code mistral-vibe nod omp open-deep-research openclaw opencode pine prime-agent prospero qwen-code storm
+side-request,SR-title,6,0,6,dsh hermes kilo mimo-code omp opencode
+side-request,SR-final-answer,1,3,4,aide gpt-researcher open-deep-research openclaw
+side-request,SR-embeddings,1,2,3,dbgpt openclaw rd-agent
+side-request,SR-fetch-summary,2,1,3,gemini-cli qwen-code storm
+side-request,SR-probe,3,0,3,goose hermes minimax-code
+side-request,SR-web-search,1,2,3,gemini-cli gpt-researcher storm
+side-request,SR-goal-evaluation,0,2,2,browser-use pine
+side-request,SR-memory-extraction,1,1,2,deerflow qwen-code
+side-request,SR-agentless-call,0,1,1,pine
+side-request,SR-checkpoint,1,0,1,mimo-code
+side-request,SR-commit-message,1,0,1,aider
+side-request,SR-curator-review,0,1,1,nod
+side-request,SR-follow-up-call,0,1,1,stagehand
+side-request,SR-memory-recall,1,0,1,qwen-code
+side-request,SR-output-filter,0,1,1,rd-agent
+side-request,SR-output-review,0,1,1,aide
+side-request,SR-refine-review,1,0,1,prime-agent
+side-request,SR-result-compression,0,1,1,open-deep-research
+side-request,SR-step-summary,1,0,1,trae-agent
+side-request,SR-typed-decision,0,1,1,pine
+tool-output,TO-save-to-file,9,2,11,code-puppy dbgpt deerflow fx gemini-cli goose mimo-code mistral-vibe omp opencode pi
+tool-output,TO-exit-code-meta,8,2,10,aide cline codex dsh fx kimi-code mini-swe-agent opencode pi prospero
+tool-output,TO-truncate-chars,5,3,8,browser-use dbgpt kimi-code little-coder mistral-vibe opencode pi swe-agent
+tool-output,TO-empty-placeholder,5,0,5,dsh openclaw opencode pi swe-agent
+tool-output,TO-head-tail,3,2,5,aide cline deerflow mini-swe-agent openhands-sdk
+tool-output,TO-truncate-lines,3,0,3,continue-cli opencode pi
+tool-output,TO-auto-background,1,1,2,dsh prospero
+tool-output,TO-keep-tail,2,0,2,opencode pi
+tool-output,TO-prune-old,2,0,2,cline omp
+tool-output,TO-sanitize,0,1,1,deerflow
+tool-output,TO-shared-budget,1,0,1,continue-cli
+tool-output,TO-traceback-filter,0,1,1,browser-use
+tool-output,TO-truncate-tokens,1,0,1,mimo-code
+transport-retry,TR-status-backoff,23,13,36,agentlab aide aider browser-use chatdev cline code-puppy codex continue-cli dbgpt dr-tulu2 dsh fx gemini-cli goose gpt-researcher hermes kilo kimi-code mimo-code mini-swe-agent minimax-code mistral-vibe omp open-deep-research openclaw opencode openhands-sdk pr-agent qwen-code rd-agent stagehand storm swe-agent trae-agent vanna
+transport-retry,TR-broken-stream,11,1,12,cline codex continue-cli dbgpt dsh fx goose hermes minimax-code mistral-vibe omp opencode
+transport-retry,TR-fallback-model,1,1,2,gpt-researcher opencode
+transport-retry,TR-api-fallback,0,1,1,chatdev
+transport-retry,TR-rollout-retry,0,1,1,dr-tulu2
+transport-retry,TR-tools-fallback,0,1,1,aide

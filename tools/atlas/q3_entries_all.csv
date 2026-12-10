@@ -1,0 +1,44 @@
+set,harness,private,wire,system_chars,distinct_system_prompts,phrases,found_in_any_other_pct,tools,tool_schema_bytes,capabilities
+specialized,AIDE,0,chat,1952,4,262,0.0,1,964,read
+specialized,AgentLab,0,chat,269,1,50,0.0,0,2,
+coding,Aider,0,chat,1155,1,170,0.6,0,2,
+specialized,ChatDev,0,responses,969,4,145,0.0,11,6380,edit;other;read;search files;write / create
+coding,Cline,0,chat,4514,1,710,1.7,4,8544,edit;finish;read;shell / code exec
+coding,Code Puppy,0,chat,3913,1,596,0.3,17,11202,edit;other;read;search files;shell / code exec;skills;subagents;write / create
+coding,Codex,0,responses,19306,1,3089,8.2,7,7562,ask the user;plans / todos / goals;read;scheduling / background;shell / code exec
+coding,Continue CLI,0,chat,1268,1,202,19.3,11,6203,ask the user;edit;finish;plans / todos / goals;read;scheduling / background;search files;shell / code exec;skills;web;write / create
+specialized,DB-GPT,0,chat,21647,2,3004,1.1,33,35019,ask the user;memory;other;plans / todos / goals;read;search files;shell / code exec;skills
+specialized,DR Tulu 2,0,chat,1477,1,229,0.0,2,1064,search files;web
+specialized,DeerFlow,0,chat,26711,1,3345,0.9,15,21958,ask the user;edit;other;read;search files;skills;web;write / create
+specialized,GPT-Researcher,0,chat,1565,3,210,0.5,0,2,
+coding,Gemini CLI,0,gemini,31987,1,4630,8.1,15,17362,edit;plans / todos / goals;read;scheduling / background;search files;shell / code exec;skills;subagents;web;write / create
+coding,Goose,0,chat,3978,1,617,0.8,8,6206,edit;plans / todos / goals;read;search files;shell / code exec;skills;write / create
+coding,Hermes,0,chat,12451,2,1855,0.8,19,34498,edit;other;read;search files;shell / code exec;skills;subagents;tool search / MCP;web;write / create
+coding,Kilo,0,chat,13675,1,2188,5.1,23,51537,edit;memory;other;plans / todos / goals;read;scheduling / background;search files;shell / code exec;skills;subagents;web;write / create
+coding,Kimi Code,0,chat,10010,1,1501,1.4,26,80016,ask the user;edit;plans / todos / goals;read;scheduling / background;search files;shell / code exec;skills;subagents;web;write / create
+coding,MiMo Code,0,chat,352,2,48,0.0,1,617,scheduling / background
+coding,MiniMax Code,0,chat,19991,1,3150,9.5,19,41106,ask the user;edit;plans / todos / goals;read;search files;shell / code exec;skills;subagents;tool search / MCP;web;write / create
+coding,Mistral Vibe,0,chat,19176,1,2940,1.1,10,15315,edit;memory;plans / todos / goals;read;scheduling / background;shell / code exec;skills;tool search / MCP;write / create
+specialized,Nod,0,chat,20733,4,3328,1.5,18,50707,ask the user;edit;memory;other;read;shell / code exec;skills;subagents;tool search / MCP;web;write / create
+specialized,Open Deep Research,0,chat,3225,4,464,0.0,3,815,other;search files
+coding,OpenClaw,0,chat,42386,2,5927,1.1,13,11752,edit;read;scheduling / background;search files;shell / code exec;subagents;tool search / MCP;write / create
+coding,OpenCode,0,chat,8589,2,1123,4.4,13,16014,ask the user;edit;read;search files;shell / code exec;skills;subagents;web;write / create
+coding,OpenHands SDK,0,chat,15936,1,2357,0.6,4,11481,ask the user;edit;finish;shell / code exec
+specialized,PR-Agent,0,chat,7065,1,1033,0.1,0,2,
+coding,Prime Agent,0,chat,32294,1,4396,1.4,1,1001,shell / code exec
+specialized,Prospero,0,chat,3491,1,623,2.4,17,12755,ask the user;edit;memory;plans / todos / goals;read;scheduling / background;search files;shell / code exec;skills;subagents;write / create
+coding,Qwen Code,0,chat,35335,1,5335,7.1,10,20075,edit;read;search files;shell / code exec;skills;tool search / MCP;write / create
+specialized,R&D-Agent,0,chat,2699,14,389,0.5,0,2,
+specialized,STORM,0,chat,0,1,0,0,0,2,
+coding,SWE-agent,0,chat,77,1,10,100.0,3,2967,edit;finish;shell / code exec
+specialized,Stagehand,0,chat,615,4,108,0.0,0,2,
+coding,Trae Agent,0,responses,3736,1,597,0.3,4,7991,ask the user;edit;plans / todos / goals;shell / code exec
+specialized,Vanna,0,chat,1994,1,267,3.0,4,2673,ask the user;other;search files
+specialized,browser-use,0,chat,6710,1,992,0.1,3,1926,finish;other
+coding,dsh,0,chat,2377,2,393,1.8,23,20217,ask the user;edit;other;plans / todos / goals;read;scheduling / background;search files;shell / code exec;skills;subagents;web;write / create
+coding,fx,0,chat,9020,1,1388,1.1,14,20341,ask the user;edit;read;search files;shell / code exec;skills;subagents;tool search / MCP;web;write / create
+specialized,little-coder,0,chat,7750,1,1142,0.8,3,1035,subagents
+coding,mini-swe-agent,0,chat,62,1,7,100.0,1,245,shell / code exec
+coding,omp,0,chat,13142,1,2021,0.4,11,18820,edit;plans / todos / goals;read;scheduling / background;search files;shell / code exec;subagents;web;write / create
+coding,pi,0,chat,2313,1,324,17.3,4,2956,edit;read;shell / code exec;write / create
+specialized,pine,0,chat,3981,1,636,0.5,26,52488,ask the user;edit;other;plans / todos / goals;read;scheduling / background;search files;shell / code exec;skills;subagents;web;write / create

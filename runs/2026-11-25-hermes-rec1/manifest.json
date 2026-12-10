@@ -1,0 +1,110 @@
+{
+  "entry": "hermes/0.22.6",
+  "runner": [
+    ".venv/bin/python",
+    "harnesses/hermes/0.22.6/run.py",
+    "replay"
+  ],
+  "note": "Hermes run 1 (+ the smoke recording, whose keyless warm-up probes the recorder didn't record yet)",
+  "recordings": [
+    {
+      "recording": "cobol-modernization__7xtNokU",
+      "args": [
+        "--vision-probes",
+        "recorded"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "constraints-scheduling__3qXP6ek",
+      "args": [
+        "--vision-probes",
+        "recorded"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+    },
+    {
+      "recording": "fix-git__7i3tVid",
+      "args": [
+        "--vision-probes",
+        "recorded"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+    },
+    {
+      "recording": "log-summary-date-ranges__wuPuMu7",
+      "args": [
+        "--vision-probes",
+        "recorded"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "nginx-request-logging__No23nnQ",
+      "args": [
+        "--vision-probes",
+        "recorded"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+    },
+    {
+      "recording": "openssl-selfsigned-cert__chZWiDX",
+      "args": [
+        "--vision-probes",
+        "recorded"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+    },
+    {
+      "recording": "overfull-hbox__dMAKWZU",
+      "args": [
+        "--vision-probes",
+        "recorded"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "polyglot-c-py__mZCqPVh",
+      "args": [
+        "--vision-probes",
+        "recorded"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "regex-log__Wx7ioFy",
+      "args": [
+        "--vision-probes",
+        "recorded"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "sqlite-db-truncate__UUaToMJ",
+      "args": [
+        "--vision-probes",
+        "recorded"
+      ],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+    },
+    {
+      "recording": "fix-git__jao5azS",
+      "args": [
+        "--vision-probes",
+        "unrecorded"
+      ],
+      "expect": "TOKEN-IDENTICAL AS FAR AS RECORDED",
+      "expect_wire": "WIRE-IDENTICAL AS FAR AS RECORDED"
+    }
+  ]
+}

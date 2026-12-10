@@ -1,0 +1,8 @@
+{
+ "name": "s1-basic",
+ "task": "Say hi with the shell, then tell me you are done.",
+ "replies": [
+  {"reasoning": "I should run echo.", "content": "Running echo.", "calls": [{"id": "call_s1a", "name": "run_shell_command", "arguments": "{\"command\": \"echo hi\", \"description\": \"Say hi.\"}"}]},
+  {"reasoning": "Done now.", "content": "Done: the shell said hi."}
+ ]
+}

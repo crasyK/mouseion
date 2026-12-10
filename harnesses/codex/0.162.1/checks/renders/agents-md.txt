@@ -1,0 +1,5 @@
+# AGENTS.md instructions for ${CWD}
+
+<INSTRUCTIONS>
+${AGENTS_MD}
+</INSTRUCTIONS>

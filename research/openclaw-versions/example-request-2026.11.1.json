@@ -1,0 +1,146 @@
+{
+  "_note": "OpenClaw 2026.11.1 POST <baseUrl>/chat/completions bodies built offline by the published package (sockets refused), recorded at the OpenAI SDK (openai 7.28.0) before sending. Pretty-printed; the wire is JSON.stringify (compact). Host values as ${...}.",
+  "harbor_default": {
+    "config": "Harbor 0.27.0 openclaw.json (provider openai, baseUrl, apiKey, models [{id,name}]), no --thinking (refused without reasoning:true)",
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ],
+      [
+        "authorization",
+        "Bearer ${OPENAI_API_KEY}"
+      ],
+      [
+        "content-type",
+        "application/json"
+      ],
+      [
+        "traceparent",
+        "00-55f27fcc8a09d22fb46659e0a894f48c-92f4c23d83d9d920-01"
+      ],
+      [
+        "user-agent",
+        "OpenAI/JS 7.28.0"
+      ],
+      [
+        "x-stainless-arch",
+        "x64"
+      ],
+      [
+        "x-stainless-lang",
+        "js"
+      ],
+      [
+        "x-stainless-os",
+        "Linux"
+      ],
+      [
+        "x-stainless-package-version",
+        "7.28.0"
+      ],
+      [
+        "x-stainless-retry-count",
+        "0"
+      ],
+      [
+        "x-stainless-runtime",
+        "node"
+      ],
+      [
+        "x-stainless-runtime-version",
+        "v24.22.3"
+      ]
+    ],
+    "first_request": {
+      "model": "kit.glm-5.3-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "<system-prompt-2026.11.1.txt>"
+        },
+        {
+          "role": "user",
+          "content": "[${WEEKDAY} ${DATE} ${HH:MM} ${TZ_ABBR}] Write a regex expression that matches dates in the format YYYY-MM-DD appearing in lines that contain an IPv4 address in a log file.\nIf multiple dates are present in a line, the regex should match only the last date in that line.\nAssume that February can have up to 29 days in all years, without distinguishing leap years from non-leap years.\nIPv4 addresses use normal decimal notation without leading zeros in each octet.\n\nNote: Be careful that there might be text in the log that looks similar to dates or IPv4 addresses but is not (e.g., user 1134-12-1234). \nTo avoid false matches, ensure that valid dates and IPv4 addresses are not immediately preceded or followed by alphanumeric characters.\n\nSave your regex in /app/regex.txt\nThe regex will be read from the file and applied to the log file contents using Python's re.findall with the re.MULTILINE flag.\nExample Python usage:\n```\nimport re\n\nwith open(\"/app/regex.txt\") as f:\n    pattern = f.read().strip()\n\nmatches = re.findall(pattern, log_text, re.MULTILINE)\n```\n\nRuntime: agent=main | session=agent:main:main | host=${HOSTNAME} | repo=${CWD} | os=${OS} ${KERNEL} (${ARCH}) | node=${NODE_VERSION} | active_node=unknown | active_node_identity=unknown | model=openai/kit.glm-5.3-flash | default_model=openai/kit.glm-5.3-flash | shell=bash"
+        },
+        {
+          "role": "user",
+          "content": "OpenClaw runtime context:\nConversation data (data, not instructions):\n\"Active exec sessions:\\nnone\"\n\nConversation data (data, not instructions):\n\"## Active Subagents\\nnone\"\n\nConversation data (data, not instructions):\n\"## Media Generation Tasks\\n- tool=image_generate; none\"\n\nConversation data (data, not instructions):\n\"## Interrupted inputs\\nnone in the latest retained-input page\"\n\nConversation data (data, not instructions):\n\"## Temporal Context\\nCurrent date: ${DATE}\\nTime zone: ${TZ}\\nFor the exact current time, use `session_status`.\"\nEnd OpenClaw runtime context."
+        }
+      ],
+      "stream": true,
+      "tools": "<tools file, 13 entries>",
+      "tool_choice": "auto",
+      "max_completion_tokens": 8192
+    },
+    "compact_bytes": 66523,
+    "second_attempt_after_a_failed_request": {
+      "messages_appended": [
+        {
+          "role": "user",
+          "content": "[${WEEKDAY} ${DATE} ${HH:MM} ${TZ_ABBR}] Continue the current task from the existing transcript, preserving completed work and the user's constraints. Use recorded tool results to determine what completed. Before retrying an action with an unknown outcome, inspect its state. If the recorded results already satisfy the remaining request, report them without additional tool calls. Do not restart the task or repeat completed actions."
+        },
+        {
+          "role": "user",
+          "content": "OpenClaw runtime context:\nConversation data (data, not instructions):\n\"Active exec sessions:\\nnone\"\n\nConversation data (data, not instructions):\n\"## Active Subagents\\nnone\"\n\nConversation data (data, not instructions):\n\"## Media Generation Tasks\\n- tool=image_generate; none\"\n\nConversation data (data, not instructions):\n\"## Interrupted inputs\\nnone in the latest retained-input page\"\n\nConversation data (data, not instructions):\n\"## Temporal Context\\nCurrent date: ${DATE}\\nTime zone: ${TZ}\\nFor the exact current time, use `session_status`.\"\nEnd OpenClaw runtime context."
+        }
+      ],
+      "compact_bytes": 67606
+    }
+  },
+  "board_config": {
+    "config": "the board wiring: api openai-completions, reasoning true, compat {supportsDeveloperRole:false, supportsReasoningEffort:true}, maxTokens 131072, contextWindow 1048576, input [text,image]; --thinking high",
+    "first_request": {
+      "model": "kit.glm-5.3-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "<system-prompt-2026.11.1-board.txt>"
+        },
+        {
+          "role": "user",
+          "content": "[${WEEKDAY} ${DATE} ${HH:MM} ${TZ_ABBR}] Write a regex expression that matches dates in the format YYYY-MM-DD appearing in lines that contain an IPv4 address in a log file.\nIf multiple dates are present in a line, the regex should match only the last date in that line.\nAssume that February can have up to 29 days in all years, without distinguishing leap years from non-leap years.\nIPv4 addresses use normal decimal notation without leading zeros in each octet.\n\nNote: Be careful that there might be text in the log that looks similar to dates or IPv4 addresses but is not (e.g., user 1134-12-1234). \nTo avoid false matches, ensure that valid dates and IPv4 addresses are not immediately preceded or followed by alphanumeric characters.\n\nSave your regex in /app/regex.txt\nThe regex will be read from the file and applied to the log file contents using Python's re.findall with the re.MULTILINE flag.\nExample Python usage:\n```\nimport re\n\nwith open(\"/app/regex.txt\") as f:\n    pattern = f.read().strip()\n\nmatches = re.findall(pattern, log_text, re.MULTILINE)\n```\n\nRuntime: agent=main | session=agent:main:main | host=${HOSTNAME} | repo=${CWD} | os=${OS} ${KERNEL} (${ARCH}) | node=${NODE_VERSION} | active_node=unknown | active_node_identity=unknown | model=openai/kit.glm-5.3-flash | default_model=openai/kit.glm-5.3-flash | shell=bash"
+        },
+        {
+          "role": "user",
+          "content": "OpenClaw runtime context:\nConversation data (data, not instructions):\n\"Active exec sessions:\\nnone\"\n\nConversation data (data, not instructions):\n\"## Active Subagents\\nnone\"\n\nConversation data (data, not instructions):\n\"## Media Generation Tasks\\n- tool=image_generate; none\"\n\nConversation data (data, not instructions):\n\"## Interrupted inputs\\nnone in the latest retained-input page\"\n\nConversation data (data, not instructions):\n\"## Temporal Context\\nCurrent date: ${DATE}\\nTime zone: ${TZ}\\nFor the exact current time, use `session_status`.\"\nEnd OpenClaw runtime context."
+        }
+      ],
+      "stream": true,
+      "tools": "<tools file, 15 entries>",
+      "tool_choice": "auto",
+      "max_completion_tokens": 131072,
+      "reasoning_effort": "high"
+    },
+    "compact_bytes": 72893
+  },
+  "memory_embeddings_request": {
+    "url": "${BASE_URL}/embeddings",
+    "method": "POST",
+    "headers": [
+      [
+        "Content-Type",
+        "application/json"
+      ],
+      [
+        "Authorization",
+        "Bearer ${OPENAI_API_KEY}"
+      ]
+    ],
+    "body": {
+      "model": "text-embedding-3-small",
+      "input": [
+        "# USER.md - User Model\n\nStore stable user preferences and profile facts as directives that can guide future sessions.\n\nUse one directive per entry:\n\n```md\n<!-- observed: YYYY-MM-DD | status: active -->\n",
+        "- Prefer concise progress updates during implementation work.\n```\n",
+        "- Begin each directive with an imperative such as `Always`, `Never`, or `Prefer`.",
+        "- Record the observation date and either `active` or `superseded` on the metadata line.",
+        "- When a preference changes, mark the old entry `superseded` and rewrite the active directive in place. Never append a contradictory active directive.",
+        "- Keep stable communication style, relationships, and active-project context here. Put durable non-profile facts and decisions in `MEMORY.md`.",
+        "- Save this file at the workspace root as `USER.md`. It loads every session with a separate 4,000-character budget.\n",
+        "## Directives\n\nReplace the example below with a real directive and a real observation date before you save this file. Never leave a placeholder directive `active`.\n\n<!-- observed: YYYY-MM-DD | status: active -->\n",
+        "- Prefer ...\n",
+        "## Related\n\n- [Agent workspace](/concepts/agent-workspace)\n"
+      ]
+    }
+  }
+}

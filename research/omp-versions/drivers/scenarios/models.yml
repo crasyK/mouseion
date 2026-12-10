@@ -1,0 +1,11 @@
+providers:
+  kit:
+    baseUrl: http://127.0.0.1:47902/v1
+    api: openai-completions
+    apiKey: MOUSEION_PROXY_KEY
+    models:
+      - id: kit.glm-5.3-flash
+        name: kit.glm-5.3-flash
+        reasoning: true
+        contextWindow: 200000
+        maxTokens: 16384

@@ -1,0 +1,37 @@
+{
+  "description": "Keep a short list of the steps of a task that has several. Send the whole list each time: at the start, when a step begins (in_progress, one at a time) and when one is done. Your owner sees it. An empty list clears it.",
+  "input": {
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "text",
+            "status"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The step, in a few words"
+            },
+            "status": {
+              "description": "pending, in_progress or done",
+              "type": "string",
+              "enum": [
+                "pending",
+                "in_progress",
+                "done"
+              ]
+            }
+          }
+        },
+        "description": "All steps, in order"
+      }
+    }
+  }
+}

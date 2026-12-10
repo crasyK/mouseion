@@ -1,0 +1,21 @@
+{
+ "smoke": {
+  "name": "smoke",
+  "question": "What does the BM25 ranking function score, and which two parameters control term-frequency saturation and document-length normalisation?"
+ },
+ "browsecomp_plus": {
+  "dataset": "Tevatron/browsecomp-plus",
+  "revision": "144cff8e35b5eaef7e526346aa60774a9deb941f",
+  "split": "test",
+  "licence": "MIT (dataset card); questions XOR-encrypted with the canary password, never to appear as plain text online",
+  "selection": "random.Random(20261210).sample(sorted query ids of topics-qrels/qrel_golds.txt at BrowseComp-Plus 046949032b03 (830 ids, sha256 b875af4a745712bee7a94f464ed989232f8c77977c31824428470e11dcb28c73), 10)",
+  "query_ids": [244, 413, 481, 502, 513, 673, 747, 769, 876, 1089]
+ },
+ "index": {
+  "dataset": "Tevatron/browsecomp-plus-indexes",
+  "revision": "b3f37f70c33829eb09d04784a54277a31871fd63",
+  "include": "bm25/*",
+  "files": 15,
+  "bytes": 2170624147
+ }
+}

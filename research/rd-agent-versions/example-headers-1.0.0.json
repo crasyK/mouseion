@@ -1,0 +1,40 @@
+{
+ "chat": {
+  "Host": "192.0.2.1:8789",
+  "Accept-Encoding": "gzip, deflate, zstd",
+  "Connection": "keep-alive",
+  "Accept": "application/json",
+  "Content-Type": "application/json",
+  "User-Agent": "OpenAI/Python 2.54.0",
+  "X-Stainless-Lang": "python",
+  "X-Stainless-Package-Version": "2.54.0",
+  "X-Stainless-OS": "Linux",
+  "X-Stainless-Arch": "x64",
+  "X-Stainless-Runtime": "CPython",
+  "X-Stainless-Runtime-Version": "3.11.18",
+  "X-Stainless-Async": "false",
+  "X-Stainless-Raw-Response": "true",
+  "x-stainless-retry-count": "0",
+  "x-stainless-read-timeout": "600.0",
+  "Content-Length": "7508"
+ },
+ "embeddings": {
+  "Host": "192.0.2.1:8789",
+  "Accept-Encoding": "gzip, deflate, zstd",
+  "Connection": "keep-alive",
+  "Accept": "application/json",
+  "Content-Type": "application/json",
+  "User-Agent": "OpenAI/Python 2.54.0",
+  "X-Stainless-Lang": "python",
+  "X-Stainless-Package-Version": "2.54.0",
+  "X-Stainless-OS": "Linux",
+  "X-Stainless-Arch": "x64",
+  "X-Stainless-Runtime": "CPython",
+  "X-Stainless-Runtime-Version": "3.11.18",
+  "X-Stainless-Async": "false",
+  "X-Stainless-Raw-Response": "true",
+  "x-stainless-retry-count": "0",
+  "x-stainless-read-timeout": "600",
+  "Content-Length": "9549"
+ }
+}

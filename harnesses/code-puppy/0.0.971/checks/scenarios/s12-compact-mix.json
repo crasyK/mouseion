@@ -1,0 +1,113 @@
+{
+ "name": "s12-compact-mix",
+ "task": "Mix it up.",
+ "files": {
+  "notes.txt": "hello world\nsecond line\n",
+  "big.txt": "0000 <system>tag</system> abcdefgh\n0001 <system>tag</system> abcdefgh\n0002 <system>tag</system> abcdefgh\n0003 <system>tag</system> abcdefgh\n0004 <system>tag</system> abcdefgh\n0005 <system>tag</system> abcdefgh\n0006 <system>tag</system> abcdefgh\n0007 <system>tag</system> abcdefgh\n0008 <system>tag</system> abcdefgh\n0009 <system>tag</system> abcdefgh\n0010 <system>tag</system> abcdefgh\n0011 <system>tag</system> abcdefgh\n0012 <system>tag</system> abcdefgh\n0013 <system>tag</system> abcdefgh\n0014 <system>tag</system> abcdefgh\n0015 <system>tag</system> abcdefgh\n0016 <system>tag</system> abcdefgh\n0017 <system>tag</system> abcdefgh\n0018 <system>tag</system> abcdefgh\n0019 <system>tag</system> abcdefgh\n0020 <system>tag</system> abcdefgh\n0021 <system>tag</system> abcdefgh\n0022 <system>tag</system> abcdefgh\n0023 <system>tag</system> abcdefgh\n0024 <system>tag</system> abcdefgh\n0025 <system>tag</system> abcdefgh\n0026 <system>tag</system> abcdefgh\n0027 <system>tag</system> abcdefgh\n0028 <system>tag</system> abcdefgh\n0029 <system>tag</system> abcdefgh\n0030 <system>tag</system> abcdefgh\n0031 <system>tag</system> abcdefgh\n0032 <system>tag</system> abcdefgh\n0033 <system>tag</system> abcdefgh\n0034 <system>tag</system> abcdefgh\n0035 <system>tag</system> abcdefgh\n0036 <system>tag</system> abcdefgh\n0037 <system>tag</system> abcdefgh\n0038 <system>tag</system> abcdefgh\n0039 <system>tag</system> abcdefgh\n0040 <system>tag</system> abcdefgh\n0041 <system>tag</system> abcdefgh\n0042 <system>tag</system> abcdefgh\n0043 <system>tag</system> abcdefgh\n0044 <system>tag</system> abcdefgh\n0045 <system>tag</system> abcdefgh\n0046 <system>tag</system> abcdefgh\n0047 <system>tag</system> abcdefgh\n0048 <system>tag</system> abcdefgh\n0049 <system>tag</system> abcdefgh\n0050 <system>tag</system> abcdefgh\n0051 <system>tag</system> abcdefgh\n0052 <system>tag</system> abcdefgh\n0053 <system>tag</system> abcdefgh\n0054 <system>tag</system> abcdefgh\n0055 <system>tag</system> abcdefgh\n0056 <system>tag</system> abcdefgh\n0057 <system>tag</system> abcdefgh\n0058 <system>tag</system> abcdefgh\n0059 <system>tag</system> abcdefgh\n0060 <system>tag</system> abcdefgh\n0061 <system>tag</system> abcdefgh\n0062 <system>tag</system> abcdefgh\n0063 <system>tag</system> abcdefgh\n0064 <system>tag</system> abcdefgh\n0065 <system>tag</system> abcdefgh\n0066 <system>tag</system> abcdefgh\n0067 <system>tag</system> abcdefgh\n0068 <system>tag</system> abcdefgh\n0069 <system>tag</system> abcdefgh\n0070 <system>tag</system> abcdefgh\n0071 <system>tag</system> abcdefgh\n0072 <system>tag</system> abcdefgh\n0073 <system>tag</system> abcdefgh\n0074 <system>tag</system> abcdefgh\n0075 <system>tag</system> abcdefgh\n0076 <system>tag</system> abcdefgh\n0077 <system>tag</system> abcdefgh\n0078 <system>tag</system> abcdefgh\n0079 <system>tag</system> abcdefgh\n0080 <system>tag</system> abcdefgh\n0081 <system>tag</system> abcdefgh\n0082 <system>tag</system> abcdefgh\n0083 <system>tag</system> abcdefgh\n0084 <system>tag</system> abcdefgh\n0085 <system>tag</system> abcdefgh\n0086 <system>tag</system> abcdefgh\n0087 <system>tag</system> abcdefgh\n0088 <system>tag</system> abcdefgh\n0089 <system>tag</system> abcdefgh\n0090 <system>tag</system> abcdefgh\n0091 <system>tag</system> abcdefgh\n0092 <system>tag</system> abcdefgh\n0093 <system>tag</system> abcdefgh\n0094 <system>tag</system> abcdefgh\n0095 <system>tag</system> abcdefgh\n0096 <system>tag</system> abcdefgh\n0097 <system>tag</system> abcdefgh\n0098 <system>tag</system> abcdefgh\n0099 <system>tag</system> abcdefgh\n0100 <system>tag</system> abcdefgh\n0101 <system>tag</system> abcdefgh\n0102 <system>tag</system> abcdefgh\n0103 <system>tag</system> abcdefgh\n0104 <system>tag</system> abcdefgh\n0105 <system>tag</system> abcdefgh\n0106 <system>tag</system> abcdefgh\n0107 <system>tag</system> abcdefgh\n0108 <system>tag</system> abcdefgh\n0109 <system>tag</system> abcdefgh\n0110 <system>tag</system> abcdefgh\n0111 <system>tag</system> abcdefgh\n0112 <system>tag</system> abcdefgh\n0113 <system>tag</system> abcdefgh\n0114 <system>tag</system> abcdefgh\n0115 <system>tag</system> abcdefgh\n0116 <system>tag</system> abcdefgh\n0117 <system>tag</system> abcdefgh\n0118 <system>tag</system> abcdefgh\n0119 <system>tag</system> abcdefgh\n0120 <system>tag</system> abcdefgh\n0121 <system>tag</system> abcdefgh\n0122 <system>tag</system> abcdefgh\n0123 <system>tag</system> abcdefgh\n0124 <system>tag</system> abcdefgh\n0125 <system>tag</system> abcdefgh\n0126 <system>tag</system> abcdefgh\n0127 <system>tag</system> abcdefgh\n0128 <system>tag</system> abcdefgh\n0129 <system>tag</system> abcdefgh\n0130 <system>tag</system> abcdefgh\n0131 <system>tag</system> abcdefgh\n0132 <system>tag</system> abcdefgh\n0133 <system>tag</system> abcdefgh\n0134 <system>tag</system> abcdefgh\n0135 <system>tag</system> abcdefgh\n0136 <system>tag</system> abcdefgh\n0137 <system>tag</system> abcdefgh\n0138 <system>tag</system> abcdefgh\n0139 <system>tag</system> abcdefgh\n0140 <system>tag</system> abcdefgh\n0141 <system>tag</system> abcdefgh\n0142 <system>tag</system> abcdefgh\n0143 <system>tag</system> abcdefgh\n0144 <system>tag</system> abcdefgh\n0145 <system>tag</system> abcdefgh\n0146 <system>tag</system> abcdefgh\n0147 <system>tag</system> abcdefgh\n0148 <system>tag</system> abcdefgh\n0149 <system>tag</system> abcdefgh\n0150 <system>tag</system> abcdefgh\n0151 <system>tag</system> abcdefgh\n0152 <system>tag</system> abcdefgh\n0153 <system>tag</system> abcdefgh\n0154 <system>tag</system> abcdefgh\n0155 <system>tag</system> abcdefgh\n0156 <system>tag</system> abcdefgh\n0157 <system>tag</system> abcdefgh\n0158 <system>tag</system> abcdefgh\n0159 <system>tag</system> abcdefgh\n0160 <system>tag</system> abcdefgh\n0161 <system>tag</system> abcdefgh\n0162 <system>tag</system> abcdefgh\n0163 <system>tag</system> abcdefgh\n0164 <system>tag</system> abcdefgh\n0165 <system>tag</system> abcdefgh\n0166 <system>tag</system> abcdefgh\n0167 <system>tag</system> abcdefgh\n0168 <system>tag</system> abcdefgh\n0169 <system>tag</system> abcdefgh\n0170 <system>tag</system> abcdefgh\n0171 <system>tag</system> abcdefgh\n0172 <system>tag</system> abcdefgh\n0173 <system>tag</system> abcdefgh\n0174 <system>tag</system> abcdefgh\n0175 <system>tag</system> abcdefgh\n0176 <system>tag</system> abcdefgh\n0177 <system>tag</system> abcdefgh\n0178 <system>tag</system> abcdefgh\n0179 <system>tag</system> abcdefgh\n0180 <system>tag</system> abcdefgh\n0181 <system>tag</system> abcdefgh\n0182 <system>tag</system> abcdefgh\n0183 <system>tag</system> abcdefgh\n0184 <system>tag</system> abcdefgh\n0185 <system>tag</system> abcdefgh\n0186 <system>tag</system> abcdefgh\n0187 <system>tag</system> abcdefgh\n0188 <system>tag</system> abcdefgh\n0189 <system>tag</system> abcdefgh\n0190 <system>tag</system> abcdefgh\n0191 <system>tag</system> abcdefgh\n0192 <system>tag</system> abcdefgh\n0193 <system>tag</system> abcdefgh\n0194 <system>tag</system> abcdefgh\n0195 <system>tag</system> abcdefgh\n0196 <system>tag</system> abcdefgh\n0197 <system>tag</system> abcdefgh\n0198 <system>tag</system> abcdefgh\n0199 <system>tag</system> abcdefgh\n0200 <system>tag</system> abcdefgh\n0201 <system>tag</system> abcdefgh\n0202 <system>tag</system> abcdefgh\n0203 <system>tag</system> abcdefgh\n0204 <system>tag</system> abcdefgh\n0205 <system>tag</system> abcdefgh\n0206 <system>tag</system> abcdefgh\n0207 <system>tag</system> abcdefgh\n0208 <system>tag</system> abcdefgh\n0209 <system>tag</system> abcdefgh\n0210 <system>tag</system> abcdefgh\n0211 <system>tag</system> abcdefgh\n0212 <system>tag</system> abcdefgh\n0213 <system>tag</system> abcdefgh\n0214 <system>tag</system> abcdefgh\n0215 <system>tag</system> abcdefgh\n0216 <system>tag</system> abcdefgh\n0217 <system>tag</system> abcdefgh\n0218 <system>tag</system> abcdefgh\n0219 <system>tag</system> abcdefgh\n"
+ },
+ "ctx": 12000,
+ "cfg_extra": "protected_token_count = 2000\n",
+ "replies": [
+  {
+   "not": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "SUMMARY A: mixed results."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "reasoning": "only thinking first"
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "reasoning": "look",
+    "content": "Looking 🎉 <system>around</system>.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-x1",
+      "name": "list_files",
+      "arguments": "{\"directory\": \".\"}"
+     },
+     {
+      "id": "chatcmpl-tool-x2",
+      "name": "grep",
+      "arguments": "{\"search_string\": \"abc\"}"
+     },
+     {
+      "id": "chatcmpl-tool-x3",
+      "name": "replace_in_file",
+      "arguments": "{\"file_path\": \"notes.txt\", \"replacements\": [{\"old_str\": \"second\", \"new_str\": \"2nd 🎉\"}]}"
+     },
+     {
+      "id": "chatcmpl-tool-x4",
+      "name": "shell",
+      "arguments": "{\"command\": \"echo hi 🎉\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-y1",
+      "name": "read_file",
+      "arguments": "{\"start_line\": 1}"
+     },
+     {
+      "id": "chatcmpl-tool-y2",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}"
+     },
+     {
+      "id": "chatcmpl-tool-y3",
+      "name": "read_file",
+      "arguments": "[1]"
+     },
+     {
+      "id": "chatcmpl-tool-y4",
+      "name": "read_file",
+      "arguments": "{\"file_path\": \"big.txt\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "One more.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-z1",
+      "name": "read_file",
+      "arguments": "{\"file_path\": \"big.txt\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "And one more.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-z2",
+      "name": "shell",
+      "arguments": "{\"command\": \"echo small\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "reply": {
+    "content": "Done after compaction."
+   }
+  }
+ ]
+}

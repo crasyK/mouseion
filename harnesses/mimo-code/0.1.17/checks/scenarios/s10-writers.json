@@ -1,0 +1,184 @@
+{
+ "name": "s10-writers",
+ "task": "Echo numbers for a while. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, so nothing depends on the length.",
+ "title": [
+  {
+   "calls": [
+    {
+     "id": "chatcmpl-tool-t10",
+     "name": "StructuredOutput",
+     "arguments": "{\"title\": \"Echo numbers\"}"
+    }
+   ]
+  }
+ ],
+ "replies": [
+  {
+   "reasoning": "one",
+   "usage": {
+    "prompt_tokens": 45950,
+    "completion_tokens": 50,
+    "total_tokens": 46000
+   },
+   "calls": [
+    {
+     "id": "chatcmpl-tool-m1",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo 1\", \"description\": \"e1\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "two",
+   "usage": {
+    "prompt_tokens": 90950,
+    "completion_tokens": 50,
+    "total_tokens": 91000
+   },
+   "calls": [
+    {
+     "id": "chatcmpl-tool-m2",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo 2\", \"description\": \"e2\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 3",
+   "usage": {
+    "prompt_tokens": 91953,
+    "completion_tokens": 50,
+    "total_tokens": 92003
+   },
+   "delay": 0.5,
+   "calls": [
+    {
+     "id": "chatcmpl-tool-m3",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo 3\", \"description\": \"e3\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 4",
+   "usage": {
+    "prompt_tokens": 91954,
+    "completion_tokens": 50,
+    "total_tokens": 92004
+   },
+   "delay": 0.5,
+   "calls": [
+    {
+     "id": "chatcmpl-tool-m4",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo 4\", \"description\": \"e4\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 5",
+   "usage": {
+    "prompt_tokens": 91955,
+    "completion_tokens": 50,
+    "total_tokens": 92005
+   },
+   "delay": 0.5,
+   "calls": [
+    {
+     "id": "chatcmpl-tool-m5",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo 5\", \"description\": \"e5\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 6",
+   "usage": {
+    "prompt_tokens": 91956,
+    "completion_tokens": 50,
+    "total_tokens": 92006
+   },
+   "delay": 0.5,
+   "calls": [
+    {
+     "id": "chatcmpl-tool-m6",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo 6\", \"description\": \"e6\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 7",
+   "usage": {
+    "prompt_tokens": 91957,
+    "completion_tokens": 50,
+    "total_tokens": 92007
+   },
+   "delay": 0.5,
+   "calls": [
+    {
+     "id": "chatcmpl-tool-m7",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo 7\", \"description\": \"e7\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "step 8",
+   "usage": {
+    "prompt_tokens": 91958,
+    "completion_tokens": 50,
+    "total_tokens": 92008
+   },
+   "delay": 0.5,
+   "calls": [
+    {
+     "id": "chatcmpl-tool-m8",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo 8\", \"description\": \"e8\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "end",
+   "usage": {
+    "prompt_tokens": 92950,
+    "completion_tokens": 50,
+    "total_tokens": 93000
+   },
+   "delay": 0.5,
+   "content": "Done."
+  }
+ ],
+ "writer": [
+  {
+   "delay": 0.5,
+   "content": "CHECKPOINT_COMPLETE"
+  },
+  {
+   "delay": 0.5,
+   "content": "CHECKPOINT_COMPLETE"
+  },
+  {
+   "delay": 0.5,
+   "content": "CHECKPOINT_COMPLETE"
+  },
+  {
+   "delay": 0.5,
+   "content": "CHECKPOINT_COMPLETE"
+  },
+  {
+   "content": "CHECKPOINT_COMPLETE"
+  },
+  {
+   "content": "CHECKPOINT_COMPLETE"
+  },
+  {
+   "content": "CHECKPOINT_COMPLETE"
+  },
+  {
+   "content": "CHECKPOINT_COMPLETE"
+  }
+ ],
+ "timeout": 120
+}

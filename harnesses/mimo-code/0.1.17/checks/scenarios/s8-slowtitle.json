@@ -1,0 +1,31 @@
+{
+ "task": "Echo once. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, so nothing depends on the length.",
+ "title": [
+  {
+   "delay": 6,
+   "calls": [
+    {
+     "id": "chatcmpl-tool-t8",
+     "name": "StructuredOutput",
+     "arguments": "{\"title\": \"Late title\"}"
+    }
+   ]
+  }
+ ],
+ "replies": [
+  {
+   "reasoning": "Echo.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-s1",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo x\", \"description\": \"x\"}"
+    }
+   ]
+  },
+  {
+   "content": "Done."
+  }
+ ],
+ "name": "s8-slowtitle"
+}

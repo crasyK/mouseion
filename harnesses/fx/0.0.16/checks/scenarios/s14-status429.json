@@ -1,0 +1,13 @@
+{
+ "name": "s14-status429",
+ "task": "Say hi.\n",
+ "replies": [
+  {
+   "status": 429,
+   "error": "scripted 429"
+  },
+  {
+   "content": "hi"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "name": "s02-reask",
+ "task": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\" ${HOME} $${X}\n\nSecond paragraph.",
+ "replies": [
+  {
+   "content": "I think I'm done.",
+   "reasoning": "hmm",
+   "finish": "stop"
+  },
+  {
+   "content": "two",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-bb01",
+     "name": "bash",
+     "arguments": "{\"command\":\"ls\"}"
+    },
+    {
+     "id": "chatcmpl-tool-bb02",
+     "name": "bash",
+     "arguments": "{\"command\":\"echo 2\"}"
+    }
+   ]
+  },
+  {
+   "content": "ok",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-bb03",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo hi\"}"
+    }
+   ]
+  },
+  {
+   "content": "blocked",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-bb04",
+     "name": "bash",
+     "arguments": "{\"command\": \"vim a.txt\"}"
+    }
+   ]
+  },
+  {
+   "content": "syntax",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-bb05",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo ((\"}"
+    }
+   ]
+  },
+  {
+   "content": "fixed",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-bb06",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo ok\"}"
+    }
+   ]
+  },
+  {
+   "content": "bad json",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-bb07",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\""
+    }
+   ]
+  },
+  {
+   "content": "unknown",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-bb08",
+     "name": "python",
+     "arguments": "{\"code\": \"1\"}"
+    }
+   ]
+  },
+  {
+   "content": "extra",
+   "reasoning": "r",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-bb09",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\", \"timeout\": 5}"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "cmd": "echo hi",
+   "stdout": "hi\n"
+  },
+  {
+   "cmd": "echo ((",
+   "syntax": "bash: line 2: syntax error near unexpected token `('\nbash: line 2: `echo (('\n"
+  },
+  {
+   "cmd": "echo ok",
+   "stdout": "ok\n"
+  }
+ ]
+}

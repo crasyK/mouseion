@@ -1,0 +1,192 @@
+{
+ "name": "s12-big",
+ "task": "Read all the parts.",
+ "files": {
+  "small.txt": "small file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\nsmall file\n"
+ },
+ "files_repeat": {
+  "big1.txt": [
+   "line 1-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big2.txt": [
+   "line 2-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big3.txt": [
+   "line 3-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big4.txt": [
+   "line 4-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big5.txt": [
+   "line 5-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big6.txt": [
+   "line 6-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big7.txt": [
+   "line 7-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big8.txt": [
+   "line 8-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big9.txt": [
+   "line 9-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big10.txt": [
+   "line 10-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big11.txt": [
+   "line 11-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ],
+  "big12.txt": [
+   "line 12-{k:05d} abcdefghijabcdefghijabcdefghij\n",
+   900
+  ]
+ },
+ "replies": [
+  {
+   "content": "Reading part 1.",
+   "calls": [
+    {
+     "id": "call_b1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big1.txt\", \"description\": \"Show part 1.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 2.",
+   "calls": [
+    {
+     "id": "call_b2",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big2.txt\", \"description\": \"Show part 2.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 3.",
+   "calls": [
+    {
+     "id": "call_b3",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big3.txt\", \"description\": \"Show part 3.\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_rf",
+     "name": "read_file",
+     "arguments": "{\"file_path\": \"small.txt\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 4.",
+   "calls": [
+    {
+     "id": "call_b4",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big4.txt\", \"description\": \"Show part 4.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 5.",
+   "calls": [
+    {
+     "id": "call_b5",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big5.txt\", \"description\": \"Show part 5.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 6.",
+   "calls": [
+    {
+     "id": "call_b6",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big6.txt\", \"description\": \"Show part 6.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 7.",
+   "calls": [
+    {
+     "id": "call_b7",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big7.txt\", \"description\": \"Show part 7.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 8.",
+   "calls": [
+    {
+     "id": "call_b8",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big8.txt\", \"description\": \"Show part 8.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 9.",
+   "calls": [
+    {
+     "id": "call_b9",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big9.txt\", \"description\": \"Show part 9.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 10.",
+   "calls": [
+    {
+     "id": "call_b10",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big10.txt\", \"description\": \"Show part 10.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 11.",
+   "calls": [
+    {
+     "id": "call_b11",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big11.txt\", \"description\": \"Show part 11.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Reading part 12.",
+   "calls": [
+    {
+     "id": "call_b12",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"cat big12.txt\", \"description\": \"Show part 12.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Read everything."
+  }
+ ],
+ "timeout": 200
+}

@@ -1,0 +1,128 @@
+{
+ "name": "s02-args",
+ "task": "Test task.\n",
+ "files": {
+  "hello.py": "def greet(name):\n    return f\"Hello, {name}!\"\n"
+ },
+ "replies": [
+  {
+   "reasoning": "r1",
+   "content": "",
+   "calls": [
+    {
+     "id": "call_a1",
+     "name": "terminal",
+     "arguments": "{\"security_risk\":\"LOW\",\"command\":\"echo  \\u00fc ü\",\"summary\":\"Echo\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r2",
+   "content": null,
+   "calls": [
+    {
+     "id": "call_a2",
+     "name": "file_editor",
+     "arguments": "{\"command\":\"view\",\"path\":\"{APP}/hello.py\",\"view_range\":\"[1, 2]\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r3",
+   "calls": [
+    {
+     "id": "call_a3",
+     "name": "python",
+     "arguments": "{\"code\":\"print(1)\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r4 only reasoning",
+   "content": null
+  },
+  {
+   "reasoning": "r5",
+   "calls": [
+    {
+     "id": "call_a5",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo x\",\"is_input\":\"false\",\"timeout\":\"5\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r6",
+   "calls": [
+    {
+     "id": "call_a6",
+     "name": "str_replace_editor",
+     "arguments": "{\"path\":\"{APP}/hello.py\",\"old_str\":\"Hello\",\"new_str\":\"Hey\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r7 empty text",
+   "content": "\n"
+  },
+  {
+   "reasoning": "r8",
+   "calls": [
+    {
+     "id": "call_a8",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo y\",\"extra_key\":1,\"security_risk\":\"LOW\"}"
+    },
+    {
+     "id": "call_a9",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo z\",\"timeout\":null,\"securtiy_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r9",
+   "calls": [
+    {
+     "id": "call_b1",
+     "name": "ls",
+     "arguments": "{}"
+    },
+    {
+     "id": "call_b2",
+     "name": "git",
+     "arguments": "{\"command\":\"status\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r10",
+   "calls": [
+    {
+     "id": "call_b3",
+     "name": "terminal",
+     "arguments": "{\"command\":\"printf 'a\tb'\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r11",
+   "calls": [
+    {
+     "id": "call_b4",
+     "name": "task_tracker",
+     "arguments": "[]"
+    },
+    {
+     "id": "call_b5",
+     "name": "str_replace_editor",
+     "arguments": "{}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r12",
+   "content": "I am done; the task is complete."
+  }
+ ]
+}

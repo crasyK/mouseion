@@ -1,0 +1,11 @@
+{
+ "note": "Window 64000 (threshold 47,616): a reported 58,040 after a tool turn sends a blocking handoff mid-turn; the history is replaced by the handoff, the newest turn kept.",
+ "task": "Write hello to out.txt",
+ "window": 64000,
+ "replies": [
+  {"reasoning": ["Run it."], "calls": [{"id": "call_c1", "name": "bash", "args": "{\"command\": \"echo compact-me\"}"}], "usage": {"prompt_tokens": 58000, "completion_tokens": 40}},
+  {"reasoning": ["r"], "content": ["Done after the handoff."], "usage": {"prompt_tokens": 9000, "completion_tokens": 20}},
+  {"content": ["Done again."]}
+ ],
+ "handoff": [{"reasoning": ["r"], "content": ["## Goal\nStub summary two."], "usage": {"prompt_tokens": 58100, "completion_tokens": 20}}]
+}

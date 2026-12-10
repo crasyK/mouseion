@@ -1,0 +1,45 @@
+{
+ "note": "Odd endings: a reply with reasoning only, a stream that ends without a finish reason (twice), a text reply without a finish reason after a call, then submit.",
+ "task": "Finish up.",
+ "replies": [
+  {
+   "reasoning": [
+    "Only thinking, nothing else."
+   ]
+  },
+  {
+   "reasoning": [
+    "No finish."
+   ],
+   "content": [
+    "Partial"
+   ],
+   "finish": null
+  },
+  {
+   "reasoning": [
+    "Again no finish."
+   ],
+   "calls": [
+    {
+     "id": "call_a1",
+     "name": "run_commands",
+     "args": "{\"commands\": [\"echo hi\"]}"
+    }
+   ],
+   "finish": null
+  },
+  {
+   "reasoning": [
+    "Submit."
+   ],
+   "calls": [
+    {
+     "id": "call_x1",
+     "name": "submit_and_exit",
+     "args": "{\"summary\": \"Finished up the task.\", \"verified\": true}"
+    }
+   ]
+  }
+ ]
+}

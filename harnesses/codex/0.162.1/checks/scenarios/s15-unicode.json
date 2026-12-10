@@ -1,0 +1,20 @@
+{
+ "name": "s15-unicode",
+ "task": "Ünïcödé task — with emoji 🙂, a tab\tand a line separator here.",
+ "replies": [
+  {
+   "reasoning": "Denke nach: “quotes” and \\backslashes\\ and 🙂.",
+   "content": "Läuft:   ok \u0007 bell",
+   "calls": [
+    {
+     "id": "call_u1",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"printf 'caf\\u00e9 \\\\xff \\\\x01 done\\\\n'\",\"workdir\":\"/tmp\"}"
+    }
+   ]
+  },
+  {
+   "content": "Fertig ✓"
+  }
+ ]
+}

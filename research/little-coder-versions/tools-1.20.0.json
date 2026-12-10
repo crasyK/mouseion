@@ -1,0 +1,50 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "ShellSession",
+   "description": "Run a command in a persistent bash session. cd, env vars, and shell state persist across calls. One command per turn. Default timeout 30s (increase to 120-300 for installs/builds). Output is line-capped with head/tail truncation and a trailing [exit=N cwd=… timed_out=…] footer.",
+   "parameters": {
+    "type": "object",
+    "required": [
+     "command"
+    ],
+    "properties": {
+     "command": {
+      "type": "string",
+      "description": "Shell command to run"
+     },
+     "timeout": {
+      "type": "integer",
+      "description": "Seconds (default 30, max 600)"
+     }
+    }
+   },
+   "strict": false
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ShellSessionCwd",
+   "description": "Print the current working directory of the shell session.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   },
+   "strict": false
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ShellSessionReset",
+   "description": "Kill and restart the bash session. Use only if it becomes unresponsive.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   },
+   "strict": false
+  }
+ }
+]

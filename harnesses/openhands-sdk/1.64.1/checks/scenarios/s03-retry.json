@@ -1,0 +1,19 @@
+{
+ "name": "s03-retry",
+ "task": "Say hi.\n",
+ "replies": [
+  {
+   "status": 500,
+   "error": "upstream failed"
+  },
+  {
+   "status": 500,
+   "error": "upstream failed again"
+  },
+  {
+   "reasoning": "ok",
+   "content": "Hi."
+  }
+ ],
+ "timeout": 120
+}

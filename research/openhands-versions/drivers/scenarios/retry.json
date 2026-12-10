@@ -1,0 +1,1 @@
+{"task": "Test task.", "files": {}, "env": {"LLM_REASONING_EFFORT": "high"}, "replies": {"main": [{"http_status": 500, "error": {"error": {"message": "boom", "type": "server_error"}}}, {"http_status": 500, "error": {"error": {"message": "boom", "type": "server_error"}}}]}}

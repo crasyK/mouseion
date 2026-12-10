@@ -1,0 +1,17 @@
+{
+ "name": "s6-http500",
+ "task": "Say hi.",
+ "replies": [
+  {
+   "status": 500,
+   "error": "upstream exploded"
+  },
+  {
+   "status": 502,
+   "error": "bad gateway"
+  },
+  {
+   "content": "Hi."
+  }
+ ]
+}

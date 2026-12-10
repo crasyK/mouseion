@@ -1,0 +1,1 @@
+{"ts": "2026-11-25T19:29:44.216609+00:00", "tag": "gateway.start", "pid": 3028, "python": "3.14.9", "platform": "linux", "replace": false, "argv": ["/root/.hermes/hermes-agent/hermes_cli/main.py", "gateway", "run", "--quiet", "--idle-exit"], "stdin_is_tty": false, "console_window_attached": null, "detached": true, "breakaway": null, "absorb_windows_console_controls": false}

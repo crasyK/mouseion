@@ -1,0 +1,25 @@
+{
+ "name": "lang-en",
+ "task": "Add a line to README.md saying it is a demo — für alle, 日本語 too.",
+ "files": {
+  "hello.py": "def greet(name):\n    return f\"Hello, {name}!\"\n\n\nclass Greeter:\n    def __init__(self, prefix):\n        self.prefix = prefix\n\n    def say(self, name):\n        return self.prefix + greet(name)\n",
+  "README.md": "# Demo\n\nA tiny repo.\n",
+  "data/input.txt": "one\ntwo\nthree\n"
+ },
+ "env": {
+  "LANG": "en_US.UTF-8"
+ },
+ "replies": {
+  "main": [
+   {
+    "reasoning": "ok",
+    "content": "README.md\n```\n# Demo\n\nA tiny repo.\nIt is a demo — für alle, 日本語.\n```\n"
+   }
+  ],
+  "commit": [
+   {
+    "content": "docs: add demo line"
+   }
+  ]
+ }
+}

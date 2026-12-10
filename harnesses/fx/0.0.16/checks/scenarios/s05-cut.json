@@ -1,0 +1,42 @@
+{
+ "name": "s05-cut",
+ "task": "Count the files.\n",
+ "files": {
+  "x.txt": "x\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Thinking about it.",
+   "content": "I will count",
+   "cut": true
+  },
+  {
+   "deltas": [
+    [
+     "reasoning",
+     "Use ls."
+    ],
+    {
+     "call": 0,
+     "id": "chatcmpl-tool-e1e1e1e1e1e1e1e1",
+     "name": "shell",
+     "arguments": "{\"action\": \"ru"
+    }
+   ],
+   "cut": true
+  },
+  {
+   "reasoning": "Use ls.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-e2e2e2e2e2e2e2e2",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"ls | wc -l\"}"
+    }
+   ]
+  },
+  {
+   "content": "There is 1 file."
+  }
+ ]
+}

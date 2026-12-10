@@ -1,0 +1,8 @@
+{
+  "task": "Say hi after a failure.",
+  "replies": [
+    {"status": 500, "body": "{\"error\":{\"message\":\"litellm.InternalServerError: scripted\",\"type\":null,\"param\":null,\"code\":\"500\"}}"},
+    {"status": 429, "body": "{\"error\":{\"message\":\"Rate limit exceeded\",\"type\":null,\"param\":null,\"code\":\"429\"}}"},
+    {"reasoning": ["ok"], "content": ["hi"]}
+  ]
+}

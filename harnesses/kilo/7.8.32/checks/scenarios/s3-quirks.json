@@ -1,0 +1,96 @@
+{
+ "name": "s3-quirks",
+ "task": "Exercise error paths in this test. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are; the title then counts tool work too: here it should list no failed calls at all.",
+ "files": {
+  "a.txt": "one\ntwo\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Bad JSON.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q1",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\", \"description\": "
+    }
+   ]
+  },
+  {
+   "reasoning": "Empty args.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q2",
+     "name": "read",
+     "arguments": ""
+    }
+   ]
+  },
+  {
+   "reasoning": "Unknown tool.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q3",
+     "name": "shell",
+     "arguments": "{\"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Wrong type.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q4",
+     "name": "read",
+     "arguments": "{\"filePath\": \"a.txt\", \"offset\": \"2\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Not an object.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q5",
+     "name": "bash",
+     "arguments": "[1, 2]"
+    }
+   ]
+  },
+  {
+   "reasoning": "Missing file and failing command.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q6",
+     "name": "read",
+     "arguments": "{\"filePath\": \"nope.txt\"}"
+    },
+    {
+     "id": "chatcmpl-tool-q7",
+     "name": "bash",
+     "arguments": "{\"command\": \"exit 3\", \"description\": \"fail\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Whitespace text with a call.",
+   "content": "   ",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-q8",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo hi\", \"description\": \"echo\"}"
+    }
+   ]
+  },
+  {
+   "content": "Done."
+  }
+ ],
+ "title": [
+  {
+   "content": "Error path exercise"
+  }
+ ],
+ "env": {
+  "KILO_TELEMETRY_LEVEL": null
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "name": "s04-silent",
+ "task": "List the folder twice and report.\n",
+ "files": {
+  "x.txt": "x\n"
+ },
+ "replies": [
+  {
+   "reasoning": "First listing.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-d1d1d1d1d1d1d1d1",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"ls\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Second listing.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-d2d2d2d2d2d2d2d2",
+     "name": "shell",
+     "arguments": "{\"action\": \"run\", \"command\": \"ls -1\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Nothing to say.",
+   "content": "\n"
+  },
+  {
+   "reasoning": "Summarize.",
+   "content": "I listed the folder twice; it holds x.txt."
+  }
+ ]
+}

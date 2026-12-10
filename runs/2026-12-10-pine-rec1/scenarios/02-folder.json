@@ -1,0 +1,48 @@
+{
+  "name": "02-folder",
+  "about": "A watched folder the agent subscribes to in its main conversation: two files 20 s apart (the second message without the note; the first and the event taint the conversation).",
+  "dirs": [
+    "inbox"
+  ],
+  "pine": {
+    "sources": {
+      "inbox": {
+        "type": "folder",
+        "dir": "{{WORK}}/inbox",
+        "description": "documents dropped for filing"
+      }
+    }
+  },
+  "agent": {
+    "subscribe": [
+      {
+        "source": "inbox",
+        "note": "Say in one line what arrived."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "sleep": 3000
+    },
+    {
+      "file": "inbox/invoice-0142.txt",
+      "text": "Invoice 0142\nAmount: 120 EUR\nDue: 2026-12-20\n"
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    },
+    {
+      "sleep": 20000
+    },
+    {
+      "file": "inbox/letter.txt",
+      "text": "Dear owner, the lease ends in March.\n"
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

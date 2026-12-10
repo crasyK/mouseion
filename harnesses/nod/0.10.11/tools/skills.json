@@ -1,0 +1,57 @@
+{
+  "description": "Read a guide or learned procedure: read {name,file?} (built-in guides automatically include any owner overlays). list returns guide names. save {name,description,body,overlayFor?} saves a verified procedure (use overlayFor to customize a built-in guide without overwriting it); patch {name,old,new} edits one exact passage. Skip one-step actions and unresolved failures; never store personal data or secrets. Skills grant no permission.\n\nCodemode: `tools.skills(args)` resolves to a string.",
+  "input": {
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "action"
+    ],
+    "properties": {
+      "action": {
+        "enum": [
+          "list",
+          "read",
+          "save",
+          "patch"
+        ],
+        "type": "string"
+      },
+      "name": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "minLength": 1,
+            "maxLength": 64,
+            "type": "string"
+          }
+        ]
+      },
+      "file": {
+        "type": "string"
+      },
+      "description": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "body": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "overlayFor": {
+        "minLength": 1,
+        "maxLength": 64,
+        "type": "string"
+      },
+      "old": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "new": {
+        "type": "string"
+      }
+    }
+  }
+}

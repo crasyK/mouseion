@@ -1,0 +1,110 @@
+{
+ "name": "chain",
+ "task": "Fix the repository in /app. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\"\n\nSecond paragraph.",
+ "files": {
+  "a.txt": "hello\n"
+ },
+ "config_extra": "max_context_length = 40000",
+ "replies": [
+  {
+   "reasoning": "r1",
+   "content": "Step 1.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b1",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 10000 11499\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r2",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b2",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 20000 21499\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r3",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b3",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 30000 31499\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r4 parallel",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b4",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 40000 41499\"}"
+    },
+    {
+     "id": "chatcmpl-tool-b5",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo parallel\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "summarising",
+   "content": "<summary>\nGoal: fix /app. Printed several number ranges.\n- next: check the last range\n</summary>"
+  },
+  {
+   "reasoning": "r5",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b6",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 50000 51499\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r6",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b7",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 60000 61499\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "r7",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b8",
+     "name": "bash",
+     "arguments": "{\"command\": \"seq 70000 71499\"}"
+    }
+   ]
+  },
+  {
+   "content": "<summary>\n</summary>"
+  },
+  {
+   "content": "<summary>\nSecond summary: ranges printed up to 9xxxx.\n</summary>"
+  },
+  {
+   "reasoning": "after2",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b11",
+     "name": "bash",
+     "arguments": "{\"command\": \"echo after\"}"
+    }
+   ]
+  },
+  {
+   "content": "Done."
+  }
+ ],
+ "timeout": 240
+}

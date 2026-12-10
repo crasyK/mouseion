@@ -1,0 +1,38 @@
+{
+ "note": "Plain Harbor: no settings.json, so no reasoning_effort in the body.",
+ "task": "Say hello.\n",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_s9",
+     "name": "run_shell_command",
+     "args": "{\"command\":\"echo hello\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16000,
+    "total_tokens": 16020
+   }
+  },
+  {
+   "text": "hello",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 16100,
+    "total_tokens": 16120
+   }
+  }
+ ],
+ "extraction": [
+  {
+   "text": "Nothing.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 5000,
+    "total_tokens": 5020
+   }
+  }
+ ]
+}

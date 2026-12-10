@@ -1,0 +1,22 @@
+[package]
+name = "mouseion-prime-agent"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Mouseion's Prime Agent 0.10.5 rebuild: the bare runner on Fausth's Rust engine (replay and live)"
+publish = false
+
+[[bin]]
+name = "prime-agent-rebuild"
+path = "src/main.rs"
+
+[dependencies]
+# Fausth's Rust engine, read-only from the sibling checkout (tag v0.7.2), as the TypeScript runners import ../fausth.
+fausth = { path = "../../../fausth/engines/rs" }
+# Mouseion's shared runner library (recordings, comparison, verdicts, flags, harness loading).
+mouseion-lib = { path = "../../../lib/rs" }
+# Prime Agent's own JSON crate and features (its workspace Cargo.toml: preserve_order): the ported argument parser,
+# validator and conversation serializer read and write JSON exactly as Prime does.
+serde_json = { version = "1", features = ["preserve_order"] }
+# Prime's ids (live only): the session id is a UUIDv7, the per-request id 32 hex digits.
+uuid = { version = "1", features = ["v4", "v7"] }

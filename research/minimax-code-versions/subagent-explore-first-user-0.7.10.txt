@@ -1,0 +1,15 @@
+<system-reminder>
+<agent-context>
+  agent: Explore  # display name
+  agentName: explore  # routing ID
+  sessionRole: branch
+  sessionId: ${SESSION_ID}
+  parentSessionId: ${SESSION_ID}
+  resultDelivery: runtime-managed. Return your result normally; the runtime delivers it through whichever path opened this Turn — the task result, the session send completion, or a task_append result the owner reads with task_output. Do not send a separate message to the parent session.
+  date: ${DATE_TIME}
+</agent-context>
+
+<mcode-tools-master-reminder>App = Connector: these names refer to the same connected integration. App/Connector tools require mcode-tools through Bash. The mcode-tools-master Skill is unavailable in this Agent, so App access is unavailable. Do not assume a direct-tool fallback.</mcode-tools-master-reminder>
+</system-reminder>
+
+Open hello.txt in the working directory and report its first line.

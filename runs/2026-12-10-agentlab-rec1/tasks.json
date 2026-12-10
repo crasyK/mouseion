@@ -1,0 +1,57 @@
+[
+ {
+  "name": "smoke",
+  "task_name": "miniwob.click-test",
+  "seed": 25
+ },
+ {
+  "name": "click-button",
+  "task_name": "miniwob.click-button",
+  "seed": 13
+ },
+ {
+  "name": "click-link",
+  "task_name": "miniwob.click-link",
+  "seed": 10
+ },
+ {
+  "name": "enter-text",
+  "task_name": "miniwob.enter-text",
+  "seed": 0
+ },
+ {
+  "name": "click-checkboxes",
+  "task_name": "miniwob.click-checkboxes",
+  "seed": 0
+ },
+ {
+  "name": "choose-list",
+  "task_name": "miniwob.choose-list",
+  "seed": 3
+ },
+ {
+  "name": "login-user",
+  "task_name": "miniwob.login-user",
+  "seed": 0
+ },
+ {
+  "name": "click-tab-2",
+  "task_name": "miniwob.click-tab-2",
+  "seed": 2
+ },
+ {
+  "name": "use-autocomplete",
+  "task_name": "miniwob.use-autocomplete",
+  "seed": 28
+ },
+ {
+  "name": "navigate-tree",
+  "task_name": "miniwob.navigate-tree",
+  "seed": 2
+ },
+ {
+  "name": "email-inbox",
+  "task_name": "miniwob.email-inbox",
+  "seed": 24
+ }
+]

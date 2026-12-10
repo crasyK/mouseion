@@ -1,0 +1,28 @@
+{
+  "entry": "omp/19.2.1",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/omp/19.2.1/run.ts",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08), not recorded yet: omp-models.yml `contextWindow: 48000` (shipped 200,000 → threshold 31,616) and omp-config.yml `model.toolCallLoopGuard.threshold: 3` (shipped 5)",
+  "based_on": "2026-11-27-omp-rec1",
+  "batch": 1,
+  "night": 2,
+  "replay_args": [
+    "--window",
+    "48000"
+  ],
+  "copy_needs": "none for the window (`--window` exists); a loop-guard flag if the copy computes it (today from the recording); o200k in `lib/`",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse"
+  ],
+  "requests_estimate": 220,
+  "recordings": []
+}

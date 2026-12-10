@@ -1,0 +1,14 @@
+{
+ "model": "kit.glm-5.3-flash",
+ "stream": false,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a context summarization assistant. Extract the most important information from conversations."
+  },
+  {
+   "role": "user",
+   "content": "You are a context summarization assistant.  The conversation below will be replaced by your summary, so it must carry everything needed to continue the task.\n\nWrite the summary under these exact section headings, omitting a section only if it has no content:\n\n## Intent\nThe user's overall goal and any standing constraints or preferences.\n\n## Key decisions\nChoices made and the reasoning, so they are not relitigated.\n\n## Artifacts\nFiles, paths, identifiers, commands, and APIs touched -- quote exact names.\n\n## Current state\nWhat is done and what is in progress right now.\n\n## Next steps\nThe immediate actions still required to finish the task.\n\n## Open questions\nUnresolved questions or blockers.\n\nFocus on results, not a replay of completed actions.  Respond ONLY with the summary -- no preamble, no markdown fences.\n\n<messages>\n<message role=\"user\">\nRead big.txt five times.\n</message>\n<message role=\"assistant\">\nReading chunk 1.\n</message>\n<message role=\"tool_call\" name=\"read_file\">\n{\"file_path\": \"big.txt\", \"start_line\": null, \"num_lines\": null}\n</message>\n<message role=\"tool_return\" name=\"read_file\">\ncontent='0000 cjbebhhh gdbhaggjahedjbfaaa iag dgaidhhidfd dheagi bc ebfigi deejhigjahdgg cfi fbh ibcigfhahaej\\n0001 jjg ccidadiidgifjfhe ijagiciidgahfjidighfgfaiijjfhjad cijcbiea bbahaedebjcfebcceic e ehfhhbaegf\\n0002 gdebeidjgadagcachi gid ihdi ag jf  gaecdaebbeecgjecaiajdjhcjiagdfbdj gjdhb geihafjgeacdfjcfgde \\n0003 bgif ihidbabcccidefjiefffbedjhcjibfagbgccfbjjgbjidjbefejibhebaeaj abgbaddjgcbhc dcbggieiehfbd f\\n0004 aaaejfhgfgbbfjhbedjih fecideddfbebhb j fdgeafcfjedfbijjjbddadgbeibba aefh[...]\n</message>\n</messages>\n\nAn anchored summary from earlier compaction is provided below in <previous-summary>. Update it using the conversation above: preserve still-true details, remove stale details, and merge in new facts.  Keep the same section structure.\n\n<previous-summary>\nSUMMARY 3: the user asked to read big.txt; it was read.\n</previous-summary>"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "host": "mouseion.invalid",
+ "accept-encoding": "gzip, deflate, br",
+ "connection": "keep-alive",
+ "accept": "application/json",
+ "content-type": "application/json",
+ "user-agent": "AsyncOpenAI/Python 3.66.0",
+ "x-stainless-lang": "python",
+ "x-stainless-package-version": "3.66.0",
+ "x-stainless-os": "Linux",
+ "x-stainless-arch": "x64",
+ "x-stainless-runtime": "CPython",
+ "x-stainless-runtime-version": "3.12.13",
+ "x-stainless-async": "async:asyncio",
+ "x-stainless-raw-response": "true",
+ "x-stainless-retry-count": "0",
+ "content-length": "1893"
+}

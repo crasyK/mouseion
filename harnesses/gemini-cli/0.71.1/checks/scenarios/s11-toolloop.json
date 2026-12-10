@@ -1,0 +1,115 @@
+{
+ "task": "Check a status repeatedly.",
+ "replies": [
+  {
+   "content": "Checking.",
+   "calls": [
+    {
+     "id": "call_r1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo same\", \"description\": \"Same.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Checking.",
+   "calls": [
+    {
+     "id": "call_r2",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo same\", \"description\": \"Same.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Checking.",
+   "calls": [
+    {
+     "id": "call_r3",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo same\", \"description\": \"Same.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Checking.",
+   "calls": [
+    {
+     "id": "call_r4",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo same\", \"description\": \"Same.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Checking.",
+   "calls": [
+    {
+     "id": "call_r5",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo same\", \"description\": \"Same.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Trying something else.",
+   "calls": [
+    {
+     "id": "call_r6",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo other\", \"description\": \"Run it.\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_q1",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo again\", \"description\": \"Again.\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_q2",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo again\", \"description\": \"Again.\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_q3",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo again\", \"description\": \"Again.\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_q4",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo again\", \"description\": \"Again.\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_q5",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"echo again\", \"description\": \"Again.\"}"
+    }
+   ]
+  },
+  {
+   "content": "Stopping."
+  }
+ ],
+ "timeout": 120,
+ "name": "s11-toolloop"
+}

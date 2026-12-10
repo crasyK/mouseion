@@ -1,0 +1,21 @@
+{
+  "description": "Call a connected action with its exact schema and account. Reuse known schemas; SEARCH_TOOLS {query,connectionId?} finds missing schemas and account IDs; it accepts no other arguments. Large catalogs include an index; query the exact tool name for an indexed tool’s full schema. Composio file inputs accept {workspaceFile,mimeType,name?}, up to 90 MB total; never use a workspace path or URL as s3key. Returned files have {workspaceFile,name,mimeType,size}. Read them locally; deliver with share_file.\n\nCodemode: `tools.apps(args)` resolves to a string.",
+  "input": {
+    "type": "object",
+    "required": [
+      "action",
+      "args"
+    ],
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "args": {
+        "type": "object",
+        "patternProperties": {
+          "^(.*)$": {}
+        }
+      }
+    }
+  }
+}

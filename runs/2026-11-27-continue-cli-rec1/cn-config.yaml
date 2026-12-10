@@ -1,0 +1,14 @@
+name: Mouseion KIT
+version: 1.0.0
+schema: v1
+models:
+  - name: __MODEL__
+    provider: openai
+    model: __MODEL__
+    apiBase: __BASE_URL__
+    apiKey: ${{ secrets.MOUSEION_PROXY_KEY }}
+    roles:
+      - chat
+    requestOptions:
+      extraBodyProperties:
+        reasoning_effort: high

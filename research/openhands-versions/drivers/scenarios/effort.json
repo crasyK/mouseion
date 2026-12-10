@@ -1,0 +1,9 @@
+{
+ "task": "Test task.",
+ "files": {},
+ "env": {
+  "LLM_REASONING_EFFORT": "high",
+  "LLM_CONFIG": "{\"api_mode\": \"chat\", \"capability_overrides\": {\"supports_reasoning_effort\": true}}"
+ },
+ "replies": {}
+}

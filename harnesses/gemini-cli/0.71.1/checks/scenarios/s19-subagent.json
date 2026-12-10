@@ -1,0 +1,66 @@
+{
+ "task": "Make a file, then have a sub-agent look around.",
+ "git": true,
+ "files": {
+  "notes.txt": "hello\n",
+  "src/main.py": "print('x')\n"
+ },
+ "replies": [
+  {
+   "reasoning": "First a file.",
+   "calls": [
+    {
+     "id": "call_s1",
+     "name": "write_file",
+     "arguments": "{\"file_path\": \"made.txt\", \"content\": \"made\\n\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Delegate.",
+   "content": "Delegating the survey.",
+   "calls": [
+    {
+     "id": "call_s2",
+     "name": "invoke_agent",
+     "arguments": "{\"agent_name\": \"generalist\", \"prompt\": \"List the files in the workspace and report them.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Sub-agent: look.",
+   "content": "Listing the workspace.",
+   "calls": [
+    {
+     "id": "call_s3",
+     "name": "run_shell_command",
+     "arguments": "{\"command\": \"ls\", \"description\": \"List files.\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Sub-agent: finish, wrongly.",
+   "calls": [
+    {
+     "id": "call_s4",
+     "name": "complete_task",
+     "arguments": "{\"result\": {}}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Sub-agent: finish.",
+   "calls": [
+    {
+     "id": "call_s5",
+     "name": "complete_task",
+     "arguments": "{\"result\": {\"response\": \"made.txt, notes.txt and src/main.py.\"}}"
+    }
+   ]
+  },
+  {
+   "content": "Done."
+  }
+ ],
+ "name": "s19-subagent"
+}

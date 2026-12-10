@@ -1,0 +1,49 @@
+{
+ "name": "s16-items",
+ "task": "Interleave.",
+ "replies": [
+  {
+   "deltas": [
+    [
+     "reasoning",
+     "first thought "
+    ],
+    [
+     "content",
+     "Some text. "
+    ],
+    [
+     "reasoning",
+     "second thought"
+    ],
+    [
+     "content",
+     "More text."
+    ],
+    {
+     "call": 0,
+     "id": "call_i1",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":"
+    },
+    {
+     "call": 0,
+     "arguments": "\"echo i1\"}"
+    },
+    {
+     "call": 1,
+     "id": "call_i2",
+     "name": "get_goal",
+     "arguments": "{}"
+    },
+    [
+     "content",
+     "After the calls."
+    ]
+   ]
+  },
+  {
+   "content": "Done."
+  }
+ ]
+}

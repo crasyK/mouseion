@@ -1,0 +1,27 @@
+# Aider 0.86.2 (https://github.com/Aider-AI/aider, tag v0.86.2, wheel sha256 64f6a0c6…2416e), Apache-2.0,
+# Copyright Paul Gauthier. Written by checks/build_yaml.py from Aider's own prompt sources (texts unchanged; Aider's
+# format fields as Fausth host values). Mouseion rebuild: NOTES.md.
+#
+# The commit-message request (GitRepo.get_commit_message, prompts.commit_system), launched by the `reply` hook after
+# every applied edit (spec §13.1). Its only user message is the turn as text (`\nUSER: …\n` per message of the
+# current turn) + "\n" + "# Diffs:\n" + `git diff HEAD -- <files>` (the host's). Not streamed. COMMIT_LANGUAGE is
+# "\n- Is written in <Language>." when Aider finds a language, else "". Aider asks the weak model, then the main
+# one if the answer is empty: here the same model, so a second identical request.
+spec: "harness/0.7.7"
+name: "aider-0.86.2-commit-message"
+host_values: [COMMIT_LANGUAGE]
+prompt: |
+  You are an expert software engineer that generates concise, one-line Git commit messages based on the provided diffs.
+  Review the provided context and diffs which are about to be committed to a git repo.
+  Review the diffs carefully.
+  Generate a one-line commit message for those changes.
+  The commit message should be structured as follows: <type>: <description>
+  Use these for <type>: fix, feat, build, chore, ci, docs, style, refactor, perf, test
+
+  Ensure the commit message:${COMMIT_LANGUAGE}
+  - Starts with the appropriate prefix.
+  - Is in the imperative mood (e.g., "add feature" not "added feature" or "adding feature").
+  - Does not exceed 72 characters.
+
+  Reply only with the one-line commit message, without any additional text, explanations, or line breaks.
+limits: { max_steps: 1, max_continues: 0 }

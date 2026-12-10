@@ -1,0 +1,21 @@
+[
+ {"label":"m1","reply":{"reasoning":"Look first.","content":"","tool_calls":[
+   {"id":"call_g1","name":"shell","arguments":"{\"command\": \"echo hi && ls\"}"},
+   {"id":"call_g2","name":"tree","arguments":"{\"path\": \".\"}"}],
+   "usage":{"prompt_tokens":9000,"completion_tokens":40,"total_tokens":9040}}},
+ {"label":"m2","reply":{"reasoning":"Write.","content":"","tool_calls":[
+   {"id":"call_g3","name":"write","arguments":"{\"path\": \"out.txt\", \"content\": \"hello\\n\"}"},
+   {"id":"call_g4","name":"edit","arguments":"{\"path\": \"a.txt\", \"before\": \"line two\", \"after\": \"line TWO\"}"}],
+   "usage":{"prompt_tokens":9400,"completion_tokens":30,"total_tokens":9430}}},
+ {"label":"m3","reply":{"reasoning":"Quirks.","content":"Checking.","tool_calls":[
+   {"id":"call_g5","name":"nosuchtool","arguments":"{\"x\": 1}"},
+   {"id":"call_g6","name":"shell","arguments":"{\"command\": \"echo out; echo err 1>&2; exit 3\""},
+   {"id":"call_g7","name":"shell","arguments":"{\"command\": 5}"},
+   {"id":"call_g8","name":"shell","arguments":"{\"command\": \"seq 1 20000\"}"},
+   {"id":"call_g9","name":"todo__todo_write","arguments":"{\"content\": \"- [ ] step one\"}"}],
+   "usage":{"prompt_tokens":9600,"completion_tokens":30,"total_tokens":9630}}},
+ {"label":"m4","reply":{"reasoning":"Done.","content":"Wrote hello to out.txt.","usage":{"prompt_tokens":9800,"completion_tokens":10,"total_tokens":9810}}},
+ {"label":"x5","reply":{"content":"extra five","usage":{"prompt_tokens":100,"completion_tokens":5,"total_tokens":105}}},
+ {"label":"x6","reply":{"content":"extra six","usage":{"prompt_tokens":100,"completion_tokens":5,"total_tokens":105}}},
+ {"label":"x7","reply":{"content":"extra seven","usage":{"prompt_tokens":100,"completion_tokens":5,"total_tokens":105}}}
+]

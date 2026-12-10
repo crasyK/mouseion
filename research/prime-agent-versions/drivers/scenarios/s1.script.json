@@ -1,0 +1,15 @@
+[
+ {"label":"m1","reply":{"reasoning":"Look first.","content":"","tool_calls":[
+   {"id":"call_p1","name":"python_repl","arguments":"{\"code\": \"print('hi')\\nx = 41\"}"},
+   {"id":"call_p2","name":"python_repl","arguments":"{\"code\": \"x + 1\"}"}],
+   "usage":{"prompt_tokens":9000,"completion_tokens":40,"total_tokens":9040}}},
+ {"label":"m2","reply":{"reasoning":"Shell.","content":"","tool_calls":[
+   {"id":"call_p3","name":"python_repl","arguments":"{\"code\": \"r = await bash('echo hi && ls')\\nprint(r)\"}"}],
+   "usage":{"prompt_tokens":9400,"completion_tokens":30,"total_tokens":9430}}},
+ {"label":"m3","reply":{"reasoning":"Write.","content":"","tool_calls":[
+   {"id":"call_p4","name":"python_repl","arguments":"{\"code\": \"open('out.txt','w').write('hello\\\\n')\"}"}],
+   "usage":{"prompt_tokens":9600,"completion_tokens":30,"total_tokens":9630}}},
+ {"label":"m4","reply":{"reasoning":"Done.","content":"Wrote hello to out.txt.","usage":{"prompt_tokens":9800,"completion_tokens":10,"total_tokens":9810}}},
+ {"label":"x5","reply":{"content":"extra five"}},
+ {"label":"x6","reply":{"content":"extra six"}}
+]

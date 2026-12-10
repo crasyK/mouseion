@@ -1,0 +1,13 @@
+{
+ "name": "s15-status404",
+ "task": "Say hi.\n",
+ "replies": [
+  {
+   "status": 404,
+   "error": "scripted 404"
+  },
+  {
+   "content": "hi"
+  }
+ ]
+}

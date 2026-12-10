@@ -1,0 +1,26 @@
+{
+  "name": "12-owner-chat",
+  "about": "The owner's two messages in one conversation: the note said with the first only (same day, nothing changed).",
+  "steps": [
+    {
+      "prompt": {
+        "session": "chat",
+        "prompt": "What can you tell me about yourself in one line?"
+      }
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    },
+    {
+      "prompt": {
+        "session": "chat",
+        "prompt": "Thanks. Now say it in five words."
+      }
+    },
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

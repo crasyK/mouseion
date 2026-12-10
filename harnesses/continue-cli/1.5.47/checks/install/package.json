@@ -1,0 +1,7 @@
+{
+  "name": "mouseion-cn",
+  "private": true,
+  "dependencies": {
+    "@continuedev/cli": "1.5.47"
+  }
+}

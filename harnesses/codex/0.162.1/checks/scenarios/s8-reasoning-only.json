@@ -1,0 +1,9 @@
+{
+ "name": "s8-reasoning-only",
+ "task": "Think only.",
+ "replies": [
+  {
+   "reasoning": "Only thinking, no answer."
+  }
+ ]
+}

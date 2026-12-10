@@ -1,0 +1,29 @@
+{
+  "entry": "cline/3.0.75",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/cline/3.0.75/run.ts",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08), not recorded yet: providers.json `providers[\"openai-compatible\"].settings.contextWindow: 40000` (shipped: unknown window → auto compaction off)",
+  "based_on": "2026-11-27-cline-rec1",
+  "batch": 2,
+  "night": 3,
+  "replay_args": [
+    "--context-window",
+    "40000"
+  ],
+  "copy_needs": "agentic compaction not built; a trigger hook and window flag; the internal message-JSON estimate",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse",
+    "qemu-startup"
+  ],
+  "requests_estimate": 260,
+  "recordings": []
+}

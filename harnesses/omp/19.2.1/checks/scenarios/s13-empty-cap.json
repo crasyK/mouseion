@@ -1,0 +1,27 @@
+{
+ "note": "Four empty stops: the fourth is past omp's cap of three and ends the run.",
+ "task": "Say hello.",
+ "replies": [
+  {
+   "content": [
+    " "
+   ]
+  },
+  {
+   "content": []
+  },
+  {
+   "content": [
+    "\n"
+   ]
+  },
+  {
+   "content": []
+  },
+  {
+   "content": [
+    "unused"
+   ]
+  }
+ ]
+}

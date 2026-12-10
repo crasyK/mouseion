@@ -1,0 +1,95 @@
+{
+ "name": "s2-parallel",
+ "task": "Write hello to out.txt\n",
+ "files": {
+  "a.txt": "line one\nline two\nline three\n",
+  "notes.txt": "some notes\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Look first.",
+   "calls": [
+    {
+     "id": "call_g1",
+     "name": "shell",
+     "arguments": "{\"command\": \"echo hi && ls\"}"
+    },
+    {
+     "id": "call_g2",
+     "name": "tree",
+     "arguments": "{\"path\": \".\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 40,
+    "total_tokens": 9040
+   }
+  },
+  {
+   "reasoning": "Write.",
+   "calls": [
+    {
+     "id": "call_g3",
+     "name": "write",
+     "arguments": "{\"path\": \"out.txt\", \"content\": \"hello\\n\"}"
+    },
+    {
+     "id": "call_g4",
+     "name": "edit",
+     "arguments": "{\"path\": \"a.txt\", \"before\": \"line two\", \"after\": \"line TWO\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9400,
+    "completion_tokens": 30,
+    "total_tokens": 9430
+   }
+  },
+  {
+   "reasoning": "Quirks.",
+   "content": "Checking.",
+   "calls": [
+    {
+     "id": "call_g5",
+     "name": "nosuchtool",
+     "arguments": "{\"x\": 1}"
+    },
+    {
+     "id": "call_g6",
+     "name": "shell",
+     "arguments": "{\"command\": \"echo out; echo err 1>&2; exit 3\""
+    },
+    {
+     "id": "call_g7",
+     "name": "shell",
+     "arguments": "{\"command\": 5}"
+    },
+    {
+     "id": "call_g8",
+     "name": "shell",
+     "arguments": "{\"command\": \"seq 1 20000\"}"
+    },
+    {
+     "id": "call_g9",
+     "name": "todo__todo_write",
+     "arguments": "{\"content\": \"- [ ] step one\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9600,
+    "completion_tokens": 30,
+    "total_tokens": 9630
+   }
+  },
+  {
+   "reasoning": "Done.",
+   "content": "Wrote hello to out.txt.",
+   "usage": {
+    "prompt_tokens": 9800,
+    "completion_tokens": 10,
+    "total_tokens": 9810
+   }
+  }
+ ]
+}

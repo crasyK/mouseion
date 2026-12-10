@@ -1,0 +1,1 @@
+2026-11-25 19:29:16,346 scratch prune: process check failed (ModuleNotFoundError: "No module named 'psutil'"), nothing deleted this pass

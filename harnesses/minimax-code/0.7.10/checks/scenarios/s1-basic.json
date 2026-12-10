@@ -1,0 +1,17 @@
+{
+ "note": "A plain run: reasoning and text, a read with spaced arguments in the model's key order, a bash call, a write, an edit, an unknown tool and truncated arguments (repaired by the stream parser), then a final answer.",
+ "task": "Create hello.txt containing the word hello, then show notes.txt.",
+ "files": {"notes.txt": "first line\nsecond line\n"},
+ "replies": [
+  {"reasoning": ["I should look ", "at the notes first."], "content": ["Let me look."],
+   "calls": [{"id": "call_r1", "name": "read", "args": ["{\"limit\": 5, ", "\"path\": \"notes.txt\"}"]}]},
+  {"reasoning": ["Run a command."],
+   "calls": [{"id": "call_b1", "name": "bash", "args": "{\"command\": \"echo hi #K:b1\", \"description\": \"Say hi\"}"}]},
+  {"calls": [{"id": "call_w1", "name": "write", "args": "{\"path\": \"hello.txt\", \"content\": \"hello\\n\"}"},
+             {"id": "call_e1", "name": "edit", "args": "{\"file_path\": \"notes.txt\", \"old_string\": \"second\", \"new_string\": \"2nd ü\"}"}]},
+  {"reasoning": ["Two odd calls."],
+   "calls": [{"id": "call_g1", "name": "Glob", "args": "{\"pattern\": \"*.txt\"}"},
+             {"id": "call_r2", "name": "read", "args": "{\"path\": \"missing.txt\""}]},
+  {"reasoning": ["Done."], "content": ["Created hello.txt with ", "the word hello."]}
+ ]
+}

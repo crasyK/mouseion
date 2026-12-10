@@ -1,0 +1,143 @@
+id	entry	stratum	rule_category	lines	path	judged	note
+0	aide	loop	agent	157	aide:aide/journal.py	loop	
+1	aide	loop	provider	62	aide:aide/backend/__init__.py	loop	
+2	aide	loop	provider	121	aide:aide/backend/backend_gemini.py	loop	
+3	aide	loop	provider	69	aide:aide/backend/backend_openrouter.py	loop	
+4	aide	rest	util	59	aide:aide/utils/metric.py	loop	metric comparisons drive the tree search
+5	aide	rest	config	81	aide:aide/utils/__init__.py	other	
+6	aide	rest	ui	532	aide:aide/webui/app.py	other	
+7	aide	rest	config	144	aide:aide/utils/config.py	other	
+8	browser-use	loop	agent	1284	browser-use:browser_use/agent/loop.py	loop	
+9	browser-use	loop	provider	520	browser-use:browser_use/llm/__init__.py	loop	
+10	browser-use	loop	agent	1008	browser-use:browser_use/agent/service.py	loop	
+11	browser-use	loop	side	243	browser-use:browser_use/agent/judge.py	loop	
+12	browser-use	rest	connector	1018	browser-use:browser_use/mcp/cli_mcp.py	other	
+13	browser-use	rest	tool	549	browser-use:browser_use/repl/session.py	tool	the python tool: runs the cell, makes the result text
+14	browser-use	rest	other	558	browser-use:browser_use/legacy.py	other	
+15	browser-use	rest	telemetry	569	browser-use:browser_use/telemetry/service.py	other	
+16	pine	loop	agent	8104	pine:src/agents.ts	loop	
+17	pine	loop	tooldef	995	pine:src/catalogue.ts	loop	
+18	pine	loop	provider	680	pine:src/models.ts	loop	
+19	pine	loop	agent	366	pine:src/goals.ts	loop	
+20	pine	rest	tool	205	pine:src/sandbox-fs.ts	tool	file tools inside the sandbox
+21	pine	rest	connector	1234	pine:mcp/browser.ts	other	
+22	pine	rest	connector	325	pine:src/sources/feed.ts	other	
+23	pine	rest	storage	994	pine:src/design-store.ts	other	
+24	open-deep-research	loop	agent	605	open-deep-research:src/open_deep_research/deep_researcher.py	loop	
+25	open-deep-research	loop	tooldef	759	open-deep-research:src/open_deep_research/utils.py	loop	
+26	open-deep-research	loop	prompt	288	open-deep-research:src/open_deep_research/prompts.py	loop	
+27	open-deep-research	loop	agent	73	open-deep-research:src/open_deep_research/state.py	loop	
+28	open-deep-research	rest	auth	124	open-deep-research:src/security/auth.py	other	
+29	open-deep-research	rest	config	239	open-deep-research:src/open_deep_research/configuration.py	other	
+30	nod	loop	provider	1682	nod:src/providers/pi/models.ts	loop	
+31	nod	loop	side	379	nod:src/providers/pi/memory-curator.ts	loop	
+32	nod	loop	agent	1524	nod:src/providers/pi/index.ts	loop	
+33	nod	loop	agent	111	nod:src/server/agent-reactions.ts	other	emoji reactions on messages, stored
+34	nod	rest	server	3184	nod:src/server/composition.ts	other	
+35	nod	rest	server	230	nod:src/server/app-reads.ts	other	
+36	nod	rest	ui	264	nod:src/web/lib/date-format.ts	other	
+37	nod	rest	pack	474	nod:deployment/self-host/check.mjs	other	
+38	pr-agent	loop	context	771	pr-agent:pr_agent/algo/token_budget.py	loop	
+39	pr-agent	loop	context	690	pr-agent:pr_agent/algo/repo_context.py	loop	
+40	pr-agent	loop	provider	3948	pr-agent:pr_agent/algo/ai_handlers/litellm_ai_handler.py	loop	
+41	pr-agent	loop	agent	514	pr-agent:pr_agent/agent/pr_agent.py	other	command dispatch and publishing comments
+42	pr-agent	rest	connector	320	pr-agent:pr_agent/git_providers/local_git_provider.py	other	
+43	pr-agent	rest	connector	1519	pr-agent:pr_agent/git_providers/gitea_provider.py	other	
+44	pr-agent	rest	connector	230	pr-agent:pr_agent/algo/comment_identity.py	other	
+45	pr-agent	rest	ui	16	pr-agent:pr_agent/algo/markdown_span.py	other	
+46	little-coder	loop	prompt	149	little-coder:.pi/extensions/knowledge-inject/index.ts	loop	
+47	little-coder	loop	agent	156	little-coder:.pi/extensions/subagent/tracker.ts	other	an animated status panel (UI)
+48	little-coder	loop	context	449	little-coder:.pi/extensions/context-watchdog/index.ts	loop	
+49	little-coder	loop	agent	487	little-coder:.pi/extensions/subagent/spawn.ts	loop	
+50	little-coder	rest	pack	68	little-coder:.pi/extensions/update-notice/index.ts	other	
+51	little-coder	rest	sandbox	497	little-coder:.pi/extensions/bg-shell/index.ts	tool	background shell jobs
+52	little-coder	rest	tool	144	little-coder:.pi/extensions/shell-session/index.ts	tool	the shell-session tools
+53	little-coder	rest	pack	233	little-coder:bin/update-check.mjs	other	
+54	vanna	loop	provider	69	vanna:src/vanna/legacy/bedrock/bedrock_converse.py	loop	
+55	vanna	loop	agent	1729	vanna:src/vanna/legacy/base/base.py	loop	
+56	vanna	loop	prompt	74	vanna:src/vanna/core/enhancer/base.py	loop	
+57	vanna	loop	agent	1227	vanna:src/vanna/core/agent/agent.py	loop	
+58	vanna	rest	connector	167	vanna:src/vanna/legacy/opensearch/opensearch_vector_semantic.py	other	
+59	vanna	rest	connector	383	vanna:src/vanna/legacy/adapter.py	other	
+60	vanna	rest	ui	124	vanna:src/vanna/core/rich_component.py	other	
+61	vanna	rest	connector	225	vanna:src/vanna/legacy/google/bigquery_vector.py	other	
+62	agentlab	loop	agent	22	agentlab:src/agentlab/agents/tapeagent/experiments/run_gaia.py	other	an experiment launch script
+63	agentlab	loop	provider	629	agentlab:src/agentlab/llm/chat_api.py	loop	
+64	agentlab	loop	prompt	220	agentlab:src/agentlab/agents/generic_agent/generic_agent_prompt.py	loop	
+65	agentlab	loop	agent	392	agentlab:src/agentlab/agents/hint_use_agent/agent_configs.py	loop	
+66	agentlab	rest	other	182	agentlab:src/agentlab/experiments/launch_exp.py	other	
+67	agentlab	rest	telemetry	338	agentlab:src/agentlab/llm/tracking.py	other	
+68	agentlab	rest	ui	1209	agentlab:src/agentlab/analyze/agent_xray.py	other	
+69	agentlab	rest	ui	696	agentlab:src/agentlab/analyze/inspect_results.py	other	
+70	stagehand	loop	provider	254	stagehand:packages/extension/llm/aiSdkClient.ts	loop	
+71	stagehand	loop	prompt	280	stagehand:packages/extension/prompt.ts	loop	
+72	stagehand	loop	agent	176	stagehand:packages/extension/services/observeService.ts	loop	
+73	stagehand	loop	agent	528	stagehand:packages/extension/handlers/handlerUtils/actHandlerUtils.ts	tool	performs the chosen action on the page
+74	stagehand	rest	connector	1002	stagehand:packages/extension/understudy/context.ts	other	
+75	stagehand	rest	connector	2290	stagehand:packages/extension/understudy/page.ts	other	
+76	stagehand	rest	server	536	stagehand:packages/extension/rpcRouter.ts	other	
+77	stagehand	rest	connector	101	stagehand:packages/extension/logger.ts	other	
+78	gpt-researcher	loop	agent	188	gpt-researcher:gpt_researcher/actions/query_processing.py	loop	
+79	gpt-researcher	loop	agent	1064	gpt-researcher:gpt_researcher/skills/researcher.py	loop	
+80	gpt-researcher	loop	provider	194	gpt-researcher:gpt_researcher/utils/llm.py	loop	
+81	gpt-researcher	loop	prompt	739	gpt-researcher:gpt_researcher/prompts.py	loop	
+82	gpt-researcher	rest	connector	131	gpt-researcher:gpt_researcher/retrievers/exa/exa.py	other	
+83	gpt-researcher	rest	connector	644	gpt-researcher:gpt_researcher/skills/image_generator.py	other	
+84	gpt-researcher	rest	connector	115	gpt-researcher:gpt_researcher/retrievers/crw/crw.py	other	
+85	gpt-researcher	rest	connector	102	gpt-researcher:gpt_researcher/retrievers/bing/bing.py	other	
+86	storm	loop	provider	1071	storm:knowledge_storm/lm.py	loop	
+87	storm	loop	agent	149	storm:knowledge_storm/collaborative_storm/modules/grounded_question_answering.py	loop	
+88	storm	loop	agent	384	storm:knowledge_storm/collaborative_storm/modules/information_insertion_module.py	loop	
+89	storm	loop	agent	214	storm:knowledge_storm/collaborative_storm/modules/collaborative_storm_utils.py	loop	formats search results and citations for prompts
+90	storm	rest	util	674	storm:knowledge_storm/utils.py	other	
+91	storm	rest	connector	1063	storm:knowledge_storm/rm.py	other	
+92	storm	rest	ui	82	storm:knowledge_storm/collaborative_storm/modules/callback.py	other	
+93	storm	rest	telemetry	184	storm:knowledge_storm/logging_wrapper.py	other	
+94	dr-tulu2	loop	agent	618	dr-tulu2:drtulu2-client/drtulu2/environment.py	loop	
+95	dr-tulu2	loop	prompt	3	dr-tulu2:drtulu2-client/drtulu2/configs/experiments/general-web/prompts/search-description.txt	loop	
+96	dr-tulu2	loop	prompt	60	dr-tulu2:drtulu2-client/drtulu2/prompts/seal0.txt	loop	
+97	dr-tulu2	loop	provider	17	dr-tulu2:drtulu2-client/launch_model.sh	other	starts a vLLM server
+98	dr-tulu2	rest	other	64	dr-tulu2:drtulu2-client/drtulu2/training/data.py	other	
+99	dr-tulu2	rest	pack	11	dr-tulu2:drtulu2-client/quickstart_docker.sh	other	
+100	dr-tulu2	rest	other	46	dr-tulu2:drtulu2-client/drtulu2/training/environment.py	other	
+101	dr-tulu2	rest	other	180	dr-tulu2:drtulu2-client/drtulu2/training/rubric_judging.py	other	
+102	chatdev	loop	agent	743	chatdev:workflow/graph.py	loop	
+103	chatdev	loop	agent	1182	chatdev:runtime/node/executor/agent_executor.py	loop	
+104	chatdev	loop	agent	258	chatdev:entity/configs/edge/edge_condition.py	loop	
+105	chatdev	loop	context	263	chatdev:runtime/node/agent/memory/memory_base.py	loop	
+106	chatdev	rest	config	232	chatdev:schema_registry/registry.py	other	
+107	chatdev	rest	ui	3056	chatdev:frontend/src/pages/LaunchView.vue	other	
+108	chatdev	rest	ui	2442	chatdev:frontend/src/components/FormGenerator.vue	other	
+109	chatdev	rest	ui	610	chatdev:frontend/src/components/WorkflowEdge.vue	other	
+110	prospero	loop	agent	29131	prospero:src/engine.cpp	loop	
+111	prospero	loop	context	735	prospero:src/compact.cpp	loop	
+112	prospero	loop	prompt	350	prospero:src/instructions.cpp	loop	
+113	prospero	loop	agent	1433	prospero:src/hostlink.cpp	other	transport to subagents on other hosts
+114	prospero	rest	ui	3247	prospero:src/term.cpp	other	
+115	prospero	rest	ui	7657	prospero:ariel/ariel.c	other	
+116	prospero	rest	ui	19450	prospero:src/ui.cpp	other	
+117	prospero	rest	config	1223	prospero:src/cli.cpp	other	
+126	rd-agent	loop	agent	958	rd-agent:rdagent/components/coder/CoSTEER/knowledge_management.py	loop	the knowledge base queried into the coder prompts
+127	rd-agent	loop	agent	106	rd-agent:rdagent/scenarios/kaggle/experiment/templates/forest-cover-type-prediction/train_past.py	other	a Kaggle task template (the code the experiment starts from)
+128	rd-agent	loop	prompt	274	rd-agent:rdagent/scenarios/finetune/proposal/prompts.yaml	loop	
+129	rd-agent	loop	prompt	267	rd-agent:rdagent/scenarios/qlib/prompts.yaml	loop	
+130	rd-agent	rest	ui	603	rd-agent:rdagent/app/finetune/llm/ui/components.py	other	UI
+131	rd-agent	rest	sandbox	1352	rd-agent:rdagent/utils/env.py	other	Docker and conda runners
+132	rd-agent	rest	ui	521	rd-agent:rdagent/log/ui/web.py	other	
+133	rd-agent	rest	ui	350	rd-agent:rdagent/log/ui/qlib_report_figure.py	other	
+134	deerflow	loop	agent	208	deerflow:backend/packages/harness/deerflow/agents/middlewares/safety_termination_detectors.py	loop	end rule from the reply (content filter, refusal)
+135	deerflow	loop	context	1053	deerflow:backend/packages/harness/deerflow/agents/memory/manager.py	loop	the memory interface (model-updated memory in the prompt)
+136	deerflow	loop	agent	535	deerflow:backend/packages/harness/deerflow/agents/middlewares/sandbox_audit_middleware.py	other	bash command safety audit (a permission check)
+137	deerflow	loop	context	358	deerflow:backend/packages/harness/deerflow/agents/memory/backends/mem0/mem0_manager.py	other	a storage backend for the memory
+138	deerflow	rest	util	70	deerflow:backend/packages/harness/deerflow/constants.py	other	
+139	deerflow	rest	skill	207	deerflow:skills/public/data-analysis/SKILL.md	other	a skill (read on demand)
+140	deerflow	rest	core	187	deerflow:backend/packages/harness/deerflow/runtime/stream_bridge/memory.py	other	
+141	deerflow	rest	core	28	deerflow:backend/packages/harness/deerflow/runtime/stream_bridge/__init__.py	other	
+142	dbgpt	loop	agent	78	dbgpt:packages/dbgpt-serve/src/dbgpt_serve/agent/agents/expand/actions/app_link_action.py	loop	an agent action
+143	dbgpt	loop	agent	357	dbgpt:packages/dbgpt-serve/src/dbgpt_serve/agent/hub/plugin_hub.py	other	plugin installation from git
+144	dbgpt	loop	provider	234	dbgpt:packages/dbgpt-core/src/dbgpt/model/proxy/llms/aimlapi.py	loop	
+145	dbgpt	loop	agent	386	dbgpt:packages/dbgpt-core/src/dbgpt/agent/core/plan/awel/agent_operator.py	loop	agents as workflow operators
+146	dbgpt	rest	ui	97	dbgpt:web/next.config.js	other	
+147	dbgpt	rest	core	524	dbgpt:packages/dbgpt-core/src/dbgpt/core/interface/operators/message_operator.py	loop	loads the conversation history into the model messages
+148	dbgpt	rest	tool	3964	dbgpt:packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/tools/html_interpreter.py	tool	the report tool: checks the model HTML and renders it
+149	dbgpt	rest	core	95	dbgpt:packages/dbgpt-core/src/dbgpt/core/interface/cache.py	other	

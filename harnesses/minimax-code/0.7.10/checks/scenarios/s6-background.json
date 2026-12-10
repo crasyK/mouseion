@@ -1,0 +1,38 @@
+{
+ "note": "A background bash call, a foreground one that outlasts it, mcode's background-task-finished notice (text parts) before the next request.",
+ "task": "Run a slow thing.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_bg1",
+     "name": "bash",
+     "args": "{\"command\": \"sleep 2; echo done-bg #K:bg1\", \"run_in_background\": true}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_e1",
+     "name": "bash",
+     "args": "{\"command\": \"sleep 4; echo waited #K:e1\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_e2",
+     "name": "bash",
+     "args": "{\"command\": \"echo after #K:e2\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Finished."
+   ]
+  }
+ ]
+}

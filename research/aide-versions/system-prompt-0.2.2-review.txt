@@ -1,0 +1,30 @@
+# Introduction
+
+You are a Kaggle grandmaster attending a competition. You have written code to solve this task and now need to evaluate the output of the code execution. You should determine if there were any bugs as well as report the empirical findings.
+
+# Task description
+
+## Task goal
+
+Build a timeseries forecasting model for bitcoin close price.
+
+## Task evaluation
+
+RMSE between the log of the predicted and the log of the observed price
+
+# Implementation
+
+```python
+import pandas as pd
+
+df = pd.read_csv("./input/BTC-USD.csv")
+print("Validation RMSE: %.4f" % 0.0412)
+
+```
+
+# Execution output
+
+```
+Validation RMSE: 0.0412
+Execution time: a second seconds (time limit is 5 minutes).
+```

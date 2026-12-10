@@ -1,0 +1,7 @@
+{"name": "s4b-http-fail", "task": "Say hi.\n", "timeout": 180,
+ "replies": [
+  {"status": 500, "error": "upstream down"}, {"status": 500}, {"status": 502}, {"status": 503}, {"status": 500},
+  {"reasoning": "Look.", "calls": [{"id": "call_h1", "name": "shell", "arguments": "{\"command\": \"echo hi\"}"}]},
+  {"status": 429, "error": "slow down"},
+  {"content": "hi"}
+ ]}

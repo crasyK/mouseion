@@ -1,0 +1,27 @@
+{
+ "note": "Three empty replies in a row: the empty-response middleware's attempts run out and the run fails.",
+ "task": "Say something.",
+ "replies": [
+  {
+   "content": []
+  },
+  {
+   "content": []
+  },
+  {
+   "content": []
+  },
+  {
+   "content": []
+  },
+  {
+   "content": []
+  },
+  {
+   "content": []
+  },
+  {
+   "content": []
+  }
+ ]
+}

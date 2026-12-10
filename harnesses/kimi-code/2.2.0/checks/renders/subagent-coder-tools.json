@@ -1,0 +1,1 @@
+["Bash", "CronCreate", "CronDelete", "CronList", "Edit", "EnterPlanMode", "ExitPlanMode", "FetchURL", "Glob", "Grep", "Read", "ReadMediaFile", "Skill", "TaskList", "TaskOutput", "TaskStop", "TodoList", "WaitFor", "Write"]

@@ -1,0 +1,8 @@
+{
+  "task": "Remember a fact.",
+  "replies": [
+    {"content": ["Writing memory."], "calls": [{"id": "chatcmpl-tool-y000000000000001", "name": "write", "args": "{\"path\": \"MEMORY.md\", \"content\": \"# Memory\\n\\n- The answer is 42.\\n\"}"}]},
+    {"content": ["Waiting."], "calls": [{"id": "chatcmpl-tool-y000000000000002", "name": "exec", "args": "{\"command\": \"sleep 4; cat MEMORY.md\"}"}]},
+    {"content": ["Saved."]}
+  ]
+}

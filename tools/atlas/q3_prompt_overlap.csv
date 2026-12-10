@@ -1,0 +1,26 @@
+harness,phrases,found_in_any_other_pct,found_in_3plus_others_pct,tools
+Aider,170,0.6,0.0,0
+Cline,710,1.5,0.6,4
+Code Puppy,596,0.2,0.2,17
+Codex,3089,8.2,0.1,7
+Continue CLI,202,18.8,2.0,11
+Gemini CLI,4630,7.5,0.1,15
+Goose,617,0.8,0.2,8
+Hermes,1855,0.7,0.2,19
+Kilo,2188,5.0,0.4,23
+Kimi Code,1501,1.3,0.2,26
+MiMo Code,48,0.0,0.0,1
+MiniMax Code,3150,9.3,0.3,19
+Mistral Vibe,2940,1.0,0.0,10
+OpenClaw,5927,1.1,0.1,13
+OpenCode,1123,3.9,0.3,13
+OpenHands SDK,2357,0.6,0.0,4
+Prime Agent,4396,1.4,0.1,1
+Qwen Code,5335,6.9,0.1,10
+SWE-agent,10,100.0,0.0,3
+Trae Agent,597,0.2,0.2,4
+dsh,393,1.8,0.8,23
+fx,1388,0.9,0.3,14
+mini-swe-agent,7,100.0,0.0,1
+omp,2021,0.4,0.1,11
+pi,324,2.2,0.3,4

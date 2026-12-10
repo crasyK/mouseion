@@ -1,0 +1,77 @@
+{
+  "entry": "mini-swe-agent/2.4.6",
+  "runner": [
+    ".venv/bin/python",
+    "harnesses/mini-swe-agent/2.4.6/run.py",
+    "replay"
+  ],
+  "note": "mini-swe-agent run 1 (+ the fix-git smoke recording fix-git__LHfLoRp)",
+  "recordings": [
+    {
+      "recording": "cobol-modernization__NfEwU3z",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "constraints-scheduling__ypYGv74",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "fix-git__LHfLoRp",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "fix-git__NdaLisy",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "log-summary-date-ranges__DtDhc6j",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "nginx-request-logging__d2Ay4sb",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "openssl-selfsigned-cert__3cusMJw",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "overfull-hbox__yfLD7bt",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "polyglot-c-py__QqEfj7z",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "regex-log__5WCXj26",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    },
+    {
+      "recording": "sqlite-db-truncate__kqCVXHk",
+      "args": [],
+      "expect": "TOKEN-IDENTICAL",
+      "expect_wire": "WIRE-IDENTICAL"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+ "note": "Window 64000: usage steps 42k, 44k, 50k, 52k, 53k, then 20k. Speculative handoffs run in the background from 41,664 (threshold minus lead); a blocking one past the threshold.",
+ "task": "Count to six with echo.",
+ "window": 64000,
+ "replies": [
+  {"reasoning": ["one"], "calls": [{"id": "call_s1", "name": "bash", "args": "{\"command\": \"echo one\"}"}], "usage": {"prompt_tokens": 42000, "completion_tokens": 40}},
+  {"reasoning": ["two"], "calls": [{"id": "call_s2", "name": "bash", "args": "{\"command\": \"echo two\"}"}], "usage": {"prompt_tokens": 44000, "completion_tokens": 40}},
+  {"reasoning": ["three"], "calls": [{"id": "call_s3", "name": "bash", "args": "{\"command\": \"echo three\"}"}], "usage": {"prompt_tokens": 50000, "completion_tokens": 40}},
+  {"reasoning": ["four"], "calls": [{"id": "call_s4", "name": "bash", "args": "{\"command\": \"echo four\"}"}], "usage": {"prompt_tokens": 52000, "completion_tokens": 40}},
+  {"reasoning": ["five"], "calls": [{"id": "call_s5", "name": "bash", "args": "{\"command\": \"echo five\"}"}], "usage": {"prompt_tokens": 53000, "completion_tokens": 40}},
+  {"reasoning": ["six"], "calls": [{"id": "call_s6", "name": "bash", "args": "{\"command\": \"echo six\"}"}], "usage": {"prompt_tokens": 20000, "completion_tokens": 40}},
+  {"reasoning": ["done"], "content": ["Done."], "usage": {"prompt_tokens": 20100, "completion_tokens": 5}},
+  {"content": ["Done again."]}
+ ],
+ "handoff": [
+  {"reasoning": ["r"], "content": ["## Goal\nSpeculative summary A."], "usage": {"prompt_tokens": 42000, "completion_tokens": 20}},
+  {"reasoning": ["r"], "content": ["## Goal\nSpeculative summary B."], "usage": {"prompt_tokens": 44000, "completion_tokens": 20}},
+  {"reasoning": ["r"], "content": ["## Goal\nSummary C."], "usage": {"prompt_tokens": 50000, "completion_tokens": 20}},
+  {"reasoning": ["r"], "content": ["## Goal\nSummary D."], "usage": {"prompt_tokens": 52000, "completion_tokens": 20}},
+  {"reasoning": ["r"], "content": ["## Goal\nSummary E."], "usage": {"prompt_tokens": 20000, "completion_tokens": 20}}
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "entry": "hermes/0.22.6",
+  "runner": [
+    ".venv/bin/python",
+    "harnesses/hermes/0.22.6/run.py",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08), not recorded yet: config.yaml `custom_providers[0].models.kit.glm-5.3-flash.context_length: 64000` and `compression.threshold_tokens: 40000` (shipped: catalogue 1,310,720 → 655,360)",
+  "based_on": "2026-11-25-hermes-rec1",
+  "batch": 2,
+  "night": 3,
+  "replay_args": [
+    "--context-length",
+    "64000",
+    "--threshold-tokens",
+    "40000"
+  ],
+  "copy_needs": "compaction not built (gap 7); window and threshold flags; the configured window skips the /models lookups",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse"
+  ],
+  "requests_estimate": 250,
+  "recordings": []
+}

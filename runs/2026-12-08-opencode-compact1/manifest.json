@@ -1,0 +1,28 @@
+{
+  "entry": "opencode/2.2.7",
+  "runner": [
+    "node",
+    "--import",
+    "tsx",
+    "harnesses/opencode/2.2.7/run.ts",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08), not recorded yet: opencode.json `compaction: {buffer: 160000}` (shipped: window 200,000 − 30,000 → 170,000; now 40,000)",
+  "based_on": "2026-11-26-opencode-rec1",
+  "batch": 1,
+  "night": 2,
+  "replay_args": [
+    "--compaction-buffer",
+    "160000"
+  ],
+  "copy_needs": "`when` → `{window: 1, less: 160000}` via a flag (harness.yaml:71)",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "path-tracing-reverse"
+  ],
+  "requests_estimate": 220,
+  "recordings": []
+}

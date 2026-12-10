@@ -1,0 +1,18 @@
+{
+ "note": "AskQuestion in a headless run: nothing answers, Node runs out of work, cn exits 0 after one request.",
+ "task": "Ask me something.",
+ "replies": [
+  {
+   "content": [
+    "I need to ask."
+   ],
+   "calls": [
+    {
+     "id": "call_q1",
+     "name": "AskQuestion",
+     "args": "{\"question\": \"Which file?\", \"options\": [\"a\", \"b\"]}"
+    }
+   ]
+  }
+ ]
+}

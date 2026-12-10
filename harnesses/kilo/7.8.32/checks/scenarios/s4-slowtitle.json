@@ -1,0 +1,32 @@
+{
+ "name": "s4-slowtitle",
+ "task": "Count the lines in notes.txt and report. This task text is padded so that it is longer than two hundred characters, as Terminal-Bench tasks are, which matters for when the title is made by the harness.",
+ "files": {
+  "notes.txt": "a\nb\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Look.",
+   "calls": [
+    {
+     "id": "chatcmpl-tool-s1",
+     "name": "bash",
+     "arguments": "{\"command\": \"wc -l notes.txt\", \"description\": \"count\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "Done.",
+   "content": "2 lines."
+  }
+ ],
+ "title": [
+  {
+   "delay": 8,
+   "content": "Slow synthetic title"
+  }
+ ],
+ "env": {
+  "KILO_TELEMETRY_LEVEL": null
+ }
+}

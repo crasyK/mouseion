@@ -1,0 +1,12 @@
+{
+  "task": "Use a subagent that runs a command, in a git repo with AGENTS.md.",
+  "git": true,
+  "files": {"AGENTS.md": "# Notes\nRun make test before finishing.\n", "src/a.py": "x = 1\n", "b.txt": "b\n", ".hidden/c": "c\n"},
+  "replies": [
+    {"reasoning": ["Delegate it."], "calls": [{"id": "chatcmpl-tool-h000000000000001", "name": "Agent", "args": "{\"description\": \"inspect\", \"prompt\": \"Run the listing and report what you see.\", \"subagent_type\": \"coder\"}"}]},
+    {"reasoning": ["Sub: run ls."], "content": ["Listing."], "calls": [{"id": "chatcmpl-tool-h000000000000002", "name": "Bash", "args": "{\"command\": \"ls #K:h1\"}"}]},
+    {"reasoning": ["Sub: answer."], "content": ["I saw AGENTS.md, b.txt and src."]},
+    {"reasoning": ["Parent: finish."], "content": ["Done."]}
+  ],
+  "bash": {"h1": {"stdout": "AGENTS.md\nb.txt\nsrc\n", "code": 0}}
+}

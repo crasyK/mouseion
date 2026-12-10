@@ -1,0 +1,26 @@
+{
+ "note": "A stream that breaks after some text (an error frame, type server_error): cn's backoff sends the request again (retry count 0) and the text already streamed stays in the reply, in front of the new attempt's.",
+ "task": "Check it.",
+ "replies": [
+  {
+   "raw": "data: {\"id\":\"chatcmpl-x\",\"object\":\"chat.completion.chunk\",\"created\":1795700000,\"model\":\"kit.glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}\n\n\ndata: {\"id\":\"chatcmpl-x\",\"object\":\"chat.completion.chunk\",\"created\":1795700000,\"model\":\"kit.glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Let me \"}}]}\n\n\ndata: {\"error\":{\"message\":\"upstream overloaded\",\"type\":\"server_error\"}}\n\n\n"
+  },
+  {
+   "content": [
+    "check."
+   ],
+   "calls": [
+    {
+     "id": "call_r1",
+     "name": "Bash",
+     "args": "{\"command\": \"echo checked #K:r1\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Checked."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "note": "An overflow on the very first request (with a long AGENTS.md: the task and the reminder are summarised, the runtime context stays); later an overflow right after a repeat-tool reminder (only the reminder stays, the snapshot is sent again).",
+ "task": "Repeat yourself.",
+ "files": {
+  "AGENTS.md": "Rules.\n- Rule 0: keep the build green and the tests fast.\n- Rule 1: keep the build green and the tests fast.\n- Rule 2: keep the build green and the tests fast.\n- Rule 3: keep the build green and the tests fast.\n- Rule 4: keep the build green and the tests fast.\n- Rule 5: keep the build green and the tests fast.\n- Rule 6: keep the build green and the tests fast.\n- Rule 7: keep the build green and the tests fast.\n- Rule 8: keep the build green and the tests fast.\n- Rule 9: keep the build green and the tests fast.\n- Rule 10: keep the build green and the tests fast.\n- Rule 11: keep the build green and the tests fast.\n- Rule 12: keep the build green and the tests fast.\n- Rule 13: keep the build green and the tests fast.\n- Rule 14: keep the build green and the tests fast.\n- Rule 15: keep the build green and the tests fast.\n- Rule 16: keep the build green and the tests fast.\n- Rule 17: keep the build green and the tests fast.\n- Rule 18: keep the build green and the tests fast.\n- Rule 19: keep the build green and the tests fast.\n- Rule 20: keep the build green and the tests fast.\n- Rule 21: keep the build green and the tests fast.\n- Rule 22: keep the build green and the tests fast.\n- Rule 23: keep the build green and the tests fast.\n- Rule 24: keep the build green and the tests fast.\n- Rule 25: keep the build green and the tests fast.\n- Rule 26: keep the build green and the tests fast.\n- Rule 27: keep the build green and the tests fast.\n- Rule 28: keep the build green and the tests fast.\n- Rule 29: keep the build green and the tests fast.\n- Rule 30: keep the build green and the tests fast.\n- Rule 31: keep the build green and the tests fast.\n- Rule 32: keep the build green and the tests fast.\n- Rule 33: keep the build green and the tests fast.\n- Rule 34: keep the build green and the tests fast.\n- Rule 35: keep the build green and the tests fast.\n- Rule 36: keep the build green and the tests fast.\n- Rule 37: keep the build green and the tests fast.\n- Rule 38: keep the build green and the tests fast.\n- Rule 39: keep the build green and the tests fast.\n- Rule 40: keep the build green and the tests fast.\n- Rule 41: keep the build green and the tests fast.\n- Rule 42: keep the build green and the tests fast.\n- Rule 43: keep the build green and the tests fast.\n- Rule 44: keep the build green and the tests fast.\n- Rule 45: keep the build green and the tests fast.\n- Rule 46: keep the build green and the tests fast.\n- Rule 47: keep the build green and the tests fast.\n- Rule 48: keep the build green and the tests fast.\n- Rule 49: keep the build green and the tests fast.\n- Rule 50: keep the build green and the tests fast.\n- Rule 51: keep the build green and the tests fast.\n- Rule 52: keep the build green and the tests fast.\n- Rule 53: keep the build green and the tests fast.\n- Rule 54: keep the build green and the tests fast.\n- Rule 55: keep the build green and the tests fast.\n- Rule 56: keep the build green and the tests fast.\n- Rule 57: keep the build green and the tests fast.\n- Rule 58: keep the build green and the tests fast.\n- Rule 59: keep the build green and the tests fast.\n- Rule 60: keep the build green and the tests fast.\n- Rule 61: keep the build green and the tests fast.\n- Rule 62: keep the build green and the tests fast.\n- Rule 63: keep the build green and the tests fast.\n- Rule 64: keep the build green and the tests fast.\n- Rule 65: keep the build green and the tests fast.\n- Rule 66: keep the build green and the tests fast.\n- Rule 67: keep the build green and the tests fast.\n- Rule 68: keep the build green and the tests fast.\n- Rule 69: keep the build green and the tests fast.\n- Rule 70: keep the build green and the tests fast.\n- Rule 71: keep the build green and the tests fast.\n- Rule 72: keep the build green and the tests fast.\n- Rule 73: keep the build green and the tests fast.\n- Rule 74: keep the build green and the tests fast.\n- Rule 75: keep the build green and the tests fast.\n- Rule 76: keep the build green and the tests fast.\n- Rule 77: keep the build green and the tests fast.\n- Rule 78: keep the build green and the tests fast.\n- Rule 79: keep the build green and the tests fast.\n- Rule 80: keep the build green and the tests fast.\n- Rule 81: keep the build green and the tests fast.\n- Rule 82: keep the build green and the tests fast.\n- Rule 83: keep the build green and the tests fast.\n- Rule 84: keep the build green and the tests fast.\n- Rule 85: keep the build green and the tests fast.\n- Rule 86: keep the build green and the tests fast.\n- Rule 87: keep the build green and the tests fast.\n- Rule 88: keep the build green and the tests fast.\n- Rule 89: keep the build green and the tests fast.\n- Rule 90: keep the build green and the tests fast.\n- Rule 91: keep the build green and the tests fast.\n- Rule 92: keep the build green and the tests fast.\n- Rule 93: keep the build green and the tests fast.\n- Rule 94: keep the build green and the tests fast.\n- Rule 95: keep the build green and the tests fast.\n- Rule 96: keep the build green and the tests fast.\n- Rule 97: keep the build green and the tests fast.\n- Rule 98: keep the build green and the tests fast.\n- Rule 99: keep the build green and the tests fast.\n- Rule 100: keep the build green and the tests fast.\n- Rule 101: keep the build green and the tests fast.\n- Rule 102: keep the build green and the tests fast.\n- Rule 103: keep the build green and the tests fast.\n- Rule 104: keep the build green and the tests fast.\n- Rule 105: keep the build green and the tests fast.\n- Rule 106: keep the build green and the tests fast.\n- Rule 107: keep the build green and the tests fast.\n- Rule 108: keep the build green and the tests fast.\n- Rule 109: keep the build green and the tests fast.\n- Rule 110: keep the build green and the tests fast.\n- Rule 111: keep the build green and the tests fast.\n- Rule 112: keep the build green and the tests fast.\n- Rule 113: keep the build green and the tests fast.\n- Rule 114: keep the build green and the tests fast.\n- Rule 115: keep the build green and the tests fast.\n- Rule 116: keep the build green and the tests fast.\n- Rule 117: keep the build green and the tests fast.\n- Rule 118: keep the build green and the tests fast.\n- Rule 119: keep the build green and the tests fast.\n"
+ },
+ "replies": [
+  {
+   "status": 400,
+   "body": "{\"error\": {\"message\": \"litellm.ContextWindowExceededError: This model's maximum context length is 524288 tokens. However, you requested 600001 tokens.\", \"type\": null, \"param\": null, \"code\": \"400\"}}"
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s1",
+     "name": "bash",
+     "args": "{\"description\": \"Check\", \"command\": \"echo same\"}"
+    }
+   ]
+  },
+  {
+   "calls": [
+    {
+     "id": "call_s2",
+     "name": "bash",
+     "args": "{\"description\": \"Check\", \"command\": \"echo same\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Again."
+   ],
+   "calls": [
+    {
+     "id": "call_s3",
+     "name": "bash",
+     "args": "{\"description\": \"Check\", \"command\": \"echo same\"}"
+    }
+   ]
+  },
+  {
+   "status": 400,
+   "body": "{\"error\": {\"message\": \"litellm.ContextWindowExceededError: This model's maximum context length is 524288 tokens. However, you requested 600002 tokens.\", \"type\": null, \"param\": null, \"code\": \"400\"}}"
+  },
+  {
+   "content": [
+    "Done."
+   ]
+  }
+ ],
+ "compaction": [
+  {
+   "content": [
+    "## Primary Request and Intent\n- Repeat\n"
+   ]
+  },
+  {
+   "content": [
+    "## Primary Request and Intent\n- Repeat (2)\n"
+   ]
+  }
+ ]
+}

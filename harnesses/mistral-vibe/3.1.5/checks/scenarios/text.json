@@ -1,0 +1,3 @@
+{"name": "text", "task": "Say hello. Don't break {{ this }} or <that> & 'quote' ü — 漢字 🙂 \"q\"\n\nSecond paragraph.",
+ "files": {"a.txt": "hello\n"},
+ "replies": [{"reasoning": "Just greet.", "content": "Hello!"}]}

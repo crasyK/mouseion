@@ -1,0 +1,190 @@
+{
+ "name": "s06-subagents",
+ "task": "Ask every sub-agent to say hello.",
+ "files": {
+  "notes.txt": "hello world\nsecond line\n"
+ },
+ "replies": [
+  {
+   "match": "Your ID is `code-puppy-",
+   "not": "Sub-agent execution context",
+   "reply": {
+    "reasoning": "Delegate 0.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-m0",
+      "name": "invoke_agent",
+      "arguments": "{\"agent_name\": \"planning-agent\", \"prompt\": \"Say hello from planning-agent.\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `planning-agent-",
+   "reply": {
+    "reasoning": "Sub thinks.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-p1",
+      "name": "read_file",
+      "arguments": "{\"file_path\": \"notes.txt\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `planning-agent-",
+   "reply": {
+    "content": "Hello from planning-agent."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "not": "Sub-agent execution context",
+   "reply": {
+    "reasoning": "Delegate 1.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-m1",
+      "name": "invoke_agent",
+      "arguments": "{\"agent_name\": \"agent-creator\", \"prompt\": \"Say hello from agent-creator.\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `agent-creator-",
+   "reply": {
+    "content": "Hello from agent-creator."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "not": "Sub-agent execution context",
+   "reply": {
+    "reasoning": "Delegate 2.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-m2",
+      "name": "invoke_agent",
+      "arguments": "{\"agent_name\": \"helios\", \"prompt\": \"Say hello from helios.\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `helios-",
+   "reply": {
+    "content": "Hello from helios."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "not": "Sub-agent execution context",
+   "reply": {
+    "reasoning": "Delegate 3.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-m3",
+      "name": "invoke_agent",
+      "arguments": "{\"agent_name\": \"model-judge\", \"prompt\": \"Say hello from model-judge.\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `model-judge-",
+   "reply": {
+    "content": "Hello from model-judge."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "not": "Sub-agent execution context",
+   "reply": {
+    "reasoning": "Delegate 4.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-m4",
+      "name": "invoke_agent",
+      "arguments": "{\"agent_name\": \"qa-kitten\", \"prompt\": \"Say hello from qa-kitten.\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `qa-kitten-",
+   "reply": {
+    "content": "Hello from qa-kitten."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "not": "Sub-agent execution context",
+   "reply": {
+    "reasoning": "Delegate 5.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-m5",
+      "name": "invoke_agent",
+      "arguments": "{\"agent_name\": \"web-retriever\", \"prompt\": \"Say hello from web-retriever.\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `web-retriever-",
+   "reply": {
+    "content": "Hello from web-retriever."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "not": "Sub-agent execution context",
+   "reply": {
+    "reasoning": "Delegate 6.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-m6",
+      "name": "invoke_agent",
+      "arguments": "{\"agent_name\": \"obsidian-agent\", \"prompt\": \"Say hello from obsidian-agent.\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Your ID is `obsidian-agent-",
+   "reply": {
+    "content": "Hello from obsidian-agent."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "not": "Sub-agent execution context",
+   "reply": {
+    "reasoning": "Delegate 7.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-m7",
+      "name": "invoke_agent",
+      "arguments": "{\"agent_name\": \"code-puppy\", \"prompt\": \"Say hello from code-puppy.\"}"
+     }
+    ]
+   }
+  },
+  {
+   "match": "Sub-agent execution context",
+   "reply": {
+    "content": "Hello from code-puppy."
+   }
+  },
+  {
+   "match": "Your ID is `code-puppy-",
+   "not": "Sub-agent execution context",
+   "reply": {
+    "content": "Sub-agents done."
+   }
+  }
+ ],
+ "timeout": 300
+}

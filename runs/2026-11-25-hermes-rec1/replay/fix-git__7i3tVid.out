@@ -1,0 +1,16 @@
+recording: recordings/fix-git__7i3tVid.jsonl
+lines: 27; chat requests: 7 main, 1 title, 0 summary
+model kit.glm-5.3-flash, reasoning_effort high; host values from the recorded prompt: cwd /app/personal-site, host WSL (Windows Subsystem for Linux), coding posture on
+window 1310720 (compaction trigger 655360); 4 context-length lookups before the first request (warm-up tool listing, context warm-up, session tool listing, compressor)
+main request 1 (seq 15): identical, same bytes
+main request 2 (seq 16): identical, same bytes
+main request 3 (seq 17): identical, same bytes
+main request 4 (seq 18): identical, same bytes
+main request 5 (seq 19): identical, same bytes
+main request 6 (seq 20): identical, same bytes
+main request 7 (seq 21): identical, same bytes
+title request 1 (seq 27): identical, same bytes
+title saved by the title run: 'Recover lost commits and merge into master'
+TOKEN-IDENTICAL (8 of 8 chat requests also byte-identical)
+the recording ends with the title answer: the trial was torn down before Hermes priced it (the copy's last request, a /models lookup, is not in the recording)
+WIRE-IDENTICAL AS FAR AS RECORDED (27 requests: 2 GET /api/v1/models, 2 GET /api/tags, 2 GET /v1/props, 1 GET /props, 2 GET /version, 6 GET /v1/models, 4 POST /api/show, 7 main chat, 1 title chat)

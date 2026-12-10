@@ -1,0 +1,904 @@
+set_a,harness_a,set_b,harness_b,prompt_jaccard_pct,prompt_containment_pct,tool_name_jaccard_pct,shared_tool_names,all_prompts_jaccard_pct
+specialized,AIDE,specialized,AgentLab,0.0,0.0,0,0,0.0
+specialized,AIDE,coding,Aider,0.0,0.0,0,0,0.0
+specialized,AIDE,specialized,ChatDev,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,Cline,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,Code Puppy,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,Codex,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,Continue CLI,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,DB-GPT,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,DR Tulu 2,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,DeerFlow,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,GPT-Researcher,0.0,0.0,0,0,0.0
+specialized,AIDE,coding,Gemini CLI,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,Goose,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,Hermes,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,Kilo,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,Kimi Code,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,MiMo Code,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,MiniMax Code,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,Mistral Vibe,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,Nod,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,OpenClaw,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,OpenCode,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,PR-Agent,0.0,0.0,0,0,0.0
+specialized,AIDE,coding,Prime Agent,0.0,0.0,0.0,0,0.1
+specialized,AIDE,specialized,Prospero,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,Qwen Code,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,R&D-Agent,0.0,0.0,0,0,0.2
+specialized,AIDE,specialized,STORM,0,0,0,0,0
+specialized,AIDE,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,AIDE,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,Vanna,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,browser-use,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,dsh,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,fx,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,little-coder,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,omp,0.0,0.0,0.0,0,0.0
+specialized,AIDE,coding,pi,0.0,0.0,0.0,0,0.0
+specialized,AIDE,specialized,pine,0.0,0.0,0.0,0,0.0
+specialized,AgentLab,coding,Aider,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,ChatDev,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Cline,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Code Puppy,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Codex,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Continue CLI,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,DB-GPT,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,DR Tulu 2,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,DeerFlow,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,GPT-Researcher,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Gemini CLI,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Goose,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Hermes,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Kilo,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Kimi Code,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,MiMo Code,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,MiniMax Code,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Mistral Vibe,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,Nod,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,Open Deep Research,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,OpenClaw,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,OpenCode,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,OpenHands SDK,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,PR-Agent,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Prime Agent,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,Prospero,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Qwen Code,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,STORM,0,0,0,0,0
+specialized,AgentLab,coding,SWE-agent,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,Trae Agent,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,Vanna,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,browser-use,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,dsh,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,fx,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,little-coder,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,mini-swe-agent,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,omp,0.0,0.0,0,0,0.0
+specialized,AgentLab,coding,pi,0.0,0.0,0,0,0.0
+specialized,AgentLab,specialized,pine,0.0,0.0,0,0,0.0
+coding,Aider,specialized,ChatDev,0.0,0.0,0,0,0.0
+coding,Aider,coding,Cline,0.0,0.0,0,0,0.0
+coding,Aider,coding,Code Puppy,0.0,0.0,0,0,0.0
+coding,Aider,coding,Codex,0.0,0.0,0,0,0.0
+coding,Aider,coding,Continue CLI,0.0,0.0,0,0,0.0
+coding,Aider,specialized,DB-GPT,0.0,0.0,0,0,0.0
+coding,Aider,specialized,DR Tulu 2,0.0,0.0,0,0,0.0
+coding,Aider,specialized,DeerFlow,0.0,0.0,0,0,0.0
+coding,Aider,specialized,GPT-Researcher,0.0,0.0,0,0,0.0
+coding,Aider,coding,Gemini CLI,0.0,0.6,0,0,0.0
+coding,Aider,coding,Goose,0.0,0.0,0,0,0.0
+coding,Aider,coding,Hermes,0.0,0.0,0,0,0.0
+coding,Aider,coding,Kilo,0.0,0.0,0,0,0.0
+coding,Aider,coding,Kimi Code,0.0,0.0,0,0,0.0
+coding,Aider,coding,MiMo Code,0.0,0.0,0,0,0.0
+coding,Aider,coding,MiniMax Code,0.0,0.0,0,0,0.0
+coding,Aider,coding,Mistral Vibe,0.0,0.0,0,0,0.0
+coding,Aider,specialized,Nod,0.0,0.0,0,0,0.0
+coding,Aider,specialized,Open Deep Research,0.0,0.0,0,0,0.0
+coding,Aider,coding,OpenClaw,0.0,0.0,0,0,0.0
+coding,Aider,coding,OpenCode,0.0,0.0,0,0,0.0
+coding,Aider,coding,OpenHands SDK,0.0,0.0,0,0,0.0
+coding,Aider,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,Aider,coding,Prime Agent,0.0,0.0,0,0,0.0
+coding,Aider,specialized,Prospero,0.0,0.0,0,0,0.0
+coding,Aider,coding,Qwen Code,0.0,0.0,0,0,0.0
+coding,Aider,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Aider,specialized,STORM,0,0,0,0,0
+coding,Aider,coding,SWE-agent,0.0,0.0,0,0,0.0
+coding,Aider,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Aider,coding,Trae Agent,0.0,0.0,0,0,0.0
+coding,Aider,specialized,Vanna,0.0,0.0,0,0,0.0
+coding,Aider,specialized,browser-use,0.0,0.0,0,0,0.0
+coding,Aider,coding,dsh,0.0,0.0,0,0,0.0
+coding,Aider,coding,fx,0.0,0.0,0,0,0.0
+coding,Aider,specialized,little-coder,0.0,0.0,0,0,0.0
+coding,Aider,coding,mini-swe-agent,0.0,0.0,0,0,0.0
+coding,Aider,coding,omp,0.0,0.0,0,0,0.0
+coding,Aider,coding,pi,0.0,0.0,0,0,0.0
+coding,Aider,specialized,pine,0.0,0.0,0,0,0.0
+specialized,ChatDev,coding,Cline,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,Code Puppy,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,Codex,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,Continue CLI,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,DB-GPT,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,DR Tulu 2,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,DeerFlow,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,GPT-Researcher,0.0,0.0,0,0,0.0
+specialized,ChatDev,coding,Gemini CLI,0.0,0.0,4.0,1,0.0
+specialized,ChatDev,coding,Goose,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,Hermes,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,Kilo,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,Kimi Code,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,MiMo Code,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,MiniMax Code,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,Mistral Vibe,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,Nod,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,OpenClaw,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,OpenCode,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,PR-Agent,0.0,0.0,0,0,0.0
+specialized,ChatDev,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,Prospero,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,Qwen Code,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+specialized,ChatDev,specialized,STORM,0,0,0,0,0
+specialized,ChatDev,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,ChatDev,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,Vanna,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,browser-use,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,dsh,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,fx,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,little-coder,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,omp,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,coding,pi,0.0,0.0,0.0,0,0.0
+specialized,ChatDev,specialized,pine,0.0,0.0,0.0,0,0.0
+coding,Cline,coding,Code Puppy,0.0,0.0,0.0,0,0.0
+coding,Cline,coding,Codex,0.0,0.0,0.0,0,0.0
+coding,Cline,coding,Continue CLI,0.3,1.5,0.0,0,0.3
+coding,Cline,specialized,DB-GPT,0.0,0.0,0.0,0,0.0
+coding,Cline,specialized,DR Tulu 2,0.0,0.0,0.0,0,0.0
+coding,Cline,specialized,DeerFlow,0.0,0.0,0.0,0,0.0
+coding,Cline,specialized,GPT-Researcher,0.1,0.5,0,0,0.2
+coding,Cline,coding,Gemini CLI,0.0,0.3,0.0,0,0.0
+coding,Cline,coding,Goose,0.0,0.0,0.0,0,0.0
+coding,Cline,coding,Hermes,0.0,0.0,0.0,0,0.0
+coding,Cline,coding,Kilo,0.2,0.7,0.0,0,0.2
+coding,Cline,coding,Kimi Code,0.0,0.1,0.0,0,0.0
+coding,Cline,coding,MiMo Code,0.0,0.0,0.0,0,0.0
+coding,Cline,coding,MiniMax Code,0.0,0.1,0.0,0,0.0
+coding,Cline,coding,Mistral Vibe,0.0,0.0,0.0,0,0.0
+coding,Cline,specialized,Nod,0.0,0.0,0.0,0,0.0
+coding,Cline,specialized,Open Deep Research,0.0,0.0,0.0,0,0.1
+coding,Cline,coding,OpenClaw,0.0,0.1,0.0,0,0.0
+coding,Cline,coding,OpenCode,0.2,0.4,0.0,0,0.1
+coding,Cline,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+coding,Cline,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,Cline,coding,Prime Agent,0.0,0.1,0.0,0,0.0
+coding,Cline,specialized,Prospero,0.1,0.2,0.0,0,0.1
+coding,Cline,coding,Qwen Code,0.1,0.7,0.0,0,0.1
+coding,Cline,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Cline,specialized,STORM,0,0,0,0,0
+coding,Cline,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,Cline,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Cline,coding,Trae Agent,0.1,0.2,0.0,0,0.1
+coding,Cline,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Cline,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Cline,coding,dsh,0.0,0.0,0.0,0,0.0
+coding,Cline,coding,fx,0.0,0.0,0.0,0,0.0
+coding,Cline,specialized,little-coder,0.1,0.1,0.0,0,0.1
+coding,Cline,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,Cline,coding,omp,0.0,0.0,0.0,0,0.0
+coding,Cline,coding,pi,0.0,0.0,0.0,0,0.0
+coding,Cline,specialized,pine,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,coding,Codex,0.0,0.2,0.0,0,0.0
+coding,Code Puppy,coding,Continue CLI,0.1,0.5,0.0,0,0.1
+coding,Code Puppy,specialized,DB-GPT,0.0,0.0,2.0,1,0.0
+coding,Code Puppy,specialized,DR Tulu 2,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,specialized,DeerFlow,0.0,0.2,6.7,2,0.0
+coding,Code Puppy,specialized,GPT-Researcher,0.0,0.0,0,0,0.0
+coding,Code Puppy,coding,Gemini CLI,0.0,0.0,10.3,3,0.0
+coding,Code Puppy,coding,Goose,0.0,0.0,4.2,1,0.0
+coding,Code Puppy,coding,Hermes,0.0,0.0,2.9,1,0.0
+coding,Code Puppy,coding,Kilo,0.0,0.2,2.6,1,0.0
+coding,Code Puppy,coding,Kimi Code,0.0,0.0,2.4,1,0.0
+coding,Code Puppy,coding,MiMo Code,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,coding,MiniMax Code,0.0,0.0,2.9,1,0.0
+coding,Code Puppy,coding,Mistral Vibe,0.0,0.0,3.8,1,0.0
+coding,Code Puppy,specialized,Nod,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,coding,OpenClaw,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,coding,OpenCode,0.0,0.0,7.1,2,0.0
+coding,Code Puppy,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,Code Puppy,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,specialized,Prospero,0.0,0.0,6.2,2,0.0
+coding,Code Puppy,coding,Qwen Code,0.0,0.0,3.8,1,0.0
+coding,Code Puppy,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Code Puppy,specialized,STORM,0,0,0,0,0
+coding,Code Puppy,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Code Puppy,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,coding,dsh,0.0,0.0,5.3,2,0.0
+coding,Code Puppy,coding,fx,0.0,0.0,10.7,3,0.0
+coding,Code Puppy,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,coding,omp,0.0,0.0,3.7,1,0.0
+coding,Code Puppy,coding,pi,0.0,0.0,0.0,0,0.0
+coding,Code Puppy,specialized,pine,0.0,0.0,2.4,1,0.0
+coding,Codex,coding,Continue CLI,0.0,0.5,0.0,0,0.0
+coding,Codex,specialized,DB-GPT,0.0,0.0,0.0,0,0.0
+coding,Codex,specialized,DR Tulu 2,0.0,0.0,0.0,0,0.0
+coding,Codex,specialized,DeerFlow,0.0,0.0,4.8,1,0.0
+coding,Codex,specialized,GPT-Researcher,0.0,0.0,0,0,0.0
+coding,Codex,coding,Gemini CLI,0.0,0.0,0.0,0,0.0
+coding,Codex,coding,Goose,0.0,0.0,0.0,0,0.0
+coding,Codex,coding,Hermes,0.0,0.0,0.0,0,0.0
+coding,Codex,coding,Kilo,0.0,0.1,0.0,0,0.0
+coding,Codex,coding,Kimi Code,0.1,0.2,0.0,0,0.1
+coding,Codex,coding,MiMo Code,0.0,0.0,0.0,0,0.0
+coding,Codex,coding,MiniMax Code,4.1,8.0,8.3,2,4.1
+coding,Codex,coding,Mistral Vibe,0.0,0.0,0.0,0,0.0
+coding,Codex,specialized,Nod,0.0,0.0,0.0,0,0.0
+coding,Codex,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+coding,Codex,coding,OpenClaw,0.0,0.0,0.0,0,0.0
+coding,Codex,coding,OpenCode,0.0,0.1,0.0,0,0.0
+coding,Codex,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+coding,Codex,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,Codex,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+coding,Codex,specialized,Prospero,0.0,0.2,0.0,0,0.0
+coding,Codex,coding,Qwen Code,0.0,0.1,0.0,0,0.0
+coding,Codex,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Codex,specialized,STORM,0,0,0,0,0
+coding,Codex,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,Codex,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Codex,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+coding,Codex,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Codex,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Codex,coding,dsh,0.1,0.5,11.1,3,0.1
+coding,Codex,coding,fx,0.0,0.1,0.0,0,0.0
+coding,Codex,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,Codex,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,Codex,coding,omp,0.0,0.0,0.0,0,0.0
+coding,Codex,coding,pi,0.0,0.0,0.0,0,0.0
+coding,Codex,specialized,pine,0.0,0.0,0.0,0,0.0
+coding,Continue CLI,specialized,DB-GPT,0.0,0.0,0.0,0,0.0
+coding,Continue CLI,specialized,DR Tulu 2,0.0,0.0,0.0,0,0.0
+coding,Continue CLI,specialized,DeerFlow,0.0,0.0,0.0,0,0.0
+coding,Continue CLI,specialized,GPT-Researcher,0.0,0.0,0,0,0.0
+coding,Continue CLI,coding,Gemini CLI,0.0,0.5,0.0,0,0.0
+coding,Continue CLI,coding,Goose,0.0,0.0,11.8,2,0.0
+coding,Continue CLI,coding,Hermes,0.0,0.0,0.0,0,0.0
+coding,Continue CLI,coding,Kilo,0.8,9.9,13.3,4,0.8
+coding,Continue CLI,coding,Kimi Code,0.1,1.0,12.1,4,0.1
+coding,Continue CLI,coding,MiMo Code,0.0,0.0,0.0,0,0.0
+coding,Continue CLI,coding,MiniMax Code,0.1,1.0,15.4,4,0.1
+coding,Continue CLI,coding,Mistral Vibe,0.4,5.9,10.5,2,0.4
+coding,Continue CLI,specialized,Nod,0.0,0.0,20.8,5,0.0
+coding,Continue CLI,specialized,Open Deep Research,0.0,0.0,0.0,0,0.1
+coding,Continue CLI,coding,OpenClaw,0.0,0.5,14.3,3,0.0
+coding,Continue CLI,coding,OpenCode,0.8,5.0,14.3,3,0.6
+coding,Continue CLI,coding,OpenHands SDK,0.0,0.5,0.0,0,0.0
+coding,Continue CLI,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,Continue CLI,coding,Prime Agent,0.0,0.5,0.0,0,0.0
+coding,Continue CLI,specialized,Prospero,0.1,0.5,12.0,3,0.1
+coding,Continue CLI,coding,Qwen Code,0.0,0.0,5.0,1,0.0
+coding,Continue CLI,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Continue CLI,specialized,STORM,0,0,0,0,0
+coding,Continue CLI,coding,SWE-agent,0.0,0.0,7.7,1,0.0
+coding,Continue CLI,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Continue CLI,coding,Trae Agent,0.0,0.0,7.1,1,0.0
+coding,Continue CLI,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Continue CLI,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Continue CLI,coding,dsh,0.0,0.0,13.3,4,0.0
+coding,Continue CLI,coding,fx,0.0,0.0,0.0,0,0.0
+coding,Continue CLI,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,Continue CLI,coding,mini-swe-agent,0.0,0.0,9.1,1,0.0
+coding,Continue CLI,coding,omp,0.0,0.0,22.2,4,0.0
+coding,Continue CLI,coding,pi,0.0,0.0,36.4,4,0.0
+coding,Continue CLI,specialized,pine,0.1,0.5,12.1,4,0.1
+specialized,DB-GPT,specialized,DR Tulu 2,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,specialized,DeerFlow,0.1,0.2,2.1,1,0.1
+specialized,DB-GPT,specialized,GPT-Researcher,0.0,0.0,0,0,0.0
+specialized,DB-GPT,coding,Gemini CLI,0.3,0.9,2.1,1,0.3
+specialized,DB-GPT,coding,Goose,0.0,0.0,2.5,1,0.0
+specialized,DB-GPT,coding,Hermes,0.0,0.0,2.0,1,0.0
+specialized,DB-GPT,coding,Kilo,0.0,0.0,1.8,1,0.0
+specialized,DB-GPT,coding,Kimi Code,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,coding,MiMo Code,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,coding,MiniMax Code,0.0,0.1,2.0,1,0.0
+specialized,DB-GPT,coding,Mistral Vibe,0.0,0.0,2.4,1,0.0
+specialized,DB-GPT,specialized,Nod,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,coding,OpenClaw,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,coding,OpenCode,0.0,0.0,2.2,1,0.0
+specialized,DB-GPT,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,specialized,PR-Agent,0.0,0.0,0,0,0.0
+specialized,DB-GPT,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,specialized,Prospero,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,coding,Qwen Code,0.0,0.0,2.4,1,0.0
+specialized,DB-GPT,specialized,R&D-Agent,0.0,0.3,0,0,0.0
+specialized,DB-GPT,specialized,STORM,0,0,0,0,0
+specialized,DB-GPT,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,DB-GPT,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,specialized,Vanna,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,specialized,browser-use,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,coding,dsh,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,coding,fx,0.0,0.1,2.2,1,0.0
+specialized,DB-GPT,specialized,little-coder,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,coding,omp,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,coding,pi,0.0,0.0,0.0,0,0.0
+specialized,DB-GPT,specialized,pine,0.0,0.0,1.7,1,0.0
+specialized,DR Tulu 2,specialized,DeerFlow,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,GPT-Researcher,0.0,0.0,0,0,0.0
+specialized,DR Tulu 2,coding,Gemini CLI,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,Goose,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,Hermes,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,Kilo,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,Kimi Code,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,MiMo Code,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,MiniMax Code,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,Mistral Vibe,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,Nod,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,OpenClaw,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,OpenCode,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,PR-Agent,0.0,0.0,0,0,0.0
+specialized,DR Tulu 2,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,Prospero,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,Qwen Code,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+specialized,DR Tulu 2,specialized,STORM,0,0,0,0,0
+specialized,DR Tulu 2,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,DR Tulu 2,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,Vanna,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,browser-use,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,dsh,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,fx,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,little-coder,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,omp,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,coding,pi,0.0,0.0,0.0,0,0.0
+specialized,DR Tulu 2,specialized,pine,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,specialized,GPT-Researcher,0.0,0.0,0,0,0.0
+specialized,DeerFlow,coding,Gemini CLI,0.2,0.4,15.4,4,0.2
+specialized,DeerFlow,coding,Goose,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,coding,Hermes,0.0,0.0,9.7,3,0.0
+specialized,DeerFlow,coding,Kilo,0.0,0.0,5.6,2,0.0
+specialized,DeerFlow,coding,Kimi Code,0.0,0.0,5.1,2,0.0
+specialized,DeerFlow,coding,MiMo Code,0.0,0.0,0.0,0,0.3
+specialized,DeerFlow,coding,MiniMax Code,0.1,0.3,9.7,3,0.1
+specialized,DeerFlow,coding,Mistral Vibe,0.0,0.1,8.7,2,0.0
+specialized,DeerFlow,specialized,Nod,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,specialized,Open Deep Research,0.0,0.0,0.0,0,0.1
+specialized,DeerFlow,coding,OpenClaw,0.1,0.3,3.7,1,0.1
+specialized,DeerFlow,coding,OpenCode,0.0,0.2,7.7,2,0.0
+specialized,DeerFlow,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,specialized,PR-Agent,0.0,0.0,0,0,0.0
+specialized,DeerFlow,coding,Prime Agent,0.1,0.3,0.0,0,0.1
+specialized,DeerFlow,specialized,Prospero,0.0,0.0,6.7,2,0.0
+specialized,DeerFlow,coding,Qwen Code,0.0,0.0,13.6,3,0.0
+specialized,DeerFlow,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+specialized,DeerFlow,specialized,STORM,0,0,0,0,0
+specialized,DeerFlow,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,DeerFlow,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,specialized,Vanna,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,specialized,browser-use,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,coding,dsh,0.0,0.0,8.6,3,0.0
+specialized,DeerFlow,coding,fx,0.0,0.1,11.5,3,0.0
+specialized,DeerFlow,specialized,little-coder,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,coding,omp,0.0,0.0,13.0,3,0.0
+specialized,DeerFlow,coding,pi,0.0,0.0,0.0,0,0.0
+specialized,DeerFlow,specialized,pine,0.0,0.0,5.1,2,0.0
+specialized,GPT-Researcher,coding,Gemini CLI,0.0,0.5,0,0,0.0
+specialized,GPT-Researcher,coding,Goose,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,Hermes,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,Kilo,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,Kimi Code,0.1,0.5,0,0,0.1
+specialized,GPT-Researcher,coding,MiMo Code,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,MiniMax Code,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,Mistral Vibe,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,specialized,Nod,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,specialized,Open Deep Research,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,OpenClaw,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,OpenCode,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,OpenHands SDK,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,specialized,PR-Agent,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,Prime Agent,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,specialized,Prospero,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,Qwen Code,0.0,0.5,0,0,0.0
+specialized,GPT-Researcher,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,specialized,STORM,0,0,0,0,0
+specialized,GPT-Researcher,coding,SWE-agent,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,Trae Agent,0.1,0.5,0,0,0.2
+specialized,GPT-Researcher,specialized,Vanna,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,specialized,browser-use,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,dsh,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,fx,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,specialized,little-coder,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,mini-swe-agent,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,omp,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,coding,pi,0.0,0.0,0,0,0.0
+specialized,GPT-Researcher,specialized,pine,0.0,0.0,0,0,0.0
+coding,Gemini CLI,coding,Goose,0.0,0.2,0.0,0,0.0
+coding,Gemini CLI,coding,Hermes,0.0,0.2,6.2,2,0.0
+coding,Gemini CLI,coding,Kilo,0.1,0.2,2.7,1,0.1
+coding,Gemini CLI,coding,Kimi Code,0.1,0.3,2.5,1,0.1
+coding,Gemini CLI,coding,MiMo Code,0.0,0.0,0.0,0,0.1
+coding,Gemini CLI,coding,MiniMax Code,0.0,0.1,6.2,2,0.0
+coding,Gemini CLI,coding,Mistral Vibe,0.0,0.0,8.7,2,0.0
+coding,Gemini CLI,specialized,Nod,0.0,0.0,0.0,0,0.0
+coding,Gemini CLI,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+coding,Gemini CLI,coding,OpenClaw,0.1,0.2,0.0,0,0.1
+coding,Gemini CLI,coding,OpenCode,0.1,0.3,3.7,1,0.0
+coding,Gemini CLI,coding,OpenHands SDK,0.0,0.1,0.0,0,0.0
+coding,Gemini CLI,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,Gemini CLI,coding,Prime Agent,0.1,0.2,0.0,0,0.1
+coding,Gemini CLI,specialized,Prospero,0.0,0.2,6.7,2,0.0
+coding,Gemini CLI,coding,Qwen Code,3.3,6.9,25.0,5,3.3
+coding,Gemini CLI,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Gemini CLI,specialized,STORM,0,0,0,0,0
+coding,Gemini CLI,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,Gemini CLI,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Gemini CLI,coding,Trae Agent,0.0,0.2,0.0,0,0.0
+coding,Gemini CLI,specialized,Vanna,0.1,1.1,0.0,0,0.1
+coding,Gemini CLI,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Gemini CLI,coding,dsh,0.0,0.0,5.6,2,0.0
+coding,Gemini CLI,coding,fx,0.0,0.0,11.5,3,0.0
+coding,Gemini CLI,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,Gemini CLI,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,Gemini CLI,coding,omp,0.0,0.0,4.0,1,0.0
+coding,Gemini CLI,coding,pi,0.0,0.6,0.0,0,0.0
+coding,Gemini CLI,specialized,pine,0.0,0.2,0.0,0,0.0
+coding,Goose,coding,Hermes,0.0,0.2,0.0,0,0.0
+coding,Goose,coding,Kilo,0.0,0.2,6.9,2,0.0
+coding,Goose,coding,Kimi Code,0.0,0.2,6.2,2,0.0
+coding,Goose,coding,MiMo Code,0.0,0.0,0.0,0,0.0
+coding,Goose,coding,MiniMax Code,0.1,0.3,8.0,2,0.1
+coding,Goose,coding,Mistral Vibe,0.0,0.0,5.9,1,0.0
+coding,Goose,specialized,Nod,0.0,0.0,8.3,2,0.0
+coding,Goose,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+coding,Goose,coding,OpenClaw,0.0,0.2,10.5,2,0.0
+coding,Goose,coding,OpenCode,0.0,0.0,16.7,3,0.0
+coding,Goose,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+coding,Goose,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,Goose,coding,Prime Agent,0.0,0.2,0.0,0,0.0
+coding,Goose,specialized,Prospero,0.0,0.0,13.6,3,0.0
+coding,Goose,coding,Qwen Code,0.0,0.2,5.9,1,0.0
+coding,Goose,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Goose,specialized,STORM,0,0,0,0,0
+coding,Goose,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,Goose,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Goose,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+coding,Goose,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Goose,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Goose,coding,dsh,0.0,0.0,10.7,3,0.0
+coding,Goose,coding,fx,0.0,0.0,4.8,1,0.0
+coding,Goose,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,Goose,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,Goose,coding,omp,0.0,0.0,11.8,2,0.0
+coding,Goose,coding,pi,0.0,0.0,20.0,2,0.0
+coding,Goose,specialized,pine,0.0,0.0,6.2,2,0.0
+coding,Hermes,coding,Kilo,0.1,0.2,0.0,0,0.1
+coding,Hermes,coding,Kimi Code,0.0,0.1,0.0,0,0.0
+coding,Hermes,coding,MiMo Code,0.0,0.0,0.0,0,0.0
+coding,Hermes,coding,MiniMax Code,0.1,0.2,2.7,1,0.1
+coding,Hermes,coding,Mistral Vibe,0.0,0.1,7.4,2,0.0
+coding,Hermes,specialized,Nod,0.0,0.1,0.0,0,0.0
+coding,Hermes,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+coding,Hermes,coding,OpenClaw,0.1,0.3,6.7,2,0.1
+coding,Hermes,coding,OpenCode,0.1,0.2,0.0,0,0.1
+coding,Hermes,coding,OpenHands SDK,0.0,0.0,4.5,1,0.0
+coding,Hermes,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,Hermes,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+coding,Hermes,specialized,Prospero,0.1,0.3,0.0,0,0.1
+coding,Hermes,coding,Qwen Code,0.0,0.1,16.0,4,0.1
+coding,Hermes,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Hermes,specialized,STORM,0,0,0,0,0
+coding,Hermes,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,Hermes,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Hermes,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+coding,Hermes,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Hermes,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Hermes,coding,dsh,0.0,0.3,0.0,0,0.0
+coding,Hermes,coding,fx,0.0,0.0,6.5,2,0.0
+coding,Hermes,specialized,little-coder,0.0,0.1,0.0,0,0.0
+coding,Hermes,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,Hermes,coding,omp,0.1,0.2,3.4,1,0.1
+coding,Hermes,coding,pi,0.0,0.0,0.0,0,0.0
+coding,Hermes,specialized,pine,0.0,0.0,0.0,0,0.0
+coding,Kilo,coding,Kimi Code,0.1,0.1,16.7,7,0.1
+coding,Kilo,coding,MiMo Code,0.0,0.0,0.0,0,1.5
+coding,Kilo,coding,MiniMax Code,0.3,0.7,27.3,9,0.3
+coding,Kilo,coding,Mistral Vibe,0.1,0.3,10.0,3,0.1
+coding,Kilo,specialized,Nod,0.0,0.0,13.9,5,0.0
+coding,Kilo,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+coding,Kilo,coding,OpenClaw,0.1,0.3,9.1,3,0.1
+coding,Kilo,coding,OpenCode,0.9,2.7,24.1,7,0.8
+coding,Kilo,coding,OpenHands SDK,0.1,0.2,0.0,0,0.1
+coding,Kilo,specialized,PR-Agent,0.0,0.1,0,0,0.0
+coding,Kilo,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+coding,Kilo,specialized,Prospero,0.1,0.3,21.2,7,0.1
+coding,Kilo,coding,Qwen Code,0.5,1.8,10.0,3,0.5
+coding,Kilo,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Kilo,specialized,STORM,0,0,0,0,0
+coding,Kilo,coding,SWE-agent,0.0,0.0,4.0,1,0.0
+coding,Kilo,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Kilo,coding,Trae Agent,0.0,0.0,3.8,1,0.0
+coding,Kilo,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Kilo,specialized,browser-use,0.0,0.1,0.0,0,0.0
+coding,Kilo,coding,dsh,0.0,0.3,17.9,7,0.0
+coding,Kilo,coding,fx,0.1,0.2,2.8,1,0.1
+coding,Kilo,specialized,little-coder,0.1,0.2,0.0,0,0.1
+coding,Kilo,coding,mini-swe-agent,0.0,0.0,4.3,1,0.0
+coding,Kilo,coding,omp,0.1,0.2,25.9,7,0.1
+coding,Kilo,coding,pi,0.0,0.3,17.4,4,0.0
+coding,Kilo,specialized,pine,0.0,0.0,11.4,5,0.0
+coding,Kimi Code,coding,MiMo Code,0.0,0.0,0.0,0,0.2
+coding,Kimi Code,coding,MiniMax Code,0.1,0.3,18.4,7,0.1
+coding,Kimi Code,coding,Mistral Vibe,0.0,0.1,9.1,3,0.0
+coding,Kimi Code,specialized,Nod,0.0,0.0,10.0,4,0.0
+coding,Kimi Code,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+coding,Kimi Code,coding,OpenClaw,0.0,0.1,8.3,3,0.0
+coding,Kimi Code,coding,OpenCode,0.0,0.1,18.2,6,0.0
+coding,Kimi Code,coding,OpenHands SDK,0.0,0.1,0.0,0,0.0
+coding,Kimi Code,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,Kimi Code,coding,Prime Agent,0.0,0.1,0.0,0,0.0
+coding,Kimi Code,specialized,Prospero,0.1,0.3,16.2,6,0.1
+coding,Kimi Code,coding,Qwen Code,0.1,0.4,9.1,3,0.1
+coding,Kimi Code,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Kimi Code,specialized,STORM,0,0,0,0,0
+coding,Kimi Code,coding,SWE-agent,0.0,0.0,3.6,1,0.0
+coding,Kimi Code,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Kimi Code,coding,Trae Agent,0.0,0.2,3.4,1,0.0
+coding,Kimi Code,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Kimi Code,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Kimi Code,coding,dsh,0.0,0.0,16.7,7,0.0
+coding,Kimi Code,coding,fx,0.0,0.0,2.6,1,0.0
+coding,Kimi Code,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,Kimi Code,coding,mini-swe-agent,0.0,0.0,3.8,1,0.0
+coding,Kimi Code,coding,omp,0.0,0.0,19.4,6,0.0
+coding,Kimi Code,coding,pi,0.0,0.0,15.4,4,0.0
+coding,Kimi Code,specialized,pine,0.0,0.0,10.6,5,0.0
+coding,MiMo Code,coding,MiniMax Code,0.0,0.0,0.0,0,0.2
+coding,MiMo Code,coding,Mistral Vibe,0.0,0.0,0.0,0,0.1
+coding,MiMo Code,specialized,Nod,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,coding,OpenClaw,0.0,0.0,0.0,0,0.1
+coding,MiMo Code,coding,OpenCode,0.0,0.0,0.0,0,0.1
+coding,MiMo Code,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,MiMo Code,coding,Prime Agent,0.0,0.0,0.0,0,0.2
+coding,MiMo Code,specialized,Prospero,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,coding,Qwen Code,0.0,0.0,0.0,0,4.5
+coding,MiMo Code,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,MiMo Code,specialized,STORM,0,0,0,0,0
+coding,MiMo Code,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,MiMo Code,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,coding,dsh,0.0,0.0,0.0,0,0.1
+coding,MiMo Code,coding,fx,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,specialized,little-coder,0.0,0.0,0.0,0,0.1
+coding,MiMo Code,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,coding,omp,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,coding,pi,0.0,0.0,0.0,0,0.0
+coding,MiMo Code,specialized,pine,0.0,0.0,0.0,0,0.0
+coding,MiniMax Code,coding,Mistral Vibe,0.1,0.2,11.5,3,0.1
+coding,MiniMax Code,specialized,Nod,0.0,0.1,15.6,5,0.0
+coding,MiniMax Code,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+coding,MiniMax Code,coding,OpenClaw,0.1,0.2,14.3,4,0.1
+coding,MiniMax Code,coding,OpenCode,0.0,0.1,23.1,6,0.0
+coding,MiniMax Code,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+coding,MiniMax Code,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,MiniMax Code,coding,Prime Agent,0.1,0.3,0.0,0,0.1
+coding,MiniMax Code,specialized,Prospero,0.1,0.6,24.1,7,0.1
+coding,MiniMax Code,coding,Qwen Code,0.0,0.1,16.0,4,0.0
+coding,MiniMax Code,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,MiniMax Code,specialized,STORM,0,0,0,0,0
+coding,MiniMax Code,coding,SWE-agent,0.0,0.0,4.8,1,0.0
+coding,MiniMax Code,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,MiniMax Code,coding,Trae Agent,0.0,0.0,4.5,1,0.0
+coding,MiniMax Code,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,MiniMax Code,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,MiniMax Code,coding,dsh,0.1,1.3,31.2,10,0.1
+coding,MiniMax Code,coding,fx,0.2,0.7,6.5,2,0.2
+coding,MiniMax Code,specialized,little-coder,0.0,0.1,0.0,0,0.0
+coding,MiniMax Code,coding,mini-swe-agent,0.0,0.0,5.3,1,0.0
+coding,MiniMax Code,coding,omp,0.1,0.3,30.4,7,0.1
+coding,MiniMax Code,coding,pi,0.1,0.6,21.1,4,0.1
+coding,MiniMax Code,specialized,pine,0.0,0.0,12.5,5,0.0
+coding,Mistral Vibe,specialized,Nod,0.0,0.0,7.7,2,0.0
+coding,Mistral Vibe,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+coding,Mistral Vibe,coding,OpenClaw,0.0,0.1,4.5,1,0.0
+coding,Mistral Vibe,coding,OpenCode,0.0,0.2,9.5,2,0.0
+coding,Mistral Vibe,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+coding,Mistral Vibe,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,Mistral Vibe,coding,Prime Agent,0.0,0.1,0.0,0,0.0
+coding,Mistral Vibe,specialized,Prospero,0.1,0.3,8.0,2,0.1
+coding,Mistral Vibe,coding,Qwen Code,0.0,0.0,25.0,4,0.0
+coding,Mistral Vibe,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Mistral Vibe,specialized,STORM,0,0,0,0,0
+coding,Mistral Vibe,coding,SWE-agent,0.0,0.0,8.3,1,0.0
+coding,Mistral Vibe,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Mistral Vibe,coding,Trae Agent,0.0,0.0,7.7,1,0.0
+coding,Mistral Vibe,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Mistral Vibe,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Mistral Vibe,coding,dsh,0.0,0.0,10.0,3,0.0
+coding,Mistral Vibe,coding,fx,0.0,0.1,14.3,3,0.0
+coding,Mistral Vibe,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,Mistral Vibe,coding,mini-swe-agent,0.0,0.0,10.0,1,0.0
+coding,Mistral Vibe,coding,omp,0.0,0.0,23.5,4,0.0
+coding,Mistral Vibe,coding,pi,0.0,0.3,16.7,2,0.0
+coding,Mistral Vibe,specialized,pine,0.0,0.0,9.1,3,0.0
+specialized,Nod,specialized,Open Deep Research,0.0,0.0,0.0,0,0.0
+specialized,Nod,coding,OpenClaw,0.0,0.0,10.7,3,0.0
+specialized,Nod,coding,OpenCode,0.0,0.0,10.7,3,0.0
+specialized,Nod,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+specialized,Nod,specialized,PR-Agent,0.0,0.0,0,0,0.0
+specialized,Nod,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+specialized,Nod,specialized,Prospero,0.0,0.0,20.7,6,0.0
+specialized,Nod,coding,Qwen Code,0.0,0.0,3.7,1,0.0
+specialized,Nod,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+specialized,Nod,specialized,STORM,0,0,0,0,0
+specialized,Nod,coding,SWE-agent,0.0,0.0,5.0,1,0.0
+specialized,Nod,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,Nod,coding,Trae Agent,0.0,0.0,4.8,1,0.0
+specialized,Nod,specialized,Vanna,0.0,0.0,0.0,0,0.0
+specialized,Nod,specialized,browser-use,0.0,0.0,0.0,0,0.0
+specialized,Nod,coding,dsh,0.0,0.0,13.9,5,0.0
+specialized,Nod,coding,fx,0.0,0.0,0.0,0,0.0
+specialized,Nod,specialized,little-coder,0.0,0.0,0.0,0,0.0
+specialized,Nod,coding,mini-swe-agent,0.0,0.0,5.6,1,0.0
+specialized,Nod,coding,omp,0.0,0.0,20.8,5,0.0
+specialized,Nod,coding,pi,1.4,15.4,22.2,4,1.1
+specialized,Nod,specialized,pine,0.0,0.2,12.8,5,0.0
+specialized,Open Deep Research,coding,OpenClaw,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,coding,OpenCode,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,specialized,PR-Agent,0.0,0.0,0,0,0.0
+specialized,Open Deep Research,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,specialized,Prospero,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,coding,Qwen Code,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+specialized,Open Deep Research,specialized,STORM,0,0,0,0,0
+specialized,Open Deep Research,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,specialized,Stagehand,0.0,0.0,0,0,0.1
+specialized,Open Deep Research,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,specialized,Vanna,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,specialized,browser-use,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,coding,dsh,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,coding,fx,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,specialized,little-coder,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,coding,omp,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,coding,pi,0.0,0.0,0.0,0,0.0
+specialized,Open Deep Research,specialized,pine,0.0,0.0,0.0,0,0.0
+coding,OpenClaw,coding,OpenCode,0.0,0.1,13.0,3,0.0
+coding,OpenClaw,coding,OpenHands SDK,0.0,0.1,0.0,0,0.0
+coding,OpenClaw,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,OpenClaw,coding,Prime Agent,0.5,1.1,0.0,0,0.5
+coding,OpenClaw,specialized,Prospero,0.0,0.5,11.1,3,0.0
+coding,OpenClaw,coding,Qwen Code,0.0,0.0,9.5,2,0.0
+coding,OpenClaw,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,OpenClaw,specialized,STORM,0,0,0,0,0
+coding,OpenClaw,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,OpenClaw,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,OpenClaw,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+coding,OpenClaw,specialized,Vanna,0.0,0.4,0.0,0,0.0
+coding,OpenClaw,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,OpenClaw,coding,dsh,0.0,0.5,9.1,3,0.0
+coding,OpenClaw,coding,fx,0.0,0.1,0.0,0,0.0
+coding,OpenClaw,specialized,little-coder,0.0,0.1,0.0,0,0.0
+coding,OpenClaw,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,OpenClaw,coding,omp,0.0,0.1,14.3,3,0.0
+coding,OpenClaw,coding,pi,0.0,0.6,21.4,3,0.0
+coding,OpenClaw,specialized,pine,0.0,0.0,11.4,4,0.0
+coding,OpenCode,coding,OpenHands SDK,0.0,0.0,0.0,0,0.0
+coding,OpenCode,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,OpenCode,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+coding,OpenCode,specialized,Prospero,0.0,0.0,30.4,7,0.0
+coding,OpenCode,coding,Qwen Code,0.0,0.2,15.0,3,0.0
+coding,OpenCode,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,OpenCode,specialized,STORM,0,0,0,0,0
+coding,OpenCode,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,OpenCode,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,OpenCode,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+coding,OpenCode,specialized,Vanna,0.1,0.7,0.0,0,0.1
+coding,OpenCode,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,OpenCode,coding,dsh,0.1,0.5,24.1,7,0.1
+coding,OpenCode,coding,fx,0.0,0.0,12.5,3,0.0
+coding,OpenCode,specialized,little-coder,0.1,0.2,0.0,0,0.1
+coding,OpenCode,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,OpenCode,coding,omp,0.0,0.1,26.3,5,0.0
+coding,OpenCode,coding,pi,0.1,0.3,21.4,3,0.1
+coding,OpenCode,specialized,pine,0.0,0.0,18.2,6,0.0
+coding,OpenHands SDK,specialized,PR-Agent,0.0,0.0,0,0,0.0
+coding,OpenHands SDK,coding,Prime Agent,0.0,0.0,0.0,0,0.0
+coding,OpenHands SDK,specialized,Prospero,0.0,0.0,0.0,0,0.0
+coding,OpenHands SDK,coding,Qwen Code,0.0,0.0,0.0,0,0.0
+coding,OpenHands SDK,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,OpenHands SDK,specialized,STORM,0,0,0,0,0
+coding,OpenHands SDK,coding,SWE-agent,0.3,60.0,0.0,0,0.3
+coding,OpenHands SDK,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,OpenHands SDK,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+coding,OpenHands SDK,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,OpenHands SDK,specialized,browser-use,0.0,0.0,16.7,1,0.0
+coding,OpenHands SDK,coding,dsh,0.0,0.0,0.0,0,0.0
+coding,OpenHands SDK,coding,fx,0.0,0.0,0.0,0,0.0
+coding,OpenHands SDK,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,OpenHands SDK,coding,mini-swe-agent,0.1,42.9,0.0,0,0.1
+coding,OpenHands SDK,coding,omp,0.0,0.0,0.0,0,0.0
+coding,OpenHands SDK,coding,pi,0.0,0.0,0.0,0,0.0
+coding,OpenHands SDK,specialized,pine,0.0,0.0,0.0,0,0.0
+specialized,PR-Agent,coding,Prime Agent,0.0,0.0,0,0,0.0
+specialized,PR-Agent,specialized,Prospero,0.0,0.0,0,0,0.0
+specialized,PR-Agent,coding,Qwen Code,0.0,0.1,0,0,0.0
+specialized,PR-Agent,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+specialized,PR-Agent,specialized,STORM,0,0,0,0,0
+specialized,PR-Agent,coding,SWE-agent,0.0,0.0,0,0,0.0
+specialized,PR-Agent,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,PR-Agent,coding,Trae Agent,0.0,0.0,0,0,0.0
+specialized,PR-Agent,specialized,Vanna,0.0,0.0,0,0,0.0
+specialized,PR-Agent,specialized,browser-use,0.0,0.0,0,0,0.0
+specialized,PR-Agent,coding,dsh,0.0,0.0,0,0,0.0
+specialized,PR-Agent,coding,fx,0.0,0.0,0,0,0.0
+specialized,PR-Agent,specialized,little-coder,0.0,0.0,0,0,0.0
+specialized,PR-Agent,coding,mini-swe-agent,0.0,0.0,0,0,0.0
+specialized,PR-Agent,coding,omp,0.0,0.0,0,0,0.0
+specialized,PR-Agent,coding,pi,0.0,0.0,0,0,0.0
+specialized,PR-Agent,specialized,pine,0.0,0.0,0,0,0.0
+coding,Prime Agent,specialized,Prospero,0.0,0.3,0.0,0,0.0
+coding,Prime Agent,coding,Qwen Code,0.0,0.0,0.0,0,0.0
+coding,Prime Agent,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Prime Agent,specialized,STORM,0,0,0,0,0
+coding,Prime Agent,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,Prime Agent,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Prime Agent,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+coding,Prime Agent,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Prime Agent,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Prime Agent,coding,dsh,0.0,0.5,0.0,0,0.0
+coding,Prime Agent,coding,fx,0.0,0.1,0.0,0,0.0
+coding,Prime Agent,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,Prime Agent,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,Prime Agent,coding,omp,0.0,0.0,0.0,0,0.0
+coding,Prime Agent,coding,pi,0.0,0.0,0.0,0,0.0
+coding,Prime Agent,specialized,pine,0.0,0.0,0.0,0,0.0
+specialized,Prospero,coding,Qwen Code,0.1,0.8,12.5,3,0.1
+specialized,Prospero,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+specialized,Prospero,specialized,STORM,0,0,0,0,0
+specialized,Prospero,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+specialized,Prospero,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,Prospero,coding,Trae Agent,0.0,0.0,0.0,0,0.0
+specialized,Prospero,specialized,Vanna,0.1,0.4,0.0,0,0.1
+specialized,Prospero,specialized,browser-use,0.0,0.0,0.0,0,0.0
+specialized,Prospero,coding,dsh,0.1,0.3,33.3,10,0.1
+specialized,Prospero,coding,fx,0.0,0.0,6.9,2,0.0
+specialized,Prospero,specialized,little-coder,0.1,0.2,0.0,0,0.1
+specialized,Prospero,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+specialized,Prospero,coding,omp,0.1,0.3,27.3,6,0.1
+specialized,Prospero,coding,pi,0.1,0.3,16.7,3,0.1
+specialized,Prospero,specialized,pine,0.0,0.0,10.3,4,0.0
+coding,Qwen Code,specialized,R&D-Agent,0.0,0.0,0,0,0.0
+coding,Qwen Code,specialized,STORM,0,0,0,0,0
+coding,Qwen Code,coding,SWE-agent,0.0,0.0,0.0,0,0.0
+coding,Qwen Code,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,Qwen Code,coding,Trae Agent,0.0,0.2,0.0,0,0.0
+coding,Qwen Code,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,Qwen Code,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Qwen Code,coding,dsh,0.0,0.5,10.0,3,0.0
+coding,Qwen Code,coding,fx,0.0,0.1,14.3,3,0.0
+coding,Qwen Code,specialized,little-coder,0.1,0.4,0.0,0,0.1
+coding,Qwen Code,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,Qwen Code,coding,omp,0.0,0.0,10.5,2,0.0
+coding,Qwen Code,coding,pi,0.0,0.0,7.7,1,0.0
+coding,Qwen Code,specialized,pine,0.0,0.2,2.9,1,0.0
+specialized,R&D-Agent,specialized,STORM,0,0,0,0,0
+specialized,R&D-Agent,coding,SWE-agent,0.0,0.0,0,0,0.0
+specialized,R&D-Agent,specialized,Stagehand,0.0,0.0,0,0,0.0
+specialized,R&D-Agent,coding,Trae Agent,0.0,0.0,0,0,0.0
+specialized,R&D-Agent,specialized,Vanna,0.2,0.4,0,0,0.0
+specialized,R&D-Agent,specialized,browser-use,0.0,0.0,0,0,0.0
+specialized,R&D-Agent,coding,dsh,0.0,0.0,0,0,0.0
+specialized,R&D-Agent,coding,fx,0.0,0.0,0,0,0.0
+specialized,R&D-Agent,specialized,little-coder,0.0,0.0,0,0,0.0
+specialized,R&D-Agent,coding,mini-swe-agent,0.0,0.0,0,0,0.0
+specialized,R&D-Agent,coding,omp,0.0,0.0,0,0,0.0
+specialized,R&D-Agent,coding,pi,0.0,0.0,0,0,0.0
+specialized,R&D-Agent,specialized,pine,0.0,0.0,0,0,0.0
+specialized,STORM,coding,SWE-agent,0,0,0,0,0
+specialized,STORM,specialized,Stagehand,0,0,0,0,0
+specialized,STORM,coding,Trae Agent,0,0,0,0,0
+specialized,STORM,specialized,Vanna,0,0,0,0,0
+specialized,STORM,specialized,browser-use,0,0,0,0,0
+specialized,STORM,coding,dsh,0,0,0,0,0
+specialized,STORM,coding,fx,0,0,0,0,0
+specialized,STORM,specialized,little-coder,0,0,0,0,0
+specialized,STORM,coding,mini-swe-agent,0,0,0,0,0
+specialized,STORM,coding,omp,0,0,0,0,0
+specialized,STORM,coding,pi,0,0,0,0,0
+specialized,STORM,specialized,pine,0,0,0,0,0
+coding,SWE-agent,specialized,Stagehand,0.0,0.0,0,0,0.0
+coding,SWE-agent,coding,Trae Agent,0.0,0.0,16.7,1,0.0
+coding,SWE-agent,specialized,Vanna,0.0,0.0,0.0,0,0.0
+coding,SWE-agent,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,SWE-agent,coding,dsh,0.0,0.0,4.0,1,0.0
+coding,SWE-agent,coding,fx,0.0,0.0,0.0,0,0.0
+coding,SWE-agent,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,SWE-agent,coding,mini-swe-agent,70.0,100.0,33.3,1,70.0
+coding,SWE-agent,coding,omp,0.0,0.0,7.7,1,0.0
+coding,SWE-agent,coding,pi,0.0,0.0,16.7,1,0.0
+coding,SWE-agent,specialized,pine,0.0,0.0,3.6,1,0.0
+specialized,Stagehand,coding,Trae Agent,0.0,0.0,0,0,0.0
+specialized,Stagehand,specialized,Vanna,0.0,0.0,0,0,0.0
+specialized,Stagehand,specialized,browser-use,0.0,0.0,0,0,0.0
+specialized,Stagehand,coding,dsh,0.0,0.0,0,0,0.0
+specialized,Stagehand,coding,fx,0.0,0.0,0,0,0.0
+specialized,Stagehand,specialized,little-coder,0.0,0.0,0,0,0.0
+specialized,Stagehand,coding,mini-swe-agent,0.0,0.0,0,0,0.0
+specialized,Stagehand,coding,omp,0.0,0.0,0,0,0.0
+specialized,Stagehand,coding,pi,0.0,0.0,0,0,0.0
+specialized,Stagehand,specialized,pine,0.0,0.0,0,0,0.0
+coding,Trae Agent,specialized,Vanna,0.1,0.4,0.0,0,0.1
+coding,Trae Agent,specialized,browser-use,0.0,0.0,0.0,0,0.0
+coding,Trae Agent,coding,dsh,0.0,0.0,3.8,1,0.0
+coding,Trae Agent,coding,fx,0.0,0.0,0.0,0,0.0
+coding,Trae Agent,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,Trae Agent,coding,mini-swe-agent,0.0,0.0,25.0,1,0.0
+coding,Trae Agent,coding,omp,0.0,0.0,7.1,1,0.0
+coding,Trae Agent,coding,pi,0.0,0.0,14.3,1,0.0
+coding,Trae Agent,specialized,pine,0.0,0.0,3.4,1,0.0
+specialized,Vanna,specialized,browser-use,0.0,0.0,0.0,0,0.0
+specialized,Vanna,coding,dsh,0.0,0.0,0.0,0,0.0
+specialized,Vanna,coding,fx,0.0,0.0,0.0,0,0.0
+specialized,Vanna,specialized,little-coder,0.0,0.0,0.0,0,0.0
+specialized,Vanna,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+specialized,Vanna,coding,omp,0.0,0.0,0.0,0,0.0
+specialized,Vanna,coding,pi,0.0,0.0,0.0,0,0.0
+specialized,Vanna,specialized,pine,0.0,0.0,0.0,0,0.0
+specialized,browser-use,coding,dsh,0.0,0.0,0.0,0,0.0
+specialized,browser-use,coding,fx,0.0,0.0,0.0,0,0.0
+specialized,browser-use,specialized,little-coder,0.0,0.0,0.0,0,0.0
+specialized,browser-use,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+specialized,browser-use,coding,omp,0.0,0.0,0.0,0,0.0
+specialized,browser-use,coding,pi,0.0,0.0,0.0,0,0.0
+specialized,browser-use,specialized,pine,0.0,0.0,0.0,0,0.0
+coding,dsh,coding,fx,0.1,0.5,8.8,3,0.1
+coding,dsh,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,dsh,coding,mini-swe-agent,0.0,0.0,4.3,1,0.0
+coding,dsh,coding,omp,0.0,0.3,21.4,6,0.0
+coding,dsh,coding,pi,0.0,0.0,17.4,4,0.0
+coding,dsh,specialized,pine,0.0,0.0,14.0,6,0.0
+coding,fx,specialized,little-coder,0.0,0.0,0.0,0,0.0
+coding,fx,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+coding,fx,coding,omp,0.1,0.3,0.0,0,0.1
+coding,fx,coding,pi,0.1,0.3,0.0,0,0.1
+coding,fx,specialized,pine,0.0,0.0,2.6,1,0.0
+specialized,little-coder,coding,mini-swe-agent,0.0,0.0,0.0,0,0.0
+specialized,little-coder,coding,omp,0.0,0.1,0.0,0,0.0
+specialized,little-coder,coding,pi,0.0,0.0,0.0,0,0.0
+specialized,little-coder,specialized,pine,0.0,0.0,0.0,0,0.0
+coding,mini-swe-agent,coding,omp,0.0,0.0,9.1,1,0.0
+coding,mini-swe-agent,coding,pi,0.0,0.0,25.0,1,0.0
+coding,mini-swe-agent,specialized,pine,0.0,0.0,3.8,1,0.0
+coding,omp,coding,pi,0.0,0.0,36.4,4,0.0
+coding,omp,specialized,pine,0.0,0.0,19.4,6,0.0
+coding,pi,specialized,pine,0.1,0.3,15.4,4,0.1

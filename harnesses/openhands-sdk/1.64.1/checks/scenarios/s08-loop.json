@@ -1,0 +1,60 @@
+{
+ "name": "s08-loop",
+ "task": "Loop.\n",
+ "replies": [
+  {
+   "reasoning": "same",
+   "calls": [
+    {
+     "id": "call_l0",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo same\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "same",
+   "calls": [
+    {
+     "id": "call_l1",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo same\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "same",
+   "calls": [
+    {
+     "id": "call_l2",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo same\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "same",
+   "calls": [
+    {
+     "id": "call_l3",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo same\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "same",
+   "calls": [
+    {
+     "id": "call_l4",
+     "name": "terminal",
+     "arguments": "{\"command\":\"echo same\",\"security_risk\":\"LOW\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": "end",
+   "content": "Done."
+  }
+ ]
+}

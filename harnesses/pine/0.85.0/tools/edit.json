@@ -1,0 +1,37 @@
+{
+  "description": "Change a file by exact text replacement. Each edits[].oldText must match the file exactly and only once, edits must not overlap, and all changes to one file go into one call.",
+  "input": {
+    "type": "object",
+    "required": [
+      "path",
+      "edits"
+    ],
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path to the file to edit (relative or absolute)"
+      },
+      "edits": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "oldText",
+            "newText"
+          ],
+          "properties": {
+            "oldText": {
+              "type": "string",
+              "description": "Exact text for one targeted replacement."
+            },
+            "newText": {
+              "type": "string",
+              "description": "Replacement text for this targeted edit."
+            }
+          }
+        },
+        "description": "One or more targeted replacements."
+      }
+    }
+  }
+}

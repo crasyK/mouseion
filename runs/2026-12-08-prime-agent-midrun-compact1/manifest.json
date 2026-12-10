@@ -1,0 +1,28 @@
+{
+  "entry": "prime-agent/0.10.5",
+  "runner": [
+    "cargo",
+    "run",
+    "--release",
+    "-q",
+    "--manifest-path",
+    "harnesses/prime-agent/0.10.5/Cargo.toml",
+    "--",
+    "replay"
+  ],
+  "note": "compaction run 1 (2026-12-08), not recorded yet: the proxy's overflow mode: base URL `/r/__TRIAL__/_overflow/20000/v1` (window as shipped, 200,000)",
+  "based_on": "2026-11-27-prime-agent-rec1",
+  "batch": 3,
+  "night": 3,
+  "replay_args": [],
+  "copy_needs": "the overflow compact-and-retry (gap 8)",
+  "count_source": "C",
+  "tasks": [
+    "fix-git (smoke)",
+    "cobol-modernization",
+    "make-mips-interpreter",
+    "overfull-hbox"
+  ],
+  "requests_estimate": 200,
+  "recordings": []
+}

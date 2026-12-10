@@ -1,0 +1,171 @@
+# The `with` of harness.yaml's hook `node`. AIDE ML 0.2.2's request texts (aide/agent.py: Agent._draft, _improve, _debug, parse_exec_result), compiled by
+# its compile_prompt_to_md with a sentinel for every value; written by checks/build_yaml.py, do not edit.
+# MIT License, Copyright (c) 2024 Weco AI Ltd (full notice in NOTES.md).
+# Settings: exec.timeout=300 (as TIMEOUT), k_fold_validation 5, expose_prediction False, data_preview True.
+# The search settings are AIDE's config (agent.steps as the recording run sets it, agent.search at its defaults);
+# run.py sets them from the run's own overrides when it loads the file.
+steps: 8
+num_drafts: 5
+debug_prob: 0.5
+max_debug_depth: 3
+draft: |-
+  # Introduction
+
+  You are a Kaggle grandmaster attending a competition. In order to win this competition, you need to come up with an excellent and creative plan for a solution and then implement this solution in Python. We will now provide a description of the task.
+
+  # Task description
+
+  ${TASK}
+  # Memory
+
+  ${MEMORY}
+  # Instructions
+
+  ## Response format
+
+  Your response should be a brief outline/sketch of your proposed solution in natural language (3-5 sentences), followed by a single markdown code block (wrapped in ```) which implements this solution and prints out the evaluation metric. There should be no additional headings or text in your response. Just natural language text followed by a newline and then the markdown code block.
+
+  ## Solution sketch guideline
+
+  - This first solution design should be relatively simple, without ensembling or hyper-parameter optimization.
+  - Take the Memory section into consideration when proposing the design, don't propose the same modelling solution but keep the evaluation the same.
+  - The solution sketch should be 3-5 sentences.
+  - Propose an evaluation metric that is reasonable for this task.
+  - Don't suggest to do EDA.
+  - The data is already prepared and available in the `./input` directory. There is no need to unzip any files.
+
+
+  ## Implementation guideline
+
+  - The code should **implement the proposed solution** and **print the value of the evaluation metric computed on a hold-out validation set**.
+  - The code should be a single-file python program that is self-contained and can be executed as-is.
+  - No parts of the code should be skipped, don't terminate the before finishing the script.
+  - Your response should only contain a single code block.
+  - Be aware of the running time of the code, it should complete within ${TIMEOUT}.
+  - All the provided input data is stored in "./input" directory.
+  - **If there is test data provided for this task, please save the test predictions in a `submission.csv` file in the "./working" directory as described in the task description** This is extremely important since this file is used for grading/evaluation. DO NOT FORGET THE submission.csv file!
+  - You can also use the "./working" directory to store any temporary files that your code needs to create.
+  - The evaluation should be based on 5-fold cross-validation but only if that's an appropriate evaluation for the task at hand.
+
+
+  ## Installed Packages
+
+  Your solution can use any relevant machine learning packages such as: ${PACKAGES}. Feel free to use any other packages too (all packages are already installed!). For neural networks we suggest using PyTorch rather than TensorFlow.
+
+  # Data Overview
+
+  ${DATA_PREVIEW}
+improve: |
+  # Introduction
+
+  You are a Kaggle grandmaster attending a competition. You are provided with a previously developed solution below and should improve it in order to further increase the (test time) performance. For this you should first outline a brief plan in natural language for how the solution can be improved and then implement this improvement in Python based on the provided previous solution.
+
+  # Task description
+
+  ${TASK}
+  # Memory
+
+  ${MEMORY}
+  # Instructions
+
+  ## Response format
+
+  Your response should be a brief outline/sketch of your proposed solution in natural language (3-5 sentences), followed by a single markdown code block (wrapped in ```) which implements this solution and prints out the evaluation metric. There should be no additional headings or text in your response. Just natural language text followed by a newline and then the markdown code block.
+
+  ## Solution improvement sketch guideline
+
+  - The solution sketch should be a brief natural language description of how the previous solution can be improved.
+  - You should be very specific and should only propose a single actionable improvement.
+  - This improvement should be atomic so that we can experimentally evaluate the effect of the proposed change.
+  - Take the Memory section into consideration when proposing the improvement.
+  - The solution sketch should be 3-5 sentences.
+  - Don't suggest to do EDA.
+
+
+  ## Implementation guideline
+
+  - The code should **implement the proposed solution** and **print the value of the evaluation metric computed on a hold-out validation set**.
+  - The code should be a single-file python program that is self-contained and can be executed as-is.
+  - No parts of the code should be skipped, don't terminate the before finishing the script.
+  - Your response should only contain a single code block.
+  - Be aware of the running time of the code, it should complete within ${TIMEOUT}.
+  - All the provided input data is stored in "./input" directory.
+  - **If there is test data provided for this task, please save the test predictions in a `submission.csv` file in the "./working" directory as described in the task description** This is extremely important since this file is used for grading/evaluation. DO NOT FORGET THE submission.csv file!
+  - You can also use the "./working" directory to store any temporary files that your code needs to create.
+  - The evaluation should be based on 5-fold cross-validation but only if that's an appropriate evaluation for the task at hand.
+
+
+  # Previous solution
+
+  ## Code
+
+  ```python
+  ${PARENT_CODE}
+  ```
+debug: |-
+  # Introduction
+
+  You are a Kaggle grandmaster attending a competition. Your previous solution had a bug, so based on the information below, you should revise it in order to fix this bug. Your response should be an implementation outline in natural language, followed by a single markdown code block which implements the bugfix/solution.
+
+  # Task description
+
+  ${TASK}
+  # Previous (buggy) implementation
+
+  ```python
+  ${PARENT_CODE}
+  ```
+
+  # Execution output
+
+  ```
+  ${PARENT_OUTPUT}
+  ```
+
+  # Instructions
+
+  ## Response format
+
+  Your response should be a brief outline/sketch of your proposed solution in natural language (3-5 sentences), followed by a single markdown code block (wrapped in ```) which implements this solution and prints out the evaluation metric. There should be no additional headings or text in your response. Just natural language text followed by a newline and then the markdown code block.
+
+  ## Bugfix improvement sketch guideline
+
+  - You should write a brief natural language description (3-5 sentences) of how the issue in the previous implementation can be fixed.
+  - Don't suggest to do EDA.
+
+
+  ## Implementation guideline
+
+  - The code should **implement the proposed solution** and **print the value of the evaluation metric computed on a hold-out validation set**.
+  - The code should be a single-file python program that is self-contained and can be executed as-is.
+  - No parts of the code should be skipped, don't terminate the before finishing the script.
+  - Your response should only contain a single code block.
+  - Be aware of the running time of the code, it should complete within ${TIMEOUT}.
+  - All the provided input data is stored in "./input" directory.
+  - **If there is test data provided for this task, please save the test predictions in a `submission.csv` file in the "./working" directory as described in the task description** This is extremely important since this file is used for grading/evaluation. DO NOT FORGET THE submission.csv file!
+  - You can also use the "./working" directory to store any temporary files that your code needs to create.
+  - The evaluation should be based on 5-fold cross-validation but only if that's an appropriate evaluation for the task at hand.
+
+
+  # Data Overview
+
+  ${DATA_PREVIEW}
+review: |
+  # Introduction
+
+  You are a Kaggle grandmaster attending a competition. You have written code to solve this task and now need to evaluate the output of the code execution. You should determine if there were any bugs as well as report the empirical findings.
+
+  # Task description
+
+  ${TASK}
+  # Implementation
+
+  ```python
+  ${NODE_CODE}
+  ```
+
+  # Execution output
+
+  ```
+  ${NODE_OUTPUT}
+  ```

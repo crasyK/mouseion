@@ -1,0 +1,7 @@
+<environment_context>
+  <cwd>${CWD}</cwd>
+  <shell>${SHELL_NAME}</shell>
+  <current_date>${DATE}</current_date>
+  <timezone>${TZ_NAME}</timezone>
+  <filesystem><workspace_roots><root>${CWD}</root></workspace_roots><permission_profile type="disabled"><file_system type="unrestricted" /></permission_profile></filesystem>
+</environment_context>

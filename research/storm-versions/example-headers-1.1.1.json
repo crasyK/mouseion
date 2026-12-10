@@ -1,0 +1,19 @@
+{
+ "Host": "127.0.0.1:52959",
+ "Accept-Encoding": "gzip, deflate, zstd",
+ "Connection": "keep-alive",
+ "Accept": "application/json",
+ "Content-Type": "application/json",
+ "User-Agent": "OpenAI/Python 1.109.1",
+ "X-Stainless-Lang": "python",
+ "X-Stainless-Package-Version": "1.109.1",
+ "X-Stainless-OS": "Linux",
+ "X-Stainless-Arch": "x64",
+ "X-Stainless-Runtime": "CPython",
+ "X-Stainless-Runtime-Version": "3.11.15",
+ "X-Stainless-Async": "false",
+ "X-Stainless-Raw-Response": "true",
+ "x-stainless-retry-count": "0",
+ "x-stainless-read-timeout": "600.0",
+ "Content-Length": "812"
+}

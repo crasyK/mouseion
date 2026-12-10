@@ -1,0 +1,20 @@
+{
+  "name": "01-schedule-start",
+  "about": "A schedule that runs each time pine starts (timers.ts: a route on timer/<name>@main, owner's trust, session boot).",
+  "agent": {
+    "schedules": [
+      {
+        "name": "hello",
+        "start": true,
+        "session": "boot",
+        "task": "Say hello in one line."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "idle": 900000,
+      "quiet": 10000
+    }
+  ]
+}

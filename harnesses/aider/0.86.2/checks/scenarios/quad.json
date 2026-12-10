@@ -1,0 +1,23 @@
+{
+ "name": "quad",
+ "task": "Add a second example to NOTES.md.",
+ "files": {
+  "hello.py": "def greet(name):\n    return f\"Hello, {name}!\"\n\n\nclass Greeter:\n    def __init__(self, prefix):\n        self.prefix = prefix\n\n    def say(self, name):\n        return self.prefix + greet(name)\n",
+  "README.md": "# Demo\n\nA tiny repo.\n",
+  "data/input.txt": "one\ntwo\nthree\n",
+  "NOTES.md": "# Notes\n\n```\nexample one\n```\n"
+ },
+ "replies": {
+  "main": [
+   {
+    "reasoning": "ok",
+    "content": "NOTES.md\n````\n# Notes\n\n```\nexample one\n```\n\n```\nexample two\n```\n````\n"
+   }
+  ],
+  "commit": [
+   {
+    "content": "docs: second example"
+   }
+  ]
+ }
+}

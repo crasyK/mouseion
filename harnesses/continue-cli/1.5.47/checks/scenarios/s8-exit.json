@@ -1,0 +1,27 @@
+{
+ "note": "Exit after a Bash call: cn exits with status 1, no further request.",
+ "task": "Stop when done.",
+ "replies": [
+  {
+   "calls": [
+    {
+     "id": "call_x1",
+     "name": "Bash",
+     "args": "{\"command\": \"echo before exit #K:x1\"}"
+    }
+   ]
+  },
+  {
+   "content": [
+    "Exiting."
+   ],
+   "calls": [
+    {
+     "id": "call_x2",
+     "name": "Exit",
+     "args": "{}"
+    }
+   ]
+  }
+ ]
+}

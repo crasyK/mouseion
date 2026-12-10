@@ -1,0 +1,82 @@
+{
+ "note": "Compaction: the second reply reports 170,000 prompt tokens, so Qwen compacts before the third request (cache-sharing form), restores the read file, and goes on; then the extraction.",
+ "task": "Summarise notes.txt.\n",
+ "settings": {
+  "model": {
+   "generationConfig": {
+    "samplingParams": {
+     "reasoning_effort": "high"
+    }
+   }
+  },
+  "privacy": {
+   "usageStatisticsEnabled": false
+  }
+ },
+ "files": {
+  "notes.txt": "alpha\nbeta\ngamma\n"
+ },
+ "replies": [
+  {
+   "reasoning": "Read it.",
+   "calls": [
+    {
+     "id": "call_s2read00000000000000001",
+     "name": "read_file",
+     "args": "{\"file_path\": \"__APP__/notes.txt\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 16000,
+    "total_tokens": 16030
+   }
+  },
+  {
+   "reasoning": "Count lines.",
+   "text": "Counting.",
+   "calls": [
+    {
+     "id": "call_s2wc000000000000000000002",
+     "name": "run_shell_command",
+     "args": "{\"command\": \"wc -l notes.txt\"}"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 300,
+    "prompt_tokens": 170000,
+    "total_tokens": 170300
+   }
+  },
+  {
+   "reasoning": "Answer now.",
+   "text": "Three lines: alpha, beta, gamma.",
+   "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 9000,
+    "total_tokens": 9020
+   }
+  }
+ ],
+ "compaction": [
+  {
+   "reasoning": "Summarise the session.",
+   "text": "<analysis>\nThe user wants a summary.\n</analysis>\n\n<state_snapshot>\n<overall_goal>Summarise notes.txt</overall_goal>\n<key_knowledge>notes.txt has 3 lines</key_knowledge>\n</state_snapshot>",
+   "usage": {
+    "completion_tokens": 400,
+    "prompt_tokens": 170500,
+    "total_tokens": 170900
+   }
+  }
+ ],
+ "extraction": [
+  {
+   "text": "Nothing to save.",
+   "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 5000,
+    "total_tokens": 5005
+   }
+  }
+ ]
+}

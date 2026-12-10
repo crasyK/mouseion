@@ -1,0 +1,7 @@
+Recovered all 10 rows to /app/recover.json:
+
+- The 4096-byte file is a single leaf table b-tree page (everything before/after it was lost to truncation, including the SQLite header and schema page).
+- Parsed the cell pointer array (10 cells) and each cell's record manually per the SQLite format: each row is (NULL, word, value) — the NULL is the rowid-alias INTEGER PRIMARY KEY, so the schema was effectively word TEXT + value (mixed int/float serial types).
+- Rowids run 1–10 with no gaps, and the free/unallocated space contains only zeros, so there are no deleted rows to scrape — this is the complete set: testword00–09 with values 1, 2, 10, 25, 42, 50, 75, 99, 99.99, 0.5.
+
+session_id: local-663e6cbc547ff675e36bd4cdbd65c68246ee465169b47a6759caebb0e877c91d

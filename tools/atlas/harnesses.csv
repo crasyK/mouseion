@@ -1,0 +1,44 @@
+harness,version,round,category,group,license,api,runner,task_set,model_route,spec,system_prompt_chars,tools,tool_schema_bytes,first_request_bytes,largest_request_bytes,requests_per_task,fausth_lines,runner_lines,library_lines,recordings,token_identical,token_identical_as_far_as_recorded,wire_checked,wire_identical,compaction_recordings,tasks_solved
+Hermes,0.22.6,1,coding,coding,open,Chat Completions,Python,Terminal-Bench 2.1,KIT,0.7.6,12451,19,34498,47728,225379,13.2,908,1187,514,11,10,1,11,5,0,8
+mini-swe-agent,2.4.6,1,coding,coding,open,Chat Completions,Python,Terminal-Bench 2.1,KIT,0.7.6,62,1,245,4628,805424,29,185,536,617,11,11,0,11,11,0,10
+OpenCode,2.2.7,1,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,8589,13,16014,25746,243287,12.6,677,817,634,11,11,0,11,11,0,10
+pi,1.5.2,1,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,2313,4,2956,6671,416262,12.3,207,1116,634,10,10,0,0,0,8,9
+Codex,0.162.1,2,coding,coding,open,Responses,Rust,Terminal-Bench 2.1,KIT,0.7.6,19306,7,7562,29519,196825,14.9,301,1443,881,11,11,0,11,11,4,8
+Kimi Code,2.2.0,2,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,10010,26,80016,90872,520273,14.8,501,987,553,11,11,0,11,11,0,10
+OpenClaw,2026.11.1,2,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,42386,13,11752,55489,711041,30,586,1341,553,11,11,0,11,11,0,9
+Qwen Code,0.25.2,2,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,35335,10,20075,68598,404010,14.6,1228,1540,553,11,11,0,11,11,0,10
+dsh,0.2.2-rc.1,3,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,2377,23,20217,22822,449129,16.5,259,1033,553,11,11,0,11,11,0,10
+fx,0.0.16,3,coding,coding,open,Chat Completions,Python,Terminal-Bench 2.1,KIT,0.7.6,9020,14,20341,29371,190458,7.7,512,888,514,11,11,0,11,11,0,10
+Aider,0.86.2,4,coding,coding,open,Chat Completions,Python,Terminal-Bench 2.1,KIT,0.7.6,1155,0,2,7847,19606,3.5,204,1113,514,11,11,0,11,11,0,2
+Cline,3.0.75,4,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,4514,4,8544,13570,404025,12.4,138,789,553,11,11,0,11,11,0,10
+Gemini CLI,0.71.1,4,coding,coding,open,Gemini,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,31987,15,17362,54037,152478,19.3,688,1194,553,11,11,0,11,11,0,9
+OpenHands SDK,1.64.1,4,coding,coding,open,Chat Completions,Python,Terminal-Bench 2.1,KIT,0.7.6,15936,4,11481,27886,103209,16.5,289,1168,514,11,9,2,11,9,0,9
+Goose,1.61.1,5,coding,coding,open,Chat Completions,Rust,Terminal-Bench 2.1,KIT,0.7.6,3978,8,6206,10546,92453,10.1,73,1766,911,12,12,0,12,12,0,9
+Kilo,7.8.32,5,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,13675,23,51537,66159,447685,16.5,1077,878,634,11,11,0,11,11,0,10
+MiMo Code,0.1.17,5,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,32973,19,72487,162456,290399,12.2,3448,1128,553,11,11,0,11,11,4,10
+omp,19.2.1,5,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,13142,11,18820,32351,83237,11,1003,1159,553,12,12,0,12,12,0,9
+Prime Agent,0.10.5,5,coding,coding,open,Chat Completions,Rust,Terminal-Bench 2.1,KIT,0.7.6,32294,1,1001,36879,142322,9.7,417,2518,988,11,11,0,11,11,0,9
+MiniMax Code,0.7.10,7,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,19991,19,41106,67226,153608,9.5,578,1260,553,11,11,0,11,11,4,10
+Mistral Vibe,3.1.5,7,coding,coding,open,Chat Completions,Python,Terminal-Bench 2.1,KIT,0.7.6,19176,10,15315,35287,635603,12.9,341,1742,514,11,10,1,11,10,4,10
+SWE-agent,3ea751c,7,coding,coding,open,Chat Completions,Python,Terminal-Bench 2.1,KIT,0.7.6,77,3,2967,4550,529791,48.5,177,580,617,11,10,1,11,10,0,9
+Code Puppy,0.0.971,8,coding,coding,open,Chat Completions,Python,Terminal-Bench 2.1,KIT,0.7.6,3913,17,11202,15148,93754,11.1,3455,1325,402,11,11,0,11,11,4,10
+Continue CLI,1.5.47,8,coding,coding,open,Chat Completions,TypeScript,Terminal-Bench 2.1,KIT,0.7.6,1268,11,6203,7616,377550,20.3,292,1049,553,11,10,1,11,10,4,7
+Trae Agent,e839e55,8,coding,coding,open,Responses,Python,Terminal-Bench 2.1,KIT,0.7.6,3736,4,7991,12085,282551,30.8,193,470,514,11,9,2,11,9,0,9
+AgentLab,0.4.2,S2,browser,specialized,open,Chat Completions,Python,MiniWoB++ (BrowserGym),OpenRouter,0.7.6,269,0,2,4510,9764,1.6,147,906,514,11,11,0,11,11,0,
+AIDE,0.2.2,S1,ML engineering,specialized,open,Chat Completions,Python,tabular ML tasks (scikit-learn datasets),"KIT smoke, OpenRouter tasks",0.7.6,1952,1,964,3145,109414,14.9,204,890,514,11,11,0,11,11,0,
+browser-use,1.0.12,S1,browser,specialized,open,Chat Completions,Python,MiniWoB++ pages,"KIT smoke, OpenRouter tasks",0.7.6,6710,3,1926,8888,42068,8.9,139,1360,617,11,11,0,11,11,0,
+ChatDev,2.2.0,S2,multi-agent,specialized,open,Responses,Python,small CLI programs,OpenRouter,0.7.6,969,11,6380,8548,1110681,119.7,516,1481,497,11,6,5,11,6,0,
+DB-GPT,0.8.3,S3,data / SQL,specialized,open,Chat Completions,Python,BIRD dev (SQLite),OpenRouter,0.7.6,21647,33,35019,56938,71977,8.2,409,1023,658,12,12,0,12,12,0,
+DeerFlow,2.2.0,S3,deep research,specialized,open,Chat Completions,Python,BrowseComp-Plus,OpenRouter,0.7.6,26711,15,21958,49114,227614,6.6,130,1849,555,11,11,0,11,11,0,
+DR Tulu 2,9ef5fd0,S2,deep research,specialized,open,Chat Completions,Python,BrowseComp-Plus,OpenRouter,0.7.6,1477,2,1064,2881,271671,9.4,57,654,617,11,11,0,11,11,0,
+GPT-Researcher,3.8.0,S2,deep research,specialized,open,Chat Completions,Python,BrowseComp-Plus,OpenRouter,0.7.6,1565,0,2,1936,27184,9.7,150,774,600,11,10,1,11,10,0,
+little-coder,1.20.0,S2,coding,specialized,open,Chat Completions,TypeScript,Terminal-Bench 2.1,OpenRouter,0.7.6,7750,3,1035,9736,43526,7.5,176,1415,634,11,11,0,0,0,0,
+Nod,0.10.11,S2,assistant,specialized,open,Chat Completions,TypeScript,Nod's capability-eval errands,OpenRouter,0.7.6,20733,27,71836,95670,126909,11.3,3821,360,613,11,11,0,0,0,0,
+Open Deep Research,1b7d2e8,S1,deep research,specialized,open,Chat Completions,Python,BrowseComp-Plus,"KIT smoke, OpenRouter tasks",0.7.6,3225,3,815,5402,143334,10.2,208,765,497,18,18,0,18,18,0,
+pine,0.85.0,S1,event assistant,specialized,open,Chat Completions,TypeScript,scripted event scenarios,"KIT smoke, OpenRouter tasks",0.7.6,3981,26,52488,57356,59241,1.7,2012,866,613,12,12,0,0,0,0,
+PR-Agent,0.51.0,S2,code review,specialized,open,Chat Completions,Python,SWE-PRBench,OpenRouter,0.7.6,7065,0,2,10727,27288,2.3,2121,801,514,11,11,0,11,11,0,
+Prospero,0.24.0,S2,coding,specialized,open,Chat Completions,Python,Terminal-Bench 2.1,OpenRouter,0.7.6,3491,17,12755,16119,127658,10.4,143,1343,658,11,11,0,0,0,0,
+R&D-Agent,1.0.0,S3,ML engineering,specialized,open,Chat Completions,Python,tabular ML tasks (scikit-learn datasets),OpenRouter,0.7.6,2699,0,2,7508,121113,22.5,620,2229,392,12,11,1,12,11,0,
+Stagehand,4.5.0,S2,browser,specialized,open,Chat Completions,TypeScript,MiniWoB++ and local web pages,OpenRouter,0.7.6,615,0,2,1561,6045,2.8,60,365,303,11,11,0,11,11,0,
+STORM,1.1.1,S2,deep research,specialized,open,Chat Completions,Python,FreshWiki topics,OpenRouter,0.7.6,0,0,2,812,35736,49,369,1127,351,12,12,0,12,12,0,
+Vanna,2.0.2,S2,data / SQL,specialized,open,Chat Completions,Python,BIRD dev (SQLite),OpenRouter,0.7.6,1994,4,2673,4784,15850,7.7,66,630,658,12,12,0,12,12,0,

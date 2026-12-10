@@ -1,0 +1,116 @@
+[
+ {
+  "match": null,
+  "reply": {
+   "reasoning_content": "Plan: look around.",
+   "content": "Let me look.",
+   "tool_calls": [
+    {
+     "id": "call_aaa111",
+     "name": "List",
+     "arguments": "{\"dirpath\": \".\"}"
+    },
+    {
+     "id": "call_bbb222",
+     "name": "Read",
+     "arguments": "{ \"filepath\" : \"notes.txt\" }"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ },
+ {
+  "match": null,
+  "reply": {
+   "reasoning_content": "Run things.",
+   "tool_calls": [
+    {
+     "id": "call_ccc333",
+     "name": "Bash",
+     "arguments": "{\"timeout\": 30, \"command\": \"echo hello; seq 1 3\"}"
+    },
+    {
+     "id": "call_ddd444",
+     "name": "Checklist",
+     "arguments": "{\"checklist\": \"- [ ] look\\n- [x] read\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ },
+ {
+  "match": null,
+  "reply": {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_eee555",
+     "name": "Edit",
+     "arguments": "{\"new_string\": \"2nd\", \"old_string\": \"second\", \"file_path\": \"notes.txt\"}"
+    },
+    {
+     "id": "call_fff666",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\"}"
+    },
+    {
+     "id": "call_ggg777",
+     "name": "Read",
+     "arguments": "{\"filepath\": \"notes.txt\""
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ },
+ {
+  "match": null,
+  "reply": {
+   "tool_calls": [
+    {
+     "id": "call_hhh888",
+     "name": "Read",
+     "arguments": "{\"filepath\": \"missing.txt\"}"
+    },
+    {
+     "id": "call_iii999",
+     "name": "Bash",
+     "arguments": "{\"command\": \"seq 1 40000\"}"
+    },
+    {
+     "id": "call_jjj000",
+     "name": "Bash",
+     "arguments": "{\"command\": \"echo err >&2; exit 3\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ },
+ {
+  "match": null,
+  "reply": {
+   "reasoning_content": "Done now.",
+   "content": "All fixed.",
+   "usage": {
+    "prompt_tokens": 9000,
+    "completion_tokens": 50,
+    "total_tokens": 9050
+   }
+  }
+ }
+]

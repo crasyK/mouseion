@@ -1,0 +1,63 @@
+{
+ "note": "An empty reply (retried by the empty-response middleware), then three turns in a row whose calls all fail (an unknown tool, invalid arguments, an unknown tool and an unparseable argument text) stop the run under the mistake limit.",
+ "task": "List the files.",
+ "replies": [
+  {
+   "content": [],
+   "reasoning": []
+  },
+  {
+   "reasoning": [
+    "Unknown tool."
+   ],
+   "calls": [
+    {
+     "id": "call_u1",
+     "name": "web_fetch",
+     "args": "{\"url\": \"x\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Invalid arguments."
+   ],
+   "calls": [
+    {
+     "id": "call_i1",
+     "name": "editor",
+     "args": "{\"old_text\": \"a\"}"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Unknown and unparseable."
+   ],
+   "calls": [
+    {
+     "id": "call_u2",
+     "name": "grep",
+     "args": "{}"
+    },
+    {
+     "id": "call_m1",
+     "name": "run_commands",
+     "args": "nonsense"
+    }
+   ]
+  },
+  {
+   "reasoning": [
+    "Never sent."
+   ],
+   "calls": [
+    {
+     "id": "call_z1",
+     "name": "submit_and_exit",
+     "args": "{\"summary\": \"never reached here\", \"verified\": false}"
+    }
+   ]
+  }
+ ]
+}
