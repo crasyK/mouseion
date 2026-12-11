@@ -199,13 +199,13 @@ async function replay(path: string, opt: Record<string, string>): Promise<number
     const wire = new NodWire({ model, thinking: "low", contextWindow: limits.contextWindow, maxTokens: limits.maxTokens });
     const pending = new Calls<Answer["toolCalls"][number]>({ same: (c, args) => JSON.stringify(normalise(c.args)) === JSON.stringify(normalise(args)) });
     const active = new Set(DIRECT);
+    let loads = 0; // LOADED_<TOOL> is the load's number: tools loaded at once go in loading order (tool_order: activation)
     const activate = (names: string[]) => {
       for (const n of names) {
         if (active.has(n)) continue;
         if (!DECLARED.includes(n)) { tally.problem(`deferred tool ${n} is not in the copy's tools (checks/collect-tools.py)`); continue; }
         active.add(n);
-        wire.order!.push(n);
-        values = { ...values, [loadedKey(n)]: "1" };
+        values = { ...values, [loadedKey(n)]: String(++loads) };
       }
     };
     const turns = opens.map((o) => ({ open: o, prompt: prompts.find((p) => p.open === o.open) }));
@@ -221,8 +221,6 @@ async function replay(path: string, opt: Record<string, string>): Promise<number
         if (!next) return null;
         const o = next.open.options as Obj;
         if (turn > 0 && String(o.systemPrompt) !== String(fo.systemPrompt)) tally.problem(`turn ${turn + 1}: Nod's system prompt changed`);
-        // A new turn opens a new pi session: the active tools in the order Nod declares them (getCurrentTools).
-        wire.order = DECLARED.filter((x) => active.has(x));
         values = { ...values, OWNER_CONTEXT: String(o.ownerContext ?? "") };
         if (!next.prompt) throw end(`turn ${turn + 1}: no request message in the port's log`);
         return String((next.prompt.args as unknown[])[0]);

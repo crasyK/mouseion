@@ -8,7 +8,7 @@
 # NOTES.md): INSTRUCTIONS and the message are the host's, taken from the curator port's log (world.jsonl). The
 # output limit (8192, 2048 for ideas, 512 for the bounded classify, attention and activity tasks) and the effort are
 # the wire's (run.ts).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: nod-0.10.11-curator
 host_values: [INSTRUCTIONS]
 prompt: "${INSTRUCTIONS}"

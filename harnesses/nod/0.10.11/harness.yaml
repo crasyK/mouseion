@@ -13,8 +13,10 @@
 # Host values (spec 0.7 §2.1), the runner's (run.ts):
 #   WORKSPACE        the conversation's workspace folder (/workspace/<thread id>)
 #   OWNER_CONTEXT    prompt.ts ownerContext(): the account, channels, connected apps, the saved-memory index
-#   LOADED_<TOOL>    refreshed before every request: "1" once nod_tool_search (or a companion: nod_browser's sign_in and pay) loaded that deferred tool
-spec: harness/0.7.7
+#   LOADED_<TOOL>    refreshed before every request: the load's number ("1", "2", …) once nod_tool_search (or a
+#                    companion: nod_browser's sign_in and pay) loaded that deferred tool, so tools loaded at once
+#                    are offered in loading order (`tool_order: activation`)
+spec: harness/0.7.8
 name: nod-0.10.11
 host_values:
   - WORKSPACE
@@ -28,6 +30,7 @@ host_values:
   - {name: LOADED_WEB_SEARCH, refresh: request}
   - {name: LOADED_SOURCE_CHECK, refresh: request}
   - {name: LOADED_FETCH_CONTENT, refresh: request}
+tool_order: activation   # pi's active tools, a loaded one last (N2)
 texts: {$include: parts/texts.yaml}
 prompt: {$include: parts/prompt-chat.yaml}
 handlers:
@@ -62,7 +65,8 @@ hooks:
 # The tools as Nod's agent declares them (createPiAgent): pi's sandbox tools, Nod's tools (src/runtime/tools/), then
 # the extensions' (codemode, pi-web-access, tool search). The direct ones are offered from the start; a deferred one
 # (`offered`) once it is loaded. pi offers them in the order it activates them: the direct ones in this order, a tool
-# loaded during a turn after them in loading order, and at a new turn all active tools in this order (wire.ts; gap N2).
+# loaded during a turn after them in loading order, and at a new turn all active tools in this order: `tool_order:
+# activation` (Fausth 0.7.8 §9; gap N2).
 # The texts and schemas are the ones Nod sends (pi's normalizeToolSchemas and toolSchema applied), taken from its
 # requests (research/nod-versions/, checks/collect-tools.py).
 tools:

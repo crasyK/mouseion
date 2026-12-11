@@ -9,9 +9,8 @@
 // - OpenRouter's streamed `reasoning_details` are replayed after the tool calls, in place of the reasoning field, as
 //   pine's pi 1.8 does (harnesses/pine/0.85.0/wire.ts, whose parser and merge are used);
 // - a curator's message (memory-curator.ts: completeSimple with `content: JSON.stringify(input)`) is a string, not
-//   text parts;
-// - the tools are offered in the order pi activates them (`order`, the host's): the direct tools as Nod declares
-//   them, then each deferred tool where nod_tool_search or a companion loaded it (gap N2).
+//   text parts.
+// The tools come in the order pi activates them from the file (`tool_order: activation`, Fausth 0.7.8; gap N2).
 import type { Request } from "#fausth/render.js";
 import { PiWire, type Answer as PiAnswer, type WireConfig } from "../../pi/1.5.2/wire.js";
 import { parseStream, type Answer } from "../../pine/0.85.0/wire.js";
@@ -22,9 +21,6 @@ export { parseStream, type Answer };
 type Obj = Record<string, unknown>;
 
 export class NodWire extends PiWire {
-  /** The names of the active tools in pi's order (the agent's); undefined: the file's order (a curator has none). */
-  order?: string[];
-
   constructor(cfg: WireConfig, readonly opt: { stringUser?: boolean } = {}) {
     super(cfg);
   }
@@ -50,18 +46,10 @@ export class NodWire extends PiWire {
       if (k === "store") continue;
       if (k === "messages") out.messages = messages;
       else if (k === "max_completion_tokens") out.max_tokens = v;
-      else if (k === "tools" && this.order) out.tools = ordered(v as Obj[], this.order);
       else out[k] = v;
     }
     return out;
   }
-}
-
-/** The offered tools in pi's activation order; a tool the order doesn't name keeps its place after those it does. */
-function ordered(tools: Obj[], order: string[]): Obj[] {
-  const name = (t: Obj) => String((t.function as Obj).name);
-  const at = (t: Obj) => { const i = order.indexOf(name(t)); return i < 0 ? order.length : i; };
-  return tools.map((t, i) => ({ t, i })).sort((a, b) => at(a.t) - at(b.t) || a.i - b.i).map((x) => x.t);
 }
 
 /**
