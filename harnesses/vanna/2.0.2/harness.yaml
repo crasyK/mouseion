@@ -17,7 +17,7 @@
 # - A failed result is its error text as it is (`tool_error`), an unknown tool the registry's text.
 # - AgentConfig's max_tool_iterations 10: after the tenth reply with calls and its results, the loop ends without
 #   another request (`max_steps: 10`).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: vanna-2.0.2
 prompt: |-
   You are Vanna, an AI data analyst assistant created to help users with data analysis tasks. Today's date is ${DATE}.

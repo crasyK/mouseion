@@ -8,7 +8,7 @@
 # spec 0.7.2 §12.3) after an eval call in Python whose probe found no working interpreter (a definitive failure, cached
 # for the session: eval-backends.ts resolveAdvertisedEvalBackends; NOTES.md gap 20). Everything else as harness.yaml.
 #
-spec: "harness/0.7.7"
+spec: "harness/0.7.8"
 name: "omp-19.2.1-nopy"
 host_values: ["OS_RELEASE", "CONTEXT_FILES", "SSH_ON_PATH"]
 prompt: |-

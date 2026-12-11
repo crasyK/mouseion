@@ -8,7 +8,7 @@
 # model at a lower variant; if that request fails, once more with the session's model as selected
 # (title.ts generate). The host sends those request parameters (§13.1). The title is the reply's first non-empty
 # line, cut to 100 characters; it never enters the conversation.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: opencode-2.2.7-title
 prompt: |-
   You name conversations so the user can find them later in a list of past sessions.

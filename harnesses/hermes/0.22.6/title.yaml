@@ -10,7 +10,7 @@
 # What Hermes does with the answer: takes "title" from the JSON (or a prose fallback), cleans it, rejects one of more
 # than a few words, and stores it as the session title. That is the environment's: the `stop` hook hands the reply to
 # `save_title`, which answers allow.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: hermes-agent-0.22.6-title
 prompt: |-
   You name chat sessions. Given the user's opening message, write a title that lets them find this conversation again in a list.

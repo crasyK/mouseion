@@ -4,7 +4,7 @@
 # (Copyright the goose authors / AAIF); its texts below are quoted from the binary's own requests, unchanged.
 # The prompt and the tools are written by checks/build_yaml.py from the binary's first request (edit that script, not
 # the generated part); hooks, handlers and texts by hand. How it maps to Goose: NOTES.md; the handlers: src/host.rs.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: goose-1.61.1
 # GOOSE_HINTS: the project hints Goose appends to its system prompt ("" without an AGENTS.md / .goosehints);
 # GOOSE_TIME: the turn's start, `%Y-%m-%d %H:%M:00 %:z` (local time); GOOSE_NOTES / GOOSE_NO_NOTES: the todo

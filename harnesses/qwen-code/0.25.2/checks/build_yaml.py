@@ -265,7 +265,7 @@ def main() -> None:
                 "zoom_image", "grep_search", "edit", "notebook_edit", "write_file", "run_shell_command", "report_findings",
                 "enter_worktree", "exit_worktree", "record_artifact", "cron_create", "cron_list", "cron_delete",
                 "loop_wakeup", "monitor", "glob"]
-    out = head_main + "spec: harness/0.7.7\nname: qwen-code-0.25.2\nhost_values: [CWD_SLUG, OUTPUT_LANGUAGE_REL, GIT, DATE_LONG, FOLDER_STRUCTURE, GIT_SNAPSHOT]\n"
+    out = head_main + "spec: harness/0.7.8\nname: qwen-code-0.25.2\nhost_values: [CWD_SLUG, OUTPUT_LANGUAGE_REL, GIT, DATE_LONG, FOLDER_STRUCTURE, GIT_SNAPSHOT]\n"
     out += """
 # Qwen's tool results are plain text: `output` on success, `error` on failure (a non-zero exit, a validation error),
 # sent alone as the tool message's one text part. A call of a tool that isn't registered gets the fixed sentence plus
@@ -406,7 +406,7 @@ tools:
 # extractor's rules, then the headless agent runtime's, then the output-language file as a context file), five tools
 # in this order, at most 5 turns. Launched by the main harness's `memory-extraction` hook (§13.1); its task is the
 # hook's `task`, filled by the binding. The parent's history in front of the task is the host's (SPEC-DIFF Q3).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: qwen-code-0.25.2-memory-extractor
 host_values: [OUTPUT_LANGUAGE_REL]
 texts:

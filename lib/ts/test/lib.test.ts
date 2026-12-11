@@ -61,11 +61,11 @@ test("compare: notes, extra differences, strict bytes", () => {
 
 test("harness: includes, templates", () => {
   const d = mkdtempSync(join(tmpdir(), "mlib-"));
-  writeFileSync(join(d, "side.yaml"), "spec: harness/0.7.7\nname: side\nprompt: side\n");
-  writeFileSync(join(d, "h.yaml"), "spec: harness/0.7.7\nname: h\nprompt: \"cwd ${CWD}\"\nhandlers:\n  t: {description: d}\nhooks:\n  - id: t\n    on: stop\n    run: t\n    with: {agent: {$include: side.yaml}}\n");
+  writeFileSync(join(d, "side.yaml"), "spec: harness/0.7.8\nname: side\nprompt: side\n");
+  writeFileSync(join(d, "h.yaml"), "spec: harness/0.7.8\nname: h\nprompt: \"cwd ${CWD}\"\nhandlers:\n  t: {description: d}\nhooks:\n  - id: t\n    on: stop\n    run: t\n    with: {agent: {$include: side.yaml}}\n");
   const h = loadHarness(join(d, "h.yaml"), { CWD: "/w" });
   assert.equal(h.prompt, "cwd /w");
-  assert.deepEqual((h.hooks![0]!.with as { agent: unknown }).agent, { spec: "harness/0.7.7", name: "side", prompt: "side" });
+  assert.deepEqual((h.hooks![0]!.with as { agent: unknown }).agent, { spec: "harness/0.7.8", name: "side", prompt: "side" });
   assert.equal(promptTemplate(join(d, "h.yaml")), "cwd ${CWD}");
   assert.deepEqual(templateValues("a /x b\nc\nd /x", "a ${CWD} b\n${LIST}\nd ${CWD}", { multiline: ["LIST"], lazy: true }), { CWD: "/x", LIST: "c" });
   assert.equal(templateValues("a\nb", "${X}"), null);
@@ -155,7 +155,7 @@ test("o200k counts", (t) => {
 
 test("harness: a hook's when set at load", () => {
   const d = mkdtempSync(join(tmpdir(), "mlib-"));
-  writeFileSync(join(d, "h.yaml"), "spec: harness/0.7.7\nname: h\nprompt: p\nhandlers:\n  x: {description: d}\nhooks:\n  - {id: c, on: pre_request, run: x, when: {count: tokens, min: {window: 0.9}}}\n");
+  writeFileSync(join(d, "h.yaml"), "spec: harness/0.7.8\nname: h\nprompt: p\nhandlers:\n  x: {description: d}\nhooks:\n  - {id: c, on: pre_request, run: x, when: {count: tokens, min: {window: 0.9}}}\n");
   const h = loadHarness(join(d, "h.yaml"), {}, { c: { count: "tokens", min: 20000 } });
   assert.deepEqual(h.hooks![0]!.when, { count: "tokens", min: 20000 });
   assert.throws(() => loadHarness(join(d, "h.yaml"), {}, { z: { count: "steps", min: 1 } }), /no hook z/);

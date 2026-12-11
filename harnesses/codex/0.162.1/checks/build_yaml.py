@@ -98,7 +98,7 @@ HEAD = """\
 # `developer` message; a `developer` message with the skills list and the permissions text (hooks codex-skills,
 # codex-permissions); a `user` message with an AGENTS.md (if any) and the environment context (codex-agents-md,
 # codex-environment); the task; then the model's items and the tool outputs.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: codex-0.162.1
 # Filled by the codex_context binding in the hooks' `with.text` (§2.1 fills only `prompt` and tool descriptions:
 # NOTES.md gap 2, SPEC-DIFF X3): the shell's short name, the IANA time zone (`Etc/UTC` in a container; not the

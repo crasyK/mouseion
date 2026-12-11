@@ -18,7 +18,7 @@
 # omp writes earlier calls' arguments back as JSON.stringify of its parse (with its JSON repair): Fausth's default
 # argument text, `model_order` (§9.4), of the arguments the host hands the engine; text that doesn't parse goes back as
 # omp's diagnostic object, which the pre_check hook sets as the call's arguments and text.
-spec: "harness/0.7.7"
+spec: "harness/0.7.8"
 name: "omp-19.2.1"
 host_values: ["OS_RELEASE", "CONTEXT_FILES", "SSH_ON_PATH"]
 prompt: |-

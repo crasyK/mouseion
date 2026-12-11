@@ -162,7 +162,7 @@ def main() -> None:
     (R / "tools.json").write_text(json.dumps(req["tools"], ensure_ascii=False, indent=2) + "\n")
     with_texts = json.loads((HERE / "texts.json").read_text())
 
-    out = [HEAD, "spec: harness/0.7.7\n", "name: openclaw-2026.11.1\n", "host_values: [PKG, SKILLS, DEFERRED_TOOLS, NEW_WORKSPACE, IDENTITY_NAME, PROJECT_KEY]\n\n"]
+    out = [HEAD, "spec: harness/0.7.8\n", "name: openclaw-2026.11.1\n", "host_values: [PKG, SKILLS, DEFERRED_TOOLS, NEW_WORKSPACE, IDENTITY_NAME, PROJECT_KEY]\n\n"]
     out.append("""# Tool results reach the model as the tools wrote them (a failed one too). An unknown tool's text is pi's
 # (`Tool <name> not found`); a schema failure is OpenClaw's validator text (packages/llm-core/src/validation.ts),
 # its reasons from the host (`  - <path>: <message>` lines); OpenClaw coerces types before it checks (the

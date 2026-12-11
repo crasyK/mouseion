@@ -59,7 +59,7 @@ def main() -> int:
                         "required": ["command"], "title": "webterminal_args", "type": "object",
                         "additionalProperties": False},
     }
-    out = [HEAD, "spec: harness/0.7.7", f"name: dr-tulu2-9ef5fd0", f"prompt: {q(system)}",
+    out = [HEAD, "spec: harness/0.7.8", f"name: dr-tulu2-9ef5fd0", f"prompt: {q(system)}",
            "request:", f"  max_tokens: {cfg['sampling']['max_completion_tokens']}   # max_completion_tokens",
            "argument_text: as_sent", "check_arguments: none   # Verifiers calls the tool with the parsed arguments (NOTES.md)",
            "tools:"]

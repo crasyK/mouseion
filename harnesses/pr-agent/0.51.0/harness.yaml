@@ -15,7 +15,7 @@
 # - The reply is text; the run ends there. What PR-Agent does with it (YAML parsing, output files) makes no request.
 # - Same-request resends after a 429/5xx/no answer (up to config.num_retries 4) and after an empty answer (one more)
 #   are the host's (gap 4), recorded as `attempts`.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: pr-agent-0.51.0
 prompt: ""   # never sent: the hook `command` gives every request its system prompt
 host_values: [COMMAND]

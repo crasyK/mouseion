@@ -12,7 +12,7 @@
 #   PROJECT_FILES                  pine's <project_instructions> blocks for the instruction files that have text
 #   CLOCK, DAY                     "15:04" and "2026-12-09 (Wednesday, UTC)" when the task began
 #   SOURCES, TAINTED, MODEL_NAME, INTRODUCE   the note's lines (empty: the line is left out)
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: pine-0.85.0-new
 host_values: [AGENT, PINE_HOME, WORKSPACE, PROJECT_FILES, CLOCK, DAY, SOURCES, TAINTED, MODEL_NAME, INTRODUCE]
 texts: {$include: parts/texts.yaml}

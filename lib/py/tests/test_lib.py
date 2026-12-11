@@ -151,18 +151,18 @@ class Harness(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "part.yaml").write_text("template: Title it.\n")
             (Path(d) / "main.yaml").write_text(
-                "spec: harness/0.7.7\nname: main\nprompt: ${CWD} here\nhandlers:\n  x: {description: d}\n"
+                "spec: harness/0.7.8\nname: main\nprompt: ${CWD} here\nhandlers:\n  x: {description: d}\n"
                 "hooks:\n  - {id: h, on: user_prompt, run: x, with: {$include: part.yaml}}\n")
             h = harness.load(Path(d) / "main.yaml", {"CWD": "/app"})
             self.assertEqual(h["prompt"], "/app here")
             self.assertEqual(harness.hook_with(h, "h"), {"template": "Title it."})
-            (Path(d) / "self.yaml").write_text("spec: harness/0.7.7\nname: s\nprompt: p\nx: {$include: self.yaml}\n")
+            (Path(d) / "self.yaml").write_text("spec: harness/0.7.8\nname: s\nprompt: p\nx: {$include: self.yaml}\n")
             with self.assertRaises(SystemExit):
                 harness.load(Path(d) / "self.yaml")
 
     def test_templates(self):
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "h.yaml").write_text("spec: harness/0.7.7\nname: h\nprompt: \"cwd ${CWD}\"\n")
+            (Path(d) / "h.yaml").write_text("spec: harness/0.7.8\nname: h\nprompt: \"cwd ${CWD}\"\n")
             self.assertEqual(harness.prompt_template(Path(d) / "h.yaml"), "cwd ${CWD}")
         self.assertEqual(harness.template_values("a /x b\nc\nd /x", "a ${CWD} b\n${LIST}\nd ${CWD}",
                                                  multiline=["LIST"], lazy=True), {"CWD": "/x", "LIST": "c"})
@@ -306,7 +306,7 @@ class When(unittest.TestCase):
     def test_set_when(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "h.yaml").write_text(
-                "spec: harness/0.7.7\nname: h\nprompt: p\nhandlers:\n  x: {description: d}\n"
+                "spec: harness/0.7.8\nname: h\nprompt: p\nhandlers:\n  x: {description: d}\n"
                 "hooks:\n  - {id: c, on: pre_request, run: x, when: {count: tokens, min: {window: 0.9}}}\n")
             h = harness.load(Path(d) / "h.yaml", {}, when={"c": {"count": "tokens", "min": 20000}})
             self.assertEqual(h["hooks"][0]["when"], {"count": "tokens", "min": 20000})

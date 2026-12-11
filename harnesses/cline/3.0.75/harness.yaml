@@ -9,7 +9,7 @@
 #
 # Cline sends earlier calls' arguments back as JSON.stringify of the parsed input (AI SDK's tool-call input; a repaired
 # text as JSON.stringify of the repaired value; an unparseable one as `{}`): Fausth's default `model_order` (§9.4).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: cline-3.0.75
 # ${CLINE_DATE}: new Date().toLocaleDateString() in the binary's en-US locale (`11/30/2026`), not the standard
 # ${DATE}; ${CLINE_RULES}: Cline's rules section (`# Rules`, then `## <name>\n<text>` per enabled rule, the

@@ -12,7 +12,7 @@
 # Qwen sends an earlier call's arguments back as JSON.stringify of the arguments it parsed
 # (core/openaiContentGenerator/converter.ts processContent): Fausth's default `model_order` (spec 0.7 §9.4); a repaired
 # argument text goes back repaired (the pre_check hook `repair`, `shown: modified`).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: qwen-code-0.25.2
 host_values: [CWD_SLUG, OUTPUT_LANGUAGE_REL, GIT, DATE_LONG, FOLDER_STRUCTURE, GIT_SNAPSHOT]
 

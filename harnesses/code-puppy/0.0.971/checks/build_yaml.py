@@ -113,7 +113,7 @@ def build(cap: Path) -> dict[str, str]:
         raise SystemExit("s01's and s07's tools differ")
     names = [t["function"]["name"] for t in main["tools"]]
     files["harness.yaml"] = "".join([
-        NOTICE, "spec: harness/0.7.7\n", "name: code-puppy-0.0.971\n",
+        NOTICE, "spec: harness/0.7.8\n", "name: code-puppy-0.0.971\n",
         "host_values: [AGENT_ID6, PUPPY_RULES]\n",
         "# Earlier calls go back as pydantic-ai writes them (pydantic_core.to_json of the call's args): a call that ran\n"
         "# as its validated arguments, the others as parsed (or {\"INVALID_JSON\": …}). The cp_args hook gives that\n"
@@ -139,7 +139,7 @@ def build(cap: Path) -> dict[str, str]:
         check_fill(tpl, p, v, f"sub-agent {name}")
         tnames = [t["function"]["name"] for t in body["tools"]]
         files[f"agents/{name}.yaml"] = "".join([
-            NOTICE, "spec: harness/0.7.7\n", f"name: code-puppy-0.0.971-{name}\n",
+            NOTICE, "spec: harness/0.7.8\n", f"name: code-puppy-0.0.971-{name}\n",
             "host_values: [AGENT_ID6, SUBAGENT_DEPTH, SUBAGENT_CHAIN]\n",
             "argument_text: model_order\n",
             "# pydantic-ai's lax validation, not the shown schema, decides (hooks args and reject; NOTES.md gap 3).\n"

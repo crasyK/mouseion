@@ -20,7 +20,7 @@
 # - A second question in the conversation is a run of the same session (0.7.7 §13.3): the earlier questions and
 #   DB-GPT's final answers are the run's history (`session.history`), which `replace_context` keeps by index.
 # - `${DATABASE}` is the database block DB-GPT builds from the connector (table names, schema, indexes).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: dbgpt-0.8.3-react-agent
 host_values: [DATABASE]
 check_arguments: none

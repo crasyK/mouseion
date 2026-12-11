@@ -8,7 +8,7 @@
 # extractor's rules, then the headless agent runtime's, then the output-language file as a context file), five tools
 # in this order, at most 5 turns. Launched by the main harness's `memory-extraction` hook (§13.1); its task is the
 # hook's `task`, filled by the binding. The parent's history in front of the task is the host's (SPEC-DIFF Q3).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: qwen-code-0.25.2-memory-extractor
 host_values: [OUTPUT_LANGUAGE_REL]
 texts:

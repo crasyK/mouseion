@@ -18,7 +18,7 @@
 # The coder subagent (agent/tools/agent/agentTool.ts, profile `coder`): the main prompt with the subagent role
 # block, the profile's 19 tools in Kimi's order, the subagent reminder after the other two. Launched by the
 # main harness's Agent binding (§13.1; NOTES.md gap 8). Its requests carry the parent's prompt_cache_key.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: kimi-code-2.2.0-subagent-coder
 host_values: [KIMI_OS, KIMI_SHELL, CWD_LISTING, AGENTS_MD]
 

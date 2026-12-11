@@ -36,7 +36,7 @@ drove Fausth's 0.7.x releases.
 | `tools/verify.py` | replays every recording of every entry |
 | `tools/atlas/` | figures across entries (sizes, request shapes, overlap, the cross-harness study) |
 | `harbor_ext/` | the shared mixin of the Harbor wrappers that record a harness (one recording id per trial, saved home folders) |
-| `fausth/` | Fausth, pinned as a git submodule at `v0.7.7` |
+| `fausth/` | Fausth, pinned as a git submodule at `v0.7.8` |
 | `recordings/`, `data/` | local only, never committed (see below) |
 | `private/` | optional, git-ignored: a private collection with the same layout (see below) |
 

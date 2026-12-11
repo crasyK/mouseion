@@ -23,7 +23,7 @@
 #
 # Hermes has no step or tool-call limit in this setup (its log: "max_iterations=unlimited"); the limits below say so
 # as far as Fausth can.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: hermes-agent-0.22.6
 argument_text: sorted_ascii
 # Hermes checks no schema: a call whose arguments miss a required member or have the wrong type reaches the tool,

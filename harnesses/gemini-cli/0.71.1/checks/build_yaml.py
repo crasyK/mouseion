@@ -142,7 +142,7 @@ def build(s1: str, s2: str, s10: str) -> str:
     assert list(lc) == ["contents", "systemInstruction", "generationConfig"]
 
     doc = {
-        "spec": "harness/0.7.7",
+        "spec": "harness/0.7.8",
         "name": "gemini-cli-0.71.1",
         "__c1": {"__comment__": True, "text": (
             "Host values: ${PKG} (the npm package root, in two skill locations), ${PROJECT_TEMP_DIR} (~/.gemini/tmp/<project\n"
@@ -215,7 +215,7 @@ def main(argv: list[str]) -> int:
     if "--out" in argv:
         args.remove(str(out_dir)) if str(out_dir) in args else None
     text = build(*args[:3])
-    assert yaml.safe_load(text)["spec"] == "harness/0.7.7"
+    assert yaml.safe_load(text)["spec"] == "harness/0.7.8"
     (out_dir / "harness.yaml").write_text(text)
     return 0
 

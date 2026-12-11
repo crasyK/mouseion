@@ -67,7 +67,7 @@ def main_yaml() -> str:
 # - df_recursion (post_response): LangGraph's recursion limit (100 steps: 6 before the first model call, 14 per model
 #   call) is reached in the 7th model call's after_model chain: the run raises GraphRecursionError before that
 #   reply's calls run.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: deerflow-2.2.0
 host_values: [DF_DATE]   # DynamicContextMiddleware's date, "YYYY-MM-DD, Weekday" (the run's local date)
 """]
@@ -126,7 +126,7 @@ def summary_yaml() -> str:
 # DeerFlowSummarizationMiddleware's summary request: the run's own model (thinking on: its reasoning contract requires
 # it) invoked on the prompt alone, one user message, no system prompt, no tools. The answer's text, stripped, is the
 # summary (run.py bounds it and folds the next chunk into it).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: deerflow-2.2.0-summary
 prompt: ""
 request:

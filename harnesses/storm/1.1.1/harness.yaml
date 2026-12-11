@@ -18,7 +18,7 @@
 #   0.0). Otherwise it allows the reply and the run ends. A request STORM's cache answers is logged `cached`.
 # - Which predictor runs when, the retrieval, the threads, the citations and the article are STORM's pipeline, the
 #   host's (gap 2); the role's max_tokens is the host's (gap 3); the sampling is `request`'s.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: storm-1.1.1
 prompt: ""   # never sent: the hook `predict` gives every request its one message
 host_values: [PREDICTOR]

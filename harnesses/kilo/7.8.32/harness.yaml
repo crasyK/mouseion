@@ -8,7 +8,7 @@
 # --format=json --variant high --thinking --auto -- <task>`, provider id `kit` (@ai-sdk/openai-compatible), the model
 # registered with `reasoning: true` and no limit, KILO_FAKE_VCS=git, telemetry off. The `code` agent with its 23
 # tools, no MCP, no Kilo Memory, no user skills (the built-in kilo-config skill only), Linux, bash.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: kilo-7.8.32
 host_values: [GIT, DATE_STRING, XDG_CONFIG_HOME, INSTRUCTIONS, MESSAGE_TIME, WORKTREE]
 

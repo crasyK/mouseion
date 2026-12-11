@@ -14,7 +14,7 @@
 #
 # Host values: FINAL_REMINDERS ("Reply in <Language>.\n" when Aider finds a language in the locale, else ""),
 # FENCE_OPEN/FENCE_CLOSE (``` unless a file in the chat has a line starting with it: ````, then <source>…).
-spec: "harness/0.7.7"
+spec: "harness/0.7.8"
 name: "aider-0.86.2-whole"
 host_values: [FINAL_REMINDERS, FENCE_OPEN, FENCE_CLOSE]
 prompt: |

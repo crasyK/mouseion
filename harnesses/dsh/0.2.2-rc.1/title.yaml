@@ -7,7 +7,7 @@
 # the frame plus JSON.stringify([{seq, text}]) of that message, sent with the model's first supported effort (low),
 # max_completion_tokens 4096 and no tools, alongside the main run's first request. The title never enters the main
 # conversation.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: dsh-0.2.2-rc.1-session-title
 prompt: |-
   Create a concise title for an AI coding-assistant session from the supplied human messages.

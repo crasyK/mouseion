@@ -211,7 +211,7 @@ def harness(name: str, prompt: str, subagent: bool, names: list[str] | None) -> 
         parts.append("#\n# The coder subagent (agent/tools/agent/agentTool.ts, profile `coder`): the main prompt with the subagent role\n"
                      "# block, the profile's 19 tools in Kimi's order, the subagent reminder after the other two. Launched by the\n"
                      "# main harness's Agent binding (§13.1; NOTES.md gap 8). Its requests carry the parent's prompt_cache_key.")
-    parts.append(f"spec: harness/0.7.7\nname: {name}\nhost_values: [KIMI_OS, KIMI_SHELL, CWD_LISTING, AGENTS_MD]\n")
+    parts.append(f"spec: harness/0.7.8\nname: {name}\nhost_values: [KIMI_OS, KIMI_SHELL, CWD_LISTING, AGENTS_MD]\n")
     parts.append(TEXTS)
     parts.append(HANDLERS)
     parts.append("hooks:\n" + HOOKS_COMMON + (SUBAGENT_HOOK if subagent else "") + "\n" + HOOKS_REST)

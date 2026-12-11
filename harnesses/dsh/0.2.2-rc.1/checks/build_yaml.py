@@ -158,7 +158,7 @@ def build(s1: str, s2: str) -> tuple[str, str, dict]:
 # repaired parse, no `raw`). Arguments that don't parse even repaired end dsh's run (the post_response hook).
 """
     harness = {
-        "spec": "harness/0.7.7",
+        "spec": "harness/0.7.8",
         "name": "dsh-0.2.2-rc.1",
         "c_texts": {"__comment__": True, "text": (
             "dsh's own words for the engine's errors (@deepseek-ai/dsh-tools: ToolNotFoundError, ToolArgsError, and\n"
@@ -215,7 +215,7 @@ def build(s1: str, s2: str) -> tuple[str, str, dict]:
 # the frame plus JSON.stringify([{seq, text}]) of that message, sent with the model's first supported effort (low),
 # max_completion_tokens 4096 and no tools, alongside the main run's first request. The title never enters the main
 # conversation.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: dsh-0.2.2-rc.1-session-title
 prompt: """ + scalar(fausth_escape(tsys), 2) + "limits: {max_steps: 1, max_tool_calls: 0}\n"
     values = {"model": model, "cwd1": app1, "seq": seq}

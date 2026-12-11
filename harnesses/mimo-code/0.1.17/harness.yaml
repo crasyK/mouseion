@@ -9,7 +9,7 @@
 # (@ai-sdk/openai-compatible), the model with a `high` variant (reasoningEffort high) and no limit (MiMo assumes
 # 1,000,000), MIMOCODE_FAKE_VCS=git, analytics off. The `build` agent with its 17 tools, no MCP, no user skills
 # (MiMo's 21 built-in ones), memory and checkpoints on, Linux.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: mimo-code-0.1.17
 host_values: [XDG_DATA_HOME, INSTRUCTIONS, GIT_ROOT, NO_GIT, PLATFORM, PROJECT_ID, SESSION_ID, USABLE_CONTEXT]
 

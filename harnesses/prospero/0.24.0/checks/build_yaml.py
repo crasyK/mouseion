@@ -110,7 +110,7 @@ def yaml_str(s: str, indent: int) -> str:
 def main() -> int:
     prompt = prompt_template((RESEARCH / "system-prompt-0.24.0.txt").read_text())
     tools = json.loads((RESEARCH / "tools-0.24.0.json").read_text())
-    lines = [HEAD, "spec: harness/0.7.7", "name: prospero-0.24.0", "prompt: " + yaml_str(prompt, 0), "tools:"]
+    lines = [HEAD, "spec: harness/0.7.8", "name: prospero-0.24.0", "prompt: " + yaml_str(prompt, 0), "tools:"]
     for t in tools:
         f = t["function"]
         assert t["type"] == "function" and list(f) == ["name", "description", "parameters"], f.keys()

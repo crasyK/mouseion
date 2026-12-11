@@ -120,10 +120,10 @@ fn flags() {
 fn harness_includes_and_hook_with() {
     let dir = std::env::temp_dir().join(format!("mouseion-lib-test-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    std::fs::write(dir.join("child.yaml"), "spec: harness/0.7.7\nname: child\nprompt: \"c\"\n").unwrap();
+    std::fs::write(dir.join("child.yaml"), "spec: harness/0.7.8\nname: child\nprompt: \"c\"\n").unwrap();
     std::fs::write(
         dir.join("main.yaml"),
-        "spec: harness/0.7.7\nname: main\nprompt: \"cwd ${CWD}\"\nhandlers:\n  h: {description: d}\nhooks:\n  - {id: x, on: stop, run: h, with: {harness: {$include: child.yaml}}}\n",
+        "spec: harness/0.7.8\nname: main\nprompt: \"cwd ${CWD}\"\nhandlers:\n  h: {description: d}\nhooks:\n  - {id: x, on: stop, run: h, with: {harness: {$include: child.yaml}}}\n",
     )
     .unwrap();
     let main = dir.join("main.yaml").display().to_string();
@@ -142,7 +142,7 @@ fn harness_templates() {
     use mouseion_lib::harness::{prompt_template, template_values};
     let dir = std::env::temp_dir().join(format!("mouseion-lib-tpl-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    std::fs::write(dir.join("h.yaml"), "spec: harness/0.7.7\nname: h\nprompt: \"cwd ${CWD}\"\n").unwrap();
+    std::fs::write(dir.join("h.yaml"), "spec: harness/0.7.8\nname: h\nprompt: \"cwd ${CWD}\"\n").unwrap();
     assert_eq!(prompt_template(&dir.join("h.yaml").display().to_string()).unwrap(), "cwd ${CWD}");
     std::fs::remove_dir_all(&dir).unwrap();
     let m = template_values("a /x b\nc\nd /x", "a ${CWD} b\n${LIST}\nd ${CWD}", &["LIST"], true).unwrap().unwrap();
@@ -292,7 +292,7 @@ fn harness_set_when() {
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(
         dir.join("h.yaml"),
-        "spec: harness/0.7.7\nname: h\nprompt: p\nhandlers:\n  x: {description: d}\nhooks:\n  - {id: c, on: pre_request, run: x, when: {count: tokens, min: {window: 0.9}}}\n",
+        "spec: harness/0.7.8\nname: h\nprompt: p\nhandlers:\n  x: {description: d}\nhooks:\n  - {id: c, on: pre_request, run: x, when: {count: tokens, min: {window: 0.9}}}\n",
     )
     .unwrap();
     let p = dir.join("h.yaml").display().to_string();

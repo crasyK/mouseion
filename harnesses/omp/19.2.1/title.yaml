@@ -8,7 +8,7 @@
 # harness's omp-title hook on every `todo` call with op init (title.refreshOnReplan). Its only user message is the
 # <chat> digest of the conversation so far, sent as a plain string, temperature 0, max_completion_tokens 1024,
 # reasoning_effort minimal, no tools, under a second session id. The title never enters the main conversation.
-spec: "harness/0.7.7"
+spec: "harness/0.7.8"
 name: "omp-19.2.1-title"
 prompt: |-
   You name coding-agent sessions. Write a 3-6 word title for the task in the next message.

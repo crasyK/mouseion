@@ -55,7 +55,7 @@ def dump_json_value(value, indent: int) -> str:
     return "\n".join(pad + line if line else line for line in text.rstrip("\n").split("\n"))
 
 
-out: list[str] = [HEAD.rstrip("\n"), "spec: harness/0.7.7", "name: opencode-2.2.7",
+out: list[str] = [HEAD.rstrip("\n"), "spec: harness/0.7.8", "name: opencode-2.2.7",
                   "host_values: [MODEL_NAME, DATE_STRING, ROOT, GIT]", "",
                   "# A call of `bash` runs as `shell` (its alias, below) and later requests show the model's name, `bash`",
                   "# (core/src/plugin/tool-input-repair.ts; Fausth 0.7.3 §8.3). OpenCode appends a note to that result, which",
@@ -165,7 +165,7 @@ title = f"""# OpenCode 2.2.7's title agent (core/src/plugin/agent.ts, agent "tit
 # model at a lower variant; if that request fails, once more with the session's model as selected
 # (title.ts generate). The host sends those request parameters (§13.1). The title is the reply's first non-empty
 # line, cut to 100 characters; it never enters the conversation.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: opencode-2.2.7-title
 prompt: {block(title_system, 2).rstrip(chr(10))}
 handlers:

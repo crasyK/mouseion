@@ -6,7 +6,7 @@
 #
 # The title card (#cardTitle, prompts/system/title-card.md, icons nf+emoji): launched after the title request
 # returned a <title>; its only user message is "<user>\n<title>\n</user>". Same request parameters as the title's.
-spec: "harness/0.7.7"
+spec: "harness/0.7.8"
 name: "omp-19.2.1-card"
 prompt: |-
   You head coding-agent session titles with a small card. Pick the card for the session title in the next message.

@@ -9,7 +9,7 @@
 # SMART_LLM): not covered (NOTES.md, gap 7). An answer's sub-queries are searched by the `searches` hook: `allow`
 # with a `call` of `search` (not offered) for each sub-query and the query itself, logged as the reply's calls and
 # not rendered (Fausth 0.7.7; GPT-Researcher's own searches, the model never sees a tool).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: gpt-researcher-3.8.0-queries
 prompt: ""
 request:

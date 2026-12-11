@@ -4,7 +4,7 @@
 #
 # pine's untrusted profile: five tools (read, state_get, grep, find, ls), pi's system prompt left as pi builds it
 # (steady() runs only for the owner's conversations: no head message), mode "safe". Host values as in harness.yaml.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: pine-0.85.0-untrusted
 host_values: [AGENT, PINE_HOME, WORKSPACE, PROJECT_FILES, CLOCK, DAY, MODEL_NAME]
 texts: {$include: parts/texts.yaml}

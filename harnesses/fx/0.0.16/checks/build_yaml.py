@@ -123,7 +123,7 @@ HEAD = """\
 # the first `system` message; six more `system` messages, never merged (hooks fx-web-search … fx-language); the task as
 # the `user` message; then the replies (content `null` without text, the provider's reasoning fields as received) and
 # the tool messages.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: fx-0.0.16
 # Filled by the engine in the hooks' `with.text` when they fire (Fausth 0.7.2, §2.1; NOTES.md gap 2): the workspace root (fx's workspace discovery; the cwd under Harbor), `uname -r`, the shell path
 # ($SHELL, else /bin/bash), the UTC date at the turn's start, the git lines (`git_branch: <b>` when the workspace is

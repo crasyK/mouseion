@@ -16,7 +16,7 @@
 # dsh writes earlier calls' arguments back as JSON.stringify of pi-ai's parse of the model's text (with pi-ai's JSON
 # repair): Fausth's default argument text, `model_order` (§9.4), of the arguments the host hands the engine (the
 # repaired parse, no `raw`). Arguments that don't parse even repaired end dsh's run (the post_response hook).
-spec: "harness/0.7.7"
+spec: "harness/0.7.8"
 name: "dsh-0.2.2-rc.1"
 prompt: |-
   You are an AI agent powered by DeepSeek Harness.

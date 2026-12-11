@@ -23,7 +23,7 @@
 #   a float metric or the node is buggy) and answers `modify` with that call alone, or `end` where AIDE's process
 #   dies (text instead of a call, another function's name, arguments that aren't JSON or lack a key, two good nodes
 #   that disagree on lower_is_better). The tool's binding adds the node to the journal (gap 6).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: aide-0.2.2
 start: request
 prompt: ""   # never sent: the hook `node` gives every request its system prompt

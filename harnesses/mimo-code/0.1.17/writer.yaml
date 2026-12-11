@@ -11,7 +11,7 @@
 # write, edit, apply_patch, glob, grep and task run (the host refuses the others with MiMo's whitelist text, a tool
 # result). No variant (no reasoning_effort), max_tokens 128,000.
 # After it stops, checkpoint.md is validated; on errors it is nudged again, at most three times (MAX_PRE_REACT).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: mimo-code-0.1.17-checkpoint-writer
 host_values: [PARENT_SYSTEM, XDG_DATA_HOME, PROJECT_ID, SESSION_ID, CHECKPOINT_ISSUES]
 prompt: "${PARENT_SYSTEM}"

@@ -55,7 +55,7 @@ HEAD = f"""\
 #   (Fausth 0.7 §5.4; gap 3).
 # - A command whose output's first line is COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT (exit 0) ends the run: the
 #   post_tool hook `submitted` answers `end`, and the run ends with `harness_end` (gap 4).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: mini-swe-agent-2.4.6
 prompt: {SYSTEM}
 argument_text: as_sent   # LiteLLM sends the model's own argument text back, byte for byte (gap 5)

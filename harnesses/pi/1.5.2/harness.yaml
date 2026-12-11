@@ -19,7 +19,7 @@
 #
 # pi writes earlier calls' arguments back with JSON.stringify of the parsed arguments: Fausth's default argument
 # text, `model_order` (spec 0.7 §9.4), so the file names no `argument_text`.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: pi-1.5.2
 host_values: [PKG]
 

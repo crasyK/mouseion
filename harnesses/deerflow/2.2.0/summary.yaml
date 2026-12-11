@@ -5,7 +5,7 @@
 # DeerFlowSummarizationMiddleware's summary request: the run's own model (thinking on: its reasoning contract requires
 # it) invoked on the prompt alone, one user message, no system prompt, no tools. The answer's text, stripped, is the
 # summary (run.py bounds it and folds the next chunk into it).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: deerflow-2.2.0-summary
 prompt: ""
 request:

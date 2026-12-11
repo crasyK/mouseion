@@ -7,7 +7,7 @@
 # `reasoning_effort: "none"` (ProviderTransform.smallOptions for a model marked `reasoning: true`), and repeats a
 # failed request up to twice (the AI SDK's maxRetries: 2). The title is the reply's first non-empty line after
 # `<think>` blocks are removed, cut to 100 characters; it never enters the conversation.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: kilo-7.8.32-title
 prompt: |
   You are a title generator. You output ONLY a thread title. Nothing else.

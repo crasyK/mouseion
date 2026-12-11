@@ -148,7 +148,7 @@ def scalar(text: str, indent: str) -> str:
 def harness_text(name: str, prompt: str, tools: list[tuple[str, str, dict]], compaction: str) -> str:
     y = [NOTICE.rstrip("\n")]
     y += ["# " + l if l else "#" for l in SCOPE.split("\n")]
-    y += ['spec: "harness/0.7.7"', f'name: "{name}"',
+    y += ['spec: "harness/0.7.8"', f'name: "{name}"',
           'host_values: ["GIT_REPO", "DATE_UTC", "GIT_STATUS", "USER_RULES", "SKILLS"]',
           'argument_text: "model_order"',
           "# cn checks only that the required parameters are there (validateToolCallArgsPresent); a wrong type reaches the",

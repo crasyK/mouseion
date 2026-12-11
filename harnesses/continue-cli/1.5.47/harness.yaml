@@ -19,7 +19,7 @@
 #
 # cn writes earlier calls' arguments back as JSON.stringify of the last JSON.parse of the streamed text that succeeded
 # (`{}` when none did): Fausth's `model_order` (§9.4) of the arguments the host hands the engine (that parse, no `raw`).
-spec: "harness/0.7.7"
+spec: "harness/0.7.8"
 name: "continue-cli-1.5.47"
 host_values: ["GIT_REPO", "DATE_UTC", "GIT_STATUS", "USER_RULES", "SKILLS"]
 argument_text: "model_order"

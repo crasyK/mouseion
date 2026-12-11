@@ -6,7 +6,7 @@
 # scheduler) hands it the node's input queue: every message but the last as the run's history (spec 13.1), the last
 # (a user message) as its task. The run ends at a reply without calls (`stop`), or at the 51st reply that has calls,
 # which ChatDev returns without running them (`tool_loop_limit` 50, `core_end` on `post_response`).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: chatdev-2.2.0-programmer-coding
 prompt: "ChatDev is a software company powered by multiple intelligent agents, such as chief executive officer, chief human resources officer, chief product officer, chief technology officer, etc, with a multi-agent organizational structure and the mission of \\\"changing the digital world through programming\\\".\nYou are Programmer. we are both working at ChatDev. We share a common interest in collaborating to successfully complete a task assigned by a new customer.\nYou can write/create computer software or applications by providing a specific programming language to the computer. You have extensive computing and coding experience in many varieties of programming languages and platforms, such as Python, Java, C, C++, HTML, CSS, JavaScript, XML, SQL, PHP, etc,.\nYou will receive the task from user.\nTo complete the task, you must call the functions to save or edit the codes that appropriately solves the requested instruction based on your expertise and customer's needs."
 request: {tool_choice: auto, temperature: 0.7}   # _build_request_payload's defaults

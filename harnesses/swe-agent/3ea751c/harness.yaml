@@ -15,7 +15,7 @@
 #   or a reply SWE-agent's parser crashes on is `end` (gaps 3, 4).
 # - `<<SWE_AGENT_SUBMISSION>>` in a tool's output ends the run (post_tool `submitted`); so does a third command
 #   timeout in a row (post_tool `timeouts`) (gap 5).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: swe-agent-3ea751c
 prompt: You are a helpful assistant that can interact with a computer to solve tasks.
 argument_text: as_sent   # LiteLLM sends the model's own argument text back, byte for byte (gap 6)

@@ -22,7 +22,7 @@
 #
 # Prime Agent keeps pi 0.74.0's request path (wire.rs) and argument text: earlier calls go back as the parsed (or
 # repaired) arguments written again in the model's member order, Fausth's `model_order` (spec §9.4).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: prime-agent-0.10.5
 host_values: [INSTALL_DIR, UTC_DATE, SESSION_DIR, SESSION_ID, CONTEXT_FILES]
 

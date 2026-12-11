@@ -63,7 +63,7 @@ def main() -> int:
         specs = [s.to_openai_dict() for s in tm.get_tool_specs(cfg.tooling)]
         name = slug(node.id)
         lines = [HEADER.format(node=node.id).rstrip("\n"),
-                 "spec: harness/0.7.7",
+                 "spec: harness/0.7.8",
                  f"name: chatdev-2.2.0-{name}",
                  f"prompt: {flow(node.role or '')}",
                  "request: {tool_choice: auto, temperature: 0.7}   # _build_request_payload's defaults",

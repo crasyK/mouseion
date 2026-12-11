@@ -70,7 +70,7 @@ def dump_json_value(value, indent: int) -> str:
     return "\n".join(pad + line if line else line for line in text.rstrip("\n").split("\n"))
 
 
-out: list[str] = [HEAD, "spec: harness/0.7.7", "name: kilo-7.8.32",
+out: list[str] = [HEAD, "spec: harness/0.7.8", "name: kilo-7.8.32",
                   "host_values: [GIT, DATE_STRING, XDG_CONFIG_HOME, INSTRUCTIONS, MESSAGE_TIME, WORKTREE]", ""]
 out.append("""# Kilo's tool failures are plain text in the tool message. The host words the two that come from Kilo's own
 # checks, as the recording shows them (NOTES.md gaps 4, 5): schema failures (Kilo's formatter: `The <tool> tool was
@@ -181,7 +181,7 @@ title = f"""# Kilo CLI 7.8.32's title agent (agent "title", agent/prompt/title.t
 # `reasoning_effort: "none"` (ProviderTransform.smallOptions for a model marked `reasoning: true`), and repeats a
 # failed request up to twice (the AI SDK's maxRetries: 2). The title is the reply's first non-empty line after
 # `<think>` blocks are removed, cut to 100 characters; it never enters the conversation.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: kilo-7.8.32-title
 prompt: {block(title_system, 2).rstrip(chr(10))}
 handlers:

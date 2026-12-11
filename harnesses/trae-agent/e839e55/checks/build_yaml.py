@@ -105,7 +105,7 @@ HEAD = """\
 # prompt below as a `system` item, the task inside Trae's template as a `user` item, then per reply its
 # `function_call` items as received (with the response's `id` and `status`) and its text as an assistant `message`
 # item after them, the results as `function_call_output` items, the nudge as a `user` item. No reasoning goes back.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: trae-agent-e839e55
 # The client keeps each `function_call` item's `arguments` string as the response gave it (openai_client.py).
 argument_text: as_sent

@@ -202,7 +202,7 @@ def build(out: Path) -> tuple[dict, str, str, str]:
     assert "hit the 50-token output limit" in length_t
     length_t = length_t.replace("hit the 50-token output limit", "hit the {tokens}-token output limit")
     harness = {
-        "spec": "harness/0.7.7",
+        "spec": "harness/0.7.8",
         "name": "omp-19.2.1",
         "host_values": {"__flow__": True, "value": ["OS_RELEASE", "CONTEXT_FILES", "SSH_ON_PATH"]},
         "prompt": prompt,
@@ -259,12 +259,12 @@ def build(out: Path) -> tuple[dict, str, str, str]:
 # harness's omp-title hook on every `todo` call with op init (title.refreshOnReplan). Its only user message is the
 # <chat> digest of the conversation so far, sent as a plain string, temperature 0, max_completion_tokens 1024,
 # reasoning_effort minimal, no tools, under a second session id. The title never enters the main conversation.
-""" + emit({"spec": "harness/0.7.7", "name": "omp-19.2.1-title", "prompt": esc(title_prompt),
+""" + emit({"spec": "harness/0.7.8", "name": "omp-19.2.1-title", "prompt": esc(title_prompt),
             "limits": {"__flow__": True, "value": {"max_steps": 1, "max_tool_calls": 0}}})
     card_yaml = NOTICE + """#
 # The title card (#cardTitle, prompts/system/title-card.md, icons nf+emoji): launched after the title request
 # returned a <title>; its only user message is "<user>\\n<title>\\n</user>". Same request parameters as the title's.
-""" + emit({"spec": "harness/0.7.7", "name": "omp-19.2.1-card", "prompt": esc(card_prompt),
+""" + emit({"spec": "harness/0.7.8", "name": "omp-19.2.1-card", "prompt": esc(card_prompt),
             "limits": {"__flow__": True, "value": {"max_steps": 1, "max_tool_calls": 0}}})
     nopy = NOTICE + """#
 # harness.yaml with one change: the eval tool offers JavaScript only. omp switches to it (the host reloads this file,

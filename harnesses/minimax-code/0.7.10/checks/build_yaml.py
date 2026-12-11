@@ -274,7 +274,7 @@ def build(s1: str, s5: str, s12: str) -> tuple[str, dict]:
 
     h: dict = {
         "__c0": {"__comment__": True, "text": SCOPE},
-        "spec": "harness/0.7.7",
+        "spec": "harness/0.7.8",
         "name": "minimax-code-0.7.10",
         "host_values": {"__flow__": True, "value": ["GIT_REPO", "SHELL_VERSION", "OS_RELEASE", "OS_VERSION", "DATA_DIR", "MCODE_TOOLS", "SESSION_ID",
                                                    "DATE_TIME", "SESSION_DIR", "QUERY", "QUERY_TIME_MS"]},

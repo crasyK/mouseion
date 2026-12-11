@@ -6,7 +6,7 @@
 # after a commit when the history is over 1,024 tokens. Its only user message is the messages summarised, as
 # "# USER\n<text>\n# ASSISTANT\n<text>\n…". Not streamed. The answer becomes a user message
 # summary_prefix + answer and an assistant "Ok." (kept only if the history did not change meanwhile, NOTES.md gap 6).
-spec: "harness/0.7.7"
+spec: "harness/0.7.8"
 name: "aider-0.86.2-summary"
 prompt: |
   *Briefly* summarize this partial conversation about programming.

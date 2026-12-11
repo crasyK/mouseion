@@ -134,7 +134,7 @@ def build(s1: str, s2: str) -> str:
         if list(r) != ["model", "reasoning_effort", "messages", "tools", "tool_choice", "stream", "stream_options"]:
             raise SystemExit(f"build_yaml: unexpected body keys {list(r)}")
 
-    out = [NOTICE, "spec: harness/0.7.7\nname: cline-3.0.75\n",
+    out = [NOTICE, "spec: harness/0.7.8\nname: cline-3.0.75\n",
            "# ${CLINE_DATE}: new Date().toLocaleDateString() in the binary's en-US locale (`11/30/2026`), not the standard\n"
            "# ${DATE}; ${CLINE_RULES}: Cline's rules section (`# Rules`, then `## <name>\\n<text>` per enabled rule, the\n"
            "# workspace AGENTS.md as `Workspace AGENTS.md`), or \"\" (the slot then leaves nothing: Cline trims the prompt).\n",

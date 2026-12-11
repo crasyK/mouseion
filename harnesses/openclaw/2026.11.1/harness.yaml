@@ -14,7 +14,7 @@
 # OpenClaw writes earlier calls' arguments back as JSON.stringify of the parsed arguments
 # (packages/ai/src/openai-completions-messages.ts: `arguments: JSON.stringify(toolCall.arguments)`): Fausth's default
 # argument text, `model_order` (spec 0.7 §9.4), so the file names no `argument_text`.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: openclaw-2026.11.1
 host_values: [PKG, SKILLS, DEFERRED_TOOLS, NEW_WORKSPACE, IDENTITY_NAME, PROJECT_KEY]
 

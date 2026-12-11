@@ -121,7 +121,7 @@ def main() -> None:
 # is asked again, up to ten attempts in all (create_chat_completion's loop): the `retry` hook. The answer is parsed by
 # the host (json_repair, gap 5) into the agent's name and role prompt; ten failures give GPT-Researcher's default
 # agent.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: gpt-researcher-3.8.0-agent
 prompt: {yq(agent)}
 request:
@@ -150,7 +150,7 @@ limits:
 # SMART_LLM): not covered (NOTES.md, gap 7). An answer's sub-queries are searched by the `searches` hook: `allow`
 # with a `call` of `search` (not offered) for each sub-query and the query itself, logged as the reply's calls and
 # not rendered (Fausth 0.7.7; GPT-Researcher's own searches, the model never sees a tool).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: gpt-researcher-3.8.0-queries
 prompt: ""
 request:
@@ -198,7 +198,7 @@ limits:
 # SMART_LLM, max_tokens 12000 (SMART_TOKEN_LIMIT, sent as max_completion_tokens), temperature 0.35 (both in
 # `request`), streamed (the wire's, gap 2). Empty answers and failures are asked again up to ten attempts (the
 # `retry` hook); ten failures start write_report's fallback (the role in the user message): not covered (gap 7).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: gpt-researcher-3.8.0
 host_values: [{{name: AGENT_ROLE_PROMPT, refresh: request}}, QUESTION, SEARCH_RESULTS, DATE_UTC, CONTEXT, DATE_LOCAL]
 prompt: "${{AGENT_ROLE_PROMPT}}"

@@ -8,7 +8,7 @@
 # message, the user text the hook's binding builds, the one tool StructuredOutput (tool_choice auto). The model is
 # the session's (no `lite` group, no small_model), without the session's variant: no reasoning_effort;
 # max_tokens 128,000. The title is the first StructuredOutput call's `title`; it never enters the conversation.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: mimo-code-0.1.17-title
 prompt: |-
   IMPORTANT: The user has requested structured output. You MUST use the StructuredOutput tool to provide your final response. Do NOT respond with plain text - you MUST call the StructuredOutput tool with your answer formatted according to the schema.

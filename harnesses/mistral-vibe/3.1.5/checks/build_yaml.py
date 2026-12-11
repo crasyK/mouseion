@@ -89,7 +89,7 @@ def build(text_dir: str, git_dir: str) -> str:
             raise SystemExit(f"the template doesn't give {d}'s prompt back: offset {i}: {got[i-80:i+80]!r} vs {p[i-80:i+80]!r}")
     if plain["tools"] != git["tools"]:
         raise SystemExit("the two captures' tools differ")
-    out = [NOTICE, "spec: harness/0.7.7\n", "name: mistral-vibe-3.1.5\n",
+    out = [NOTICE, "spec: harness/0.7.8\n", "name: mistral-vibe-3.1.5\n",
            "host_values: [VIBE_HOME, GIT_CONTEXT, AGENTS_MD, USER_AGENTS_MD, PROJECT_AGENTS_MD]\n",
            "# Vibe sends the streamed `arguments` back as they came, except arguments that aren't a JSON object, which go\n"
            "# back as \"{}\" (protocol.py tool_call_wire_arguments; Fausth's malformed calls go back as {}: the same text).\n",

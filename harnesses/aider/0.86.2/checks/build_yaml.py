@@ -142,7 +142,7 @@ MAIN = HEAD + """#
 def main_harness() -> dict:
     files_no_map_reply = WHOLE["files_no_full_files_with_repo_map_reply"]
     return {
-        "spec": "harness/0.7.7",
+        "spec": "harness/0.7.8",
         "name": "aider-0.86.2-whole",
         "host_values": ["FINAL_REMINDERS", "FENCE_OPEN", "FENCE_CLOSE"],
         "prompt": SYSTEM,
@@ -216,12 +216,12 @@ SUMMARY_HEAD = HEAD + """#
 
 
 def commit_harness() -> dict:
-    return {"spec": "harness/0.7.7", "name": "aider-0.86.2-commit-message", "host_values": ["COMMIT_LANGUAGE"],
+    return {"spec": "harness/0.7.8", "name": "aider-0.86.2-commit-message", "host_values": ["COMMIT_LANGUAGE"],
             "prompt": fausth(PROMPTS["commit_system"]), "limits": {"max_steps": 1, "max_continues": 0}}
 
 
 def summary_harness() -> dict:
-    return {"spec": "harness/0.7.7", "name": "aider-0.86.2-summary", "prompt": PROMPTS["summarize"],
+    return {"spec": "harness/0.7.8", "name": "aider-0.86.2-summary", "prompt": PROMPTS["summarize"],
             "limits": {"max_steps": 1, "max_continues": 0}}
 
 

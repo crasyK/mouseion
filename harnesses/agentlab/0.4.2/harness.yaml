@@ -20,7 +20,7 @@
 #   agent returns no action). A valid action: `retry` with `call` to the tool `act` (not offered), which hands it to
 #   the environment (the world log); the call is logged, not rendered (the next step's message replaces the context).
 #   The next step's `step` hook answers `end` once the episode is done.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: agentlab-0.4.2-generic-agent
 prompt: |-
   You are an agent trying to solve a web task based on the content of the page and

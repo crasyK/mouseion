@@ -77,7 +77,7 @@ def generate() -> str:
         "# What the model receives (wire.py writes the body as LiteLLM 1.108.18 and the OpenAI SDK 2.54.0 do): one `system`",
         "# message of two text parts, the prompt below and the date block (hook oh-datetime; NOTES.md gap 1); the task as",
         "# the one `user` message; then the replies and the tool messages, every content as a list of text parts.",
-        "spec: harness/0.7.7",
+        "spec: harness/0.7.8",
         "name: openhands-sdk-1.64.1",
         "# The local wall-clock time when the conversation starts, to the minute: `YYYY-MM-DDTHH:MM`",
         "# (AgentContext.get_formatted_datetime). Filled by the engine in the hook's `with.text` (Fausth 0.7.2, §2.1).",

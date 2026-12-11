@@ -12,7 +12,7 @@
 # OpenCode writes earlier calls' arguments back with JSON.stringify of the parsed arguments
 # (ai/src/protocols/openai-chat.ts lowerToolCall, ProviderShared.encodeJson): Fausth's default argument text,
 # `model_order` (spec 0.7 §9.4), so the file names no `argument_text`.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: opencode-2.2.7
 host_values: [MODEL_NAME, DATE_STRING, ROOT, GIT]
 

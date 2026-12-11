@@ -14,7 +14,7 @@
 # Kimi writes earlier calls' arguments back as JSON.stringify of the parsed arguments (agent/contextMemory/
 # loopEventFold.ts: `arguments: JSON.stringify(event.args)`): Fausth's default argument text, `model_order`
 # (spec 0.7 §9.4), so the file names no `argument_text`. An empty or unparseable text goes back as `{}`.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: kimi-code-2.2.0
 host_values: [KIMI_OS, KIMI_SHELL, CWD_LISTING, AGENTS_MD]
 

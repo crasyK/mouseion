@@ -17,7 +17,7 @@
 #   `allow`, and the run ends.
 # - Which call comes when, the code runs, the knowledge base and its embeddings, the scores and the trace are the
 #   loop's, the host's (gap 2).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: rd-agent-1.0.0
 prompt: ""   # never sent: the hook `prompt` gives every request its messages
 host_values: [CALL]

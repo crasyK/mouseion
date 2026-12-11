@@ -5,7 +5,7 @@
 # the one message is the route's `call.prompt`, rendered and framed as data when the event is not the owner's
 # (router.ts guard()): both are the host's (events.ts), from pine.json. pi sends no system message for an empty
 # prompt (wire.ts).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: pine-0.85.0-call
 host_values: [CALL_SYSTEM]
 prompt: "${CALL_SYSTEM}"

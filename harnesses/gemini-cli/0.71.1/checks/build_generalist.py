@@ -107,7 +107,7 @@ def build() -> tuple[str, dict]:
     tools_text += "\n  complete_task:\n    description: " + json.dumps(COMPLETE_TASK["description"]) + "\n    input: " + json.dumps(COMPLETE_TASK["input"])
     hv = [v for v in main["host_values"] if v in ("PKG", "PROJECT_TEMP_DIR", "GIT_REPO", "FOLDER_STRUCTURE")]
     gr = next(h for h in main["hooks"] if h["id"] == "gemini-reply")["with"]
-    out = NOTICE + f"""spec: "harness/0.7.7"
+    out = NOTICE + f"""spec: "harness/0.7.8"
 name: "gemini-cli-0.71.1-generalist"
 # Host values: the main file's (${{PKG}}, ${{PROJECT_TEMP_DIR}}, GIT_REPO, FOLDER_STRUCTURE; HOME and CWD are standard),
 # filled by the launching host (§13.1).
