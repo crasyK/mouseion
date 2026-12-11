@@ -103,6 +103,8 @@ def tools_yaml(tools: dict) -> str:
         out += [f"  {name}:", f"    description: {y(t['description'], 6)}", f"    input: {json.dumps(t['input'])}"]
         if name == "ConductResearch":   # supervisor_tools runs the first max_concurrent_research_units of a reply
             out.append("    max_per_reply: 5   # max_concurrent_research_units (the runner sets the run's)")
+            out.append("    launch: {$include: researcher.yaml}   # ODR's researcher subgraph, a run per call (§13.1)")
+            out.append("    task: research_topic")
     return "\n".join(out)
 
 
@@ -117,10 +119,11 @@ FILES["harness.yaml"] = HEADER + f"""#
 # The research supervisor: ODR's `research_supervisor` subgraph (supervisor ⇄ supervisor_tools), with the stages
 # around it as launched runs (spec §13.1): the brief before its first request (`user_prompt` hook `brief`, whose
 # answer `replace`s the user's question with the research brief) and the final report after its last reply
-# (`post_response` hook `exit`, which ends the run where ODR's supervisor_tools goes to END). ConductResearch is
-# bound by the runner to researcher.yaml (gap 2), each call a launched run, the calls of one reply side by side
+# (`post_response` hook `exit`, which ends the run where ODR's supervisor_tools goes to END). ConductResearch
+# launches researcher.yaml (§13.1 `launch`, D4): each call a run with its `research_topic` as the task, the run's
+# answer (its compression, `end`'s `result`) the call's result; the calls of one reply side by side
 # (`tool_concurrency: parallel`; ODR's asyncio.gather). Gaps and stand-ins: NOTES.md.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: open-deep-research-1b7d2e8
 host_values: [ODR_DATE, MAX_CONCURRENT_RESEARCH_UNITS, MAX_RESEARCHER_ITERATIONS, MCP_PROMPT, MESSAGES, RESEARCH_BRIEF,
   FINDINGS]
@@ -164,12 +167,13 @@ limits:
 """
 
 FILES["researcher.yaml"] = HEADER + f"""#
-# A sub-researcher: ODR's researcher subgraph (researcher ⇄ researcher_tools → compress_research), launched by the
-# runner for each ConductResearch call with its research_topic as the task. Its end: a reply without calls (`stop`),
-# or before the next request when `max_react_tool_calls` replies have run their calls or a ResearchComplete ran
-# (`pre_request` hooks, `end`). Each end launches compress.yaml from the researcher's conversation (spec §13.1,
-# `history`); the compressed text is the ConductResearch result (the runner keeps it, gap 5).
-spec: harness/0.7.7
+# A sub-researcher: ODR's researcher subgraph (researcher ⇄ researcher_tools → compress_research), launched for
+# each ConductResearch call (the supervisor's `launch`) with its research_topic as the task. Its end: a reply without
+# calls (`stop`), or before the next request when `max_react_tool_calls` replies have run their calls or a
+# ResearchComplete ran (`pre_request` hooks). Each end launches compress.yaml from the researcher's conversation
+# (spec §13.1, `history`) and answers `end` with the compressed text as `result`: the researcher's answer, the
+# ConductResearch result (§5.4, D1).
+spec: harness/0.7.8
 name: open-deep-research-1b7d2e8-researcher
 host_values: [ODR_DATE, MCP_PROMPT]
 prompt: {y(TEXTS["researcher_prompt"], 2)}
@@ -182,7 +186,7 @@ handlers:
   odr_compress:
     description: >-
       compress_research: launches the harness in `with` from the researcher's conversation, with `with.task` as its
-      user message; answers allow on `stop`, `end` on `pre_request`.
+      user message; answers `end` with its text as `result` (ODR's error text after 3 failed attempts).
     history: {{reasoning: false}}
 hooks:
   - id: compress_after_answer
@@ -217,7 +221,7 @@ FILES["compress.yaml"] = HEADER + f"""#
 # compress_research's request: the compression model on the researcher's conversation (its `history`) and one user
 # message (the task), no tools. A failed answer is asked again up to 3 requests in all; a token-limit failure first
 # drops the conversation from its last assistant message on, the task included (remove_up_to_last_ai_message).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: open-deep-research-1b7d2e8-compress
 host_values: [ODR_DATE]
 prompt: {y(TEXTS["compress_prompt"], 2)}
@@ -244,7 +248,7 @@ FILES["brief.yaml"] = HEADER + f"""#
 # write_research_brief's request: one user message (the task the supervisor's `brief` hook hands over), no system
 # prompt, structured output ResearchQuestion (response_format json_schema, strict; gap 8). An answer that isn't the
 # schema's JSON is asked again (with_retry, max_structured_output_retries 3); the third failure ends ODR's process.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: open-deep-research-1b7d2e8-brief
 prompt: ""
 request:
@@ -274,7 +278,7 @@ FILES["report.yaml"] = HEADER + f"""#
 # prompt, no tools. A failed answer ends it: ODR writes an error report without asking again (a token-limit failure
 # would be retried with shorter findings only for a model in its MODEL_TOKEN_LIMITS table, which kit.glm-5.3-flash
 # is not, gap 22).
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: open-deep-research-1b7d2e8-report
 prompt: ""
 request:

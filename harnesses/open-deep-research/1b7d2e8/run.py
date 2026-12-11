@@ -43,7 +43,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "lib" / "py" / "mouseion_lib").is_dir()) / "lib" / "py"))
 
 from fausth.engine import HostEnd, InfraFailure, run  # noqa: E402
-from fausth.launch import final_text, harness_binding  # noqa: E402
+from fausth.harness import fill_host_values  # noqa: E402
+from fausth.launch import final_answer, final_text, harness_binding  # noqa: E402
 from mouseion_lib import cli, compare, live as lives, recording, replay as replays, verdict  # noqa: E402
 from mouseion_lib.harness import ALLOW, decision, end_text, run_end, set_when  # noqa: E402
 from mouseion_lib.harness import load as load_harness  # noqa: E402
@@ -77,12 +78,13 @@ def settings(configurable: dict[str, Any]) -> dict[str, Any]:
 
 
 def load_all(cfg: dict[str, Any], values: dict[str, str]) -> dict[str, dict[str, Any]]:
-    """The five files, the researcher's `max_react_tool_calls` set from the run's configurable. The supervisor's and the
-    researcher's prompts are filled now (ODR formats them once per request from the same values); the launched files
-    are filled when launched, with the brief and the findings of that moment."""
-    when = {"compress_at_limit": {"count": "steps", "min": cfg["max_react_tool_calls"]}}
-    hs = {s: load_harness(p, values if s in ("supervisor", "researcher") else None,
-                          when if s == "researcher" else None) for s, p in FILES.items()}
+    """The five files, the researcher's `max_react_tool_calls` set from the run's configurable. The researcher is the
+    one ConductResearch's `launch` names (Fausth 0.7.8 §13.1, D4), so the supervisor's run launches exactly it. The
+    supervisor's and the researcher's prompts are filled now (ODR formats them once per request from the same values);
+    the files the hooks launch are filled when launched, with the brief and the findings of that moment."""
+    hs = {s: load_harness(p, values if s == "supervisor" else None) for s, p in FILES.items() if s != "researcher"}
+    hs["researcher"] = hs["supervisor"]["tools"]["ConductResearch"]["launch"]
+    set_when(hs["researcher"], "compress_at_limit", {"count": "steps", "min": cfg["max_react_tool_calls"]})
     for s, h in hs.items():
         h["request"]["max_tokens"] = int(cfg[LIMITS[s]])
     hs["supervisor"]["tools"]["ConductResearch"]["max_per_reply"] = int(cfg["max_concurrent_research_units"])
@@ -163,7 +165,6 @@ class Stage:
     stream: replays.Stream | None = None
     fired: int = 0              # a post_response handler's firings (structured retries, compression attempts)
     failed: bool = False
-    compressed: str | None = None
     label: str = ""
 
 
@@ -247,9 +248,47 @@ class Odr:
 
     # -- bindings
     def call(self, id: str, input: Any) -> dict[str, Any]:
+        out = self.bound(id, input)
+        if self.stage.name == "supervisor" and id == "think_tool":
+            self.sup_answered(id, [out])
+        return out
+
+    def sup_answered(self, tool: str, answers: list[dict[str, Any]]) -> None:
+        """The supervisor's tool messages for FINDINGS: the engine runs a reply's calls in order, so these answers are
+        the next calls of the reply with this tool."""
+        calls = self.sup_replies[-1] if self.sup_replies else []
+        todo = (c for c in calls if c.get("tool") == tool and c.get("call_id") not in self.sup_results)
+        for out, c in zip(answers, todo):
+            if out.get("ok"):
+                self.sup_results[c["call_id"]] = out["result"]
+
+    def launch(self, request: dict[str, Any]) -> list[Any]:
+        """ConductResearch's `launch` (§13.1): each research topic a run of the researcher the file names, one after
+        another (the order of the threads doesn't change any request), its host values filled from the run's (§2.1); its
+        answer is its compression (`end`'s `result`)."""
+        if request["id"] != "ConductResearch":
+            raise InfraFailure(f"{request['id']}: no launch here")
+        answers = []
+        for topic in request["tasks"]:
+            st = Stage("researcher", topic, label=f"researcher {topic[:40]!r}")
+            self.stack.append(st)
+            try:
+                log = run(fill_host_values(request["harness"], self.values), _Task(self, topic))
+            finally:
+                self.stack.pop()
+            reason = run_end(log)
+            if reason in ("infra_failure", "host_end"):
+                raise (HostEnd if reason == "host_end" else InfraFailure)(f"a researcher ended with {reason}")
+            if reason != "harness_end" or "result" not in log.entries[-1]:
+                raise InfraFailure("the researcher ended without its compression")
+            answers.append(final_answer(log))
+        self.sup_answered("ConductResearch", [{"ok": True, "result": a} for a in answers])
+        return answers
+
+    def bound(self, id: str, input: Any) -> dict[str, Any]:
         st = self.stage
         if id == "odr_brief":
-            return self.launch("brief", "", input, answer=self.brief_answer)
+            return self.stage_run("brief", "", input, answer=self.brief_answer)
         if id == "odr_structured":
             return self.structured(input)
         if id == "odr_exit":
@@ -276,22 +315,17 @@ class Odr:
                     self.died = "KeyError: 'reflection' (supervisor_tools reads tool_call['args']['reflection'])"
                     raise InfraFailure(self.died)
                 return {"ok": True, "result": self.from_recording("think_tool", input)}
-            return self.sup_result({"ok": True, "result": f"Reflection recorded: {input['reflection']}"})
+            return {"ok": True, "result": f"Reflection recorded: {input['reflection']}"}
         if id == "ResearchComplete":
             return {"ok": True, "result": ""}
-        if id == "ConductResearch":
-            return self.conduct(input)
         if id == "search":
             return self.search(input)
         return {"ok": False, "error": f"unknown binding {id}"}
 
-    def sup_result(self, answer: dict[str, Any]) -> dict[str, Any]:
-        return answer
-
     def from_recording(self, tool: str, args: Any) -> str:
         raise InfraFailure(f"{tool} with arguments {args!r}: not covered")
 
-    def launch(self, name: str, key: str, input: Any, *, answer: Any, history: dict[str, Any] | None = None
+    def stage_run(self, name: str, key: str, input: Any, *, answer: Any, history: dict[str, Any] | None = None
                ) -> dict[str, Any]:
         h = input["with"]["harness"]
         if name in LIMITS:  # the included file (harness.yaml's `with`), with the run's output limit
@@ -349,26 +383,7 @@ class Odr:
 
         def answer(log: Any, st: Stage) -> dict[str, Any]:
             return decision("end", text=f"supervisor_tools goes to END ({why}); the final report follows")
-        return self.launch("report", "", input, answer=answer)
-
-    def conduct(self, args: Any) -> dict[str, Any]:
-        if not isinstance(args, dict) or not isinstance(args.get("research_topic"), str):
-            self.died = "KeyError in supervisor_tools (research_topic): the research phase ends (not covered)"
-            raise InfraFailure(self.died)
-        topic = args["research_topic"]
-        st = Stage("researcher", topic, label=f"researcher {topic[:40]!r}")
-        self.stack.append(st)
-        try:
-            log = run(self.hs["researcher"], _Task(self, topic))
-        finally:
-            self.stack.pop()
-        reason = run_end(log)
-        if reason in ("infra_failure", "host_end"):
-            raise (HostEnd if reason == "host_end" else InfraFailure)(f"a researcher ended with {reason}")
-        text = st.compressed
-        if text is None:
-            raise InfraFailure("the researcher ended without its compression")
-        return self.sup_result({"ok": True, "result": text})
+        return self.stage_run("report", "", input, answer=answer)
 
     def compress(self, input: dict[str, Any]) -> dict[str, Any]:
         researcher = self.stage
@@ -376,10 +391,10 @@ class Odr:
         hist = self.hs["researcher"]["handlers"]["odr_compress"].get("history")
 
         def answer(log: Any, st: Stage) -> dict[str, Any]:
-            researcher.compressed = ("Error synthesizing research report: Maximum retries exceeded" if st.failed
-                                     else final_text(log))
-            return ALLOW if event == "stop" else decision("end", text="researcher_tools goes to compress_research")
-        return self.launch("compress", researcher.key, input, answer=answer, history=hist)
+            result = "Error synthesizing research report: Maximum retries exceeded" if st.failed else final_text(log)
+            return decision("end", result=result, text="the researcher's answer is its compression" if event == "stop"
+                            else "researcher_tools goes to compress_research")
+        return self.stage_run("compress", researcher.key, input, answer=answer, history=hist)
 
     def compress_retry(self, input: dict[str, Any]) -> dict[str, Any]:
         st, reply = self.stage, input["reply"]
@@ -495,17 +510,6 @@ class Replay(Odr):
         if isinstance(content, list):
             self.parts[text] = content
         return {"ok": True, "result": text}
-
-    def call(self, id: str, input: Any) -> dict[str, Any]:
-        out = super().call(id, input)
-        if self.stage.name == "supervisor" and id in ("think_tool", "ConductResearch"):
-            # the engine runs the supervisor's calls in order: this answer is the next of the reply's
-            calls = self.sup_replies[-1] if self.sup_replies else []
-            done = {cid for cid in self.sup_results}
-            nxt = next((c for c in calls if c.get("tool") == id and c.get("call_id") not in done), None)
-            if nxt is not None and out.get("ok"):
-                self.sup_results[nxt["call_id"]] = out["result"]
-        return out
 
 
 def replay(path: str, opt: argparse.Namespace) -> int:

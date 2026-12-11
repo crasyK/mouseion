@@ -5,10 +5,11 @@
 # The research supervisor: ODR's `research_supervisor` subgraph (supervisor ⇄ supervisor_tools), with the stages
 # around it as launched runs (spec §13.1): the brief before its first request (`user_prompt` hook `brief`, whose
 # answer `replace`s the user's question with the research brief) and the final report after its last reply
-# (`post_response` hook `exit`, which ends the run where ODR's supervisor_tools goes to END). ConductResearch is
-# bound by the runner to researcher.yaml (gap 2), each call a launched run, the calls of one reply side by side
+# (`post_response` hook `exit`, which ends the run where ODR's supervisor_tools goes to END). ConductResearch
+# launches researcher.yaml (§13.1 `launch`, D4): each call a run with its `research_topic` as the task, the run's
+# answer (its compression, `end`'s `result`) the call's result; the calls of one reply side by side
 # (`tool_concurrency: parallel`; ODR's asyncio.gather). Gaps and stand-ins: NOTES.md.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: open-deep-research-1b7d2e8
 host_values: [ODR_DATE, MAX_CONCURRENT_RESEARCH_UNITS, MAX_RESEARCHER_ITERATIONS, MCP_PROMPT, MESSAGES, RESEARCH_BRIEF,
   FINDINGS]
@@ -23,6 +24,8 @@ tools:
     description: "Call this tool to conduct research on a specific topic."
     input: {"properties": {"research_topic": {"description": "The topic to research. Should be a single topic, and should be described in high detail (at least a paragraph).", "type": "string"}}, "required": ["research_topic"], "type": "object"}
     max_per_reply: 5   # max_concurrent_research_units (the runner sets the run's)
+    launch: {$include: researcher.yaml}   # ODR's researcher subgraph, a run per call (§13.1)
+    task: research_topic
   ResearchComplete:
     description: "Call this tool to indicate that the research is complete."
     input: {"properties": {}, "type": "object"}

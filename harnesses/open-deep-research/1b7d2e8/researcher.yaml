@@ -2,12 +2,13 @@
 # 1b7d2e80db9faa586165c60e09096dbbfd483a64, src/open_deep_research/prompts.py; tool schemas by LangChain's
 # convert_to_openai_tool). Do not edit; edit the script. MIT License, Copyright (c) 2025 LangChain (NOTES.md).
 #
-# A sub-researcher: ODR's researcher subgraph (researcher ⇄ researcher_tools → compress_research), launched by the
-# runner for each ConductResearch call with its research_topic as the task. Its end: a reply without calls (`stop`),
-# or before the next request when `max_react_tool_calls` replies have run their calls or a ResearchComplete ran
-# (`pre_request` hooks, `end`). Each end launches compress.yaml from the researcher's conversation (spec §13.1,
-# `history`); the compressed text is the ConductResearch result (the runner keeps it, gap 5).
-spec: harness/0.7.7
+# A sub-researcher: ODR's researcher subgraph (researcher ⇄ researcher_tools → compress_research), launched for
+# each ConductResearch call (the supervisor's `launch`) with its research_topic as the task. Its end: a reply without
+# calls (`stop`), or before the next request when `max_react_tool_calls` replies have run their calls or a
+# ResearchComplete ran (`pre_request` hooks). Each end launches compress.yaml from the researcher's conversation
+# (spec §13.1, `history`) and answers `end` with the compressed text as `result`: the researcher's answer, the
+# ConductResearch result (§5.4, D1).
+spec: harness/0.7.8
 name: open-deep-research-1b7d2e8-researcher
 host_values: [ODR_DATE, MCP_PROMPT]
 prompt: "You are a research assistant conducting research on the user's input topic. For context, today's date is ${ODR_DATE}.\n\n<Task>\nYour job is to use tools to gather information about the user's input topic.\nYou can use any of the tools provided to you to find resources that can help answer the research question. You can call these tools in series or in parallel, your research is conducted in a tool-calling loop.\n</Task>\n\n<Available Tools>\nYou have access to two main tools:\n1. **tavily_search**: For conducting web searches to gather information\n2. **think_tool**: For reflection and strategic planning during research\n${MCP_PROMPT}\n\n**CRITICAL: Use think_tool after each search to reflect on results and plan next steps. Do not call think_tool with the tavily_search or any other tools. It should be to reflect on the results of the search.**\n</Available Tools>\n\n<Instructions>\nThink like a human researcher with limited time. Follow these steps:\n\n1. **Read the question carefully** - What specific information does the user need?\n2. **Start with broader searches** - Use broad, comprehensive queries first\n3. **After each search, pause and assess** - Do I have enough to answer? What's still missing?\n4. **Execute narrower searches as you gather information** - Fill in the gaps\n5. **Stop when you can answer confidently** - Don't keep searching for perfection\n</Instructions>\n\n<Hard Limits>\n**Tool Call Budgets** (Prevent excessive searching):\n- **Simple queries**: Use 2-3 search tool calls maximum\n- **Complex queries**: Use up to 5 search tool calls maximum\n- **Always stop**: After 5 search tool calls if you cannot find the right sources\n\n**Stop Immediately When**:\n- You can answer the user's question comprehensively\n- You have 3+ relevant examples/sources for the question\n- Your last 2 searches returned similar information\n</Hard Limits>\n\n<Show Your Thinking>\nAfter each search tool call, use think_tool to analyze the results:\n- What key information did I find?\n- What's missing?\n- Do I have enough to answer the question comprehensively?\n- Should I search more or provide my answer?\n</Show Your Thinking>\n"
@@ -29,7 +30,7 @@ handlers:
   odr_compress:
     description: >-
       compress_research: launches the harness in `with` from the researcher's conversation, with `with.task` as its
-      user message; answers allow on `stop`, `end` on `pre_request`.
+      user message; answers `end` with its text as `result` (ODR's error text after 3 failed attempts).
     history: {reasoning: false}
 hooks:
   - id: compress_after_answer

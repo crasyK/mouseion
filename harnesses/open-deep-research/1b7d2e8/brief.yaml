@@ -5,7 +5,7 @@
 # write_research_brief's request: one user message (the task the supervisor's `brief` hook hands over), no system
 # prompt, structured output ResearchQuestion (response_format json_schema, strict; gap 8). An answer that isn't the
 # schema's JSON is asked again (with_retry, max_structured_output_retries 3); the third failure ends ODR's process.
-spec: harness/0.7.7
+spec: harness/0.7.8
 name: open-deep-research-1b7d2e8-brief
 prompt: ""
 request:

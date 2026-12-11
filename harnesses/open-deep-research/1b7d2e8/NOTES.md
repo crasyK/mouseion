@@ -62,9 +62,9 @@ tool result. Assistant turns go back with `content: null` and re-serialised argu
 | brief (`write_research_brief`) | `harness.yaml`'s `brief` hook (`user_prompt`) launches `brief.yaml` (§13.1) with the brief task; its answer `replace`s the user message with the brief | `odr_brief`, `odr_structured` (post_response `retry` on bad JSON) |
 | the supervisor | `harness.yaml`: prompt, three tools, `tool_concurrency: parallel`, `argument_text: python_dumps` | `wire.supervisor_order` (tool-result order) |
 | supervisor exits, the report | `exit` hook (`post_response`): the handler checks ODR's three conditions, launches `report.yaml` and answers `end` | `odr_exit`; `FINDINGS` from the supervisor's results |
-| `ConductResearch` | a binding that runs `researcher.yaml` | `Odr.conduct` (the overflow text by index) |
+| `ConductResearch` | `launch: {$include: researcher.yaml}`, `task: research_topic` (Fausth 0.7.8 §13.1): a run per call, its answer the result | `Odr.launch` (the host's launch: the runs one after another; the overflow text by index) |
 | a researcher | `researcher.yaml`: prompt, tools incl. MCP `search`; compression hooks: `stop` (no calls), `pre_request` with `when` (5 steps; `ResearchComplete` in the last step) | — |
-| compression | the hooks launch `compress.yaml` with `history` (§13.1, 0.7.4); `post_response` `failed_answer` → `retry` with `replace_context` (token limit) or `end` after 3 | `odr_compress`, `odr_compress_retry`; the result kept by the host |
+| compression | the hooks launch `compress.yaml` with `history` (§13.1, 0.7.4) and answer `end` with its text as `result` (0.7.8), the researcher's answer; `post_response` `failed_answer` → `retry` with `replace_context` (token limit) or `end` after 3 | `odr_compress`, `odr_compress_retry` |
 | report failure | `report.yaml`'s `failed_answer` hook | `odr_report_failed` (ODR's error texts) |
 | prompts' values | host values `${ODR_DATE}`, `${MAX_*}`, `${MCP_PROMPT}`, `${MESSAGES}`, `${RESEARCH_BRIEF}`, `${FINDINGS}` | `Odr.host_values` |
 | model, max tokens per stage | `request.max_tokens` per file; the model is the host's | `wire.body` |
@@ -80,10 +80,10 @@ findings, the overflow, compression retries) and 70 for threads and claiming in 
 | # | Gap | Where it stays | Covered |
 |---|---|---|---|
 | 1 | **A pipeline of model stages** (brief → supervisor → report) where each stage's output becomes the next one's input. Expressed as launched runs from hooks (brief on `user_prompt` with `replace`, report on the supervisor's `post_response` with `end`) | hooks + host handlers | yes |
-| 2 | **A tool that runs a sub-agent** (ConductResearch → a researcher harness), several at once. 0.7.5 has launched runs from hooks and `core_spawn` with a handed harness, not a model-facing tool bound to a file's harness | host binding | yes (bytes); the existing open row (Kimi K5, fx, DeepSeek) |
+| 2 | **A tool that runs a sub-agent** (ConductResearch → a researcher harness), several at once. 0.7.5 has launched runs from hooks and `core_spawn` with a handed harness, not a model-facing tool bound to a file's harness | `launch` on the tool (Fausth 0.7.8, decision 45; host binding before) | yes (bytes) |
 | 3 | **Tool results ordered by tool, not by call** (think first, then research, then the over-limit errors) | wire stand-in (`supervisor_order`) | yes |
 | 4 | **A per-reply limit on one tool's calls** (the first 3 ConductResearch run, the rest get a fixed text) | `max_per_reply` + `texts.over_reply_limit` (Fausth 0.7.6; the runner sets the run's limit) | yes |
-| 5 | **A run's result made by a final launched run** (the researcher's answer is its compression, not its last reply). The handler launches `compress.yaml` with `history`, the host keeps its text and returns it as the ConductResearch result | host | yes (SPEC-DIFF D1) |
+| 5 | **A run's result made by a final launched run** (the researcher's answer is its compression, not its last reply). The handler launches `compress.yaml` with `history` and answers `end` with its text as `result`, the run's answer | `end` with `result` (Fausth 0.7.8, decision 45; the host kept the text before) | yes (SPEC-DIFF D1) |
 | 6 | **Tool results as content blocks** (MCP `[{"type":"text","text":…}]`, `[]` for none): the engine holds text | host map text → blocks + wire | yes |
 | 7 | **Argument text `json.dumps(args, ensure_ascii=False)`** (default separators, non-ASCII raw): 0.7.5's `python_dumps` escapes non-ASCII | `argument_text: {form: python_dumps, ascii: false}` (Fausth 0.7.6) | yes (SPEC-DIFF D2) |
 | 8 | **Structured output by response format** (`json_schema`, strict, named) | brief.yaml's `request.response_format`; the handler reads `output` / `invalid_output` (Fausth 0.7.6) | yes (SPEC-DIFF D3) |

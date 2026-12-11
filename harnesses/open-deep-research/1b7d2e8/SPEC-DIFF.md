@@ -27,6 +27,9 @@ bound to a file's harness) and D3 (a response format); D2 and D5 are small adapt
 
 ## D1. `end` with a result (gap 5)
 
+**In Fausth 0.7.8** (decision 45): `end` takes `result`, the run's answer; the compression handler answers
+`{decision: end, result: <its text>}` on `stop` and `pre_request`, and the host no longer keeps the text.
+
 - **ODR:** a researcher's answer to the supervisor is its compression (a final launched run on its history), not
   its last reply.
 - **Fausth 0.7.5:** a launched run's answer is its final text, the last top-level assistant entry (§13.1, §10);
@@ -64,6 +67,9 @@ bound to a file's harness) and D3 (a response format); D2 and D5 are small adapt
   the tool-shaped cousin.
 
 ## D4. A model-facing tool bound to a file's harness (gap 2)
+
+**In Fausth 0.7.8** (decision 45): `ConductResearch` carries `launch: {$include: researcher.yaml}` and
+`task: research_topic`; the host's `launch` runs the researcher it is handed, and the run's answer (D1) is the result.
 
 - **ODR:** `ConductResearch(research_topic)` runs a researcher with that topic as its task; several in one reply
   run at once.
