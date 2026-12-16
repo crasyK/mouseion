@@ -507,7 +507,10 @@ const fmt = v => (Math.round(v * 10) / 10).toLocaleString();
 async function route() {
   const id = location.hash.replace(/^#\/?/, '');
   window.scrollTo(0, 0);
-  if (id) await detail(id); else await gallery();
+  document.querySelectorAll('.top nav a[data-nav]').forEach(a => a.classList.toggle('on', id.split(/[/?]/)[0] === a.dataset.nav || (!id && a.dataset.nav === '')));
+  if (id === 'howto') howtoPage();
+  else if (id === 'draw' || id.startsWith('draw/') || id.startsWith('draw?')) await drawPage(id.replace(/^draw\/?/, ''));
+  else if (id) await detail(id); else await gallery();
 }
 (async () => {
   ICONS = await json('octicons.json');

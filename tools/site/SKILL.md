@@ -79,6 +79,14 @@ spawn (repo-forked). Icons are GitHub Octicons (MIT), in `site/octicons.json`.
    ```
 4. Before committing, run the public scrub (CONTRIBUTING.md): no private texts, IPs, local paths or names.
 
+## Drawing a harness that isn't in Mouseion
+
+The renderer takes any **map** (JSON: units, nodes, junctions, families), with no Fausth file behind it. The site's
+Draw page (`#/draw`, `site/draw.js`) edits one live, copies a link (`#/draw/<base64url JSON>`) and downloads an SVG;
+`#/howto` explains it for people and `site/draw.md` is the full spec for agents (served at
+https://crasyk.github.io/mouseion/draw.md). Keep `draw.md`, the How-to page and `normMap` in `draw.js` in step
+when the grammar changes.
+
 ## Publishing
 
 `.github/workflows/pages.yml` deploys `site/` to GitHub Pages on every push to `main` that touches it (Settings →

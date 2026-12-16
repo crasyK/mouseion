@@ -140,7 +140,8 @@ so `tools/verify.py` doesn't cover them; their own tests do.
 and for multi-part entries the program and the other models around it. Click a part to see its data: the prompt,
 tool schemas, hooks, limits and the atlas's numbers. It is a static page with no build step; `tools/site/build.py`
 writes its data from the harness files and the atlas, and `tools/site/SKILL.md` documents the grammar and how to
-add an entry. Locally: `.venv/bin/python tools/site/build.py`, then `python3 -m http.server -d site`.
+add an entry. Its Draw page draws any harness from a small JSON map, Fausth or not; `site/draw.md` is the
+spec to hand an agent. Locally: `.venv/bin/python tools/site/build.py`, then `python3 -m http.server -d site`.
 
 ## Private collections
 
