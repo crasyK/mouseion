@@ -403,15 +403,31 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const svgIcon = (name, size, cls) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" class="${cls || ''}">${ICONS[name] || ''}</svg>`;
 
 let FILTER = 'all';
+const GROUPS = { all: e => true, coding: e => e.group === 'coding', specialized: e => e.group === 'specialized', systems: e => !!e.notation };
+const num = i => String(i + 1).padStart(2, '0');
 async function gallery() {
-  const cats = ['all', 'coding', 'specialized', 'systems'];
-  const list = INDEX.entries.filter(e => FILTER === 'all' || (FILTER === 'systems' ? e.notation : e.group === FILTER));
-  app().innerHTML = `<div class="filters">${cats.map(c => `<button data-f="${c}" class="${c === FILTER ? 'on' : ''}">${c}</button>`).join('')}</div><div class="grid"></div>`;
+  const all = INDEX.entries;
+  const list = all.map((e, i) => [e, i]).filter(([e]) => GROUPS[FILTER](e));
+  const n = k => all.filter(GROUPS[k]).length;
+  const fi = Math.max(0, all.findIndex(e => e.id === 'hermes')), fe = all[fi];
+  app().innerHTML = `<section class="hero wrap"><div class="hero-text">
+      <div class="eyebrow"><i class="dot"></i>Harness atlas</div>
+      <h1>${all.length} agent harnesses, rebuilt in Fausth and drawn from their own files.</h1>
+      <p class="lede">Each entry is a real harness (coding agents, browser agents, research pipelines, multi-agent systems) whose rebuild replays the original's recorded traffic token for token. Every drawing follows one grammar: the model, its tools, and in amber the places the harness steps in. Open one and click any part to see its prompt, tool schemas, hooks and numbers.</p>
+      <dl class="stats"><div><dt>Entries</dt><dd>${all.length}</dd></div><div><dt>Coding</dt><dd>${n('coding')}</dd></div><div><dt>Specialized</dt><dd>${n('specialized')}</dd></div><div><dt>Systems</dt><dd>${n('systems')}</dd></div></dl></div>
+      <a class="feature" href="#/${fe.id}"><div class="feature-art"></div><div class="feature-cap"><span>#${num(fi)} · ${esc(fe.name)}</span><span>Open →</span></div></a>
+    </section>
+    <section class="wrap">
+      <div class="filters">${Object.keys(GROUPS).map(c => `<button data-f="${c}" class="${c === FILTER ? 'on' : ''}">${c}<span>${n(c)}</span></button>`).join('')}</div>
+      <div class="grid"></div>
+    </section>`;
   app().querySelectorAll('.filters button').forEach(b => b.onclick = () => { FILTER = b.dataset.f; gallery(); });
+  json(`data/${fe.id}.json`).then(doc => { const svg = el('svg', { xmlns: NS }); app().querySelector('.feature-art').appendChild(svg); drawHarness(doc, svg); svg.removeAttribute('width'); svg.removeAttribute('height'); svg.querySelectorAll('.hit').forEach(n => n.classList.remove('hit')); });
   const grid = app().querySelector('.grid');
-  for (const e of list) {
+  for (const [e, i] of list) {
     const a = document.createElement('a'); a.className = 'card'; a.href = '#/' + e.id;
-    a.innerHTML = `<h3>${esc(e.name)} <span class="meta">${esc(e.version)}</span></h3><div class="meta">${esc(e.category)}${e.notation ? ' · ' + esc(e.notation) : ''}</div><div class="thumb"></div>`;
+    a.innerHTML = `<div class="card-top"><span class="no">#${num(i)}</span><span class="cat">${esc(e.category)}</span></div><div class="thumb"></div>
+      <div class="card-foot"><h3>${esc(e.name)}</h3><span class="ver">${esc(e.version)}</span>${e.notation ? `<span class="nota">${esc(e.notation)}</span>` : ''}</div>`;
     grid.appendChild(a);
     json(`data/${e.id}.json`).then(doc => {
       const svg = el('svg', { xmlns: NS }); a.querySelector('.thumb').appendChild(svg);
@@ -422,15 +438,18 @@ async function gallery() {
 }
 async function detail(id) {
   DOC = await json(`data/${id}.json`);
-  const d = DOC;
-  app().innerHTML = `<div class="detail"><section class="stage"><h1>${esc(d.name)} <span class="meta">${esc(d.version)}</span></h1>
-    <div class="meta"><span>${esc(d.category)}</span>${d.notation ? `<span>${esc(d.notation)}</span>` : ''}${d.runner ? `<span>runner: ${esc(d.runner)}</span>` : ''}${d.api ? `<span>${esc(d.api)}</span>` : ''}<a href="${d.folder}">files on GitHub</a><a href="#/">all harnesses</a></div>
-    <div class="zoom"><button data-z="fit">fit</button><button data-z="1">100 %</button></div>
+  const d = DOC, i = INDEX.entries.findIndex(e => e.id === id);
+  const facts = [['Category', d.category], ['Lineage', d.notation], ['Runner', d.runner], ['API', d.api]].filter(f => f[1]);
+  app().innerHTML = `<div class="detail"><section class="stage">
+    <nav class="crumbs"><a href="#/">Index</a><span>/</span>${esc(d.group || '')}<span>/</span>#${num(i)}</nav>
+    <div class="title"><h1>${esc(d.name)}</h1><span class="ver">${esc(d.version)}</span></div>
+    <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>Source</dt><dd><a href="${d.folder}">files on GitHub ↗</a></dd></div></dl>
+    <div class="toolbar"><div class="zoom"><button data-z="fit">Fit</button><button data-z="1">100 %</button></div><span class="hint">Click any part of the drawing</span></div>
     <div class="canvas"></div></section><aside class="panel"></aside></div>`;
   const svg = el('svg', { xmlns: NS }); app().querySelector('.canvas').appendChild(svg);
   const box = drawHarness(d, svg);
   const natural = [svg.getAttribute('width'), svg.getAttribute('height')];
-  const zoom = z => { if (z === 'fit') { svg.setAttribute('width', '100%'); svg.removeAttribute('height'); svg.style.maxWidth = (natural[0] * 1.5) + 'px'; svg.style.margin = '0 auto'; } else { svg.setAttribute('width', natural[0]); svg.setAttribute('height', natural[1]); svg.style.maxWidth = ''; } };
+  const zoom = z => { app().querySelectorAll('.zoom button').forEach(b => b.classList.toggle('on', b.dataset.z === z)); if (z === 'fit') { svg.setAttribute('width', '100%'); svg.removeAttribute('height'); svg.style.maxWidth = (natural[0] * 1.5) + 'px'; svg.style.margin = '0 auto'; } else { svg.setAttribute('width', natural[0]); svg.setAttribute('height', natural[1]); svg.style.maxWidth = ''; } };
   app().querySelectorAll('.zoom button').forEach(b => b.onclick = () => zoom(b.dataset.z));
   zoom(box.w > 1400 ? '1' : 'fit');
   svg.addEventListener('click', ev => {
