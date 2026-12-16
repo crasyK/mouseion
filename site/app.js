@@ -152,15 +152,16 @@ function drawCall(p, u, uid, standalone) {
   const J = j => ({ u: uid, part: 'junction', j });
   inRing(p, u, uid); modelPill(p, uid);
   if (u.prompt) badge(p, 'log', u.prompt, 85, 38, { u: uid, part: 'model' });
-  const xs = 158;
-  p.path(`M${xs} 0 L${xs + 110} 0`, [xs, -1, 110, 2], { stroke: COL.ink, 'stroke-width': 2 });
-  marker(p, `M${xs + 20} -9 L${xs + 36} 0 L${xs + 20} 9 Z`, hasJ(u, 'reply'), J('reply'));
-  const fr = famsOf(u, 'reply');
-  grid(p, fr, 3, xs + 28 - (Math.min(3, fr.length) * 28 - 4) / 2, -15, -1, f => ({ ...J('reply'), f }));
-  stopBar(p, xs + 64, u, uid);
-  grid(p, famsOf(u, 'end'), 1, xs + 52, -44, -1, f => ({ ...J('end'), f }));
-  endDisc(p, xs + 110, standalone, uid);
-  return { disc: xs + 110, mcx: 85, mtop: -40, resultX: xs + 28, barX: xs + 64, ringLeft: 12 };
+  const xs = 158, fr = famsOf(u, 'reply');
+  const gl = xs + 34, gw = Math.max(1, Math.min(3, fr.length)) * 28 - 4, tx = gl + gw / 2;   // chip grid clear of the ring
+  const bar = gl + gw + 18, disc = bar + 46;
+  p.path(`M${xs} 0 L${disc} 0`, [xs, -1, disc - xs, 2], { stroke: COL.ink, 'stroke-width': 2 });
+  marker(p, `M${tx - 8} -9 L${tx + 8} 0 L${tx - 8} 9 Z`, hasJ(u, 'reply'), J('reply'));
+  grid(p, fr, 3, gl, -15, -1, f => ({ ...J('reply'), f }));
+  stopBar(p, bar, u, uid);
+  grid(p, famsOf(u, 'end'), 1, bar - 12, -44, -1, f => ({ ...J('end'), f }));
+  endDisc(p, disc, standalone, uid);
+  return { disc, mcx: 85, mtop: -40, resultX: tx, barX: bar, ringLeft: 12 };
 }
 
 // ---------- layout: every function returns {w, h, ay, outX, draw(parent, x, y)}
