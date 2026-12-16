@@ -1,0 +1,179 @@
+# How the multi-part entries are drawn: the program around the model calls, as a tree of units.
+# Every other entry is drawn from its harness file alone (one agent, plus the harnesses its tools launch).
+#
+# Units
+#   agent: <file>   a model with tools, drawn in full (facts from the file)
+#   call: <file>    a model call without tools (file optional)
+#   code: <title>   a program step
+# Layout
+#   seq: [...]           left to right; `loops: [{from, to, via}]` draws program loops below (by title)
+#   fork: [...]          branches the program chooses between, forked and merged
+#   exchange: [...]      units passing messages back and forth (top to bottom)
+#   column: [...]        alternatives stacked without arrows
+#   membrane: <label>    a step that hosts another lineage; `body`, `loop: true` for a counted repeat
+#   group: <node>        a box around a sub-flow; `n` stacks it (parallel copies), `loop` repeats it
+#   caller: <node>, sub: <node>   a model that starts `sub` with a tool (dashed brief and result)
+# Facts
+#   title     the label over the unit
+#   rows      true: the unit gets the entry's catalogued interventions (tools/site/interventions.json)
+#   J         the hook families per junction, by hand ({in, reply, call, result, end}: {family: count})
+#   stop      none | non | block, by hand
+#   curators  (agents) tool-less calls the host makes at a junction: {in: [...], call: [...], result: [...], end: [...]}
+#   cycle     (top level) the program loops from the last unit back to the first and never ends
+
+chatdev:
+  notation: Workflow(Agent)
+  system:
+    seq:
+      - membrane: coding
+        body: {agent: nodes/programmer-coding.yaml, title: Programmer, rows: true}
+      - membrane: code complete
+        loop: true
+        body: {agent: nodes/programmer-code-complete.yaml, title: Programmer, rows: true}
+      - membrane: code review
+        loop: true
+        body:
+          exchange:
+            - {agent: nodes/code-reviewer.yaml, title: Code Reviewer, rows: true}
+            - {agent: nodes/programmer-code-review.yaml, title: Programmer, rows: true}
+      - membrane: test
+        loop: true
+        body:
+          exchange:
+            - {agent: nodes/software-test-engineer.yaml, title: Software Test Engineer, rows: true}
+            - {agent: nodes/programmer-test-error-summary.yaml, title: Programmer · error summary, rows: true}
+            - {agent: nodes/programmer-test-modification.yaml, title: Programmer · modification, rows: true}
+      - membrane: manual
+        loop: true
+        body:
+          exchange:
+            - {agent: nodes/chief-product-officer.yaml, title: Chief Product Officer, rows: true}
+            - {agent: nodes/chief-executive-officer.yaml, title: Chief Executive Officer, rows: true}
+
+pine:
+  notation: Workflow(Agent)
+  cycle: true
+  system:
+    seq:
+      - {code: events}
+      - {code: router}
+      - fork:
+          - {call: call.yaml, title: call}
+          - {call: null, title: ask}
+          - membrane: wake
+            body:
+              column:
+                - {agent: harness.yaml, title: owner, rows: true}
+                - {agent: untrusted.yaml, title: untrusted, J: {in: {inject: 2}}}
+          - membrane: goal
+            body:
+              seq:
+                - {agent: harness.yaml, title: rounds, rows: true}
+                - {call: judge.yaml, title: judge, J: {in: {rerender: 1}}}
+              loops: [{from: judge, to: rounds}]
+      - {code: publish}
+
+open-deep-research:
+  notation: Workflow(AgenticSystem)
+  system:
+    seq:
+      - {call: brief.yaml, title: brief, J: {reply: {reask: 1}}}
+      - membrane: research
+        body:
+          caller: {agent: harness.yaml, title: supervisor, J: {in: {spawn: 1}, reply: {limit: 1, spawn: 1}, call: {guard: 1}}}
+          sub:
+            group:
+              seq:
+                - {agent: researcher.yaml, title: researcher, J: {in: {limit: 1, finish: 1}, reply: {limit: 1}, end: {squeeze: 1}}, stop: non}
+                - {call: compress.yaml, title: compress, J: {reply: {reask: 1}}}
+            n: "5"
+      - {call: report.yaml, title: report, J: {reply: {fallback: 1}}}
+
+nod:
+  system:
+    agent: harness.yaml
+    rows: true
+    curators:
+      in: [{call: curator.yaml, title: check}, {call: curator.yaml, title: recall}]
+      call: [{call: curator.yaml, title: review}]
+      result: [{call: curator.yaml, title: access, n: "n"}]
+      end: [{call: curator.yaml, title: remember}]
+
+aider:
+  notation: Workflow
+  system:
+    seq:
+      - {call: harness.yaml, title: edit, rows: true}
+      - {code: apply · lint · test}
+      - {call: commit.yaml, title: commit}
+    loops: [{from: apply · lint · test, to: edit, via: {call: summary.yaml, title: summary}}]
+
+aide:
+  notation: Workflow
+  system:
+    seq:
+      - {code: policy}
+      - {call: harness.yaml, title: draft · debug · improve, rows: true}
+      - {code: run}
+      - {call: harness.yaml, title: review}
+      - {code: journal}
+    loops: [{from: journal, to: policy}]
+
+storm:
+  notation: Workflow
+  system:
+    seq:
+      - {call: harness.yaml, title: personas, rows: true}
+      - group:
+          seq:
+            - {call: harness.yaml, title: writer}
+            - {code: search}
+            - {call: harness.yaml, title: expert}
+          loops: [{from: expert, to: writer}]
+        n: "n"
+      - {call: harness.yaml, title: outline}
+      - group: {call: harness.yaml, title: sections}
+        n: "n"
+      - {call: harness.yaml, title: lead}
+
+gpt-researcher:
+  notation: Workflow
+  system:
+    seq:
+      - {call: agent.yaml, title: choose agent}
+      - {call: queries.yaml, title: sub-queries}
+      - group: {code: search}
+        n: "n"
+      - {call: harness.yaml, title: report, rows: true}
+
+rd-agent:
+  notation: Workflow
+  system:
+    seq:
+      - {call: harness.yaml, title: problems, rows: true}
+      - {call: harness.yaml, title: hypotheses}
+      - {call: harness.yaml, title: task}
+      - group:
+          seq:
+            - {call: harness.yaml, title: coder}
+            - {code: run}
+            - {call: harness.yaml, title: evaluator}
+          loops: [{from: evaluator, to: coder}]
+      - {code: runner}
+      - {call: harness.yaml, title: feedback}
+    loops: [{from: feedback, to: problems}]
+
+pr-agent:
+  notation: Workflow
+  system:
+    seq:
+      - {code: diff}
+      - {call: harness.yaml, title: review, rows: true}
+
+stagehand:
+  notation: Workflow
+  system:
+    seq:
+      - {code: your script}
+      - {call: harness.yaml, title: act · observe · extract, rows: true}
+    loops: [{from: act · observe · extract, to: your script}]

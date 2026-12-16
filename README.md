@@ -35,6 +35,7 @@ drove Fausth's 0.7.x releases.
 | `proxy/` | the recording proxy (stdlib Python), with API translation for Responses and Gemini clients |
 | `tools/verify.py` | replays every recording of every entry |
 | `tools/atlas/` | figures across entries (sizes, request shapes, overlap, the cross-harness study) |
+| `site/`, `tools/site/` | the site: every entry drawn, click a part for its data (`tools/site/SKILL.md`) |
 | `harbor_ext/` | the shared mixin of the Harbor wrappers that record a harness (one recording id per trial, saved home folders) |
 | `fausth/` | Fausth, pinned as a git submodule at `v0.7.8` |
 | `recordings/`, `data/` | local only, never committed (see below) |
@@ -132,6 +133,14 @@ so `tools/verify.py` doesn't cover them; their own tests do.
 | Entry | Version | What | Runner | Licence |
 |---|---|---|---|---|
 | [chess-legal-first](harnesses/chess-legal-first/0.7.7/) | 0.7.7 | one chess move behind two `pre_tool` gates (observe, then the legal moves); Fausth spec §2's example up to 0.7.7, with its python-chess tools and its browser host (chess.js twin) | Python, browser (TypeScript) | MIT |
+
+## The site
+
+`site/` draws every entry in one diagram grammar: the model, its tools, the places the harness steps in (amber),
+and for multi-part entries the program and the other models around it. Click a part to see its data: the prompt,
+tool schemas, hooks, limits and the atlas's numbers. It is a static page with no build step; `tools/site/build.py`
+writes its data from the harness files and the atlas, and `tools/site/SKILL.md` documents the grammar and how to
+add an entry. Locally: `.venv/bin/python tools/site/build.py`, then `python3 -m http.server -d site`.
 
 ## Private collections
 

@@ -61,3 +61,7 @@ its LICENSE and NOTICE), `continue-cli/1.5.47/LICENSE-continue.txt`.
 
 Native harnesses (no original): `harnesses/chess-legal-first/` was written for Fausth (its spec §2 example up to
 0.7.7) and is MIT like Mouseion's own code (`LICENSE`); it carries no upstream licence.
+
+## Site
+
+The icons in `site/octicons.json` are [GitHub Octicons](https://github.com/primer/octicons), MIT, Copyright (c) GitHub Inc.
