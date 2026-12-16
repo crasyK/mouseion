@@ -1,5 +1,6 @@
 # local only, never committed
 data
+!/site/data/
 recordings
 /private
 node_modules/
