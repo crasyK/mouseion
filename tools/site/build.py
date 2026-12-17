@@ -252,6 +252,8 @@ def unit(files, kind, node, main):
 
 
 def resolve(files, node, main):
+    if "gate" in node:
+        return dict(node, kind="gate")
     for kind in ("agent", "call", "code"):
         if kind in node:
             return unit(files, kind, node, main)

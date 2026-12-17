@@ -6,7 +6,13 @@
 #   call: <file>    a model call without tools (file optional)
 #   code: <title>   a program step
 # Layout
-#   seq: [...]           left to right; `loops: [{from, to, via}]` draws program loops below (by title)
+#   seq: [...]           left to right; `loops: [{from, to, via}]` draws program loops below (by title);
+#                        `wrap: n` breaks it into rows of n; `stores: [{title, reads, writes, note, proof}]` draws
+#                        state the steps share in a lane above, with dashed data lines
+#   section: <label>     a plain frame around part of the program (`body`); hosts no lineage
+#   list: <label>        many like items in one card: `items: [title | {title, status, note, proof}]`, `show`
+#   ref: <label>         a pointer to another map (`to`)
+#   gate: person | wait | write   a person acts, the program waits, something leaves; `title`, `note`
 #   fork: [...]          branches the program chooses between, forked and merged
 #   exchange: [...]      units passing messages back and forth (top to bottom)
 #   column: [...]        alternatives stacked without arrows
@@ -24,6 +30,7 @@
 chatdev:
   notation: Workflow(Agent)
   system:
+    wrap: 3
     seq:
       - membrane: coding
         body: {agent: nodes/programmer-coding.yaml, title: Programmer, rows: true}
@@ -118,6 +125,10 @@ aide:
       - {call: harness.yaml, title: review}
       - {code: journal}
     loops: [{from: journal, to: policy}]
+    stores:
+      - {title: journal (solution tree), writes: [journal], reads: [policy, draft · debug · improve],
+         note: "every node: code, plan, run output, metric, bug flag; the policy picks the next node from it and the prompts carry its summary",
+         proof: [tree.py Journal, tree.py search_policy]}
 
 storm:
   notation: Workflow

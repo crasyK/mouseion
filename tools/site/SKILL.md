@@ -28,7 +28,9 @@ no build step, no dependencies). The grammar below is the one the drawings follo
 - The stop bar: solid amber = it can keep the model going (keep, rewrite), dotted = it acts without blocking
   (spawn, cut), grey = none.
 - Amber chips (round, icon only, no numbers) name the hook families at each junction, in grids: 4 columns over
-  the pill, 3 over each arrow, the tool box's columns over the tool box, one column over the stop bar.
+  the pill, 3 over each arrow, the tool box's columns over the tool box, one column over the stop bar. A family
+  with several hooks at one junction draws as a stacked chip. A chip's status: live (solid), unproven (white,
+  dashed), stale (faded), off (grey, struck through); a junction whose hooks are all off draws grey.
 - Blue badges: prompt size (`log`) and tool-schema size (`code`) under the pill, tool count (`apps`) on the tool box
   corner, the step cap (`history`) on the arrows only if one is set. All badges and triangles have a white border.
 
@@ -42,6 +44,17 @@ bar and the end disc.
 - Program flow: solid arrows; forks and merges where the program branches; ⟳ marks a loop the program runs.
 - A **green membrane** is a program step that hosts another lineage, with a green hand-off on its edge.
 - **Stacked cards** with a blue `×n` badge run in parallel.
+- A **section** (dashed grey frame, small caps label) only groups; it hosts nothing.
+- A **column** of alternatives has rails on both sides: one way in, one hand-off out on the first item's axis.
+- Long sequences **wrap** into rows joined by a return line; loops across rows run in the left margin.
+- **Stores** (blue cylinders in a lane above a sequence) are state its steps share: dashed blue lines into the
+  store are writes, out of it reads.
+- **Gates** sit on the flow line: a person acts (diamond, person icon), the program waits (circle, clock), something
+  leaves the system (dark box, upload icon).
+- A **list** card holds many like things (state files, lessons, checks) with status dots; a **ref** (dashed blue
+  pill) points to another map; a **grid** sets blocks side by side without flow.
+- Structure, not inventory: draw only what changes the path a run takes; inventories go into lists or an atlas's
+  catalogue tables (Draw page). Code titles wrap to two lines and are measured.
 - A model that starts other models with a tool (an agentic system): the started units sit below it; the brief runs
   dashed from its tool box down, the result dashed back up. Models never talk to each other directly; only through
   tools (peer links run tool box ↔ tool box, dotted).
