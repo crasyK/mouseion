@@ -102,7 +102,10 @@ function chip(p, fam, x, y, data) {
   hit(g, data);
 }
 function grid(p, list, cols, x0, yNear, dir, mk) {
-  list.forEach((f, i) => { const x = x0 + (i % cols) * 28, r = Math.floor(i / cols); chip(p, f, x, dir < 0 ? yNear - 24 - r * 28 : yNear + r * 28, mk(f)); });
+  // a stacked chip is 3 wider (its back disc peeks out right): the next chip moves along, so every gap stays 4
+  let x = x0;
+  list.forEach((f, i) => { const r = Math.floor(i / cols), d = mk(f); if (i % cols === 0) x = x0;
+    chip(p, f, x, dir < 0 ? yNear - 24 - r * 28 : yNear + r * 28, d); x += 28 + (chipLook(d).stack ? 3 : 0); });
 }
 const famsOf = (u, j) => Object.entries((u.J || {})[j] || {}).sort((a, b) => b[1] - a[1]).map(e => e[0]);
 const hasJ = (u, j) => famsOf(u, j).some(f => (((u.status || {})[j]) || {})[f] !== 'off'); // a junction whose hooks are all off draws grey
@@ -146,7 +149,7 @@ function inRing(p, u, uid) {
 }
 
 // ---------- the agent (final design) and the model call
-function drawAgent(p, u, uid, standalone) {
+function drawAgent(p, u, uid, standalone, discX) {
   const J = j => ({ u: uid, part: 'junction', j });
   inRing(p, u, uid); modelPill(p, uid);
   const icons = (u.caps || []).map(c => CAPI[c] || 'dot-fill');
@@ -175,20 +178,20 @@ function drawAgent(p, u, uid, standalone) {
   const widths = labels.map(b => 6 + 12 + 4 + tw(b[1], 11, true) + 8); const tot = widths.reduce((a, b) => a + b, 0) + 6 * (labels.length - 1);
   let bx = 85 - tot / 2; labels.forEach((b, i) => { badge(p, b[0], b[1], bx + widths[i] / 2, 38, { u: uid, part: b[2] }); bx += widths[i] + 6; });
   badge(p, 'apps', String(u.tools || 0), mx + mw, my + mh + 6, { u: uid, part: 'tools' });
-  const xr = mx + mw + 8;
-  p.path(`M${xr} 0 L${xr + 64} 0`, [xr, -1, 64, 2], { stroke: COL.ink, 'stroke-width': 2 });
+  const xr = mx + mw + 8, dx = discX ?? xr + 78;
+  p.path(`M${xr} 0 L${dx - 14} 0`, [xr, -1, dx - 14 - xr, 2], { stroke: COL.ink, 'stroke-width': 2 });
   stopBar(p, xr + 32, u, uid);
   grid(p, famsOf(u, 'end'), 1, xr + 20, -26, -1, f => ({ ...J('end'), f }));
-  endDisc(p, xr + 78, standalone, uid);
-  return { disc: xr + 78, mcx: mx + mw / 2, mtop: my - 8, resultX: mid, barX: xr + 32, ringLeft: 12 };
+  endDisc(p, dx, standalone, uid);
+  return { disc: dx, mcx: mx + mw / 2, mtop: my - 8, resultX: mid, barX: xr + 32, ringLeft: 12 };
 }
-function drawCall(p, u, uid, standalone) {
+function drawCall(p, u, uid, standalone, discX) {
   const J = j => ({ u: uid, part: 'junction', j });
   inRing(p, u, uid); modelPill(p, uid);
   if (u.prompt) badge(p, 'log', u.prompt, 85, 38, { u: uid, part: 'model' });
   const xs = 158, fr = famsOf(u, 'reply');
   const gl = xs + 34, gw = Math.max(1, Math.min(3, fr.length)) * 28 - 4, tx = gl + gw / 2;   // chip grid clear of the ring
-  const bar = gl + gw + 18, disc = bar + 46;
+  const bar = gl + gw + 18, disc = discX ?? bar + 46;
   p.path(`M${xs} 0 L${disc} 0`, [xs, -1, disc - xs, 2], { stroke: COL.ink, 'stroke-width': 2 });
   marker(p, `M${tx - 8} -9 L${tx + 8} 0 L${tx - 8} 9 Z`, hasJ(u, 'reply'), J('reply'));
   grid(p, fr, 3, gl, -15, -1, f => ({ ...J('reply'), f }));
@@ -201,20 +204,38 @@ function drawCall(p, u, uid, standalone) {
 // ---------- layout: every function returns {w, h, ay, outX, draw(parent, x, y)}
 const register = u => { UNITS.push(u); return UNITS.length - 1; };
 
+function layoutCurated(u, uid) {
+  const tmp = el('svg', { style: 'position:absolute;left:-99999px;top:0;visibility:hidden' }); document.body.appendChild(tmp);
+  const tg = el('g', {}, tmp); const r = drawCurated(tg, u, uid, false); const bb = tg.getBBox(); tmp.remove();
+  const pad = 24, cardX = bb.x - pad, cardY = bb.y - pad, disc = Math.max(r.ox + r.a.disc, bb.x + bb.width + pad);
+  const cardW = disc - cardX, cardH = bb.height + 2 * pad;
+  const lines = u.title ? wrapText(u.title, 14, true, Math.max(160, cardW), 2) : [], titleH = lines.length ? 9 + LH * lines.length : 0;
+  return { w: cardW, h: titleH + cardH, ay: titleH - cardY + r.oy, outX: cardW + 15, mcx: r.ox + r.a.mcx - cardX, cardTop: titleH, kind: 'unit', u,
+    draw(parent, x, y) {
+      const g = el('g', { transform: `translate(${x},${y})` }, parent);
+      if (lines.length) titleLines(new P(g), lines, 0, 0, { u: uid, part: 'model' });
+      const card = el('g', { transform: `translate(${-cardX},${titleH - cardY})` }, g);
+      el('rect', { x: cardX, y: cardY, width: cardW, height: cardH, rx: 18, fill: COL.white, stroke: COL.rule, 'stroke-width': 1.5 }, card);
+      drawCurated(card, u, uid, false, disc - r.ox);
+    } };
+}
 function layoutUnit(u, opts) {
   opts = opts || {};
   const uid = register(u);
+  if (u.curators && !opts.stack) return layoutCurated(u, uid);
   const probe = el('g'); const p = new P(probe);
   const kind = u.kind === 'agent' ? drawAgent : drawCall;
   const a = kind(p, u, uid, false);
   const pad = 20;
   const cardX = p.x0 - pad, cardY = p.y0 - pad, cardW = a.disc - cardX, cardH = p.y1 - p.y0 + 2 * pad;
   const lines = u.title ? wrapText(u.title, 14, true, Math.max(160, cardW - (opts.stack ? 40 : 0)), 2) : [];
-  const titleH = lines.length ? 9 + LH * lines.length + (opts.stack ? 12 : 0) : 0;
+  const subs = u.does ? wrapText(u.does, 12, false, Math.max(160, cardW - (opts.stack ? 40 : 0)), 2) : []; // what this call does here
+  const titleH = lines.length ? 9 + LH * lines.length + 15 * subs.length + (subs.length ? 2 : 0) + (opts.stack ? 12 : 0) : 0;
   return { w: cardW, h: titleH + cardH, ay: titleH - cardY, outX: cardW + 15, mcx: a.mcx - cardX, cardTop: titleH, kind: 'unit', u,
     draw(parent, x, y) {
       const g = el('g', { transform: `translate(${x},${y})` }, parent);
       if (lines.length) titleLines(new P(g), lines, 0, 0, { u: uid, part: 'model' });
+      subs.forEach((l, i) => hit(new P(g).text(l, 0, LH * lines.length + 14 + 15 * i, 12, COL.mute, 400), { u: uid, part: 'model' }));
       const card = el('g', { transform: `translate(${-cardX},${titleH - cardY})` }, g);
       if (opts.stack) { el('rect', { x: cardX + 12, y: cardY - 12, width: cardW, height: cardH, rx: 18, fill: COL.white, stroke: COL.rule, 'stroke-width': 1.5 }, card); el('rect', { x: cardX + 6, y: cardY - 6, width: cardW, height: cardH, rx: 18, fill: COL.white, stroke: COL.rule, 'stroke-width': 1.5 }, card); }
       el('rect', { x: cardX, y: cardY, width: cardW, height: cardH, rx: 18, fill: COL.white, stroke: COL.rule, 'stroke-width': 1.5 }, card);
@@ -247,14 +268,14 @@ const GATES = { person: ['person', 'A person must act here: approve, answer, mer
   write: ['upload', 'An outward write: something leaves the system (a post, a push, a message, a file others read).'] };
 function layoutGate(node) {
   const kind = GATES[node.gate] ? node.gate : 'person';
-  const lines = node.title ? wrapText(node.title, 12, true, 130, 2) : [];
-  const titleH = lines.length ? 8 + 15 * lines.length : 0;
-  const w = Math.ceil(Math.max(44, ...lines.map(l => tw(l, 12, true)))), cx = w / 2, ay = titleH + 22;
+  const lines = node.title ? wrapText(node.title, 14, true, 150, 2) : [];
+  const titleH = lines.length ? 9 + LH * lines.length : 0;
+  const w = Math.ceil(Math.max(44, ...lines.map(l => tw(l, 14, true)))), cx = w / 2, ay = titleH + 22;
   const data = { part: 'gate', gate: kind, title: node.title, note: node.note, proof: node.proof };
   return { w, h: ay + 22, ay, outX: w, inX: cx - 21, kind: 'gate', title: node.title,
     draw(parent, X, Y) {
       const g = el('g', { transform: `translate(${X},${Y})` }, parent); const p = new P(g);
-      lines.forEach((l, i) => p.text(l, cx, 13 + i * 15, 12, COL.ink, 600, { 'text-anchor': 'middle' }));
+      lines.forEach((l, i) => p.text(l, cx, 18 + i * LH, 14, COL.ink, 600, { 'text-anchor': 'middle' }));
       if (cx + 20 < w) p.path(`M${cx + 20} ${ay} L${w} ${ay}`, null, { stroke: COL.ink, 'stroke-width': 1.5 });
       const sh = el('g', {}, g); const q = new P(sh);
       if (kind === 'person') q.path(`M${cx} ${ay - 21} L${cx + 21} ${ay} L${cx} ${ay + 21} L${cx - 21} ${ay} Z`, null, { fill: COL.white, stroke: COL.ink, 'stroke-width': 2 });
@@ -370,7 +391,8 @@ function chainRow(kids, G) {
     w: pos[n].x + kids[n].w, outX: pos[n].x + kids[n].outX };
 }
 const anchorX = k => k.kind === 'unit' ? k.mcx : k.kind === 'code' ? 35 : k.kind === 'gate' ? k.w / 2 : Math.min(40, k.w / 2);
-const anchorTop = k => 0; // data lines stop above the step's title
+// data lines end on a card's top edge, or above its title where the title would be in the way
+const anchorTop = k => k.kind === 'unit' && tw(k.u.title || '', 14, true) < anchorX(k) - 10 ? k.cardTop : 0;
 // a sequence: `wrap: n` breaks it into rows of n; `stores` (state other steps read or write) sit in a lane above
 function layoutSeq(node) {
   const all = node.seq.map(layout), G = 60;
@@ -412,11 +434,12 @@ function layoutSeq(node) {
         const RY = Y + rowY[R.r];
         R.stores.forEach((s, si) => {
           const sy = RY - R.lane, cx = X + s.x + 20, ly = sy + 46 + 10 * si;
-          s.links.forEach(([i, d]) => {
-            if (rowOf(i) !== R.r) return;
-            const A = at(i), kx = X + A.x + anchorX(A.k), ky = Y + A.y + anchorTop(A.k) - 3;
-            const pts = [[cx, sy + 38], [cx, ly], [kx, ly], [kx, ky]];
-            arrow(parent, d === 'r' ? pts : pts.slice().reverse(), { color: COL.slate, dash: '3 4' });
+          const dirs = {}; s.links.forEach(([i, d]) => { if (rowOf(i) === R.r) dirs[i] = (dirs[i] || '') + d; });
+          Object.entries(dirs).forEach(([i, d]) => {
+            const A = at(+i), kx = X + A.x + anchorX(A.k), ky = Y + A.y + anchorTop(A.k) - 3;
+            const pts = [[cx, sy + 38], [cx, ly], [kx, ly], [kx, ky]], blue = { color: COL.slate, dash: '3 4' };
+            arrow(parent, d.includes('w') && !d.includes('r') ? pts.slice().reverse() : pts, blue);
+            if (d.includes('w') && d.includes('r')) arrow(parent, [[cx, sy + 46], [cx, sy + 38]], { color: COL.slate });
           });
           drawStore(parent, X + s.x, sy, s);
         });
@@ -550,38 +573,57 @@ function layoutCaller(node) {
     } };
 }
 
+// an agent (or call) with the tool-less calls the host makes at its junctions (curators) around it
+function drawCurated(root, u, uid, standalone, discX) {
+  const g = el('g', {}, root); const p = new P(g);
+  const a = (u.kind === 'agent' ? drawAgent : drawCall)(p, u, uid, standalone, discX);
+  if (!u.curators) return { a, ox: 0, oy: 0 };
+  const C = u.curators;
+  const ins = (C.in || []).map(c => layoutUnit(c));
+  const ups = [...(C.call || []).map(c => ['call', layoutUnit(c)]), ...(C.end || []).map(c => ['end', layoutUnit(c)])];
+  const rowW = Ls => Ls.reduce((s, L) => s + L.w + 50, -50);
+  // with curators above, the in curators join that row on the left (no empty corner over them)
+  const inRow = ups.length > 0 && ins.length > 0;
+  const ox = inRow ? 60 : Math.max(0, ...ins.map(L => L.outX)) + 110;
+  const top = ups.length ? Math.max(...ups.map(u => u[1].h), ...(inRow ? ins.map(L => L.h) : [])) + 150 : 0;
+  const oy = top + 40;
+  g.setAttribute('transform', `translate(${ox},${oy})`);
+  const amber = { color: COL.amber, dash: '4 4' };
+  const tb = ox + a.mcx, calls = ups.filter(u => u[0] === 'call').length;
+  const mid = ox + (a.ringLeft + a.barX + 46) / 2; // natural width: a moved hand-off must not move the row // the row of curators sits centred over the whole agent
+  let ux = (ups.length === 1 ? tb : mid) - rowW(ups.map(u => u[1])) / 2, nc = 0;
+  if (inRow) { // right to left from the row's start, each out lane clear of the agent
+    let ix = Math.min(ux - 50, ox - 50 - 10 * (ins.length - 1) - 30 - Math.max(...ins.map(L => L.outX - L.w)));
+    ins.slice().reverse().forEach((L, k) => { const i = ins.length - 1 - k; ix -= L.w; const x = ix, tx = Math.min(x + L.w + 25, ox - 50 - 10 * i); // lane in the gap after the card
+      L.draw(root, x, 0); arrow(root, [[x + L.outX, L.ay], [tx, L.ay], [tx, oy], [ox + 10, oy]], amber); ix -= 50; });
+  } else {
+    const tx = ox - 50; let iy = oy - (ins.reduce((s, L) => s + L.h + 50, -50)) / 2;
+    ins.forEach(L => { const y = iy; iy += L.h + 50; L.draw(root, 0, y); arrow(root, [[L.outX, y + L.ay], [tx, y + L.ay], [tx, oy], [ox + 10, oy]], amber); });
+  }
+  ups.forEach(([j, L]) => {
+    L.draw(root, ux, 0); const cx = ux + L.w / 2;
+    if (j === 'call') { const x = tb + (nc - (calls - 1) / 2) * 18, y = L.h + 30 + 12 * nc++;
+      const straight = Math.abs(cx - x) < 2 || (x > ux + 24 && x < ux + L.w - 24); // the lane lies under the curator: drop straight from its edge
+      arrow(root, straight ? [[x, L.h + 4], [x, oy + a.mtop - 36]] : [[cx, L.h + 4], [cx, y], [x, y], [x, oy + a.mtop - 36]], amber); }
+    else arrow(root, [[cx, L.h + 4], [cx, oy - 80], [ox + a.barX, oy - 80], [ox + a.barX, oy - 22]], amber);
+    ux += L.w + 50;
+  });
+  // result curators hang below the result triangle, the link clear of its chips and of the card's title
+  const below = 29 + Math.ceil(famsOf(u, 'result').length / 3) * 28 + 4;
+  (C.result || []).forEach(c => { const L = layoutUnit(c, { stack: c.n }); const cx = ox + a.resultX, x = cx - L.w / 2, y = oy + below + 100;
+    L.draw(root, x, y); arrow(root, [[cx, y - 4], [cx, oy + below]], amber); });
+  return { a, ox, oy };
+}
+
 // ---------- a whole harness
 function drawHarness(doc, svg) {
   UNITS = [];
   const tree = JSON.parse(JSON.stringify(doc.tree));
   const root = el('g', {}, svg);
   let W, H;
-  if (tree.kind && tree.kind !== 'code') { // one model: drawn standalone, with ■ at the end
-    const uid = register(tree);
-    const g = el('g', {}, root); const p = new P(g);
-    const a = (tree.kind === 'agent' ? drawAgent : drawCall)(p, tree, uid, true);
-    let ox = 0, oy = 0;
-    if (tree.curators) {
-      const C = tree.curators; const lay = []; const mk = (c, x, y) => { const L = layoutUnit(c, { stack: c.n }); lay.push([L, x, y]); return L; };
-      const ins = (C.in || []).map(c => layoutUnit(c)); ox = Math.max(0, ...ins.map(L => L.outX)) + 110;
-      const ups = [...(C.call || []).map(c => ['call', layoutUnit(c)]), ...(C.end || []).map(c => ['end', layoutUnit(c)])];
-      const top = ups.length ? Math.max(...ups.map(u => u[1].h)) + 150 : 0;
-      oy = top + 40;
-      g.setAttribute('transform', `translate(${ox},${oy})`);
-      const amber = { color: COL.amber, dash: '4 4' };
-      const tx = ox - 50; let iy = oy - (ins.reduce((a, L) => a + L.h + 50, -50)) / 2;
-      ins.forEach(L => { const y = iy; iy += L.h + 50; L.draw(root, 0, y); arrow(root, [[L.outX, y + L.ay], [tx, y + L.ay], [tx, oy], [ox + 10, oy]], amber); });
-      let ux = ox + a.mcx - (ups.length ? ups[0][1].w / 2 : 0);
-      ups.forEach(([j, L], i) => {
-        L.draw(root, ux, 0); const cx = ux + L.w / 2;
-        if (j === 'call') arrow(root, [[cx, L.h + 4], [cx, oy + a.mtop - 36]], amber);
-        else arrow(root, [[cx, L.h + 4], [cx, oy - 80 + i * 0], [ox + a.barX, oy - 80], [ox + a.barX, oy - 22]], amber);
-        ux += L.w + 50;
-      });
-      (C.result || []).forEach(c => { const L = layoutUnit(c, { stack: c.n }); const x = ox + a.resultX - 60; const y = oy + 150; L.draw(root, x, y); arrow(root, [[x + 60, y + L.cardTop - 14], [x + 60, oy + 26]], amber); });
-    }
-    const box = measure(root);
-    return fit(svg, box);
+  if (tree.kind && tree.kind !== 'code' && tree.kind !== 'gate') { // one model: drawn standalone, with ■ at the end
+    drawCurated(root, tree, register(tree), true);
+    return fit(svg, measure(root));
   }
   if (doc.cycle && tree.seq) {
     const first = tree.seq[0], last = tree.seq[tree.seq.length - 1];
@@ -606,7 +648,7 @@ function measure(g) { const b = g.getBBox(); return { x: b.x, y: b.y, w: b.width
 function fit(svg, b) { const pad = 24; svg.setAttribute('viewBox', `${b.x - pad} ${b.y - pad} ${b.w + 2 * pad} ${b.h + 2 * pad}`); svg.setAttribute('width', b.w + 2 * pad); svg.setAttribute('height', b.h + 2 * pad); return b; }
 
 // ---------- pages
-async function json(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+async function json(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
 const app = () => document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const svgIcon = (name, size, cls) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" class="${cls || ''}">${ICONS[name] || ''}</svg>`;
@@ -683,7 +725,8 @@ function panel(h) {
   const u = h.u !== undefined ? UNITS[h.u] : null, f = fileOf(u);
   const head = u ? `<h2>${esc(u.title || d.name)}</h2><div class="sub">${f ? `<a href="${f.url}">${esc(f.file)}</a>` : 'no harness file'}${f && f.name ? ' · ' + esc(f.name) : ''}</div>` : '';
   if (h.part === 'model') {
-    el_.innerHTML = head + (f ? `<h3>System prompt · ${f.prompt_chars.toLocaleString()} chars in the file${u.prompt ? ` · ${u.prompt} sent (atlas)` : ''}</h3><pre>${esc(f.prompt) || '(none)'}</pre>
+    const ins = u && u.instructions ? `${u.does ? `<p>${esc(u.does)}</p>` : ''}<h3>This task's instructions (sent as \${INSTRUCTIONS})</h3><pre>${esc(u.instructions.text)}</pre>${u.instructions.more ? `<div class="sub">${esc(u.instructions.more)}</div>` : ''}${typeof proofList === 'function' ? proofList(u.instructions.source) : ''}` : '';
+    el_.innerHTML = head + ins + (f ? `<h3>${ins ? 'The shared file\'s prompt' : 'System prompt'} · ${f.prompt_chars.toLocaleString()} chars in the file${u.prompt ? ` · ${u.prompt} sent (atlas)` : ''}</h3><pre>${esc(f.prompt) || '(none)'}</pre>
       ${Object.keys(f.settings).length ? `<h3>Settings</h3><pre>${esc(JSON.stringify(f.settings, null, 2))}</pre>` : ''}` : '<div class="sub">A model call this rebuild has no file for.</div>');
   } else if (h.part === 'tools') {
     const tools = (f ? f.tools : []).filter(t => !h.cat || t.cat === h.cat);
@@ -703,6 +746,7 @@ function panel(h) {
       items = hs.map(x => `<details open><summary>${famPill(x.family)} ${esc(x.id || x.run)}</summary>${x.handler ? `<div>${esc(x.handler)}</div>` : ''}<pre>${esc(x.yaml)}</pre></details>`).join('');
       if (u.source === 'hand') items = `<div class="sub">The families of this unit are set by hand (tools/site/systems.yaml).</div>` + items;
     }
+    items += (u.extra || []).filter(e => e.junction === h.j && fam(e)).map(e => `<details open><summary>${famPill(e.family)}${e.status && e.status !== 'live' ? ` <span class="st st-${esc(e.status)}">${esc(e.status)}</span>` : ''} ${esc(e.what)}</summary>${e.note ? `<div class="sub">${esc(e.note)}</div>` : ''}${typeof proofList === 'function' ? proofList(e.proof) : ''}</details>`).join('');
     el_.innerHTML = head + `<h3>${name}${h.f ? ' · ' + esc((FAMILIES[h.f] || [h.f])[0]) : ''}</h3><div class="sub">${esc(desc)}</div>${items || '<div class="sub">Nothing steps in here.</div>'}`;
   } else if (h.part === 'code') {
     el_.innerHTML = `<h2>${esc(h.title)}</h2><div class="sub">A program step: the host's code, no model call. See the runner in <a href="${d.folder}">the entry's folder</a>.</div>`;

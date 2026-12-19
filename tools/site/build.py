@@ -234,6 +234,17 @@ def unit(files, kind, node, main):
         J, stop, u["source"] = f["J"], f["stop"], "file"
     else:
         J, stop, u["source"] = {}, "none", "none"
+    J = {j: dict(f) for j, f in J.items()}
+    status = {}
+    for e in node.get("extra") or []:  # hand-placed entries beside the catalogue's: curators, unrecorded mechanisms
+        j, fam = e["junction"], e["family"]
+        seen = J.setdefault(j, {}).get(fam, 0)
+        J[j][fam] = seen + 1
+        st = e.get("status", "live")
+        status.setdefault(j, {})[fam] = "live" if seen and status.get(j, {}).get(fam, "live") == "live" else st
+        u.setdefault("extra", []).append(e)
+    if status:
+        u["status"] = status
     u["J"], u["stop"] = J, node.get("stop", stop)
     use_atlas = rel == main and files.q3
     if f:
@@ -246,6 +257,9 @@ def unit(files, kind, node, main):
         u.update(prompt=None, schema=None, tools=0, caps=[], cap=None)
     if kind == "agent" and not u["tools"]:
         u["kind"] = "call"
+    for k in ("does", "instructions"):  # what a shared call does in this place, and its task's own instructions
+        if node.get(k):
+            u[k] = node[k]
     for at, items in (node.get("curators") or {}).items():
         u.setdefault("curators", {})[at] = [dict(unit(files, "call", c, main), n=c.get("n")) for c in items]
     return u
