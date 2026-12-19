@@ -424,7 +424,8 @@ function layoutSeq(node) {
   });
   const last = rows[rows.length - 1], wrapped = rows.length > 1;
   const cross = loops.filter(l => rowOf(l.i) !== rowOf(l.j)).length, M = cross ? 26 + 10 * cross : 0; // left margin for loops across rows
-  const w = M + (wrapped ? Math.max(...rows.map(R => Math.max(R.w, R.outX + 20))) : last.w);
+  const viaR = Math.max(0, ...loops.filter(l => l.viaL).map(l => { const R = rows[rowOf(l.j)]; return R.pos[l.j - R.first].x + all[l.j].w / 2 + 70 + l.viaL.outX + 24; })); // a loop's card counts in the width
+  const w = M + Math.max(viaR, wrapped ? Math.max(...rows.map(R => Math.max(R.w, R.outX + 20))) : last.w);
   const at = i => { const R = rows[rowOf(i)], p = R.pos[i - R.first]; return { x: p.x, y: rowY[R.r] + p.y, k: all[i] }; };
   return { w, h: y, ay: rowY[0] + rows[0].ay, oy: rowY[last.r] + last.oy, outX: wrapped ? w : M + last.outX, inX: M + (all[0].inX || 0), kind: 'seq', kids: all,
     draw(parent, X0, Y) {
@@ -523,7 +524,7 @@ function layoutStack(list, G, exchange) {
 function layoutMembrane(node) {
   const b = layout(node.body), top = node.loop ? 52 : 0;
   const w = 28 + Math.max(b.w, b.outX) + 72 - 28, h = top + 56 + b.h + 30, ay = top + 56 + b.ay, oy = top + 56 + OY(b);
-  return { w, h, ay, oy, outX: w + 12, kind: 'membrane',
+  return { w, h, ay, oy, outX: w + 12, kind: 'membrane', title: node.membrane,
     draw(parent, X, Y) {
       const g = el('g', {}, parent);
       hit(el('rect', { x: X, y: Y + top, width: w, height: h - top, rx: 24, fill: COL.mem, stroke: COL.memInk, 'stroke-width': 1.5 }, g), { part: 'membrane', title: node.membrane, note: node.note });
@@ -647,6 +648,38 @@ function drawHarness(doc, svg) {
 function measure(g) { const b = g.getBBox(); return { x: b.x, y: b.y, w: b.width, h: b.height }; }
 function fit(svg, b) { const pad = 24; svg.setAttribute('viewBox', `${b.x - pad} ${b.y - pad} ${b.w + 2 * pad} ${b.h + 2 * pad}`); svg.setAttribute('width', b.w + 2 * pad); svg.setAttribute('height', b.h + 2 * pad); return b; }
 
+// drag to pan, wheel or pinch to zoom (around the pointer), double-click to fit; a drag never counts as a click
+function panZoom(svg, canvas) {
+  let vb0 = null, vb = null, drag = null, moved = false;
+  const set = () => svg.setAttribute('viewBox', vb.map(v => v.toFixed(2)).join(' '));
+  const size = () => { const r = canvas.getBoundingClientRect(); return [r.width || 1, r.height || 1]; };
+  const show = scale => { const [cw, ch] = size(), cx = vb ? vb[0] + vb[2] / 2 : vb0[0] + vb0[2] / 2, cy = vb ? vb[1] + vb[3] / 2 : vb0[1] + vb0[3] / 2;
+    vb = [cx - cw / scale / 2, cy - ch / scale / 2, cw / scale, ch / scale]; set(); };
+  const fit = () => { const [cw, ch] = size(); vb = null; show(Math.min(cw / vb0[2], ch / vb0[3], 1.5)); };
+  const reset = () => { // after every new drawing: take its viewBox as the whole, fill the canvas, fit
+    vb0 = (svg.getAttribute('viewBox') || '0 0 100 100').split(/\s+/).map(Number); svg.dataset.vb0 = vb0.join(' ');
+    svg.removeAttribute('width'); svg.removeAttribute('height'); svg.style.width = '100%'; svg.style.height = '100%'; svg.style.maxWidth = ''; fit(); };
+  canvas.classList.add('pz');
+  canvas.addEventListener('wheel', ev => {
+    if (!vb) return; ev.preventDefault();
+    const r = canvas.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
+    const k = Math.exp(Math.max(-0.5, Math.min(0.5, ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0015))));
+    const w = Math.min(Math.max(vb[2] * k, vb0[2] / 40), vb0[2] * 4), h = w * vb[3] / vb[2];
+    vb = [vb[0] + fx * (vb[2] - w), vb[1] + fy * (vb[3] - h), w, h]; set();
+  }, { passive: false });
+  canvas.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; drag = [ev.clientX, ev.clientY, vb[0], vb[1]]; moved = false; });
+  window.addEventListener('pointermove', ev => {
+    if (!drag) return; const dx = ev.clientX - drag[0], dy = ev.clientY - drag[1];
+    if (!moved && Math.hypot(dx, dy) < 4) return;
+    moved = true; canvas.classList.add('panning'); const s = vb[2] / size()[0];
+    vb[0] = drag[2] - dx * s; vb[1] = drag[3] - dy * s; set();
+  });
+  window.addEventListener('pointerup', () => { drag = null; canvas.classList.remove('panning'); });
+  svg.addEventListener('click', ev => { if (moved) { ev.stopImmediatePropagation(); moved = false; } }, true);
+  canvas.addEventListener('dblclick', ev => { if (!ev.target.closest('.hit')) fit(); });
+  return { reset, fit, one: () => show(1) };
+}
+
 // ---------- pages
 async function json(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
 const app = () => document.getElementById('app');
@@ -695,14 +728,14 @@ async function detail(id) {
     <nav class="crumbs"><a href="#/">Index</a><span>/</span>${esc(d.group || '')}<span>/</span>#${num(i)}</nav>
     <div class="title"><h1>${esc(d.name)}</h1><span class="ver">${esc(d.version)}</span></div>
     <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>Source</dt><dd><a href="${d.folder}">files on GitHub ↗</a></dd></div></dl>
-    <div class="toolbar"><div class="zoom"><button data-z="fit">Fit</button><button data-z="1">100 %</button></div><span class="hint">Click any part of the drawing</span></div>
+    <div class="toolbar"><div class="zoom"><button data-z="fit">Fit</button><button data-z="1">100 %</button></div><span class="hint">Drag to move · scroll to zoom · double-click to fit · click a part</span></div>
     <div class="canvas"></div></section><aside class="panel"></aside></div>`;
   const svg = el('svg', { xmlns: NS }); app().querySelector('.canvas').appendChild(svg);
   const box = drawHarness(d, svg);
-  const natural = [svg.getAttribute('width'), svg.getAttribute('height')];
-  const zoom = z => { app().querySelectorAll('.zoom button').forEach(b => b.classList.toggle('on', b.dataset.z === z)); if (z === 'fit') { svg.setAttribute('width', '100%'); svg.removeAttribute('height'); svg.style.maxWidth = (natural[0] * 1.5) + 'px'; svg.style.margin = '0 auto'; } else { svg.setAttribute('width', natural[0]); svg.setAttribute('height', natural[1]); svg.style.maxWidth = ''; } };
+  const pz = panZoom(svg, app().querySelector('.canvas')); pz.reset();
+  const zoom = z => { app().querySelectorAll('.zoom button').forEach(b => b.classList.toggle('on', b.dataset.z === z)); z === 'fit' ? pz.fit() : pz.one(); };
   app().querySelectorAll('.zoom button').forEach(b => b.onclick = () => zoom(b.dataset.z));
-  zoom(box.w > 1400 ? '1' : 'fit');
+  zoom('fit');
   svg.addEventListener('click', ev => {
     const t = ev.target.closest('.hit'); svg.querySelectorAll('.sel').forEach(n => n.classList.remove('sel'));
     if (!t) { panel(null); return; }

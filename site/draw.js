@@ -167,6 +167,7 @@ async function drawPage(arg) {
   const ta = app().querySelector('textarea'), svg = app().querySelector('.canvas svg'), msgs = app().querySelector('.msgs');
   ta.value = text;
   let current = null, mapId = null, atlas = null;
+  const pz = panZoom(svg, app().querySelector('.canvas'));
   const update = () => {
     let m; try { m = JSON.parse(ta.value.replace(/^\s*\/\/.*$/gm, '')); } catch (e) { msgs.innerHTML = `<div class="err">JSON: ${esc(e.message)}</div>`; return; }
     let r; try { r = renderMap(m, svg, mapId); } catch (e) { r = { errors: [e.message], warns: [] }; }
@@ -174,7 +175,7 @@ async function drawPage(arg) {
     renderTabs(app().querySelector('.tabs'), atlas, mapId, id => { mapId = id; update(); });
     renderCatalogue(app().querySelector('.catalogue'), r.map || {}, mapId);
     msgs.innerHTML = r.errors.map(e => `<div class="err">${esc(e)}</div>`).join('') + r.warns.map(w => `<div class="warn">${esc(w)}</div>`).join('');
-    if (!r.errors.length) { current = m; svg.removeAttribute('height'); svg.style.maxWidth = (+svg.getAttribute('width') * 1.4) + 'px'; svg.setAttribute('width', '100%'); }
+    if (!r.errors.length) { current = m; pz.reset(); }
     drawPanelInfo(null);
   };
   let t; ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(update, 250); });
@@ -192,7 +193,7 @@ async function drawPage(arg) {
   };
   app().querySelector('[data-a=svg]').onclick = () => {
     if (!current) return;
-    const c = svg.cloneNode(true); c.querySelectorAll('.hit,.sel').forEach(n => { n.classList.remove('hit', 'sel'); n.removeAttribute('data-hit'); });
+    const c = svg.cloneNode(true); if (svg.dataset.vb0) { const v = svg.dataset.vb0.split(' '); c.setAttribute('viewBox', svg.dataset.vb0); c.setAttribute('width', v[2]); c.setAttribute('height', v[3]); c.removeAttribute('style'); } c.querySelectorAll('.hit,.sel').forEach(n => { n.classList.remove('hit', 'sel'); n.removeAttribute('data-hit'); });
     const vb = c.getAttribute('viewBox').split(' '); c.setAttribute('width', vb[2]); c.setAttribute('height', vb[3]); c.removeAttribute('style');
     c.setAttribute('font-family', 'Geist, Inter, system-ui, sans-serif');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: 'image/svg+xml' }));
@@ -232,8 +233,16 @@ function drawPanelInfo(h, target) {
     el_.innerHTML = `<h2>${esc(title)}</h2><h3>${JUNCTIONS[h.j][0]}</h3><div class="sub">${esc(JUNCTIONS[h.j][1])}</div>` +
       (fams.length ? fams.map(rows).join('') : '<div class="sub">Nothing steps in here.</div>');
   } else if (u) {
-    const shown = Object.fromEntries(Object.entries(u).filter(([k]) => !['J', 'notes', 'curators', 'status'].includes(k)));
-    el_.innerHTML = `<h2>${esc(title)}</h2><pre>${esc(JSON.stringify(shown, null, 2))}</pre>`;
+    // a unit: its aim, what it can do, then every hook on it, junction by junction, with its proof
+    const notes = u.notes || {}, J = u.J || {};
+    const hooks = Object.keys(JUNCTIONS).filter(j => J[j] && Object.keys(J[j]).length).map(j => `<h3>${JUNCTIONS[j][0]}</h3>` + Object.keys(J[j]).map(f => {
+      const ns = (notes[j] || []).filter(n => n[0] === f);
+      return ns.length ? ns.map(x => `<div class="row">${famPill(f)}${x[3] !== 'live' ? ` <span class="st st-${x[3]}">${esc(x[3])}</span>` : ''} ${esc(x[1])}${proofList(x[2])}</div>`).join('')
+        : `<div class="row">${famPill(f)} ${esc((FAMILIES[f] || [])[2] || '')}</div>`; }).join('')).join('');
+    el_.innerHTML = `<h2>${esc(title)}</h2>${u.does ? `<p>${esc(u.does)}</p>` : ''}<div class="sub">${u.kind === 'agent' ? 'an agent: a model with tools' : u.kind === 'call' ? 'a model call' : esc(u.kind || '')}${u.stop && u.stop !== 'none' ? ' · stop hook: ' + (u.stop === 'block' ? 'blocks' : 'does not block') : ''}</div>` +
+      ((u.caps || []).length ? `<h3>Tools${u.tools ? ' · ' + u.tools : ''}</h3><div class="sub">${u.caps.map(esc).join(' · ')}</div>` : '') +
+      (u.instructions ? `<h3>Instructions</h3><pre>${esc(u.instructions.text)}</pre>${proofList(u.instructions.source)}` : '') +
+      (hooks || '<div class="sub">No hooks on it.</div>');
   } else if (h.part === 'gate') {
     el_.innerHTML = `<h2>${esc(title || h.gate)}</h2><h3>Gate · ${esc(h.gate)}</h3><div class="sub">${esc(GATES[h.gate][1])}</div>${noteOf(h)}`;
   } else if (h.part === 'list') {

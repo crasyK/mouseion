@@ -87,6 +87,9 @@ a:hover { text-decoration-color: var(--ink); }
 .canvas { background-color: var(--white); background-image: radial-gradient(var(--rule-2) 1px, transparent 1px); background-size: 16px 16px;
   border: 1px solid var(--rule); border-radius: 8px; overflow: auto; max-height: calc(100vh - 250px); }
 .canvas svg { display: block; }
+.canvas.pz { overflow: hidden; height: calc(100vh - 250px); min-height: 420px; max-height: none; cursor: grab; touch-action: none; user-select: none; }
+.canvas.pz.panning { cursor: grabbing; }
+.draw .canvas.pz { display: block; padding: 0; height: calc(100vh - 120px); }
 
 /* panel */
 .panel { background: var(--white); border-left: 1px solid var(--rule); padding: 28px 28px 40px; overflow: auto; max-height: calc(100vh - var(--top));
@@ -203,3 +206,9 @@ a:hover { text-decoration-color: var(--ink); }
 .st-off { border-color: var(--rule); color: var(--mute); }
 .proof { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .proof code, .catalogue code { font-family: var(--mono); font-size: 11px; background: var(--paper); border: 1px solid var(--rule-2); border-radius: 4px; padding: 1px 5px; }
+/* a view-only map: the panel sits beside the drawing, not below it */
+.draw.viewonly .stage { grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto auto auto; column-gap: 16px; }
+.draw.viewonly .stage > .tabs, .draw.viewonly .stage > .catalogue { grid-column: 1 / -1; }
+.draw.viewonly .stage > .canvas { grid-column: 1; }
+.draw.viewonly .stage > .drawpanel { grid-column: 2; align-self: stretch; height: calc(100vh - 120px); overflow: auto; padding: 18px 20px; background: var(--white); }
+@media (max-width: 1000px) { .draw.viewonly .stage { grid-template-columns: 1fr; } .draw.viewonly .stage > .drawpanel { grid-column: 1; height: auto; } }
