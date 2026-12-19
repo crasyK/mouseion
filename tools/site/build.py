@@ -257,7 +257,7 @@ def unit(files, kind, node, main):
         u.update(prompt=None, schema=None, tools=0, caps=[], cap=None)
     if kind == "agent" and not u["tools"]:
         u["kind"] = "call"
-    for k in ("does", "instructions"):  # what a shared call does in this place, and its task's own instructions
+    for k in ("does", "instructions", "cosmetic"):  # its aim here, its task's own instructions, never seen by the agent
         if node.get(k):
             u[k] = node[k]
     for at, items in (node.get("curators") or {}).items():
@@ -283,9 +283,10 @@ def resolve(files, node, main):
     return out
 
 
-def auto_system(files, main):
-    """A single harness: its agent, and below it whatever its tools launch."""
-    top = unit(files, "agent", {"agent": main, "rows": True}, main)
+def auto_system(files, main, curators=None):
+    """A single harness: its agent (with the side calls its host makes, `curators`), and below it whatever its tools
+    launch."""
+    top = unit(files, "agent", {"agent": main, "rows": True, "curators": curators}, main)
     launches = files.facts[main]["launches"]
     if not launches:
         return top
@@ -324,7 +325,8 @@ def main():
         spec = systems.get(entry)
         try:
             files.get(main_rel)
-            tree = resolve(files, spec["system"], main_rel) if spec else auto_system(files, main_rel)
+            tree = (resolve(files, spec["system"], main_rel) if spec and "system" in spec
+                    else auto_system(files, main_rel, (spec or {}).get("curators")))
         except Exception as e:  # noqa: BLE001 - report and go on with the rest
             print(f"{entry}: {type(e).__name__}: {e}", file=sys.stderr)
             continue

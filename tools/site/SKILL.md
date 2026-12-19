@@ -58,8 +58,11 @@ bar and the end disc.
 - A model that starts other models with a tool (an agentic system): the started units sit below it; the brief runs
   dashed from its tool box down, the result dashed back up. Models never talk to each other directly; only through
   tools (peer links run tool box ↔ tool box, dotted).
-- Tool-less calls the host makes at a junction of an agent (Nod's curators) hang on that junction with dashed amber
-  links.
+- Side calls the host makes at a junction of an agent (Nod's curators, title agents, summaries, memory extraction)
+  hang on that junction with dashed amber links; a cosmetic one, whose answer never reaches the agent (a session
+  title), links in dotted grey. Every call carries its aim as a subtitle under its title (`does`), and its panel
+  shows the task's own instructions with file:line when its file's prompt is a placeholder (`instructions`). A
+  simple model call is defined by its prompt and its aim; both should be visible.
 
 The **hook families** (14, `tools/site/families.py`) sort every hook and built-in mechanism by purpose:
 squeeze (archive), inject (pin), remind (bell), rerender (sync), repair (tools), guard (shield), reask (redo),
@@ -75,7 +78,9 @@ spawn (repo-forked). Icons are GitHub Octicons (MIT), in `site/octicons.json`.
 - Other harness files are drawn from their own hooks (`build.py`'s `hook_family`).
 - `tools/site/systems.yaml`: the layout of the multi-part entries (ChatDev, pine, Open Deep Research, Nod, and the
   program-driven ones). Its header documents the node types (`seq`, `fork`, `exchange`, `column`, `membrane`,
-  `group`, `caller`/`sub`) and the per-unit fields (`title`, `rows`, `J`, `stop`, `curators`).
+  `group`, `caller`/`sub`) and the per-unit fields (`title`, `rows`, `J`, `stop`, `curators`, `does`,
+  `instructions`, `cosmetic`). An entry drawn from its harness file alone lists its side calls as
+  `<entry>: {curators: {in|call|result|end: [...]}}`.
 - Numbers come from the atlas (`tools/atlas/harnesses.csv`, `q3_entries_all.csv`): the main file's prompt, schema
   and tool count are the ones measured on the wire; other files' are counted from the file.
 

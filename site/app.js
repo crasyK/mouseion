@@ -229,7 +229,7 @@ function layoutUnit(u, opts) {
   const pad = 20;
   const cardX = p.x0 - pad, cardY = p.y0 - pad, cardW = a.disc - cardX, cardH = p.y1 - p.y0 + 2 * pad;
   const lines = u.title ? wrapText(u.title, 14, true, Math.max(160, cardW - (opts.stack ? 40 : 0)), 2) : [];
-  const subs = u.does ? wrapText(u.does, 12, false, Math.max(160, cardW - (opts.stack ? 40 : 0)), 2) : []; // what this call does here
+  const subs = u.does ? wrapText(u.does + (u.cosmetic ? ' · never reaches the agent' : ''), 12, false, Math.max(160, cardW - (opts.stack ? 40 : 0)), 2) : []; // what this call does here
   const titleH = lines.length ? 9 + LH * lines.length + 15 * subs.length + (subs.length ? 2 : 0) + (opts.stack ? 12 : 0) : 0;
   return { w: cardW, h: titleH + cardH, ay: titleH - cardY, outX: cardW + 15, mcx: a.mcx - cardX, cardTop: titleH, kind: 'unit', u,
     draw(parent, x, y) {
@@ -588,30 +588,30 @@ function drawCurated(root, u, uid, standalone, discX) {
   const top = ups.length ? Math.max(...ups.map(u => u[1].h), ...(inRow ? ins.map(L => L.h) : [])) + 150 : 0;
   const oy = top + 40;
   g.setAttribute('transform', `translate(${ox},${oy})`);
-  const amber = { color: COL.amber, dash: '4 4' };
+  const amber = { color: COL.amber, dash: '4 4' }, lk = L => L.u && L.u.cosmetic ? { color: COL.mute, dash: '2 4' } : amber; // cosmetic: grey, the agent never sees it
   const tb = ox + a.mcx, calls = ups.filter(u => u[0] === 'call').length;
   const mid = ox + (a.ringLeft + a.barX + 46) / 2; // natural width: a moved hand-off must not move the row // the row of curators sits centred over the whole agent
-  let ux = (ups.length === 1 ? tb : mid) - rowW(ups.map(u => u[1])) / 2, nc = 0;
+  let ux = (ups.length === 1 ? (ups[0][0] === 'end' ? ox + a.barX : tb) : mid) - rowW(ups.map(u => u[1])) / 2, nc = 0;
   if (inRow) { // right to left from the row's start, each out lane clear of the agent
     let ix = Math.min(ux - 50, ox - 50 - 10 * (ins.length - 1) - 30 - Math.max(...ins.map(L => L.outX - L.w)));
     ins.slice().reverse().forEach((L, k) => { const i = ins.length - 1 - k; ix -= L.w; const x = ix, tx = Math.min(x + L.w + 25, ox - 50 - 10 * i); // lane in the gap after the card
-      L.draw(root, x, 0); arrow(root, [[x + L.outX, L.ay], [tx, L.ay], [tx, oy], [ox + 10, oy]], amber); ix -= 50; });
+      L.draw(root, x, 0); arrow(root, [[x + L.outX, L.ay], [tx, L.ay], [tx, oy], [ox + 10, oy]], lk(L)); ix -= 50; });
   } else {
-    const tx = ox - 50; let iy = oy - (ins.reduce((s, L) => s + L.h + 50, -50)) / 2;
-    ins.forEach(L => { const y = iy; iy += L.h + 50; L.draw(root, 0, y); arrow(root, [[L.outX, y + L.ay], [tx, y + L.ay], [tx, oy], [ox + 10, oy]], amber); });
+    let iy = oy - (ins.reduce((s, L) => s + L.h + 50, -50)) / 2; // one lane each, the upper ones further right
+    ins.forEach((L, i) => { const y = iy, tx = ox - 50 - 14 * i, ey = oy + 6 * (i - (ins.length - 1) / 2); iy += L.h + 50; L.draw(root, 0, y); arrow(root, [[L.outX, y + L.ay], [tx, y + L.ay], [tx, ey], [ox + 10, ey]], lk(L)); });
   }
   ups.forEach(([j, L]) => {
     L.draw(root, ux, 0); const cx = ux + L.w / 2;
     if (j === 'call') { const x = tb + (nc - (calls - 1) / 2) * 18, y = L.h + 30 + 12 * nc++;
       const straight = Math.abs(cx - x) < 2 || (x > ux + 24 && x < ux + L.w - 24); // the lane lies under the curator: drop straight from its edge
-      arrow(root, straight ? [[x, L.h + 4], [x, oy + a.mtop - 36]] : [[cx, L.h + 4], [cx, y], [x, y], [x, oy + a.mtop - 36]], amber); }
-    else arrow(root, [[cx, L.h + 4], [cx, oy - 80], [ox + a.barX, oy - 80], [ox + a.barX, oy - 22]], amber);
+      arrow(root, straight ? [[x, L.h + 4], [x, oy + a.mtop - 36]] : [[cx, L.h + 4], [cx, y], [x, y], [x, oy + a.mtop - 36]], lk(L)); }
+    else arrow(root, Math.abs(cx - ox - a.barX) < 2 ? [[cx, L.h + 4], [cx, oy - (famsOf(u, 'end').length ? 64 : 22)]] : [[cx, L.h + 4], [cx, oy - 80], [ox + a.barX, oy - 80], [ox + a.barX, oy - 22]], lk(L));
     ux += L.w + 50;
   });
   // result curators hang below the result triangle, the link clear of its chips and of the card's title
   const below = 29 + Math.ceil(famsOf(u, 'result').length / 3) * 28 + 4;
   (C.result || []).forEach(c => { const L = layoutUnit(c, { stack: c.n }); const cx = ox + a.resultX, x = cx - L.w / 2, y = oy + below + 100;
-    L.draw(root, x, y); arrow(root, [[cx, y - 4], [cx, oy + below]], amber); });
+    L.draw(root, x, y); arrow(root, [[cx, y - 4], [cx, oy + below]], lk(L)); });
   return { a, ox, oy };
 }
 
