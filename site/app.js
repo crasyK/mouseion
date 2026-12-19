@@ -704,9 +704,21 @@ async function gallery() {
     <section class="wrap">
       <div class="filters">${Object.keys(GROUPS).map(c => `<button data-f="${c}" class="${c === FILTER ? 'on' : ''}">${c}<span>${n(c)}</span></button>`).join('')}</div>
       <div class="grid"></div>
-    </section>`;
+    </section>
+    <section class="wrap papers" hidden><h2>Drawn from papers</h2><p class="lede">Harnesses whose code is not out yet, drawn from what their authors published. Nothing here is replayed or proven: every mechanism is marked unproven until the code can be read and recorded.</p><div class="grid"></div></section>`;
   app().querySelectorAll('.filters button').forEach(b => b.onclick = () => { FILTER = b.dataset.f; gallery(); });
   json(`data/${fe.id}.json`).then(doc => { const svg = el('svg', { xmlns: NS }); app().querySelector('.feature-art').appendChild(svg); drawHarness(doc, svg); svg.removeAttribute('width'); svg.removeAttribute('height'); svg.querySelectorAll('.hit').forEach(n => n.classList.remove('hit')); });
+  json('maps/index.json').then(ix => { // paper-only maps: cards that open in the Draw view
+    const sec = app().querySelector('.papers'); if (!sec || !ix.maps.length) return; sec.hidden = false;
+    for (const m of ix.maps) {
+      const a = document.createElement('a'); a.className = 'card'; a.href = `#/draw?src=${m.file}&view`; a.title = m.note;
+      a.innerHTML = `<div class="card-top"><span class="no">paper</span><span class="cat">${esc(m.by)}</span></div><div class="thumb"></div>
+        <div class="card-foot"><h3>${esc(m.name)}</h3><span class="ver">unproven</span><span class="nota">${esc(m.lineage)}</span></div>`;
+      sec.querySelector('.grid').appendChild(a);
+      json(m.file).then(doc => { const svg = el('svg', { xmlns: NS }); a.querySelector('.thumb').appendChild(svg);
+        drawHarness({ tree: doc.tree }, svg); svg.removeAttribute('width'); svg.removeAttribute('height'); svg.querySelectorAll('.hit').forEach(n => n.classList.remove('hit')); });
+    }
+  }).catch(() => {});
   const grid = app().querySelector('.grid');
   for (const [e, i] of list) {
     const a = document.createElement('a'); a.className = 'card'; a.href = '#/' + e.id;

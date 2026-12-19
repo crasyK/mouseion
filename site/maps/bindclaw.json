@@ -1,0 +1,334 @@
+{
+ "name": "BindClaw (NVIDIA) · from the technical report",
+ "lineage": "Workflow(Agent)",
+ "note": "Drawn from the technical report of 2026-10-28 only; the code is not released (\"coming soon\"). Every mechanism is unproven until it can be read in code and recorded.",
+ "tree": {
+  "seq": [
+   {
+    "section": "specification · what the design should achieve",
+    "note": "report §2, Fig. 1A",
+    "body": {
+     "seq": [
+      {
+       "kind": "gate",
+       "gate": "person",
+       "title": "design objective",
+       "note": "a prompt, optionally with a paper: the desired function and the available sequences, structures, papers or target ids",
+       "proof": [
+        "report §2",
+        "report App. A"
+       ]
+      },
+      {
+       "kind": "code",
+       "title": "intake",
+       "note": "rule-based parsing with optional LLM refinement: target, desired function, specificity, constraints",
+       "proof": [
+        "report §2"
+       ]
+      },
+      {
+       "kind": "agent",
+       "title": "target ID",
+       "does": "finds the target and a structure for it",
+       "caps": [
+        "web",
+        "read"
+       ],
+       "J": {
+        "call": {
+         "guard": {
+          "note": "keeps a named target; else literature and database search; UniProt annotations; structure from RCSB PDB or AlphaFold DB",
+          "proof": [
+           "report §2"
+          ],
+          "status": "unproven"
+         }
+        }
+       }
+      },
+      {
+       "kind": "code",
+       "title": "input preparation",
+       "note": "checks chains, sequence coverage, biological assembly; an MSA-based prediction when no natural-chain template fits",
+       "proof": [
+        "report §2"
+       ]
+      },
+      {
+       "kind": "call",
+       "title": "strategist",
+       "does": "proposes the mechanism and what to compare",
+       "instructions": {
+        "text": "uses the objective and target evidence to propose the biological mechanism and relevant native partners, alternative states or molecular arrangements to compare during Assessment",
+        "source": "report §2 (paraphrase of the report, not the prompt)"
+       }
+      },
+      {
+       "kind": "agent",
+       "title": "assay builder",
+       "does": "turns the mechanism into an executable assay, then freezes it",
+       "caps": [
+        "read",
+        "shell / code exec",
+        "web"
+       ],
+       "J": {
+        "in": {
+         "inject": {
+          "note": "paper evidence packaged by Paper2Agent conversion; extra literature through PaperClip",
+          "proof": [
+           "report §2",
+           "report App. A.2"
+          ],
+          "status": "unproven"
+         }
+        },
+        "end": {
+         "finish": {
+          "note": "the assay is frozen before design starts; a later change creates a new assessment version",
+          "proof": [
+           "report §2",
+           "report App. A"
+          ],
+          "status": "unproven"
+         }
+        }
+       },
+       "curators": {
+        "call": [
+         {
+          "kind": "agent",
+          "title": "coding agent",
+          "does": "implements and tests missing measurements",
+          "caps": [
+           "shell / code exec",
+           "edit"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "section": "design · candidates against the frozen assay",
+    "note": "report §2, App. A.1, B",
+    "body": {
+     "seq": [
+      {
+       "group": {
+        "column": [
+         {
+          "kind": "agent",
+          "title": "Analyst",
+          "does": "reads structures and annotations for hotspots",
+          "J": {
+           "in": {
+            "limit": {
+             "note": "6 rounds, 16,000 output tokens; request 600 s, trial 3,600 s",
+             "proof": [
+              "report App. B.2"
+             ],
+             "status": "unproven"
+            }
+           }
+          },
+          "caps": [
+           "read"
+          ]
+         },
+         {
+          "kind": "agent",
+          "title": "HotspotSearcher",
+          "does": "searches evidence for binding hotspots",
+          "caps": [
+           "web"
+          ],
+          "J": {
+           "in": {
+            "limit": {
+             "note": "6 rounds, 12,000 output tokens",
+             "proof": [
+              "report App. B.2"
+             ],
+             "status": "unproven"
+            }
+           }
+          }
+         },
+         {
+          "kind": "agent",
+          "title": "PaperclipSearcher",
+          "does": "searches the literature corpus",
+          "caps": [
+           "web",
+           "read"
+          ],
+          "J": {
+           "in": {
+            "limit": {
+             "note": "10 rounds, 32,000 output tokens",
+             "proof": [
+              "report App. B.2"
+             ],
+             "status": "unproven"
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "kind": "code",
+       "title": "hotspot consensus",
+       "note": "deterministic: groups proposals into spatially coherent binding sets; a match needs the same chain, position and amino acid",
+       "proof": [
+        "report §2",
+        "report App. B.2"
+       ]
+      },
+      {
+       "kind": "agent",
+       "title": "design loop",
+       "does": "writes targets and hotspots into each generator's input",
+       "caps": [
+        "shell / code exec"
+       ]
+      },
+      {
+       "list": "generators",
+       "items": [
+        {
+         "title": "RFD4-Proteina"
+        },
+        {
+         "title": "Proteina-Complexa"
+        },
+        {
+         "title": "Protein Hunter (Boltz-2 guided)"
+        }
+       ],
+       "note": "run by execution software, not by the model",
+       "proof": [
+        "report §2",
+        "report App. A.1"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "section": "assessment · binding, then the mechanism",
+    "note": "report §2, Fig. 2, App. E",
+    "body": {
+     "seq": [
+      {
+       "kind": "code",
+       "title": "fold and co-fold",
+       "note": "designed proteins as single sequences; natural partners with verified homolog MSAs or construct-matched templates (OpenFold3, Protenix-v2)",
+       "proof": [
+        "report App. A",
+        "report App. E"
+       ]
+      },
+      {
+       "kind": "agent",
+       "title": "binding",
+       "does": "judges confidence and agreement of poses",
+       "J": {
+        "end": {
+         "finish": {
+          "note": "structural criteria first, e.g. chain pTM ≥ 80, interface PAE ≤ 1.5 Å, backbone RMSD ≤ 2.5 Å",
+          "proof": [
+           "report App. E"
+          ],
+          "status": "unproven"
+         }
+        }
+       },
+       "caps": [
+        "read"
+       ]
+      },
+      {
+       "kind": "code",
+       "title": "mechanism of action",
+       "note": "applies the frozen assay's comparison: native partner present, states compared, both partners engaged…",
+       "proof": [
+        "report §2",
+        "report Fig. 2"
+       ]
+      },
+      {
+       "kind": "gate",
+       "gate": "write",
+       "title": "report",
+       "note": "designs that pass the full screen, linked to controls, comparisons, revisions and unresolved requirements",
+       "proof": [
+        "report App. A"
+       ]
+      }
+     ],
+     "loops": [
+      {
+       "from": "mechanism of action",
+       "to": "fold and co-fold",
+       "via": {
+        "kind": "agent",
+        "title": "autoresearch",
+        "does": "reads results, forms a hypothesis, revises within budget",
+        "caps": [
+         "shell / code exec",
+         "edit",
+         "read"
+        ],
+        "J": {
+         "call": {
+          "guard": {
+           "note": "keeps the evaluator fixed while comparing changes; records failed attempts and parent → revised designs",
+           "proof": [
+            "report App. A"
+           ],
+           "status": "unproven"
+          }
+         },
+         "in": {
+          "limit": {
+           "note": "a fixed assay and resource budget: \"Given this budget, design binders for <target> and obtain 10 designs that pass the computational screen.\"",
+           "proof": [
+            "report §2.4"
+           ],
+           "status": "unproven"
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "wrap": 1,
+  "stores": [
+   {
+    "title": "workspace records",
+    "writes": [
+     "specification · what the design should achieve",
+     "design · candidates against the frozen assay"
+    ],
+    "reads": [
+     "design · candidates against the frozen assay",
+     "assessment · binding, then the mechanism"
+    ],
+    "note": "structured records and files: specifications, target evidence, plans, assay definitions; content-hashed generation and evaluation recipes; per design: sequence, parent, settings, GPU use, time",
+    "proof": [
+     "report §2",
+     "report App. A.1"
+    ]
+   }
+  ]
+ }
+}

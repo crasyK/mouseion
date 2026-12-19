@@ -1,0 +1,4 @@
+{"maps": [
+ {"id": "bindclaw", "name": "BindClaw", "by": "NVIDIA", "lineage": "Workflow(Agent)", "file": "maps/bindclaw.json",
+  "note": "Agentic protein design. Code not released yet: drawn from the technical report (2026-10-28), every mechanism unproven."}
+]}

@@ -212,3 +212,6 @@ a:hover { text-decoration-color: var(--ink); }
 .draw.viewonly .stage > .canvas { grid-column: 1; }
 .draw.viewonly .stage > .drawpanel { grid-column: 2; align-self: stretch; height: calc(100vh - 120px); overflow: auto; padding: 18px 20px; background: var(--white); }
 @media (max-width: 1000px) { .draw.viewonly .stage { grid-template-columns: 1fr; } .draw.viewonly .stage > .drawpanel { grid-column: 1; height: auto; } }
+
+/* paper-only maps on the index */
+.papers { margin-top: 56px; } .papers h2 { font-size: 26px; font-weight: 500; margin: 0 0 6px; } .papers .lede { max-width: 760px; margin: 0 0 20px; }
